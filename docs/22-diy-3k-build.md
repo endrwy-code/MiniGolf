@@ -473,3 +473,38 @@ All checked on 28 Nov 2026. Search-result extracts are marked; "found" prices in
 | Bumper height and side thickness for portable bumper golf | [US patent 5,413,344](https://patents.google.com/patent/US5413344) |
 | DIY practice: plywood bases, 2"×4" borders, indoor/outdoor carpet or felt, PVC cups, MDF modules | [Instructables, Portable Mini Golf](https://www.instructables.com/Portable-Mini-Golf); [This Old House](https://www.thisoldhouse.com/how-to/how-to-build-miniature-golf-course); [Lowe's](https://www.lowes.com/n/how-to/diy-outdoor-games) (search extracts) |
 | Earlier project figures: cups (doc 13 §5.3), labour rates and LED prices (doc 08), kit quantities (doc 07), route C (doc 11), iteration 1 (doc 14) | This repo |
+
+## 10. Asking a factory to quote these lanes (added 29 Nov)
+
+The team asked for a sheet to get factory prices for the 3D model's holes, simplified to fit S$3k. The sheet is these ten lanes, because they are the 3D model's holes (doc 14's names and ideas) already simplified and costed for S$3k:
+
+- **Sheet:** `docs/22-lane-sheet-for-suppliers.png` (and `.pdf`), made by `tools/make_supplier_sheet_diy.py` from section 3. English and Chinese, every lane to scale in plan with a side view where the height changes, the shared spec, and three options to quote. It shows nothing about the venue, the organiser or the budget. About 38.5 m² of lane, 92 m of 100 mm rail and 10 m of low tee rail.
+- **Not** `docs/17-lane-sizes-for-suppliers.png`: that sheet shows doc 10's ten holes (layout v3), not these.
+
+**Will a factory price fit S$3k? Probably not for complete lanes, but get the number.** Logic check:
+
+- **What a factory price has to beat.** In section 4.1, the lines that make the lanes themselves (plywood, carpet, cups, glue, screws, joints, tape, rubber strip and the rail paint) come to about **S$2.0k**. The rest of the S$3k list (props and flats, signs, balls, lorry, tools, PPE, contingency) is about S$1.0k and still has to be paid. So option A only fits S$3k if it arrives in Singapore for **about S$2.0k or less, including freight and 9% GST.**
+- **What to expect (estimate).** The only factory price on file is PGM's GL025 deck at ¥270–300/m² (doc 21): for 38.5 m² that's ¥10.4–11.6k, about S$2.1–2.3k at doc 21's rate, before freight and GST. And it has a 3 cm lip, not a 100 mm bank rail. About 0.4–0.5 t by air could add S$1k or more (estimate; ask a forwarder, doc 17 Message 3); sea is cheaper but too slow for 10 Dec unless it ships by about 1 Dec. So complete factory lanes are likely about **S$3–4k delivered**, which means a total of about S$4–5k with the local parts.
+- **Why ask anyway.** A real price settles it in a day. A plain-lane maker may quote less than GL025. And if the budget can stretch, factory lanes remove doc 22's top risk (nobody to rip 250 accurate strips) and about 300 volunteer-hours.
+- **Option C (surface only)** saves little against about S$220 of local needle-punch carpet. Ask for it only to compare putting turf.
+- **Timing.** Send on Mon 30 Nov and decide by Wed 2 Dec. Air freight is the only way to arrive by about 10 Dec. The G2 prototype (hole 1, Fri 4 Dec) can't wait for a factory, so build it from plywood either way: it tests the cup, the ramps and the speed.
+
+**Who to send it to.** The suppliers in doc 17 section 2 (start with Yibang on 1688 chat and Foshan Qingzhou on WhatsApp or email), with the sheet attached, using the steps in doc 17 sections 3–5.
+
+**English (WhatsApp or email):**
+
+> Hello, this is [your name] from [organisation], Singapore. Please quote the 10 mini golf lanes in the attached sheet (sizes in mm, about 38.5 m² in total). They are for a one-night indoor event in Singapore on 31 December 2026 and must arrive in Singapore by 10 December.
+>
+> Please quote three options: A) complete lanes as drawn (base, surface, rails 100 mm high, cups, raised parts and ramps); B) the same, but all flat; C) the surface material only, cut to the shapes. Please price the orange obstacles separately.
+>
+> For each option: the price per lane and in total, gross weight, boxes and volume, production time, air and sea freight to Singapore, and a fire-retardant test report (for example GB 8624 B1). If 10 December isn't possible, please tell us straight away. Thank you.
+
+**中文（1688 旺旺或微信；约250字，一条消息即可）：**
+
+> 您好！我是新加坡[机构名称]的[姓名]。请按附图报价10条迷你高尔夫球道（单位毫米，合计约38.5平方米）。用于新加坡的一场室内活动（2026年12月31日，只用一晚），12月10日前要送到新加坡。
+>
+> 请分三种方案报价：A）按图整套球道（底座、表面、100毫米高围栏、球洞杯、抬高部分和坡道）；B）同上，但全部为平面；C）只要表面材料，按图裁切。橙色障碍请单独报价。
+>
+> 每种方案请提供：每条单价和总价、毛重、箱数和体积、生产周期、空运和海运到新加坡的运费、阻燃检测报告（例如GB 8624 B1级）。如果12月10日前来不及，请直接告知。谢谢！
+
+A team member who reads Chinese should check the Chinese before it is sent, and fill in the two placeholders.
