@@ -241,7 +241,7 @@ module squeeze_bottle() {
 if (part == "strip_gauge_45")  strip_gauge(45);
 if (part == "strip_gauge_55")  strip_gauge(55);
 if (part == "strip_gauge_60")  strip_gauge(60);
-if (part == "strip_gauge_100") strip_gauge(100);
+if (part == "strip_gauge_104") strip_gauge(104);
 if (part == "strip_gauge_171") strip_gauge(171);
 if (part == "dowel_guide_L")   dowel_guide(false);
 if (part == "dowel_guide_R")   dowel_guide(true);

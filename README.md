@@ -6,7 +6,7 @@ A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2
 
 ## Start here
 
-**Latest (11 Dec):** [The pilot hole](docs/23-pilot-hole.md): build hole 8 (Hot Dog Cart) first, with drawings, a cut list and 3D-print files in [`pilot/`](pilot/hole8-build-sheets.pdf). Before that (28 Nov) [a DIY course on about S$3k](docs/22-diy-3k-build.md), a simpler, volunteer-built alternative; and before that (27 Nov) the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md). `CLAUDE.md` opens with where things stand.
+**Latest (11 Dec):** [The pilot hole](docs/23-pilot-hole.md): build hole 8 (Hot Dog Cart) first. **How to build it, step by step, and where to buy everything in Singapore: [`pilot/hole8-step-by-step.md`](pilot/hole8-step-by-step.md)**; drawings and cut list in [`pilot/hole8-build-sheets.pdf`](pilot/hole8-build-sheets.pdf). Before that (28 Nov) [a DIY course on about S$3k](docs/22-diy-3k-build.md), a simpler, volunteer-built alternative; and before that (27 Nov) the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md). `CLAUDE.md` opens with where things stand.
 
 1. **[How to think about this](docs/01-how-to-think-about-this.md)**: the constraints, seven truths to align on, and the decision order.
 2. **[Sourcing: Huadong Play and the alternatives](docs/04-sourcing.md)**: who to buy, rent or build from, and why.

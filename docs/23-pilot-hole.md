@@ -4,6 +4,8 @@
 
 It's a proposal, not a decision. It assumes the team builds the course itself to doc 22's standard: 12 mm plywood deck modules, fascia rails and wrapped carpet. That route, the budget and the hole set aren't decided either (`CLAUDE.md`, "Decided by the team").
 
+**Update (later on 11 Dec):** the team member chose hole 8. The build procedure is now **`pilot/hole8-step-by-step.md`**: every step in order, with the checks, the ten tests and where to buy everything in Singapore. Writing it corrected five details below: the carpet is laid inside the rails (a wrap would tilt them), the bank boards are 104 high, the cart is 900 high on foot plates screwed to the rails (not in sockets), the cup sits on a plywood square, and the boards are toe-screwed from behind. Where this doc and the step-by-step file differ, the step-by-step file wins.
+
 **What comes with it:**
 - `pilot/hole8-build-sheets.pdf`: two A3 sheets with the drawings, the cut patterns, the parts list and the shopping list. PNGs of the same sheets are `pilot/hole8-sheet-1.png` and `-2.png`, and the cut list is also in `pilot/hole8-cutlist.csv`.
 - `pilot/print/`: the 3D-print files. The OpenSCAD source is `pilot-parts.scad`, the ready STLs are in `stl/`, the estimates are in `parts.csv`, and `preview.png` shows every part.
@@ -16,8 +18,8 @@ It's a proposal, not a decision. It assumes the team builds the course itself to
   2. Let "easy enough" win when it conflicts with "covers the most".
   3. With 20 days to the event, run the pilot as a 4-session head start that hands over each skill as soon as it's proven, not as a separate phase.
 - **"Isn't Times Square a little hard?" Yes.** It's the second hardest of the ten. It stacks five hard things: two ramps, extra-tall rails with stiffeners, a raised cup on a stand, a 2.4 m tower that must not tip, and the hardest weight test on the course. It's also the finale, so a first-time mistake would be the most visible one. It was doc 22's pick because it uses the most parts. That's a good reason for a later hole, not the first one.
-- **The pilot: hole 8, Hot Dog Cart.** It's easy to medium and uses one flat full module and one flat half module, so there are no ramps and no tall rails. It still has a little of everything: a module joint, the standard rails and caps, a flush cup, two angled bank boards, two lids, a painted cart with a jigsawed opening, drop-in sockets, painted artwork and a set of 3D prints. It's also the team's own reference (photo 07: an oversized everyday object and a pun sign), so building it first sets the look for every other hole.
-- **Timebox:** 4 sessions, Fri 11 to Tue 15 Dec, with the test on the Tuesday night and the standard frozen on Wed 16. It needs four 12 mm plywood sheets and about S$790 of shopping. About S$300 of that is used up by the pilot; the rest (the carpet roll, paint, glue, pipe and hole saw) carries on to the other nine holes.
+- **The pilot: hole 8, Hot Dog Cart.** It's easy to medium and uses one flat full module and one flat half module, so there are no ramps and no tall rails. It still has a little of everything: a module joint, the standard rails and caps, a flush cup, two angled bank boards, two lids, a painted cart with a jigsawed opening, foot plates on the rails, painted artwork and a set of 3D prints. It's also the team's own reference (photo 07: an oversized everyday object and a pun sign), so building it first sets the look for every other hole.
+- **Timebox:** 4 sessions, Fri 11 to Tue 15 Dec, with the test on the Tuesday night and the standard frozen on Wed 16. It needs four 12 mm plywood sheets and about S$680–1,200 of shopping, typically about S$850 (step-by-step file, part B). About half carries on to the other nine holes: paint, the carpet roll, the pipe, the hole saw, glue and PPE.
 - **The calendar is now the biggest risk.** G2 (4 Dec) has passed and nothing is logged since. At about 6 volunteers a night, the other nine holes are about 100 volunteer-hours short before install (section 8). The pilot can't fix that, but it will measure it, and section 8 lists how to close the gap.
 
 ## 1. The plan, logic-checked
@@ -42,7 +44,7 @@ It's a proposal, not a decision. It assumes the team builds the course itself to
 | Hole (doc 22's version) | First-time difficulty | What it teaches that repeats | Build h (+ dress) | As the pilot |
 |---|---|---|---|---|
 | 4 Gridlock | Easy | Boxes (2 holes) | 7 (+5) | Too little: no flat prop, no angles, little artwork |
-| **8 Hot Dog Cart** | **Easy to medium** | **A flat prop with an opening and drop-in sockets (6 holes), angled bank boards (4), lids (3), painted art, a channel and a flush cup** | **8 (+6)** | **Recommended** |
+| **8 Hot Dog Cart** | **Easy to medium** | **A flat prop with an opening, fixed to the rails (6 holes), angled bank boards (4), lids (3), painted art, a channel and a flush cup** | **8 (+6)** | **Recommended** |
 | 3 The Subway | Medium | A flat (6), lids (3), channels (3) | 10 (+5) | The tunnel box and lift-off lid are fiddly for a first build |
 | 2 Grand Central | Medium | Banks (4), a box (2), a flat (6), a side-by-side joint | 9 (+4) | Two modules joined along their long edges is an unusual joint to learn first |
 | 5 Central Park | Medium | Banks (4), lids, 90° turns | 10 (+4) | Four modules and three joints for one hole |
@@ -64,7 +66,7 @@ It's a proposal, not a decision. It assumes the team builds the course itself to
   - a mix of timber and plywood (2"×2" uprights)
   - 3D printing, both jigs and parts
 - **Its unknowns are cheap to fix.** If a bank board plays wrong, it's unscrewed from below and moved. If the opening is too hard, it's widened with a jigsaw.
-- **It sets the look.** The hot dog is the team's own reference photo 07 (an oversized everyday object and a pun sign). The cart's flat, its sockets and its artwork become the template for the flats on holes 7, 6, 1, 3 and 2.
+- **It sets the look.** The hot dog is the team's own reference photo 07 (an oversized everyday object and a pun sign). The cart's flat, its fixing and its artwork become the template for the flats on holes 7, 6, 1, 3 and 2.
 - **It tests two physics questions the rest depend on:**
   - the carpet's speed, on a flat deck with nothing in the way, which is the cleanest Stimp reading (test 6)
   - how a ball rebounds off painted plywood, off its bank boards, which holes 5 and 2 need (test 7)
@@ -85,7 +87,7 @@ All sizes are in mm. Sheet 1 of `pilot/hole8-build-sheets.pdf` draws everything 
 - M1: a full module, 2440 × 900, holding the tee, the tee rail and the cart.
 - M2: a half module, 1215 × 900, holding the funnel, the lids and the cup.
 
-Both are 74 high, with ribs at doc 22's positions and 171 rails with white caps. The cart is a 3 mm plywood face on a 12 × 45 frame and two 2"×2" uprights, which drop into sockets on the outside of the rails. That way it lifts off for transport.
+Both are 74 high, with ribs at doc 22's positions and 171 rails with white caps. The cart is a 3 mm plywood face on a 12 × 45 frame and two 2"×2" uprights outside the rails. Each upright carries a foot plate that screws to the rail with four screws, so the cart lifts off for transport.
 
 **Changed from doc 22 on the pilot, and why:**
 
@@ -96,8 +98,10 @@ Both are 74 high, with ribs at doc 22's positions and 171 rails with white caps.
 | Lids sit on the boards and on 12 × 30 ledgers, with two supports under each lid | Kids lean on the bun. A 12 mm lid spanning 350 mm needs support mid-span |
 | Cup: test doc 22's folded flaps against a flush rim | With flaps, the folded carpet narrows the 104 mm sleeve to about 96 mm and can look ragged. With a flush rim, you cut the carpet from below along the plywood hole, then push a 70 mm sleeve up until its rim sits 1 mm below the carpet top. It's cleaner, and the hard rim is like a real cup. Build both on an offcut test block and keep the better one (test 5) |
 | 3 mm EVA pads at the rib crossings, not a continuous strip | The pads carry the load just as well. A continuous strip would be about 40 m on every hole: a lot of glue time for no gain. The rails stop 3 mm off the floor, so they can't rock the module |
-| The cart stays within its uprights, about 1110 wide | An umbrella overhanging the rails would sit at a child's head height in the walkway |
-| The cart and the sign stand in drop-in sockets | The cart lifts out for transport and drops back in at install, and every flat on the course can use the same socket |
+| The cart is 900 high and 1038 wide, with a hot dog on top and no umbrella | An umbrella overhanging the rails would sit at a child's head height in the walkway, and a lower cart puts less leverage on its fixings |
+| The cart and the sign are fixed through foot plates screwed to the rails | Drop-in sockets would let a 1.1 m cart lever its screws out. A 300 mm foot plate spreads four screws along the rail, and it still comes off for transport. Every flat on the course can use the same plate |
+| The carpet is laid inside the rails after they're fixed, and knife-trimmed | A carpet wrapped down the deck edge sits behind the rail at the bottom only, so it tilts the rail outward |
+| Bank boards and channel walls are 104 high | They stand on bare plywood, so they need the carpet's 4 mm extra to stand 100 above the carpet |
 
 ## 4. 3D printing: what's worth printing
 
@@ -105,7 +109,7 @@ The rule: **print what makes every volunteer's work the same (jigs), or what rep
 
 | Part | Why it's printed | Pilot | All 10 | Each (estimate) |
 |---|---|---|---|---|
-| Strip gauges 45, 55, 60, 100, 171 | A volunteer checks every ripped strip in a second (go / no-go, ±0.5 mm). Uneven ribs are doc 22's biggest risk | 1 each | the same | about 1 h |
+| Strip gauges 45, 55, 60, 104, 171 | A volunteer checks every ripped strip in a second (go / no-go, ±0.5 mm). Uneven ribs are doc 22's biggest risk | 1 each | the same | about 1 h |
 | Dowel drill guides L and R | They put the joint holes in the same place on every module, so any module joins any other (doc 22's jig J4) | 1 each | 2 each | about 6 h |
 | Mitre check square 14° | Checks the bank-board mitres. Make 22.5° and 45° later, for holes 5 and 2 | 1 | 3 | about 2 h |
 | DIY Stimp ramp | The same release every time, so roll-outs compare carpets and holes (test 6) | 1 | 1 | about 11 h, overnight |
@@ -129,11 +133,13 @@ Your slicer's estimate replaces these.
 
 ## 5. The build, step by step
 
+*Superseded in detail by `pilot/hole8-step-by-step.md`, which adds a Sunday-afternoon session (painting, lids, the cart) so the test stays on Tuesday. The outline below still holds.*
+
 Four sessions, with 4–5 people on the Saturday and 3–4 on the evenings. One trained person (the lead builder) runs the table saw and mitre saw. Everyone else uses drills, sanders, the staple gun and brushes (doc 22 section 5.2). Every step lists what it teaches and what to log.
 
 **Session 0: Fri 11 Dec, evening (1–2 people)**
 1. Agree the pilot. Borrow the tools: a table saw, a mitre saw, a jigsaw, 3–4 cordless drills, a random-orbit sander, 8 clamps, a 2 m straightedge, a staple gun and a 3D printer.
-2. Buy or order the shopping list on sheet 2 (about S$790): four 12 mm sheets, one 3 mm sheet, two 2"×2" lengths, the green carpet roll, the paint and the consumables. Get two plywood prices while doing it (doc 22's risk 2).
+2. Buy or order the shopping list on sheet 2 (about S$680–1,200; the step-by-step file, part B, says where): four 12 mm sheets, one 3 mm sheet, two 2"×2" lengths, the green carpet roll, the paint and the consumables. Get two plywood prices while doing it (doc 22's risk 2).
 3. Start printing: the strip gauges and both dowel guides, then the Stimp ramp overnight. Check the gauges with calipers.
 4. The art lead sketches the cart, the pun sign "Relish the Moment" and the A3 sign (number, name, par 2, the rules). No real logos or brands.
 
@@ -169,10 +175,10 @@ Four sessions, with 4–5 people on the Saturday and 3–4 on the evenings. One 
 2. **Cart.**
    - Jigsaw the face from the 3 mm sheet, with the notches over the rails and the 220 × 120 opening.
    - Glue and staple it to the frame: the cross member at 120 above the carpet forms the top of the opening, and side members line the opening.
-   - Fix the 2"×2" uprights. Screw the sockets (a 48 mm spacer plus two cheeks) to the rails' outside faces, then drop the cart in.
+   - Fix the 2"×2" uprights and their foot plates, lower the cart in through notches in the caps, and screw each foot plate to the rail.
    - Paint the artwork (the art lead).
    - Fit the printed squeeze bottles and the 11:59 clock.
-3. **Sign.** Mount the A3 print on its backing, fix it to a 2"×2" post in a socket at the tee end, and put the printed badge on top.
+3. **Sign.** Mount the A3 print on its backing, fix it to a 2"×2" post on a foot plate at the tee end, and put the printed badge on top.
 4. **Prints on the course.** Knife the two tee holes using the ring and glue the inserts in. Fit the rail end boots at the tee end and the corner covers at the far end (try one corner sanded instead, to compare).
 5. **Test night:** section 6.
 
@@ -188,10 +194,10 @@ Doc 22's nine prototype tests, adapted, plus two for hole 8. Record each result 
 | 2 | **Stand:** an adult stands and steps anywhere on the deck | No creak, no visible dip |
 | 3 | **Kick:** a firm kick at the top of each rail and at a bank board | Nothing moves; no screw or cap loosens |
 | 4 | **Joint:** fingernail and a slow ball across the joint | Nothing catches; no hop or turn |
-| 5 | **Cup (both options on the test block, then the real cup):** depth with the printed gauge; a ball resting at the lip; a putt at about 1.2 m/s over the centre; lifting a ball out | 60–68 deep; it stays in; it drops; easy to lift out. Choose flaps or the flush rim for all ten |
+| 5 | **Cup (the flush rim; doc 22's folded flaps are the fallback):** depth with the printed gauge; a ball resting at the lip; a putt at about 1.2 m/s over the centre; lifting a ball out | 60–68 deep; it stays in; it drops; easy to lift out. If the flush rim fails, switch all ten to flaps |
 | 6 | **Speed (DIY Stimp):** release the printed ramp onto the flat part of M1 ten times. Mark 200 and 400 from the ramp's exit, film it at 240 fps, and take the time between the marks. Then measure the total roll-out D | Drag = v² ÷ (2 × (D − 0.3)), where v = 0.2 ÷ the time between the marks. Compare it with doc 22's 0.6 m/s². If it's clearly faster, doc 22's ramp rises and the pizza window change before hole 9 is built |
 | 7 | **Bank rebound:** roll balls from the Stimp ramp at the left bank board at three angles; mark where they come off | Note the real rebound angle against a mirror bounce. Holes 5 and 2 are aimed from this |
-| 8 | **Cart:** push with a 20 kg-force at the top of the cart (a luggage scale); roll balls at the cart's foot | It doesn't move or rock; no ball goes under it or sticks in the opening |
+| 8 | **Cart:** pull with a 15 kg-force at the top of the cart (a luggage scale); roll balls at the cart's foot | It doesn't move or rock; no ball goes under it or sticks in the opening |
 | 9 | **Pace:** three groups of four, one with children, play it with the junior tee | Each group finishes in 2.5 minutes or less; children get through the opening within about three putts |
 | 10 | **Carry:** two people lift each module and walk it 20 m; lift the cart out and back in | Comfortable; the modules stack rail on rail without touching the carpet; the cart drops in and sits square |
 
@@ -211,7 +217,7 @@ The point of going deep on one is that the other nine get easier, which only wor
    - the cup
    - the joint
    - bank board and lid
-   - the flat and its socket
+   - the flat and its foot plates
 
    The station owners use these to teach the next volunteers.
 5. **Mistakes and fixes.** Each one goes back into doc 22's standard so it doesn't happen nine more times.
@@ -223,7 +229,7 @@ The point of going deep on one is that the other nine get easier, which only wor
 | Crew | Who | Holes, in order | Why |
 |---|---|---|---|
 | A | The lead builder and the pilot crew | 9 Pizza (the ramp lesson), then 7 Bridge, 10 Stoops, 1 Times Square, 6 Liberty | The raised holes, in order of difficulty. Hole 9's single ramp proves the tapered ribs, the ramp crest and the raised cup before the four harder raised holes |
-| B | The station owners and new volunteers | 4 Gridlock (practise the standard alone, plus boxes), then 3 Subway, 2 Grand Central, 5 Central Park | The flat holes reuse what hole 8 proved: modules, banks, lids, flats and sockets |
+| B | The station owners and new volunteers | 4 Gridlock (practise the standard alone, plus boxes), then 3 Subway, 2 Grand Central, 5 Central Park | The flat holes reuse what hole 8 proved: modules, banks, lids, flats and foot plates |
 
 **The calendar, honestly.** Today is Fri 11 Dec. Christmas is Thu 24 and Fri 25. Install is Mon 28 to Wed 30 (G5 6 pm on the 30th).
 - Doc 22 puts the whole build at about 470 volunteer-hours for a team new to this. About 370 of those come before install; the pilot uses about 40–50.
@@ -261,7 +267,7 @@ The team should decide this now (section 10).
 
 1. **The method:** a pilot hole as a 4-session head start, with the freeze points handing on each skill. Yes or no.
 2. **The hole:** hole 8 Hot Dog Cart (recommended), or say which one.
-3. **The route and budget:** the pilot assumes doc 22's DIY build. Confirm it, or say what changes. Only the pilot's shopping (about S$790, most of which carries over) should be spent before this is confirmed.
+3. **The route and budget:** the pilot assumes doc 22's DIY build. Confirm it, or say what changes. Only the pilot's shopping (about S$680–1,200, about half of which carries over) should be spent before this is confirmed.
 4. **People:** who is the lead builder (runs the saws and teaches), who owns each station (saw helper, paint, assembly), and who is the art lead, by Sat 12.
 5. **A 3D printer:** whose, which model and bed size, and PETG available or not.
 6. **The calendar:** accept that G3 becomes a partial dry run on Sat 19 and a full one on Wed 23, and choose how to close the roughly 100-hour gap (section 8).
@@ -270,6 +276,7 @@ The team should decide this now (section 10).
 
 | File | What it is | How to remake it |
 |---|---|---|
+| `pilot/hole8-step-by-step.md` | The build procedure: buying in Singapore, every step with its checks, the tests, the time log | edit by hand; keep it in step with the build sheets |
 | `pilot/hole8-build-sheets.pdf` (and `.html`, `hole8-sheet-1.png`, `hole8-sheet-2.png`) | Sheet 1: plan 1:20, long section, two half sections 1:5, the cart seen from the tee, notes. Sheet 2: four sheet cut patterns, parts list, shopping list, print list | `python3 tools/make_pilot_hole.py` |
 | `pilot/hole8-cutlist.csv` | Every plywood part: ID, size, quantity, sheet, where it goes | the same |
 | `pilot/print/pilot-parts.scad` | All 3D-printed parts, in OpenSCAD source (free, openscad.org). Set `carpet` and `tol` first | edit by hand |

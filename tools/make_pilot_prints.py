@@ -29,7 +29,7 @@ OUT = os.path.join(PDIR, "stl")
 PARTS = [
     ("strip_gauge_55",  "Strip gauge 55 (ribs)",            "jig",    1, 1,  "PLA", "go / no-go, ±0.5 mm"),
     ("strip_gauge_60",  "Strip gauge 60 (caps)",            "jig",    1, 1,  "PLA", ""),
-    ("strip_gauge_100", "Strip gauge 100 (bank boards)",    "jig",    1, 1,  "PLA", ""),
+    ("strip_gauge_104", "Strip gauge 104 (bank boards)",    "jig",    1, 1,  "PLA", ""),
     ("strip_gauge_171", "Strip gauge 171 (rails)",          "jig",    1, 1,  "PLA", ""),
     ("strip_gauge_45",  "Strip gauge 45 (tee rail, frames)", "jig",   1, 1,  "PLA", ""),
     ("dowel_guide_L",   "Dowel drill guide, left",          "jig",    1, 2,  "PETG", "print a spare after about 40 holes"),
