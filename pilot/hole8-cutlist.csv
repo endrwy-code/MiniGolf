@@ -1,0 +1,32 @@
+id,part,section,length,qty,sheets,goes,note
+D1,"Deck top, M1",900 x 12,2440,1,P1,M1,factory edges; no cut along
+D2,"Deck top, M2",900 x 12,1215,1,P2,M2,"cup hole Ø110 at x 970 (from M2's joint end), z 450"
+LID,Lid blank: cut both lids from it,900 x 12,1215,1,P2,M2 lids,draw the funnel full size on it; the two outside pieces are the lids
+R1,"Long rib, M1",55 x 12,2392,6,P1 P2,M1,6: edges doubled
+R2,"Long rib, M2",55 x 12,1167,6,P2,M2,6: edges doubled
+E,End rib,55 x 12,900,8,P2 P4,"M1, M2",8: every module end doubled
+X1,"Cross rib piece, outer bay",55 x 12,270,6,P2 P4,"M1, M2",6
+X2,"Cross rib piece, middle bay",55 x 12,288,3,P4,"M1, M2",3
+RL1,"Side rail, M1",171 x 12,2440,2,P3,M1,charcoal both faces
+RL2,"Side rail, M2",171 x 12,1215,2,P3,M2,
+RE,End rail,171 x 12,924,1,P3,M2 far end,laps over the side rails' ends
+TF,Tee-end fascia (rip the 171 down to 67),67 x 12,900,1,P3,M1 tee end,carpet wraps over its top
+B1,Bank board layer,100 x 12,747,4,P3,funnel,"4 = 2 boards x 2 layers glued; square at the rail, 14° mitre at the kink"
+B2,Channel wall layer,100 x 12,555,4,P3,channel,"4 = 2 walls x 2 layers; 14° mitre at the kink, square at the end"
+LS,Lid support,100 x 12,326,2,P3,under the lids,"stands on the carpet, square to the rail"
+LS,Lid support,100 x 12,215,2,P3,under the lids,"stands on the carpet, square to the rail"
+SP,Splice plate,100 x 12,300,2,P3,"rail joint, outside",under the cap overhang
+T,Low tee rail layer,45 x 12,900,2,P3,M1 tee end,"2 glued = 24 x 45, top rounded"
+FO,Cart opening side,45 x 12,120,2,P3,cart frame,lines the opening
+FC,Cart cross member,45 x 12,1110,3,P3,cart frame,"top, middle and the one at 120 over the carpet"
+FB,Cart bottom member,45 x 12,445,1,P3,cart frame,"on edge across the lane, either side of the opening"
+FB,Cart bottom member,45 x 12,145,1,P3,cart frame,"on edge across the lane, either side of the opening"
+SK,Socket cheek,45 x 12,150,6,P3,3 sockets,2 per socket
+C1,"Cap, M1 side",60 x 12,2290,2,P4,M1,white; stops 150 short of the joint
+C2,"Cap, M2 side",60 x 12,1065,2,P4,M2,starts 150 from the joint
+CE,"Cap, far end",60 x 12,1020,1,P4,M2,butts the side caps
+CB,Bridging cap,60 x 12,300,2,P4,rail joint,screwed on at install
+SB,Sign backing piece,55 x 12,440,1,P4,sign,spare
+J1,Rib story stick (jig J1),55 x 12,2440,1,P4,jig,every rib position marked
+LG,Ledger under the lid edges,30 x 12,1215,2,P4,M2,"glued to the rail's inside face, top 100 above the carpet"
+LG,Ledger under the lid edges,30 x 12,326,2,P4,M2,"glued to the rail's inside face, top 100 above the carpet"

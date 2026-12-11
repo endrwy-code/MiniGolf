@@ -6,7 +6,7 @@ A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2
 
 ## Start here
 
-**Latest (28 Nov):** [A DIY course on about S$3k](docs/22-diy-3k-build.md), a simpler, volunteer-built alternative; before that (27 Nov) the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md). `CLAUDE.md` opens with where things stand.
+**Latest (11 Dec):** [The pilot hole](docs/23-pilot-hole.md): build hole 8 (Hot Dog Cart) first, with drawings, a cut list and 3D-print files in [`pilot/`](pilot/hole8-build-sheets.pdf). Before that (28 Nov) [a DIY course on about S$3k](docs/22-diy-3k-build.md), a simpler, volunteer-built alternative; and before that (27 Nov) the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md). `CLAUDE.md` opens with where things stand.
 
 1. **[How to think about this](docs/01-how-to-think-about-this.md)**: the constraints, seven truths to align on, and the decision order.
 2. **[Sourcing: Huadong Play and the alternatives](docs/04-sourcing.md)**: who to buy, rent or build from, and why.
@@ -19,6 +19,7 @@ A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2
 | [Reference decoder](docs/02-reference-decoder.md) | What each inspiration photo really is, and what to copy |
 | [10-hole spec sheet](docs/03-hole-spec-sheet.md) | Build standard plus the 10 holes, for the builder and turf supplier |
 | **[Kulnari benchmark](docs/13-kulnari-benchmark.md)** | **The team's visit to Kulnari Mystery Golf (24 Nov; written 26 Nov). A library of 14 of its 18 holes with stills and a footage index ([`reference/kulnari/`](reference/kulnari/README.md)), ten lessons, a logic check of the team's observations, and a gimmick catalogue** |
+| **[The pilot hole](docs/23-pilot-hole.md)** · [build sheets](pilot/hole8-build-sheets.pdf) · [3D prints](pilot/print/preview.png) | **11 Dec: go deep on one hole first. The plan logic-checked; the ten holes ranked for a first build; hole 8 Hot Dog Cart recommended over Times Square; four build sessions with freeze points, ten tests, a cut list for four plywood sheets, a S$790 shopping list and 3D-printed jigs and parts; the rest in a learning order, and a calendar gap of about 100 volunteer-hours. Proposal, not decided** |
 | **[A DIY course on about S$3k](docs/22-diy-3k-build.md)** | **28 Nov: a team member asked for a DIY build on S$3k that looks clean and sturdy. ChatGPT's materials list fact-checked (partly right: plywood and putters undercounted about 3×, the wrong surface and rails, transport and contingency missing); one-sheet plywood deck modules with fascia rails and wrapped carpet; ten simplified New York holes; a costed list (S$3k only just, S$3.5k realistic, S$4k with LED glow); volunteer hours, schedule and risks. Proposal, not decided** |
 | **[New York iteration 1](docs/14-new-york-iteration-1.md)** | **27 Nov: ten redesigned New York holes after Kulnari (terraces, curling, a cup in a bun, a rally-hill bridge, a banked wave, curves, left-in-right-out subway tubes, an elliptical bank, plinko), adversarially reviewed. About S$12–13.5k after cuts, S$2.1–3.7k more than route C like for like, and 19 carpenter-days. Proposal, not decided** |
 | [Working papers](docs/working-papers/README.md) | 26–27 Nov: the raw agent outputs behind docs 13 and 14 (full hole library, research with sources, designs A and B, the full review). The docs win where they differ |
@@ -72,7 +73,8 @@ docs/          planning documents (numbered in reading order); working-papers/ h
 floorplan/     auditorium plan v2, dimensions JSON (v2; v1 kept), draft layouts, source sketch and screenshots
 reference/     inspiration photos and video stills; kulnari/ is the benchmark footage index and stills
 concepts/      isometric concept renders of the holes and the whole course (two art directions)
-tools/         video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
+pilot/         the pilot hole's build pack (hole 8): build sheets PDF/PNG, cut list, print/ (OpenSCAD parts, STLs)
+tools/         make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
 ```
 
 Redraw the auditorium plan after editing `floorplan/auditorium-dimensions.json`:
