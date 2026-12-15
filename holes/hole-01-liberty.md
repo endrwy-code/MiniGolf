@@ -450,7 +450,7 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 
 1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable.
 2. **Do you have a 0.6 mm hotend for the H2C?** And is yours the AMS combo or the Laser Full Combo? With the laser, signs could be cut on it too.
-3. **The model: have you found one?** See 8.6. If not, should Claude shortlist three, with the licence, the pedestal and where it splits checked?
+3. **The model:** download No. 1 and No. 2 from the shortlist in 8.6 and attach them to the chat, and Claude prepares both at 45 and 60 cm.
 4. **Stroke cap:** 5 shots, then pick up? This is course-wide, and it matters more now that every splash costs a stroke.
 5. **After you phone Sing Mah Hup Kee:** do they cut to the list, and when can you collect? If they won't cut, try Chip Seng Timber in the same estate (7.3).
 
@@ -474,6 +474,25 @@ The team member asked whether to make their own model in Blender or resize one f
 - **Licence:** "free" often means personal use only, and the event charges entry. Pick a model whose licence allows this use (for example CC BY, with a small credit by the hole), or message the designer and ask.
 - **When to make your own:** simple geometric parts, such as an adapter onto the PVC pipe, signs or letters. Use Tinkercad, or Bambu Studio's own shapes and text tool, or Claude can generate them as STL files.
 - **Blender** is only needed to repair or change a downloaded mesh. Its 3D-Print Toolbox add-on checks that a model is printable.
+
+**The shortlist (web search, 15 Dec; check each page's licence line before downloading):**
+
+| # | Model | Licence | Look | Notes |
+|---|---|---|---|---|
+| 1 | ["The Statue of Liberty" by The Kracken](https://www.printables.com/model/31771-the-statue-of-liberty) (Printables) | **CC BY**, per a third-party listing and its remixes; confirm on the page | Full figure; the robe is a little low-poly | 23.5 cm as designed, on a 7 cm square base. **Claude's first choice:** the licence allows our use with a credit |
+| 2 | ["Statue of Liberty Bronze Model" by jerryfisher](https://sketchfab.com/3d-models/statue-of-liberty-bronze-model-5b9aa58d51624f01b9009b52379bf18a) (Sketchfab) | **CC BY** (4.0 on its [Zenodo copy](https://zenodo.org/records/10296738)) | A photogrammetry scan of a 19th-century bronze statuette: real sculpted detail | Scans often need repair (holes, a rough base); Claude can do that. A Sketchfab account is needed to download |
+| 3 | ["Statue of Liberty - High Res" by Printer Go Brrr](https://www.printables.com/model/1073443-statue-of-liberty-high-res) (Printables) | **Unclear:** one summary says CC BY-NC-SA (no commercial use) | No. 1 with a smoothed robe | Use only if the page says commercial use is fine, or the designer agrees |
+| 4 | ["Statue of Liberty Multipart print" by wolffman](https://www.printables.com/model/516159-statue-of-liberty-multipart-print) (Printables) | Check (a remix of No. 1) | Already split into parts | Worth a look for how it splits |
+| 5 | ["The Statue of Liberty - High Detail Monument"](https://makerworld.com/models/1868396) (MakerWorld) | Not confirmed; MakerWorld's own licences are often personal-use only | Detailed | Opens straight in Bambu Studio |
+
+**Ruled out:** [Scan the World's statue](https://www.myminifactory.com/object/3d-print-statue-of-liberty-in-manhatten-new-york-2077) and a Thangs model are both CC BY-NC-SA (non-commercial). The event charges entry, so avoid non-commercial licences unless the designer agrees.
+
+**What Claude does once the files are here** (the team member downloads them, accepting the licence, and attaches them to the chat):
+- **Size and split:** scale to 45 and 60 cm; take off any pedestal; split each into pieces that fit 30 × 32 × 32 cm, with dowel holes.
+- **Extra pieces:** cut the flame off as its own piece; add a flat base with screw holes for the bumper's top disc.
+- **Checks:** that the mesh is watertight, how thick the raised arm and the torch are at each size, and the grams and print time for each.
+- **Output:** ready-to-open files plus preview pictures, with a credit file for the designer.
+- **Tools:** two Python libraries, pinned in `tools/requirements-3d.txt`. No Blender or skill is needed.
 
 ## Sources
 

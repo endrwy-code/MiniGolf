@@ -69,7 +69,7 @@ floorplan/     auditorium plan v2, dimensions JSON (v2; v1 kept), draft layouts,
 reference/     inspiration photos and video stills; team-deck-2026-12-15/ is the team's deck; kulnari/ is the benchmark footage index and stills
 concepts/      isometric concept renders of the holes and the whole course (two art directions)
 pilot/         the pilot hole's build pack (hole 8): build sheets PDF/PNG, cut list, print/ (OpenSCAD parts, STLs)
-tools/         make_yard_sheets.py (The Yard plan and hole 1 drawing) · make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
+tools/         requirements-3d.txt (pinned libraries for printable models) · make_yard_sheets.py (The Yard plan and hole 1 drawing) · make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
 ```
 
 Redraw the auditorium plan after editing `floorplan/auditorium-dimensions.json`:
