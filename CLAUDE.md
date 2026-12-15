@@ -16,9 +16,9 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - water: +1 stroke, replay from where you just played;
   - 359 × 164 cm;
   - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos); the team member is phoning them;
-  - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
-  - the statue: print files for two downloaded CC BY models (a bronze scan, The Kracken's) at 45 and 60 cm in `holes/hole-01-statue/`, made by `tools/make_statue.py` (§8.7); Claude recommends the bronze;
-  - open: which model and size, the stroke cap (§8.5, §8.7). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+  - drawings `holes/hole-01-plan.png`, `holes/hole-01-plan-simple.png` (measurements only) and `holes/hole-01-cutting.png`, in cm;
+  - the statue: **The Kracken's model at 60 cm** (decided 15 Dec, "the cleaner one"; CC BY 4.0, credit at the hole), three pieces on the H2C, ≈ 1 kg and ≈ 15–25 h (estimate). Files and a handoff for whoever prints it (`HANDOFF-printing-kracken-60cm.md`) in `holes/hole-01-statue/`, made by `tools/make_statue.py` (§8.7);
+  - open: the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
@@ -52,6 +52,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 11 Dec (a team member): pilot hole 8 Hot Dog Cart. **Overtaken by 15 Dec** unless the team says otherwise.
 - 15 Dec (a team member, after a team discussion): factory route dropped; budget about S$3–4k at most; DIY with found objects; the deck is the plan; earlier work goes to the backlog.
 - 15 Dec (a team member): the venue is The Yard (TLR 1): the main room and the HeartTots Room, with the measurements above. Hole 1 statue: "life-sized" means in proportion to the hole (playable, printable, visible), not person-sized; players play from outside the holes rather than standing on them.
+- 15 Dec (a team member): hole 1's statue is The Kracken's model at 60 cm ("the cleaner one"; Claude's reading, over the bronze scan).
 - Auditorium facts (team, 18–20 Nov) are in `docs/backlog.md` §3; that room is no longer the venue.
 
 ## Lessons from earlier work that still apply

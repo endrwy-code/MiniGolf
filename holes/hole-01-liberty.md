@@ -9,8 +9,8 @@ Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `
 - **Water rule:** 1 penalty stroke, replay from where you just played.
 - **Build:** the island is a hollow plywood box 10 cm high. The ramp stands on the floor, so there's no step where it meets the lane.
 - **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
-- **The statue:** printed on the team's Bambu Lab H2C. **Print files are ready** for two downloaded models at 45 and 60 cm, in `holes/hole-01-statue/` (section 8.7). The model and the size are still to choose.
-- **Drawings:** `holes/hole-01-plan.png` and the cutting diagram `holes/hole-01-cutting.png` (all in cm), both made by `tools/make_yard_sheets.py`.
+- **The statue (decided 15 Dec): The Kracken's model at 60 cm** ("the cleaner one"). It's printed on the team's Bambu Lab H2C in three pieces, and the torch is about 80 cm above the floor. The print files and a handoff for whoever prints it are in `holes/hole-01-statue/` (section 8.7).
+- **Drawings:** `holes/hole-01-plan.png`, the same views with measurements only (`holes/hole-01-plan-simple.png`), and the cutting diagram `holes/hole-01-cutting.png`. All are in cm and made by `tools/make_yard_sheets.py`; the statue is drawn from the chosen model's outline.
 - **Round 4 questions:** section 8.5; the statue's are in 8.7.
 
 ## 1. The idea, as the team described it
@@ -180,6 +180,7 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | Hole 1's budget; who builds, when, where, tools | "We are going to figure that out" | The team's to work out |
 | 15 Dec | The ramp fix (8.2) | "Fix it with that fix" | Yes: the ramp stands on the floor |
 | 15 Dec | 8.5 Q3, the model | Downloaded No. 1 (The Kracken, STL), No. 2 (the bronze scan, USDZ) and a third file of unknown source | Print files made for No. 1 and No. 2 at 45 and 60 cm (8.7); model and size not chosen |
+| 15 Dec | 8.7 Q1, model and size | "I think we do the cleaner one at 60cm" | Yes: The Kracken's model at 60 cm (Claude's reading of "cleaner"; say if it's the bronze). Handoff written for the printer (8.7) |
 
 ## 6. Round 2: the island version (15 Dec)
 
@@ -286,7 +287,7 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 | Lane | 60 wide inside the rails. Tee 30 from the back rail, then 120 flat to the ramp. Rails 10 above the base |
 | Ramp | 75 long, standing on the floor (no base under it). Its surface starts level with the lane base it butts against and rises 8.8 to the island top (≈ 6.7°). Walls 10 above the ramp surface (11.2 tall at the foot, 20 at the island) |
 | Island | ⌀ 120 circle with a straight 60 cm edge where the ramp meets it. Top 10 above the floor (12 mm top on 8.8 cm ribs). Hollow |
-| Statue | In the centre, on a bumper of 160 mm PVC pipe, 10 high; a 45 or 60 cm print (drawn at 45); torch ≈ 65 or 80 above the floor |
+| Statue | In the centre, on a bumper of 160 mm PVC pipe, 10 high; a 60 cm print of The Kracken's model (decided 15 Dec); torch ≈ 80 above the floor |
 | Cup | ⌀ 10.8, centre 35 straight behind the statue's centre (≈ 20 from the cup's edge to the back edge); sleeve 6.4 deep. No hole-in-one (decided) |
 | Water | A ring 20 wide at floor level; outer rail 10 high (lawn edging) |
 | Reach from outside | At most ≈ 70 (a ball beside the statue) |
@@ -450,7 +451,7 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 
 ### 8.5 Round 4 questions
 
-1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable. (Now with the model choice: 8.7 Q1.)
+1. **The statue: 45 or 60 cm?** Answered 15 Dec: 60 cm, The Kracken's model (8.7).
 2. **Do you have a 0.6 mm hotend for the H2C?** And is yours the AMS combo or the Laser Full Combo? With the laser, signs could be cut on it too.
 3. **The model:** done. The team member downloaded both, and the print files are ready (8.7).
 4. **Stroke cap:** 5 shots, then pick up? This is course-wide, and it matters more now that every splash costs a stroke.
@@ -542,8 +543,14 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 - The bronze looks better: it's sculpted detail, not modelling.
 - Both licences allow our use with a credit at the hole.
 
+**Decided (15 Dec, the team member): "I think we do the cleaner one at 60cm".**
+- **Claude reads "cleaner" as The Kracken's model:** crisper edges and a clean square plinth, with none of the scan's speckle. Say if you meant the bronze.
+- **It suits us anyway:** its licence is confirmed on the page you saved, so questions 3 and 4 below no longer hold anything up.
+- **Her plinth:** about 15 cm square with cut corners, so on the 160 mm pipe the corners stick out a little.
+- **For whoever prints her:** `holes/hole-01-statue/HANDOFF-printing-kracken-60cm.md`. It gives the files, the Bambu Studio settings, what to send back, how to put her together and the credit. It's written so their Claude can pick it up.
+
 **Round 4 statue questions:**
-1. **Bronze or The Kracken, and 45 or 60 cm?** Look at the `preview.png` in each folder.
+1. **Bronze or The Kracken, and 45 or 60 cm?** Answered 15 Dec: "the cleaner one at 60 cm", The Kracken's (see below).
 2. **Slice the one you pick in Bambu Studio.** What time and grams does it give? That updates the course's printer budget.
 3. **The third file:** where did "reworked with base" come from (site and designer)?
 4. **The bronze's licence:** did its Sketchfab page say "CC Attribution"?

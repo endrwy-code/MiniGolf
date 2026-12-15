@@ -6,11 +6,11 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
 
 `tools/make_statue.py` made them from the downloads in `reference/statue-models/`.
 
-**Nothing here is decided.** The team picks the model and the size (`holes/hole-01-liberty.md` §8.7). Grams and hours are Claude's estimates; slicing in Bambu Studio gives the real numbers.
+**Decided 15 Dec: The Kracken's model at 60 cm** (`kracken-60cm/`). Whoever prints it gets `HANDOFF-printing-kracken-60cm.md`, written so their Claude can pick it up too. The other three folders are kept as alternatives. Grams and hours are Claude's estimates; slicing in Bambu Studio gives the real numbers.
 
-## Which one (Claude's recommendation, not decided)
+## Which one
 
-**The bronze scan at 60 cm, if the printer has about a day and a half free this week. Otherwise the bronze at 45 cm.**
+**The team chose The Kracken's at 60 cm (15 Dec, "the cleaner one").** Claude had suggested the bronze scan at 60 cm, for the reasons below. Both are kept.
 - **The bronze looks better.** It's a scan of a real 19th-century bronze statuette, so the face, robe folds and crown are sculpted, not modelled. The Kracken's robe is a little faceted, and its flame is bigger and blockier.
 - **Either licence is fine.** Both are CC BY 4.0, which allows a ticketed event as long as there's a credit at the hole.
 - **The Kracken is the backup.** It's about 15% lighter and quicker to print.
@@ -42,6 +42,7 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
 | `drill-template.pdf` | A 1:1 A4 template for drilling the bumper's top disc to match her screw holes, marked with which way she faces | |
 | `preview.png` | Front, side, back and three-quarter views, and the pieces apart | |
 | `summary.json` | Every measurement: the cut heights, the dowel positions and the hole sizes | |
+| `silhouettes.json` | Her outline from the side and from above, which `tools/make_yard_sheets.py` uses to draw her on the hole 1 plans | |
 
 **The joints:**
 

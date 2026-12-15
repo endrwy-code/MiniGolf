@@ -51,7 +51,7 @@
 - **Printer-hours are the real limit (Claude's estimate):**
   - **The window:** from 16 Dec to about 29 Dec is 14 days. At up to about 20 hours a day, that's about 280 printer-hours at the very most.
   - **Realistically:** allow for failed prints, plates waiting to be cleared and nobody home. Plan on **about 150–200 printer-hours for the whole course.**
-  - **Hole 1's share:** its statue takes about 7–14 h at 45 cm or 15–29 h at 60 cm on the 0.6 mm hotend, depending on the model. Those are estimates for the actual print files (`holes/hole-01-statue/`, sheet §8.7); slicing gives the real number.
+  - **Hole 1's share:** its statue (The Kracken's model at 60 cm, decided 15 Dec) takes about 15–25 h on the 0.6 mm hotend. Those are estimates for the actual print files (`holes/hole-01-statue/`, sheet §8.7); slicing gives the real number.
   - **So:** list every hole's printed parts before committing to big ones, and print the longest items first.
 - **Check times in Bambu Studio, not by guesswork.** Load the model, set the size and hotend, and slice: the time and grams are right there.
 

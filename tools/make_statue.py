@@ -17,7 +17,8 @@ For each model and size it:
      estimates grams and print time, and draws preview sheets.
 
 Output: holes/hole-01-statue/<model>-<size>cm/*.3mf (one file per piece, plus the pins),
-preview PNGs, a 1:1 drilling template (PDF) for the bumper's top disc and a summary JSON. Source models and credits: reference/statue-models/.
+preview PNGs, a 1:1 drilling template (PDF) for the bumper's top disc, a summary JSON, and the statue's
+outlines from the side and above (silhouettes.json) for the hole 1 drawings. Source models and credits: reference/statue-models/.
 Estimates of grams and time are rough; Bambu Studio's slice replaces them.
 """
 import json, math, os, sys, time, zipfile
@@ -25,7 +26,7 @@ import numpy as np
 import trimesh
 import manifold3d as mf
 from scipy import ndimage
-from skimage.measure import marching_cubes
+from skimage.measure import marching_cubes, find_contours, approximate_polygon
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -290,6 +291,9 @@ def write_3mf(path, objects, title, credit):
              '<metadata name="LicenseTerms">CC BY 4.0 (adapted for printing; see reference/statue-models/README.md)</metadata>'
              f'<resources>{"".join(res)}</resources><build>{"".join(build)}</build></model>')
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        _write = z.writestr                     # fixed dates, so re-running gives the same bytes (no git churn)
+        z.writestr = lambda name, data: _write(zipfile.ZipInfo(name, date_time=(2026, 12, 15, 0, 0, 0)), data,
+                                               compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         z.writestr("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
                    '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
@@ -390,7 +394,37 @@ def drill_template(path, man, screws, spec, size, pipe_d=160.0):
     for x in (0, 50, 100):
         d.line([(bx + x * k, by - 3 * k), (bx + x * k, by + 3 * k)], fill="black", width=4)
     d.text((bx, by + 4 * k), "100 mm: measure this; if it isn't 100 mm, reprint at 100% / actual size", fill="black", font=font(3.4))
-    img.save(path, "PDF", resolution=dpi)
+    fixed = time.strptime("2026-12-15", "%Y-%m-%d")           # fixed dates, so re-running gives the same bytes
+    img.save(path, "PDF", resolution=dpi, creationDate=fixed, modDate=fixed)
+
+
+# ------------------------------------------------------------------ outlines for the hole drawings
+def silhouettes(parts, res=1.0, tol=0.6):
+    """Outlines of the statue seen from the side (model y across, z up; she faces -y) and from above (x, y),
+    in mm with her base centred on (0, 0). tools/make_yard_sheets.py draws them on the hole 1 plans."""
+    out = {}
+    for view, (a, b) in {"side": (1, 2), "top": (0, 1)}.items():
+        out[view] = {}
+        for label, mans in parts:
+            ts = [to_trimesh(m) for m in mans]
+            P = np.concatenate([t.vertices[:, [a, b]] for t in ts])
+            lo, hi = P.min(axis=0) - 3, P.max(axis=0) + 3
+            W, H = (np.ceil((hi - lo) / res) + 1).astype(int)
+            img = Image.new("L", (int(W), int(H)), 0)
+            d = ImageDraw.Draw(img)
+            for t in ts:
+                Q = (t.vertices[:, [a, b]] - lo) / res
+                for f in t.faces:
+                    d.polygon([tuple(Q[i]) for i in f], fill=255)
+            mask = (np.array(img).T > 0).astype(float)        # indexed [x, y]
+            polys = []
+            for c in find_contours(mask, 0.5):
+                if len(c) < 8:
+                    continue
+                c = approximate_polygon(c, tol / res)
+                polys.append([[round(float(lo[0] + x * res), 1), round(float(lo[1] + y * res), 1)] for x, y in c])
+            out[view][label] = polys
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -479,6 +513,14 @@ def build(name, size):
     log(f"   total ~{tot_g} g, ~{tot_h[0]}-{tot_h[1]} h (0.6 mm hotend); thin parts <3 mm: {len(thin)}; {time.time()-t0:.0f}s")
 
     drill_template(os.path.join(folder, "drill-template.pdf"), man, screws, spec, size)
+    base = man.slice(3.0).bounds()
+    sil = silhouettes([("statue", [bottom, top]), ("flame", [flame])])
+    sil.update(model=name, size_cm=int(size), height_mm=round(H_real, 1),
+               base_mm=[round(base[2] - base[0]), round(base[3] - base[1])],
+               note="Outlines in mm, base centred on (0, 0). side: model y across (she faces -y), z up. top: x, y.")
+    json.dump(sil, open(os.path.join(folder, "silhouettes.json"), "w"), separators=(",", ":"))
+    summary["base_mm"] = sil["base_mm"]
+    json.dump(summary, open(os.path.join(folder, "summary.json"), "w"), indent=1)
 
     # previews: assembled views, exploded view
     greens = [(111, 168, 152), (96, 156, 140), (240, 190, 60)]

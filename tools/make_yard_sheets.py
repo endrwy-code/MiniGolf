@@ -4,6 +4,7 @@
 Usage:  python3 tools/make_yard_sheets.py
 Writes: floorplan/yard/yard-plan.svg and .png
         holes/hole-01-plan.svg and .png (version 2: statue in the middle)
+        holes/hole-01-plan-simple.svg and .png (the same top and side views, measurements only)
         holes/hole-01-cutting.svg and .png (plywood cutting diagram, cm)
 
 Every size lives in the tables below. Measured values come from the team's sketch of 15 Dec
@@ -48,7 +49,8 @@ H1 = {
     "island_d": 1.20, "dock": 0.60,                                    # straight edge where the ramp meets it
     "moat_w": 0.20, "edge_t": 0.02,
     "cup_d": 0.108, "sleeve": 0.064, "cup_at": 0.35,                   # cup centre behind the island centre
-    "bump_d": 0.16, "bump_h": 0.10, "fig_h": 0.45,                     # bumper: 10 cm of 160 mm PVC pipe; no pedestal
+    "bump_d": 0.16, "bump_h": 0.10, "fig_h": 0.60,                     # bumper: 10 cm of 160 mm PVC pipe; no pedestal
+    "statue_outline": "holes/hole-01-statue/kracken-60cm/silhouettes.json",   # the chosen print (15 Dec); drawn if present
     "ribs_y": (-0.45, -0.15, 0.15, 0.45),                              # ribs run along the hole
 }
 _r = H1["island_d"] / 2
@@ -201,6 +203,37 @@ def room_plan():
 
 
 # =============================== hole 1 ======================================================
+def load_outline():
+    """The chosen statue's outlines (from tools/make_statue.py), or None to fall back on a simple shape."""
+    p = os.path.join(ROOT, H1["statue_outline"])
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def outline_path(polys, fx, fy, fill, stroke):
+    d = " ".join("M" + " L".join(f"{fx(a, b):.1f},{fy(a, b):.1f}" for a, b in poly) + " Z" for poly in polys)
+    return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="0.8" fill-rule="evenodd"/>'
+
+
+def statue_side(x, base_y, S, h, sil):
+    """The statue from the side, base centre at (x, base_y) px, facing the tee (left)."""
+    if not sil:
+        return statue(x, base_y, S, h)
+    k = S / 1000.0
+    fx, fy = (lambda a, b: x + a * k), (lambda a, b: base_y - b * k)
+    return [outline_path(sil["side"]["statue"], fx, fy, STATUE, "#3f7366"),
+            outline_path(sil["side"]["flame"], fx, fy, "#f2b632", "#b98410")]
+
+
+def statue_top(x, y, S, sil):
+    """The statue from above, base centre at (x, y) px, turned to face the tee (left). Seen from above, she faces
+    down the page in model axes (x right, y up); a quarter turn clockwise makes that left: page x = model y,
+    page y (down) = model x. The side view (statue_side) is then seen from the bottom edge of the plan."""
+    k = S / 1000.0
+    fx, fy = (lambda a, b: x + b * k), (lambda a, b: y + a * k)
+    return [outline_path(sil["top"]["statue"], fx, fy, STATUE, "#3f7366"),
+            outline_path(sil["top"]["flame"], fx, fy, "#f2b632", "#b98410")]
+
+
 def statue(x, base_y, S, h):
     """A simple statue silhouette standing on (x, base_y), h metres tall, in side view (px)."""
     hp = h * S
@@ -264,9 +297,14 @@ def hole1_sheet():
         b.append(f'<line x1="{X(x_back - L)}" y1="{Yt(y)}" x2="{X(x_back)}" y2="{Yt(y)}" stroke="#2d5e23" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>')
     b.append(t(X(cx - 0.42), Yt(0.30) + 4, "ribs underneath (dashed)", 11, "#2d5e23"))
     # statue bumper, cup, suggested line
+    sil = load_outline()
     b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="{STONE}" stroke="#8b8270" stroke-width="2"/>')
-    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]*0.28*S}" fill="{STATUE}" stroke="#3f7366"/>')
-    b.append(t(X(cx), Yt(-h["bump_d"]/2) - 8, "statue", 12, INK, "middle", "bold"))
+    if sil:
+        b += statue_top(X(cx), Yt(0), S, sil)
+        b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="none" stroke="#8b8270" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    else:
+        b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]*0.28*S}" fill="{STATUE}" stroke="#3f7366"/>')
+    b.append(t(X(cx), Yt(-h["bump_d"]/2) - 12, "statue", 12, INK, "middle", "bold"))
     b.append(f'<circle cx="{X(cupx)}" cy="{Yt(0)}" r="{h["cup_d"]/2*S}" fill="#222"/>')
     b.append(t(X(cupx), Yt(h["cup_d"]/2) + 16, "cup", 12, INK, "middle", "bold"))
     b.append(f'<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a3fa0"/></marker></defs>')
@@ -314,11 +352,11 @@ def hole1_sheet():
     b.append(f'<rect x="{X(cx + r_o)}" y="{Ys(h["rail_h"])}" width="{h["edge_t"]*S}" height="{h["rail_h"]*S}" fill="#555"/>')
     b.append(f'<rect x="{X(cupx - h["cup_d"]/2)}" y="{Ys(rise)}" width="{h["cup_d"]*S}" height="{h["sleeve"]*S}" fill="#333"/>')
     b.append(f'<rect x="{X(cx - h["bump_d"]/2)}" y="{Ys(rise + h["bump_h"])}" width="{h["bump_d"]*S}" height="{h["bump_h"]*S}" fill="{STONE}" stroke="#8b8270"/>')
-    b += statue(X(cx), Ys(rise + h["bump_h"]), S, h["fig_h"])
+    b += statue_side(X(cx), Ys(rise + h["bump_h"]), S, h["fig_h"], sil)
     top = rise + h["bump_h"] + h["fig_h"]
     b.append(dim(X(rx0), Ys(0) + 32, X(rx1), Ys(0) + 32, f"75 cm, rises {(rise - bt)*100:.1f} cm (≈ {math.degrees(math.atan((rise-bt)/(rx1-rx0))):.1f}°)", 12, INK2))
-    b.append(dim(X(cx) + 55, Ys(rise), X(cx) + 55, Ys(rise + h["bump_h"]), cm(h["bump_h"]), 14, INK2, size=11, side=1))
-    b.append(dim(X(cx) + 55, Ys(rise + h["bump_h"]), X(cx) + 55, Ys(top), cm(h["fig_h"]), 14, INK2, size=11, side=1))
+    b.append(dim(X(cx) + 40, Ys(rise), X(cx) + 40, Ys(rise + h["bump_h"]), cm(h["bump_h"]), 14, INK2, size=11, side=1))
+    b.append(dim(X(cx) + 40, Ys(rise + h["bump_h"]), X(cx) + 40, Ys(top), cm(h["fig_h"]), 14, INK2, size=11, side=1))
     b.append(dim(X(h["length"]) + 80, Ys(0), X(h["length"]) + 80, Ys(top), f"≈ {cm(top)} to the torch", 14, INK, size=12, side=-1))
     b.append(t(X(cx) - 52, Ys(rise + h["bump_h"]/2) + 4, "bumper", 11, INK, "end"))
     b.append(t(X(rx1) + 8, Ys(0) + 38, "island: 10 cm high, hollow", 11, INK2))
@@ -338,6 +376,88 @@ def hole1_sheet():
     for i, n in enumerate(notes):
         b.append(t(40, ny + 24 + i * 21, "•  " + n, 13, INK2))
     return wrap_svg(W, H, "Hole 1 version 2", b), W, H
+
+
+# ---- hole 1, the same two views with measurements only (cm) ----
+def hole1_simple():
+    h = H1
+    S = 250
+    OX, TOPY = 120, 70 + (h["outer_r"] + h["edge_t"]) * S + 40
+    W = int(OX + h["length"] * S + 150)
+    SIDEY = TOPY + (h["outer_r"] + h["edge_t"]) * S + 330
+    H = int(SIDEY + 90)
+    X = lambda m: OX + m * S
+    Yt = lambda m: TOPY + m * S
+    Ys = lambda m: SIDEY - m * S
+    cx, r_i, r_o, e = h["island_cx"], h["island_d"] / 2, h["outer_r"], h["edge_t"]
+    half, rt = h["lane_w"] / 2, max(h["rail_t"], 0.016)
+    xd, cupx = cx - h["dock_off"], cx + h["cup_at"]
+    rx0, rx1, rise, bt, tt = h["ramp_x0"], h["ramp_x1"], h["rise"], h["base_t"], h["top_t"]
+    sil = load_outline()
+    n = lambda m: f"{m*100:.1f}".rstrip("0").rstrip(".")          # cm, no unit
+    b = [t(30, 36, "Hole 1  ·  cm", 18, INK, weight="bold"),
+         t(30, TOPY - (r_o + e) * S - 52, "TOP", 12, INK3, weight="bold"),
+         t(30, SIDEY - 250, "SIDE", 12, INK3, weight="bold")]
+    # ---- top ----
+    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{(r_o + e)*S}" fill="{WATER}" stroke="#555" stroke-width="{e*S:.1f}"/>')
+    for k in range(4):
+        b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{(r_i + 0.035 + k*0.045)*S:.1f}" fill="none" stroke="#a9d2f2" stroke-width="1"/>')
+    b.append(f'<rect x="{X(0)}" y="{Yt(-half)}" width="{rx1*S}" height="{h["lane_w"]*S}" fill="{GRASS}"/>')
+    b.append(f'<rect x="{X(rx0)}" y="{Yt(-half)}" width="{(rx1-rx0)*S}" height="{h["lane_w"]*S}" fill="#8cc777"/>')
+    for k in range(3):                                                 # uphill chevrons
+        xx = X(rx0 + 0.2 + k * 0.17)
+        b.append(f'<path d="M{xx-8},{Yt(-0.07)} L{xx+6},{Yt(0)} L{xx-8},{Yt(0.07)}" fill="none" stroke="{GRASS_D}" stroke-width="3" stroke-linejoin="round"/>')
+    for sgn in (-1, 1):
+        y0 = Yt(sgn * (half + rt / 2))
+        b.append(f'<line x1="{X(-rt)}" y1="{y0}" x2="{X(rx1)}" y2="{y0}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
+    b.append(f'<line x1="{X(-rt/2)}" y1="{Yt(-half-rt)}" x2="{X(-rt/2)}" y2="{Yt(half+rt)}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
+    b.append(f'<path d="M{X(xd)},{Yt(-h["dock"]/2)} A{r_i*S},{r_i*S} 0 1 1 {X(xd)},{Yt(h["dock"]/2)} Z" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
+    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="{STONE}" stroke="#8b8270" stroke-width="2"/>')
+    if sil:
+        b += statue_top(X(cx), Yt(0), S, sil)
+        b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="none" stroke="#8b8270" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    b.append(f'<circle cx="{X(cupx)}" cy="{Yt(0)}" r="{h["cup_d"]/2*S}" fill="#222"/>')
+    b.append(f'<rect x="{X(h["tee_x"]-0.06)}" y="{Yt(-0.12)}" width="{0.12*S}" height="{0.24*S}" fill="#e8f3e2" stroke="{GRASS_D}" stroke-dasharray="3 2"/>')
+    b.append(f'<circle cx="{X(h["tee_x"])}" cy="{Yt(0)}" r="{0.0214*S:.1f}" fill="#fff" stroke="#333"/>')
+    yd = Yt(-r_o - e) - 26
+    b.append(dim(X(0), yd, X(h["length"]), yd, n(h["length"]), -13, INK, size=15))
+    xr = X(h["length"]) + 40
+    b.append(dim(xr, Yt(-r_o - e), xr, Yt(r_o + e), n(h["width"]), 16, INK, size=15, side=-1))
+    b.append(dim(X(-rt) - 26, Yt(-half), X(-rt) - 26, Yt(half), n(h["lane_w"]), 14, INK2, size=14, side=-1))
+    yc = Yt(half) + 34
+    b.append(dim(X(0), yc, X(h["tee_x"]), yc, n(h["tee_x"]), 13, INK2, size=14))
+    b.append(dim(X(h["tee_x"]), yc, X(rx0), yc, n(rx0 - h["tee_x"]), 13, INK2, size=14))
+    b.append(dim(X(rx0), yc, X(rx1), yc, n(rx1 - rx0), 13, INK2, size=14))
+    yb = Yt(r_o + e) + 26
+    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, "⌀ " + n(h["island_d"]), 13, INK2, size=14))
+    b.append(dim(X(cx + r_i), yb, X(cx + r_o), yb, n(h["moat_w"]), 13, WATER_D, size=14))
+    b.append(dim(X(cx), Yt(0.20), X(cupx), Yt(0.20), n(h["cup_at"]), 12, INK, size=13))
+    b.append(dim(X(cx - h["bump_d"]/2), Yt(-0.20), X(cx + h["bump_d"]/2), Yt(-0.20), "⌀ " + n(h["bump_d"]), -12, INK, size=13))
+    # ---- side ----
+    b.append(f'<line x1="{X(-0.2)}" y1="{Ys(0)}" x2="{X(h["length"]+0.15)}" y2="{Ys(0)}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="{X(0)}" y="{Ys(bt)}" width="{rx0*S}" height="{bt*S}" fill="{WOOD}" stroke="#a88b5c"/>')
+    b.append(f'<rect x="{X(-rt)}" y="{Ys(bt + h["rail_h"])}" width="{(rx0+rt)*S}" height="{h["rail_h"]*S}" fill="#efe2cc" stroke="{WOOD}"/>')
+    b.append(f'<path d="M{X(rx0)},{Ys(bt+h["rail_h"])} L{X(rx1)},{Ys(rise+h["rail_h"])} L{X(rx1)},{Ys(0)} L{X(rx0)},{Ys(0)} Z" fill="#efe2cc" fill-opacity="0.5" stroke="{WOOD}"/>')
+    b.append(f'<path d="M{X(rx0)},{Ys(0)} L{X(rx0)},{Ys(bt)} L{X(rx1)},{Ys(rise)} L{X(rx1)},{Ys(rise-tt)} Z" fill="#8cc777" stroke="{GRASS_D}" stroke-width="1.5"/>')
+    ix1 = cx + r_i
+    b.append(f'<rect x="{X(rx1)}" y="{Ys(rise)}" width="{(ix1-rx1)*S}" height="{rise*S}" fill="#f3ecdf" stroke="#a88b5c"/>')
+    b.append(f'<rect x="{X(rx1)}" y="{Ys(rise)}" width="{(ix1-rx1)*S}" height="{tt*S}" fill="#9ad08a" stroke="{GRASS_D}"/>')
+    b.append(f'<rect x="{X(cx + r_i)}" y="{Ys(0.008)}" width="{h["moat_w"]*S}" height="{0.008*S}" fill="{WATER_D}"/>')
+    b.append(f'<rect x="{X(cx + r_o)}" y="{Ys(h["rail_h"])}" width="{e*S}" height="{h["rail_h"]*S}" fill="#555"/>')
+    b.append(f'<rect x="{X(cupx - h["cup_d"]/2)}" y="{Ys(rise)}" width="{h["cup_d"]*S}" height="{h["sleeve"]*S}" fill="#333"/>')
+    b.append(f'<rect x="{X(cx - h["bump_d"]/2)}" y="{Ys(rise + h["bump_h"])}" width="{h["bump_d"]*S}" height="{h["bump_h"]*S}" fill="{STONE}" stroke="#8b8270"/>')
+    b += statue_side(X(cx), Ys(rise + h["bump_h"]), S, h["fig_h"], sil)
+    fig = (sil["height_mm"] / 1000) if sil else h["fig_h"]
+    top = rise + h["bump_h"] + fig
+    b.append(dim(X(rx0), Ys(0) + 30, X(rx1), Ys(0) + 30, f"{n(rx1 - rx0)}  ·  {math.degrees(math.atan((rise-bt)/(rx1-rx0))):.1f}°", 13, INK2, size=14))
+    b.append(dim(X(-rt) - 26, Ys(bt), X(-rt) - 26, Ys(bt + h["rail_h"]), n(h["rail_h"]), 13, INK2, size=13, side=-1))
+    xv = X(cx + r_i) + 18
+    b.append(dim(xv, Ys(0), xv, Ys(rise), n(rise), -13, INK2, size=13, side=1))
+    b.append(dim(xv, Ys(rise), xv, Ys(rise + h["bump_h"]), n(h["bump_h"]), -13, INK2, size=13, side=1))
+    b.append(dim(xv, Ys(rise + h["bump_h"]), xv, Ys(top), n(round(fig, 2)), -13, INK2, size=13, side=1))
+    xo = X(h["length"]) + 40
+    b.append(dim(xo, Ys(0), xo, Ys(top), n(round(top, 2)), 16, INK, size=15, side=-1))
+    return wrap_svg(W, H, "Hole 1, measurements only", b), W, H
 
 
 # ---- the cutting diagram (cm) ----
@@ -446,6 +566,8 @@ if __name__ == "__main__":
     render(svg, w, h, os.path.join(ROOT, "floorplan", "yard", "yard-plan"))
     svg, w, h = hole1_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-plan"))
+    svg, w, h = hole1_simple()
+    render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-plan-simple"))
     svg, w, h = cut_sheets()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-cutting"))
     print(f"hole 1: {H1['length']*100:.0f} x {H1['width']*100:.0f} cm; ribs "
