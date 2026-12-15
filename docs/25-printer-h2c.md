@@ -55,6 +55,33 @@
   - **So:** list every hole's printed parts before committing to big ones, and print the longest items first.
 - **Check times in Bambu Studio, not by guesswork.** Load the model, set the size and hotend, and slice: the time and grams are right there.
 
+## Where the printed models come from (Claude's first pass, 15 Dec)
+
+**The rule of thumb:**
+- **Download** anything shaped like a person, animal or food. Sculpting a figure is an artist's skill, and Claude building one from code would look like a toy.
+- **Make here** (Claude writes the model as code, then exports STL or 3MF) anything made of plain shapes, or that has to fit our own plywood, pipes or cups. These fit better than downloads, because the sizes come from our own drawings.
+  - Claude has done this before: the 19 pilot parts in `pilot/print/` (jigs, badges, a clock, a squeeze bottle).
+- **The tool:** a free modelling tool installed in the cloud session (OpenSCAD, or a Python library), following the package rules in `CLAUDE.md`. No skill or connector is needed.
+  - No 3D-generation connector turned up in the connector registry search (15 Dec).
+  - AI text-to-3D services exist outside Claude, but for a famous statue a good download beats them.
+- **Cost:**
+  - Most models on MakerWorld, Printables and Thingiverse are free.
+  - Paid ones (CGTrader, Cults3D) usually cost a few dollars (Claude's rough figure).
+  - **The catch is the licence, not the price.** Many free models are for personal use only, and the event charges entry. Pick a licence that allows this use, or ask the designer, and credit them at the hole.
+
+| Hole (deck) | Printed parts, as Claude reads the deck | Where from |
+|---|---|---|
+| 1 Statue of Liberty | The statue (two pieces), the flame, an adapter onto the PVC pipe | Statue: download. Flame and adapter: make here |
+| 2 Bike wheels | Clamps to stand the half wheels upright | Make here |
+| 3 Loop | Loop track pieces and joiners ("3D print parts of the loop") | Make here, to our sizes |
+| 4 Broadway | Tower details, marquee letters, target-hole surrounds | Make here (the tower is boxes, setbacks and a spire); the tower itself is too big to print |
+| 5 Wooden ramp | Target rings, number plates | Make here |
+| 6 Pipes | Pipe entry funnels, end caps, joiners | Make here, to the pipe we buy |
+| 7 Bridge | Bridge towers | Make here (arches and boxes) or download. **Check:** the deck says Golden Gate, which is in San Francisco. For New York, the Brooklyn Bridge fits the theme |
+| 8 Sand | Maybe props (cacti in the reference photo) | Download, if used |
+| 9 Hoops | Number badges | Make here; the hoops are bought |
+| 10 Quarter pipe | The hand-shaped "fingers" obstacle | Download (a hand is organic) |
+
 ## Questions for the team
 
 1. Which combo is yours: AMS or Laser Full Combo? Is there a 0.6 mm hotend in the box?
