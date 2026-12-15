@@ -4,6 +4,8 @@ Started 15 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `docs/24-team-deck.md`.
 
+**Where it stands (15 Dec, round 2):** the team member answered round 1 (section 5). The hole is now **Liberty Island**: putt up a ramp onto a raised island with the statue on it. Water at floor level surrounds the island; too soft rolls back to you, too hard drops into the water and you restart. Players stand outside the hole. Claude's check and measurements: section 6. The drawing is `holes/hole-01-plan.png`, made by `tools/make_yard_sheets.py`. **Round 2 questions: section 6.6.** Sections 2–4 are round 1 and still hold except where section 6 says otherwise.
+
 ## 1. The idea, as the team described it
 
 - **Slide 4:** a keyhole green: a straight lane rising on a ramp to a round green. The Statue of Liberty on her pedestal stands at the back of the circle, with the cup in front of her and a rail all round. Notes: statue "life sized", "3D print"; ramp "3D printed" or "buy skateboard ramp?"; "blue foam", "grass patch"; surface GRASS.
@@ -149,11 +151,87 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 
 | Date | Question | Answer | Decided? |
 |---|---|---|---|
-| | | | |
+| 15 Dec | 1. The shot | Putt up a ramp onto an island with the statue on it. Water at floor level all round: too hard goes into the water and you restart; too soft rolls back | Team member's design, round 2 |
+| 15 Dec | 4. "Life-sized" | "Playable, small enough to print, big enough for people to see and make its presence known, and fitting the room so all the holes fit at once" | Yes: a statue in proportion to the hole, not person-sized |
+| 15 Dec | 3. Standing on it | No: "I don't think the structural integrity would support a person". Play it from outside the course with the putter | Yes, players stand outside (see 6.1 on why it must still survive a stray foot) |
+| 15 Dec | 7. Size | Asked Claude for the measurements, given the room (section 6) | Claude's proposal; not decided |
+| | 2, 5, 6, 8, 9, 10 | Not answered yet (5 is now 6.6 Q1; 6 is 6.6 Q3) | |
+
+## 6. Round 2: the island version (15 Dec)
+
+### 6.1 Claude's check: right, with two things to settle
+
+**What's good:**
+- It's a classic pace hole, and the theme explains the rule: everyone knows the statue stands on an island.
+- Both failures are easy to read. Too soft and the ball rolls back to you; too hard and it's in the water.
+- Water at floor level costs almost nothing: blue carpet or felt on the floor, inside a low outer rail.
+- Standing outside keeps feet off the grass. It also means the island and ramp can be light (foam), and the hole packs flat.
+
+**Partly right: "it wouldn't support a person".** A hollow print or thin shell wouldn't. But a blue foam slab with a thin plywood top, or a plywood box on battens, easily holds a person. Children will step on it whatever the rules say, so build it so nothing collapses or snaps under a foot. Design the play so nobody *needs* to step on it.
+
+**Two things the idea doesn't settle yet:**
+1. **Where the statue stands decides what "too hard" does.** If she's on the line of the putt, a too-hard ball hits her pedestal and bounces back, and the water only catches off-line shots. If she's off to one side, a too-hard ball rolls past the cup and off the island into the water, as you described. The drawing puts her to the side; your choice (6.6 Q1).
+2. **Restarting costs time.** Every ball in the water is another putt from the tee. Use a simple rule (water = 1 penalty stroke, play again from the tee) and a stroke cap, so a group can't get stuck.
+
+### 6.2 The measurements (drawing: `holes/hole-01-plan.png`)
+
+| Part | Size | Why |
+|---|---|---|
+| Overall | **3.47 m long × 1.44 m wide** | About an average share of the room (6.4) |
+| Lane (tee to ramp) | 0.60 m wide inside the rails; tee 0.30 m from the back rail; 1.20 m flat from the tee to the ramp | Narrow enough to reach the ball from beside the lane, wide enough to aim |
+| Lane rails | 10 cm high | Higher than two ball diameters, so a bouncing ball stays in |
+| Ramp | 0.75 m long, rising 10 cm (≈ 7.6°); side walls on both edges; it crosses the water like a bridge | Over 5°, so a weak putt rolls back rather than stopping on the slope; under 10°, so it doesn't launch |
+| Island | ⌀ 1.00 m, top 10 cm above the floor, no rail round it (its edge is the shore) | 10 cm is enough to sink the cup sleeve; the 1 m sets how hard the shot is (6.3) |
+| Cup | ⌀ 108 mm in the island's centre; 64 mm sleeve, soft bottom | As earlier work (doc 13 §5.3) |
+| Water | A ring 20 cm wide at floor level, blue | Wide enough to read as water and catch a ball; narrow enough to reach across |
+| Outer rail | 10 cm high round the water; soft plastic lawn edging is fine here | A dead bounce is what you want in the water: the ball stays in rather than hopping back onto the island |
+| Pedestal | ≈ 19 cm square × 27 cm, at the back-left of the island, off the putting line | The real pedestal is 0.59 × the statue's height (NPS: 89 ft against 151 ft) |
+| Statue | 45 cm figure (3D print) | Torch tip ≈ 0.82 m above the floor; about 13–17 h on a fast printer (estimate) |
+
+### 6.3 How hard is the shot?
+
+Using doc 14's carpet drag:
+- To just reach the island, the ball needs about **1.5 m/s at the foot of the ramp**. To stay on the island it must be under about **1.9 m/s**.
+- From the tee, that's the same hit as a flat putt of **about 3.1 m to get up, and no more than about 4.1 m**. In words: stop a 3–4 m putt inside a 1 m window.
+- That's a fair medium hole. A bigger island makes it easier, a smaller one harder.
+- On short grass the ball slows faster, but the window stays about the island's width.
+- A ball rolling over the cup slowly enough drops in, so some slightly-too-hard putts are saved by the cup. That's normal and fine.
+
+**Reach.** Standing outside, the farthest a ball can sit from the outer rail is about **0.7 m** (at the cup). An adult can lean and putt that; a small child will struggle. If that matters, shrink the island to 0.8 m (reach ≈ 0.6 m, and a slightly harder shot) or let a parent tap it in.
+
+### 6.4 Does it fit the room?
+
+The room: `floorplan/yard/yard-plan.png`.
+- **Measured:** the main room is 15 m across, the HeartTots Room 4.5 m wide.
+- **Estimated:** both are ≈ 14 m deep.
+- **Floor for golf:** ≈ 150–170 m² after the stage, the media area, clear paths to every door and a strip in front of the stage, if nothing else shares these rooms.
+- **That's ≈ 19–21 m² a hole for 8 holes, or ≈ 15–17 m² for 10**, including the floor players stand on.
+- **Hole 1's share:** it needs about 3.5 × 1.5 m plus somewhere to stand on each side. That's about 11 m² if it shares walkways with its neighbours, or about 19 m² with a 1 m ring of its own. Either way it's within its share.
+
+### 6.5 The statue: pick a size
+
+Pedestal in proportion; island 10 cm high. Print times are Claude's estimates; slice the real model to check.
+
+| Figure | Pedestal | Torch tip above the floor | Fast printer | Older printer | Fits on a ⌀ 1 m island off the line? |
+|---|---|---|---|---|---|
+| 30 cm | ≈ 13 cm sq × 18 cm | ≈ 0.58 m | ≈ 6–8 h | ≈ 15–23 h | Easily |
+| **45 cm (drawn)** | **≈ 19 cm sq × 27 cm** | **≈ 0.82 m** | **≈ 13–17 h** | **≈ 34–51 h** | **Yes** |
+| 60 cm | ≈ 25 cm sq × 35 cm | ≈ 1.05 m | ≈ 23–30 h | ≈ 60–90 h | Only just: the pedestal sits at the island's edge |
+
+For more presence without more printing: an LED in the torch, a spotlight on her, or a taller painted pedestal (which costs no printer time).
+
+### 6.6 Round 2 questions
+
+1. **Statue off the line (too hard = water) or on the line (her pedestal is a backstop, and the water only catches off-line shots)?**
+2. **Is a torch at about 0.8 m enough presence, or do you want the 60 cm statue (about 1.05 m)?**
+3. **Which 3D printer is it, and what's its bed size?** This decides whether 45 or 60 cm is realistic and how many pieces she's printed in.
+4. **The water rule:** 1 penalty stroke and back to the tee? Or drop the ball at the foot of the ramp, which is quicker?
+5. **The ramp: are you happy to make it as a wedge** (plywood, or blue foam with a thin plywood top) rather than buy a skateboard ramp?
+6. **What's the water made of?** Blue carpet or felt on the floor is cheapest. Any preference?
 
 ## Sources
 
-- Statue dimensions: [NPS, Statue Statistics](https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm)
+- Statue dimensions: [NPS, Statue Statistics](https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm) (statue 151 ft 1 in, pedestal 89 ft, foundation 65 ft, 305 ft 1 in in all)
 - Garden Group (Singapore): [contact and hours](https://www.gardensingapore.com/pages/contact-us), [8 mm grass](https://www.gardensingapore.com/collections/artificial-grass-turf/products/artificial-grass-carpet-8mm-best-carpet-for-event-decorations-and-display), [15 mm grass](https://www.gardensingapore.com/collections/artificial-grass-turf/products/151-artificial-grass-sunturf-ecoturf-15mm-per-square-meter), [lawn edging](https://www.gardensingapore.com/collections/lawn-edging/products/lawn-edging-l-shape-garden-edge-10m-l-x-5cm-height-black)
 - XPS: [eezee.sg SY blue XPS](https://eezee.sg/product/sy-extruded-polystyrene-foam-insulation-blue-0f0e888ac5), [Kingspan XPS Singapore](https://www.insulation.kingspan.com/sg/en/campaigns/xps)
 - Skate ramps: [Desertcart GX ramp](https://www.desertcart.sg/products/307997502-gx-skate-trick-park-ramp.md), [Shein](https://m.shein.com/sg/Skateboard-Ramp-p-292564071.html)

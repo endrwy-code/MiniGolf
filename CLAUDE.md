@@ -11,15 +11,21 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - **Practical beats perfect.** "It's not a coding project": it must not look low quality, but uniform top quality everywhere isn't the goal.
   - **Buy in person in Singapore.** Speed matters more than the last dollar.
 - **The working plan is the team's deck:** `docs/24-team-deck.md`, transcribed, with slide images in `reference/team-deck-2026-12-15/`. It has ten hole ideas, eight of them placed on a new floor plan. Nothing in it is fixed.
-- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/` (hole 1: `holes/hole-01-liberty.md`, questions sent 15 Dec, answers pending). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 2: the team member's Liberty Island design, with Claude's measurements (3.47 × 1.44 m) and drawing `holes/hole-01-plan.png`; round 2 questions in its section 6.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
+**The venue (15 Dec, a team member): "The Yard (TLR 1)", not the auditorium.** Golf goes in the main room (with the stage) and the HeartTots Room to its left; the entrance area isn't used.
+- **Measured:** main room 15 m across; HeartTots Room 4.5 m wide; Media Control Area 6.45 × 3 m; 6.7 m of the side taped.
+- **Estimated:** both rooms ≈ 14 m deep (13–15 m), from the sketch's proportions.
+- **Floor for golf:** ≈ 150–170 m² after the stage, the media area, the door paths and a strip in front of the stage, so ≈ 19–21 m² a hole for 8 holes (including standing room).
+- Plan: `floorplan/yard/yard-plan.png` (from `tools/make_yard_sheets.py`); the team's sketch: `floorplan/yard/source-sketch-2026-12-15.png`. Every auditorium file in `floorplan/` is backlog.
+
 **Open: ask before assuming.**
-- **Venue.** The deck's floor plan isn't the auditorium in `floorplan/`: no runway; a HeartTots Room (briefing room option 1), an External Meeting Room with refreshments, a Media Control Area, and a stage with chairs. Which room is it, and how big? Until answered, the auditorium facts are backlog.
-- 8 holes (placed on the plan) or 10 (the slides)?
-- "10 min/team (4pax)": the whole course in 10 minutes per group of four (≈ 60–75 s a hole)?
-- Scoring: strokes, or points (deck holes 4, 5 and 9 score points)?
+- The depth of both rooms (tape the rest of the side). Is the External Meeting Room in? Do other activities share these rooms?
+- 10 holes for now, probably pruned to 8 (team member, 15 Dec).
+- "10 min/team (4pax)": the team member answered "I think we need 1 per person". One putter each, or about a minute per person per hole (then a group takes 30–40 min for the course)? Ask again.
+- Scoring: explained 15 Dec (strokes, points, or no scorecards); not chosen.
 - Who builds, when, and where; which tools are owned; the 3D printer's model and bed size.
 - The venue's fire rules for foam (XPS burns) and turf.
 
@@ -37,7 +43,8 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 23 Nov: the team's only marketplace account is Taobao (it also signs in to Tmall and 1688).
 - 11 Dec (a team member): pilot hole 8 Hot Dog Cart. **Overtaken by 15 Dec** unless the team says otherwise.
 - 15 Dec (a team member, after a team discussion): factory route dropped; budget about S$3–4k at most; DIY with found objects; the deck is the plan; earlier work goes to the backlog.
-- Auditorium facts (team, 18–20 Nov) are in `docs/backlog.md` §3: still true of that room, but the venue may have changed.
+- 15 Dec (a team member): the venue is The Yard (TLR 1): the main room and the HeartTots Room, with the measurements above. Hole 1 statue: "life-sized" means in proportion to the hole (playable, printable, visible), not person-sized; players play from outside the holes rather than standing on them.
+- Auditorium facts (team, 18–20 Nov) are in `docs/backlog.md` §3; that room is no longer the venue.
 
 ## Lessons from earlier work that still apply
 
@@ -57,7 +64,7 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
   - Plywood merchants (Sungei Kadut, Defu) mostly serve the trade: phone first. Many close Saturday afternoon and Sunday. They cut straight lines on a panel saw.
   - 8 × 4 ft sheets don't fit in a car.
   - Walk-in sources so far: `pilot/hole8-step-by-step.md` B.1 and `holes/hole-01-liberty.md` §4 (grass and edging at Garden Group, Kallang Pudding).
-- **Power (auditorium):** ND18 at 101% and ND21 at 106% on the cable plan; raise it with whoever owns power. Don't add trip points over cable runs.
+- **Trip points:** holes and queues mustn't add trip hazards or block doors. (The old auditorium's overloaded circuits are in the backlog.)
 
 ## How the team wants Claude to work
 
@@ -76,7 +83,7 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 
 - Keep measured and estimated values clearly separate. Never present an estimate as measured.
 - Recommendations are not decisions until the team confirms them.
-- Auditorium files use metres, with the origin at the top-left corner of the room as drawn; +X runs from the stage toward the console, +Z from the top wall (the 11.65 m side) to the bottom wall, and Y is up. These are the team's planning-tool axes.
+- The Yard's plan uses metres, with x across the main room from the HeartTots wall and y from the stage-end wall toward the entrance. (The auditorium files in the backlog use the team's planning-tool axes.)
 
 ### HOGC AI use guidelines
 
@@ -96,7 +103,8 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 ## Where things are
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
-- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing.
+- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`).
+- `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.
 - `README.md`: an index of every file. `docs/project-brief.md`: the original context and the **decision log**.
 - `reference/team-deck-2026-12-15/`: the deck's slides 1–13 (slide 14, a skate-ramp product page showing a child, isn't saved).

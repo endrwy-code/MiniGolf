@@ -51,7 +51,11 @@ Entry: **S$10 early bird, S$12 at the door**. That buys a free pastry, a photo-b
 - **Eight holes are placed.** Holes 1, 2, 3 and 7 are in the main room. Holes 4 and 5 are in the HeartTots Room. Hole 6 is a long lane at the bottom left of the main room, joined to hole 5's angled lane across the HeartTots wall. Hole 8 is in the External Meeting Room. Holes 9 and 10 have slides but aren't on the plan.
 - Written beside the plan: **"10 min/team (4pax)"**.
 
-**This is not the auditorium in `floorplan/`.** That room has a 22.5 m runway, a sound console and an LF platform, and none of them are on this plan. Whether the venue has changed is the first open question (section 5).
+**Confirmed 15 Dec: this is a different room from the auditorium.** The team member sent a measured sketch: `floorplan/yard/source-sketch-2026-12-15.png`, titled "The Yard (TLR 1)". The to-scale plan is `floorplan/yard/yard-plan.png`, drawn by `tools/make_yard_sheets.py`.
+- **Golf goes in the main room (the one with the stage) and the HeartTots Room** to its left. The entrance area at the bottom of the plan isn't used.
+- **Measured:** the main room is 15 m across, wall to wall under the stage. The HeartTots Room is 4.5 m wide. 6.7 m of the shared side was taped from the entrance wall. The Media Control Area is 6.45 × 3 m.
+- **Estimated:** the side the tape didn't reach. On the sketch the 6.7 m is about 47% of the whole side, so both rooms are ≈ 14 m deep (13–15 m). The sketch's own shape gives ≈ 13 m. It isn't to scale (the HeartTots Room is drawn too narrow), so tape the rest to confirm.
+- **Floor for golf:** ≈ 270 m² in all. About 150–170 m² is left after the stage, the media area, clear paths to every door and a strip in front of the stage, if nothing else shares the rooms.
 
 ## 4. The holes as the team describes them
 
@@ -73,6 +77,20 @@ Entry: **S$10 early bird, S$12 at the door**. That buys a free pastry, a photo-b
 ## 5. Questions for the whole course
 
 Answer these once; each one changes every hole.
+
+**Answers so far (15 Dec, the team member):**
+- Q1, venue: yes, a different room, The Yard (TLR 1); see section 3.
+- Q2: 10 holes for now, probably pruned to 8.
+- Q3: "I think we need 1 per person". Not clear yet: one putter and ball each, or about a minute per person per hole? If it's a minute per person, a group of four takes about 4 minutes a hole and 30–40 minutes for the course, so "10 minutes a team" can't be the whole course. Asked again.
+- Q4, scoring: the team member asked what it means. Claude's explanation: in golf you count hits and the lowest total wins, but holes 4, 5 and 9 give points for the target you hit, where the highest total wins, and the two can't simply be added. The options:
+  - All strokes, with each target worth a stroke count (100 = 1 stroke, 50 = 2, 10 = 3, a miss = 4).
+  - All points, every hole scored in points.
+  - No scorecards at all, which is quickest for a free, first-come party activity.
+
+  Not decided.
+
+New questions from the answers: is the External Meeting Room still in (the deck put hole 8 there)? Do any other activities share the main room or the HeartTots Room?
+
 
 1. **Venue.** Is the plan on slide 1 a different room from the auditorium? Which room is it, and how big are the main room and the HeartTots Room (one tape measurement of each, wall to wall)? Until we know, the auditorium geometry in `floorplan/` is backlog.
 2. **Eight holes or ten?** The plan places eight; the slides go to ten.

@@ -20,6 +20,8 @@ Earlier (backlog): 11 Dec [the pilot hole](docs/23-pilot-hole.md) and [`pilot/ho
 |---|---|
 | **[The team's deck](docs/24-team-deck.md)** | **15 Dec, current: the factory route dropped (quote ≈ S$12k, ≈ S$3k of it shipping), budget about S$3–4k, a DIY build from found objects. The event programme, the new floor plan (8 holes placed), ten hole ideas, and the questions for the whole course** |
 | **[Hole working sheets](holes/)** | **15 Dec, current: one per hole, worked through one at a time. [Hole 1, Statue of Liberty](holes/hole-01-liberty.md): the facts behind the idea (print time, ramp physics, where players stand, rails, grass, cup), questions for the team, and walk-in sources in Singapore** |
+| **[The Yard, to scale](floorplan/yard/yard-plan.png)** · [the team's measured sketch](floorplan/yard/source-sketch-2026-12-15.png) | **15 Dec, current: the new venue. Main room 15 m across and HeartTots Room 4.5 m wide (measured); both ≈ 14 m deep (estimated); ≈ 150–170 m² for golf. Drawn by `tools/make_yard_sheets.py`** |
+| **[Hole 1 drawing](holes/hole-01-plan.png)** | **15 Dec, round 2: Liberty Island, 3.47 × 1.44 m, from above and from the side, with the numbers behind it** |
 | **[Backlog](docs/backlog.md)** | **15 Dec: every earlier route, why it was parked, what's reusable, the auditorium in brief, and the full project memory as of 11 Dec. Every row below this one is backlog** |
 | [Reference decoder](docs/02-reference-decoder.md) | What each inspiration photo really is, and what to copy |
 | [10-hole spec sheet](docs/03-hole-spec-sheet.md) | Build standard plus the 10 holes, for the builder and turf supplier |
@@ -66,7 +68,7 @@ floorplan/     auditorium plan v2, dimensions JSON (v2; v1 kept), draft layouts,
 reference/     inspiration photos and video stills; team-deck-2026-12-15/ is the team's deck; kulnari/ is the benchmark footage index and stills
 concepts/      isometric concept renders of the holes and the whole course (two art directions)
 pilot/         the pilot hole's build pack (hole 8): build sheets PDF/PNG, cut list, print/ (OpenSCAD parts, STLs)
-tools/         make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
+tools/         make_yard_sheets.py (The Yard plan and hole 1 drawing) · make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
 ```
 
 Redraw the auditorium plan after editing `floorplan/auditorium-dimensions.json`:
