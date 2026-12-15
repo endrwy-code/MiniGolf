@@ -1,0 +1,78 @@
+{
+ "model": "bronze",
+ "size_cm": 60,
+ "height_mm": 598.9,
+ "split_mm": 262.9,
+ "flame_from_mm": 577.9,
+ "dowels": [
+  [
+   13.6,
+   -22.5
+  ],
+  [
+   -34.4,
+   -22.5
+  ]
+ ],
+ "dowel": "8 mm x 39 mm, holes 8.4 mm x 20 mm each side",
+ "flame_pin": "4 mm x 13 mm",
+ "screws": "3 pilot holes 3.4 mm x 12 mm deep on a 100 mm circle (4 mm wood screws up through the top disc)",
+ "thin_parts_under_3mm": [],
+ "pieces": {
+  "1-bottom": {
+   "size_mm": [
+    187,
+    159,
+    263
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 3142,
+   "est_grams": 772,
+   "est_hours_06": [
+    11.5,
+    19.2
+   ],
+   "triangles": 146272
+  },
+  "2-top": {
+   "size_mm": [
+    202,
+    155,
+    315
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 1411,
+   "est_grams": 407,
+   "est_hours_06": [
+    6.1,
+    10.1
+   ],
+   "triangles": 119892
+  },
+  "3-flame": {
+   "size_mm": [
+    27,
+    25,
+    21
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 6,
+   "est_grams": 4,
+   "est_hours_06": [
+    0.1,
+    0.1
+   ],
+   "triangles": 2234
+  }
+ },
+ "total": {
+  "est_grams": 1183,
+  "est_hours_06": [
+   17.7,
+   29.4
+  ]
+ }
+}

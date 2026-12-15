@@ -9,9 +9,9 @@ Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `
 - **Water rule:** 1 penalty stroke, replay from where you just played.
 - **Build:** the island is a hollow plywood box 10 cm high. The ramp stands on the floor, so there's no step where it meets the lane.
 - **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
-- **The statue:** printed on the team's Bambu Lab H2C in two pieces. 45 or 60 cm is still to choose (8.3).
+- **The statue:** printed on the team's Bambu Lab H2C. **Print files are ready** for two downloaded models at 45 and 60 cm, in `holes/hole-01-statue/` (section 8.7). The model and the size are still to choose.
 - **Drawings:** `holes/hole-01-plan.png` and the cutting diagram `holes/hole-01-cutting.png` (all in cm), both made by `tools/make_yard_sheets.py`.
-- **Round 4 questions:** section 8.5.
+- **Round 4 questions:** section 8.5; the statue's are in 8.7.
 
 ## 1. The idea, as the team described it
 
@@ -179,6 +179,7 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | Blue foam | Dropped | Yes: the island is plywood |
 | 15 Dec | Hole 1's budget; who builds, when, where, tools | "We are going to figure that out" | The team's to work out |
 | 15 Dec | The ramp fix (8.2) | "Fix it with that fix" | Yes: the ramp stands on the floor |
+| 15 Dec | 8.5 Q3, the model | Downloaded No. 1 (The Kracken, STL), No. 2 (the bronze scan, USDZ) and a third file of unknown source | Print files made for No. 1 and No. 2 at 45 and 60 cm (8.7); model and size not chosen |
 
 ## 6. Round 2: the island version (15 Dec)
 
@@ -418,7 +419,7 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 
 | | 45 cm | 60 cm |
 |---|---|---|
-| Pieces | 2 (split ≈ 22 cm up, at the waist) | 2 (split ≈ 30 cm up) |
+| Pieces | 2 plus the flame (in the actual files the cut is ≈ 13.5 cm up, about the knees) | 2 plus the flame (cut ≈ 26 cm up, just below the hips) |
 | Waist width | ≈ 10 cm | ≈ 14 cm |
 | Torch tip above the floor (on the 10 cm bumper and 10 cm island) | ≈ 65 cm (knee to thigh) | ≈ 80 cm (thigh to hip) |
 | Filament (2 walls, light infill, supports) | ≈ 0.5–0.6 kg | ≈ 1 kg |
@@ -426,14 +427,15 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 | Print time with the 0.4 mm hotend | ≈ 12–21 h | ≈ 24–39 h |
 
 **About the print times:**
+- The actual files (8.7) come out at ≈ 7–14 h for 45 cm and ≈ 15–29 h for 60 cm on the 0.6 mm hotend, depending on the model.
 - They're Claude's estimates: surface ≈ 1.2 × height², 1.3 mm walls, lightning infill and about 25% extra for supports.
 - They assume an average flow of 9–15 mm³/s with the 0.6 mm hotend and 6–10 with the 0.4. That's well under Bambu's rated 30 and 25 mm³/s, because a figure is mostly short, curved moves.
 - For the real number, load the model in Bambu Studio at both sizes. That takes two minutes.
 
 **Practical points:**
-- **Print the flame as its own small piece:** yellow, or translucent with a battery LED behind it. The statue is then one green filament, with no painting and no multi-colour print.
+- **Print the flame as its own small piece,** in yellow or orange. The statue is then one green filament, with no painting and no multi-colour print. (The flame comes out 2–3 cm across, too small for an LED inside.)
 - **The 0.6 mm hotend is faster and tougher.** The face comes out a little softer, but nobody sees that from 1–3 m away. A reseller's box list includes one 0.6 mm hotend with the AMS combo; check your box.
-- **Fixing her down:** screw her base onto the bumper's top disc, or glue a printed plate under her and screw that.
+- **Fixing her down:** screw her base onto the bumper's top disc. The files have three pilot holes under her base, and each folder has a full-size drilling template for the disc (8.7).
 
 **Claude's recommendation (not decided):** 60 cm with the 0.6 mm hotend, if the other holes don't need the printer much this week.
 - **Why:** she's half the island's width, so she's in proportion, she photographs better, and she's two long overnight prints.
@@ -448,9 +450,9 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 
 ### 8.5 Round 4 questions
 
-1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable.
+1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable. (Now with the model choice: 8.7 Q1.)
 2. **Do you have a 0.6 mm hotend for the H2C?** And is yours the AMS combo or the Laser Full Combo? With the laser, signs could be cut on it too.
-3. **The model:** download No. 1 and No. 2 from the shortlist in 8.6 and attach them to the chat, and Claude prepares both at 45 and 60 cm.
+3. **The model:** done. The team member downloaded both, and the print files are ready (8.7).
 4. **Stroke cap:** 5 shots, then pick up? This is course-wide, and it matters more now that every splash costs a stroke.
 5. **After you phone Sing Mah Hup Kee:** do they cut to the list, and when can you collect? If they won't cut, try Chip Seng Timber in the same estate (7.3).
 
@@ -479,7 +481,7 @@ The team member asked whether to make their own model in Blender or resize one f
 
 | # | Model | Licence | Look | Notes |
 |---|---|---|---|---|
-| 1 | ["The Statue of Liberty" by The Kracken](https://www.printables.com/model/31771-the-statue-of-liberty) (Printables) | **CC BY**, per a third-party listing and its remixes; confirm on the page | Full figure; the robe is a little low-poly | 23.5 cm as designed, on a 7 cm square base. **Claude's first choice:** the licence allows our use with a credit |
+| 1 | ["The Statue of Liberty" by The Kracken](https://www.printables.com/model/31771-the-statue-of-liberty) (Printables) | **CC BY 4.0, commercial use allowed** (confirmed on its page, 15 Dec) | Full figure; the robe is a little low-poly | 23.5 cm as designed, on a 7 cm square base. **Claude's first choice:** the licence allows our use with a credit |
 | 2 | ["Statue of Liberty Bronze Model" by jerryfisher](https://sketchfab.com/3d-models/statue-of-liberty-bronze-model-5b9aa58d51624f01b9009b52379bf18a) (Sketchfab) | **CC BY** (4.0 on its [Zenodo copy](https://zenodo.org/records/10296738)) | A photogrammetry scan of a 19th-century bronze statuette: real sculpted detail | Scans often need repair (holes, a rough base); Claude can do that. A Sketchfab account is needed to download |
 | 3 | ["Statue of Liberty - High Res" by Printer Go Brrr](https://www.printables.com/model/1073443-statue-of-liberty-high-res) (Printables) | **Unclear:** one summary says CC BY-NC-SA (no commercial use) | No. 1 with a smoothed robe | Use only if the page says commercial use is fine, or the designer agrees |
 | 4 | ["Statue of Liberty Multipart print" by wolffman](https://www.printables.com/model/516159-statue-of-liberty-multipart-print) (Printables) | Check (a remix of No. 1) | Already split into parts | Worth a look for how it splits |
@@ -492,7 +494,60 @@ The team member asked whether to make their own model in Blender or resize one f
 - **Extra pieces:** cut the flame off as its own piece; add a flat base with screw holes for the bumper's top disc.
 - **Checks:** that the mesh is watertight, how thick the raised arm and the torch are at each size, and the grams and print time for each.
 - **Output:** ready-to-open files plus preview pictures, with a credit file for the designer.
-- **Tools:** two Python libraries, pinned in `tools/requirements-3d.txt`. No Blender or skill is needed.
+- **Tools:** a few Python libraries, pinned in `tools/requirements-3d.txt`, run by `tools/make_statue.py`. No Blender or skill is needed. **Done 15 Dec: see 8.7.**
+
+### 8.7 The print files (15 Dec)
+
+The team member downloaded No. 1 (The Kracken's model, as an STL) and No. 2 (the bronze scan, as a USDZ), plus a third file. Claude made print files for both models at both sizes, in `holes/hole-01-statue/`. Its README covers how to print, assemble and fix her down, and the credit for the sign.
+
+**Claude's check of the downloads:**
+- **The Kracken: right for our use.**
+  - The STL in the zip and the loose STL are the same file.
+  - The model page the team member saved says CC BY 4.0, commercial use allowed.
+  - It's 23.5 cm tall on a stepped pedestal. Her plinth is the pedestal's top tier; the rest is cut off, because she stands on the PVC pipe.
+- **The bronze scan: usable, after a rebuild.**
+  - It has 391,000 triangles in 5 parts, with about 40,000 open edges where the parts meet. That's normal for a scan, and Claude rebuilt it as one closed solid.
+  - Its licence is CC BY per a web search. **Check:** did the Sketchfab page say "CC Attribution" when you downloaded it?
+- **The third file ("Statue of Liberty reworked with base", a 3MF): not used yet.**
+  - It's The Kracken's figure, smoothed, on its pedestal, saved in Bambu Studio in Nov 2024.
+  - The file names no designer and no licence. Where did it come from?
+
+**What came out (estimates; slice for the real numbers):**
+
+| | 45 cm | 60 cm |
+|---|---|---|
+| Bronze scan | 3 pieces, ≈ 570 g, ≈ 8–14 h | 3 pieces, ≈ 1.2 kg, ≈ 18–29 h |
+| The Kracken | 3 pieces, ≈ 480 g, ≈ 7–12 h | 3 pieces, ≈ 980 g, ≈ 15–25 h |
+
+Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pieces are the bottom, the top and the flame, plus a small plate of pins.
+
+**Checks the script makes, all passed:**
+- **Every piece is one closed solid and fits the H2C.** The tallest piece is 315 mm, against the printer's 325.
+- **Nothing is thinner than 3 mm.** The crown spikes were thickened to 3.2 mm.
+- **The two dowels** sit in the thickest part of the body at the cut, at least 6 mm in from the surface.
+- **The three screw holes** are at least 6 mm in from the edge of her base.
+
+**Fixed along the way:**
+- A dowel had landed in the tablet.
+- The screw circle was too near the base's edge.
+- The crown spikes were 2–3 mm thick.
+- The pins printed standing up, so they could snap along a layer, and they sat on top of each other in the file.
+
+**On the bumper:**
+- **The bronze's base is square:** 119 mm at 45 cm and 158 mm at 60 cm.
+- **On the 160 mm pipe, the corners stick out:** by a few mm at 45 cm and by about 3 cm at 60 cm.
+- **That's fine:** it's 10 cm up, and the ball touches the pipe 2 cm up.
+
+**Claude's recommendation (not decided):** the bronze at 60 cm, if the printer has about a day and a half free this week. Otherwise the bronze at 45 cm.
+- The bronze looks better: it's sculpted detail, not modelling.
+- Both licences allow our use with a credit at the hole.
+
+**Round 4 statue questions:**
+1. **Bronze or The Kracken, and 45 or 60 cm?** Look at the `preview.png` in each folder.
+2. **Slice the one you pick in Bambu Studio.** What time and grams does it give? That updates the course's printer budget.
+3. **The third file:** where did "reworked with base" come from (site and designer)?
+4. **The bronze's licence:** did its Sketchfab page say "CC Attribution"?
+5. **Hotend:** is there a 0.6 mm one for the H2C (8.5 Q2)?
 
 ## Sources
 

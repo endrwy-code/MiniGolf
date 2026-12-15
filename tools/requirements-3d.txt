@@ -5,3 +5,15 @@
 # trimesh: load, scale, cut, check and export meshes. manifold3d: robust booleans (holes, dowels, cuts).
 trimesh==5.2.2
 manifold3d==3.5.5
+# scipy: graph and geometry helpers trimesh uses (split, repair, proximity). Released 21 Aug 2026.
+scipy==1.18.1
+# usd-core: Pixar's reader for USD/USDZ files (e.g. Sketchfab downloads). Released 21 Oct 2026.
+usd-core==26.11
+# scikit-image (marching cubes only, installed with --no-deps plus lazy-loader): rebuilds scans as closed solids.
+# 0.26.0 released 20 Dec 2025; lazy-loader 0.6 released 21 Sep 2026.
+scikit-image==0.26.0
+lazy-loader==0.6
+# numpy and Pillow (arrays, preview pictures, the drilling template). Already in the cloud session; pinned here so
+# a fresh install matches. numpy 2.5.3 released 6 Sep 2026; Pillow 13.0.0 released 16 Oct 2026.
+numpy==2.5.3
+pillow==13.0.0

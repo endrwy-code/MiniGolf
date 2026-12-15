@@ -51,7 +51,7 @@
 - **Printer-hours are the real limit (Claude's estimate):**
   - **The window:** from 16 Dec to about 29 Dec is 14 days. At up to about 20 hours a day, that's about 280 printer-hours at the very most.
   - **Realistically:** allow for failed prints, plates waiting to be cleared and nobody home. Plan on **about 150–200 printer-hours for the whole course.**
-  - **Hole 1's share:** its statue takes about 8–26 h, depending on size and hotend (`holes/hole-01-liberty.md` §8.3).
+  - **Hole 1's share:** its statue takes about 7–14 h at 45 cm or 15–29 h at 60 cm on the 0.6 mm hotend, depending on the model. Those are estimates for the actual print files (`holes/hole-01-statue/`, sheet §8.7); slicing gives the real number.
   - **So:** list every hole's printed parts before committing to big ones, and print the longest items first.
 - **Check times in Bambu Studio, not by guesswork.** Load the model, set the size and hotend, and slice: the time and grams are right there.
 
@@ -71,7 +71,7 @@
 
 | Hole (deck) | Printed parts, as Claude reads the deck | Where from |
 |---|---|---|
-| 1 Statue of Liberty | The statue (two pieces), the flame, an adapter onto the PVC pipe | Statue: download. Flame and adapter: make here |
+| 1 Statue of Liberty | The statue (two pieces), the flame, pins | Downloaded and made print-ready (`holes/hole-01-statue/`); she screws onto a plywood disc in the pipe, so no printed adapter is needed |
 | 2 Bike wheels | Clamps to stand the half wheels upright | Make here |
 | 3 Loop | Loop track pieces and joiners ("3D print parts of the loop") | Make here, to our sizes |
 | 4 Broadway | Tower details, marquee letters, target-hole surrounds | Make here (the tower is boxes, setbacks and a spire); the tower itself is too big to print |

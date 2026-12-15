@@ -19,10 +19,11 @@ Earlier (backlog): 11 Dec [the pilot hole](docs/23-pilot-hole.md) and [`pilot/ho
 | Doc | What it's for |
 |---|---|
 | **[The team's deck](docs/24-team-deck.md)** | **15 Dec, current: the factory route dropped (quote ≈ S$12k, ≈ S$3k of it shipping), budget about S$3–4k, a DIY build from found objects. The event programme, the new floor plan (8 holes placed), ten hole ideas, and the questions for the whole course** |
-| **[Hole working sheets](holes/)** | **15 Dec, current: one per hole, worked through one at a time. [Hole 1, Statue of Liberty](holes/hole-01-liberty.md), round 4: the facts behind the idea (print time, ramp physics, where players stand, rails, grass, cup), the team's answers, the ramp fix, the statue on the team's printer, and walk-in sources in Singapore** |
+| **[Hole working sheets](holes/)** | **15 Dec, current: one per hole, worked through one at a time. [Hole 1, Statue of Liberty](holes/hole-01-liberty.md), round 4: the facts behind the idea (print time, ramp physics, where players stand, rails, grass, cup), the team's answers, the ramp fix, the statue on the team's printer and its print files, and walk-in sources in Singapore** |
 | **[The 3D printer](docs/25-printer-h2c.md)** | **15 Dec: the team's Bambu Lab H2C. Spec sheet (Bambu's PDF in [`reference/printer/`](reference/printer/bambu-h2c-spec-sheet.pdf); pieces up to about 30 × 32 × 32 cm, hotends, flow, Vortek), what it means for printed props, and a rough printer-hours budget for the course** |
 | **[The Yard, to scale](floorplan/yard/yard-plan.png)** · [the team's measured sketch](floorplan/yard/source-sketch-2026-12-15.png) | **15 Dec, current: the new venue. Main room 15 m across and HeartTots Room 4.5 m wide (measured); both ≈ 14 m deep (estimated); ≈ 150–170 m² for golf. Drawn by `tools/make_yard_sheets.py`** |
 | **[Hole 1 drawing](holes/hole-01-plan.png)** · [cutting diagram](holes/hole-01-cutting.png) | **15 Dec, version 2 (round 4): Liberty Island with the statue in the middle on a PVC pipe bumper and the cup behind her; a hollow plywood island; the ramp standing on the floor; 359 × 164 cm, from above and the side; and where every piece comes from on two 12 mm sheets and one 3.6 mm sheet (S$59.23), all in cm** |
+| **[Hole 1 statue print files](holes/hole-01-statue/README.md)** · [model credits](reference/statue-models/README.md) | **15 Dec: the Statue of Liberty ready to print on the H2C, for two downloaded CC BY models (a bronze scan and The Kracken's) at 45 and 60 cm. Each is three pieces plus pins, with previews, a 1:1 drilling template for the bumper disc, and estimates. Made by `tools/make_statue.py`; model and size not chosen** |
 | **[Backlog](docs/backlog.md)** | **15 Dec: every earlier route, why it was parked, what's reusable, the auditorium in brief, and the full project memory as of 11 Dec. Every row below this one is backlog** |
 | [Reference decoder](docs/02-reference-decoder.md) | What each inspiration photo really is, and what to copy |
 | [10-hole spec sheet](docs/03-hole-spec-sheet.md) | Build standard plus the 10 holes, for the builder and turf supplier |
@@ -64,12 +65,12 @@ See the top of [`CLAUDE.md`](CLAUDE.md): the pivot, the open questions (venue, 8
 
 ```
 docs/          planning documents; 24-team-deck.md and 25-printer-h2c.md are current, backlog.md summarises the rest; working-papers/ holds raw agent outputs
-holes/         one working sheet per hole of the team's deck (15 Dec onward)
+holes/         one working sheet per hole of the team's deck (15 Dec onward); hole-01-statue/ holds the statue's print files
 floorplan/     auditorium plan v2, dimensions JSON (v2; v1 kept), draft layouts, source sketch and screenshots
-reference/     inspiration photos and video stills; team-deck-2026-12-15/ is the team's deck; kulnari/ is the benchmark footage index and stills
+reference/     inspiration photos and video stills; team-deck-2026-12-15/ is the team's deck; statue-models/ the downloaded statue models and credits; printer/ the H2C spec sheet; kulnari/ is the benchmark footage index and stills
 concepts/      isometric concept renders of the holes and the whole course (two art directions)
 pilot/         the pilot hole's build pack (hole 8): build sheets PDF/PNG, cut list, print/ (OpenSCAD parts, STLs)
-tools/         requirements-3d.txt (pinned libraries for printable models) · make_yard_sheets.py (The Yard plan and hole 1 drawing) · make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
+tools/         requirements-3d.txt (pinned libraries for printable models) · make_statue.py (hole 1 statue print files) · make_yard_sheets.py (The Yard plan and hole 1 drawing) · make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
 ```
 
 Redraw the auditorium plan after editing `floorplan/auditorium-dimensions.json`:
