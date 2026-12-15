@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1323" height="1100" viewBox="0 0 1323 1100" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 version 2</title><rect width="1323" height="1100" fill="#ffffff"/>
-<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1, Statue of Liberty, version 2: statue in the middle, cup behind her (15 Dec)</text>
+<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1, Statue of Liberty, version 2 (round 4): statue in the middle, cup behind her (15 Dec)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Putt up the ramp onto Liberty Island, then go round the statue to the cup without falling into the water. Players stand outside. To scale; sizes in cm; a proposal, not a decision.</text>
 <text x="40.0" y="108.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >From above</text>
 <circle cx="731.6192008768393" cy="360" r="172.20000000000002" fill="#7fb8e6" stroke="#555" stroke-width="4.2"/>
@@ -27,9 +27,9 @@
 <line x1="622.5" y1="391.5" x2="853.6181762823729" y2="391.5" stroke="#2d5e23" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>
 <line x1="648.2780345783046" y1="454.5" x2="814.9603671753739" y2="454.5" stroke="#2d5e23" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>
 <text x="643.4" y="427.0" font-size="11" fill="#2d5e23" text-anchor="start" font-weight="normal" >ribs underneath (dashed)</text>
-<circle cx="731.6192008768393" cy="360" r="15.75" fill="#c8bfae" stroke="#8b8270" stroke-width="2"/>
-<circle cx="731.6192008768393" cy="360" r="8.82" fill="#6fa898" stroke="#3f7366"/>
-<text x="731.6" y="336.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >statue</text>
+<circle cx="731.6192008768393" cy="360" r="16.8" fill="#c8bfae" stroke="#8b8270" stroke-width="2"/>
+<circle cx="731.6192008768393" cy="360" r="9.408000000000001" fill="#6fa898" stroke="#3f7366"/>
+<text x="731.6" y="335.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >statue</text>
 <circle cx="805.1192008768393" cy="360" r="11.34" fill="#222"/>
 <text x="805.1" y="387.3" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a3fa0"/></marker></defs>
@@ -78,17 +78,18 @@
 <text x="40.0" y="620.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >From the side (true scale; dashed = hidden parts)</text>
 <line x1="97.5" y1="810" x2="956.3192008768392" y2="810" stroke="#1d2433" stroke-width="2"/>
 <text x="97.5" y="828.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >floor</text>
-<rect x="150" y="807.48" width="472.5" height="2.52" fill="#d9b98c" stroke="#a88b5c"/>
+<rect x="150" y="807.48" width="315.0" height="2.52" fill="#d9b98c" stroke="#a88b5c"/>
 <rect x="146.64" y="786.48" width="318.36" height="21.0" fill="#efe2cc" stroke="#d9b98c"/>
-<path d="M465.0,786.48 L622.5,768.0 L622.5,807.48 L465.0,807.48 Z" fill="none" stroke="#d9b98c" stroke-dasharray="5 4"/>
-<path d="M465.0,807.48 L622.5,789.0 L622.5,807.48 Z" fill="#8cc777" stroke="#3f7f32" stroke-width="1.5"/>
+<path d="M465.0,786.48 L622.5,768.0 L622.5,810 L465.0,810 Z" fill="none" stroke="#d9b98c" stroke-dasharray="5 4"/>
+<path d="M465.0,810 L622.5,791.52 L622.5,810 Z" fill="none" stroke="#2d5e23" stroke-dasharray="5 4"/>
+<path d="M465.0,810 L465.0,807.48 L622.5,789.0 L622.5,791.52 Z" fill="#8cc777" stroke="#3f7f32" stroke-width="1.5"/>
 <rect x="622.5" y="789.0" width="235.11920087683924" height="2.52" fill="#9ad08a" stroke="#3f7f32"/>
 <rect x="622.5" y="791.52" width="235.11920087683924" height="18.48" fill="none" stroke="#2d5e23" stroke-dasharray="5 4"/>
 <rect x="855.6192008768393" y="789.0" width="3" height="21.0" fill="#7d6a52"/>
 <rect x="857.6192008768393" y="808.32" width="42.0" height="1.68" fill="#2f6fa8"/>
 <rect x="899.6192008768392" y="789.0" width="4.2" height="21.0" fill="#555"/>
 <rect x="793.7792008768392" y="789.0" width="22.68" height="13.44" fill="#333"/>
-<rect x="715.8692008768392" y="768.0" width="31.5" height="21.0" fill="#c8bfae" stroke="#8b8270"/>
+<rect x="714.8192008768392" y="768.0" width="33.6" height="21.0" fill="#c8bfae" stroke="#8b8270"/>
 <path d="M721.2,768.0 L742.0,768.0 L738.3,709.4 L735.4,701.9 L727.9,701.9 L724.1,709.4 Z" fill="#6fa898" stroke="#3f7366" stroke-width="1"/>
 <circle cx="731.6" cy="697.1" r="4.2" fill="#6fa898" stroke="#3f7366"/>
 <line x1="735.8" y1="705.6" x2="739.1" y2="677.3" stroke="#6fa898" stroke-width="3.3" stroke-linecap="round"/>
@@ -119,9 +120,11 @@
 <text x="805.1" y="830.0" font-size="11" fill="#4a5263" text-anchor="middle" font-weight="normal" >cup</text>
 <text x="878.6" y="830.0" font-size="12" fill="#2f6fa8" text-anchor="middle" font-weight="bold" >water</text>
 <text x="192.0" y="778.5" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >lane rails 10 cm above the base</text>
+<text x="461.0" y="760.5" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >ramp stands on the floor, no base under it:</text>
+<text x="461.0" y="774.5" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >its surface starts level with the lane</text>
 <text x="40.0" y="885.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >How it's built and played</text>
 <text x="40.0" y="909.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Hollow island: a 12 mm top on four 12 mm ribs 8.8 cm tall, and a thin 3.6 mm band round the edge so a ball can't roll in underneath. Nobody stands on it, but a stray foot won't break it.</text>
-<text x="40.0" y="930.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  No tall pedestal: the statue stands on a low round bumper (15 cm across, 10 cm tall) so the ball hits something solid and bounces predictably, not the print.</text>
-<text x="40.0" y="951.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  The ramp rises 8.8 cm from the lane base (about 6.7°): a weak putt rolls back. The island is 120 cm across, so there's room to go round her.</text>
-<text x="40.0" y="972.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Reach from outside: at most about 70 cm (a ball beside the statue). Water rule and stroke cap still to choose.</text>
+<text x="40.0" y="930.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  No tall pedestal: the statue stands on 10 cm of 160 mm PVC pipe, so the ball hits something solid and bounces predictably, not the print.</text>
+<text x="40.0" y="951.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  The ramp stands on the floor and butts against the lane base, so there's no step; it rises 8.8 cm (about 6.7°), so a weak putt rolls back. The island is 120 cm across.</text>
+<text x="40.0" y="972.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Water: 1 penalty stroke, replay from where you just played. Reach from outside: at most about 70 cm (a ball beside the statue). Stroke cap still to choose.</text>
 </svg>

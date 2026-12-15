@@ -11,12 +11,14 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - **Practical beats perfect.** "It's not a coding project": it must not look low quality, but uniform top quality everywhere isn't the goal.
   - **Buy in person in Singapore.** Speed matters more than the last dollar.
 - **The working plan is the team's deck:** `docs/24-team-deck.md`, transcribed, with slide images in `reference/team-deck-2026-12-15/`. It has ten hole ideas, eight of them placed on a new floor plan. Nothing in it is fixed.
-- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 3. **Version 2** (section 7) is the team member's Liberty Island design:
-  - the statue in the middle, the cup behind her, water at floor level round a hollow 10 cm plywood island;
+- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 4. **Version 2** (section 7, changes explained in section 8) is the team member's Liberty Island design:
+  - the statue in the middle on a 160 mm PVC pipe bumper, the cup 35 cm straight behind her (no ace), water at floor level round a hollow 10 cm plywood island; the ramp stands on the floor (no step);
+  - water: +1 stroke, replay from where you just played;
   - 359 × 164 cm;
-  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos);
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos); the team member is phoning them;
   - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
-  - round 3 questions in its section 7.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+  - open: statue 45 or 60 cm, the model, the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **Printer:** one Bambu Lab H2C; pieces up to about 30 × 30 × 30 cm; roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
@@ -31,7 +33,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 10 holes for now, probably pruned to 8 (team member, 15 Dec).
 - "10 min/team (4pax)": the team member answered "I think we need 1 per person". One putter each, or about a minute per person per hole (then a group takes 30–40 min for the course)? Ask again.
 - Scoring: explained 15 Dec (strokes, points, or no scorecards); not chosen.
-- Who builds, when, and where; which tools are owned; the 3D printer's model and bed size.
+- Who builds, when, and where; which tools are owned (the team will work it out); the printer's combo and hotends.
 - The venue's fire rules for foam (XPS burns) and turf.
 
 ## The event (team deck, 15 Dec)
@@ -111,6 +113,7 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
 - `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`).
+- `docs/25-printer-h2c.md`: the team's 3D printer (Bambu Lab H2C): specs, and what they mean for printed parts.
 - `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.
 - `README.md`: an index of every file. `docs/project-brief.md`: the original context and the **decision log**.

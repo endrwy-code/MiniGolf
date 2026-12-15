@@ -4,12 +4,14 @@ Started 15 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `docs/24-team-deck.md`.
 
-**Where it stands (15 Dec, round 3):** **version 2** is in section 7, and it wins over section 6 where they differ.
-- **The design (the team member's):** the statue stands in the middle of the island and the cup is behind her, so you play round her without falling into the water.
-- **Build:** the island is a hollow plywood box, with no tall pedestal.
-- **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices.
+**Where it stands (15 Dec, round 4):** **version 2** is in section 7, updated with the round 4 answers and the ramp fix. Section 8 explains the changes. Section 7 wins over section 6 where they differ.
+- **The design (the team member's):** the statue stands in the middle of the island on a PVC pipe bumper, and the cup is 35 cm straight behind her (no hole-in-one). You play round her without falling into the water.
+- **Water rule:** 1 penalty stroke, replay from where you just played.
+- **Build:** the island is a hollow plywood box 10 cm high. The ramp stands on the floor, so there's no step where it meets the lane.
+- **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
+- **The statue:** printed on the team's Bambu Lab H2C in two pieces. 45 or 60 cm is still to choose (8.3).
 - **Drawings:** `holes/hole-01-plan.png` and the cutting diagram `holes/hole-01-cutting.png` (all in cm), both made by `tools/make_yard_sheets.py`.
-- **Round 3 questions:** section 7.6.
+- **Round 4 questions:** section 8.5.
 
 ## 1. The idea, as the team described it
 
@@ -165,6 +167,18 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | The platform | Doesn't need to be solid, only stable enough not to shake; maybe curtains round the side to hide the gaps | Partly: hollow, yes; curtains, no (7.1) |
 | 15 Dec | The pedestal | "I don't think we need it" | Partly: no tall pedestal, but a low solid bumper (7.1) |
 | 15 Dec | Plywood | Asked for sheets, thicknesses, quantities and price, in cm, from Sing Mah Hup Kee's price list | Answered in 7.3–7.4 |
+| 15 Dec | 7.6 Q1, hole-in-one | "Nah" | Yes: the cup stays 35 cm straight behind her |
+| 15 Dec | 7.6 Q2, water rule | "One stroke penalty and back to where it was" | Yes: +1 stroke, replay from where you just played (8.1). Stroke cap not answered |
+| 15 Dec | 7.6 Q3, printer | Bambu Lab H2C; asked Claude to look up its specs | Printer known (8.3, `docs/25-printer-h2c.md`); statue size not chosen |
+| 15 Dec | 7.6 Q4, bumper | "I think the PVC pipes would work well" | Yes: 10 cm of 160 mm PVC pipe |
+| 15 Dec | 7.6 Q5, island height | It should be low, since nobody stands on it, so it's easy to hit and feels close to ground height | Yes: it stays at 10 cm (8.1); no curtains |
+| 15 Dec | 7.6 Q6, the shop | The team member will phone Sing Mah Hup Kee | In hand |
+| 15 Dec | Ramp: make or buy | Make it from plywood | Yes |
+| 15 Dec | Water material | Blue felt or carpet on the floor | Yes |
+| 15 Dec | Bicycle wheel | "Ignore" | Not on this hole |
+| 15 Dec | Blue foam | Dropped | Yes: the island is plywood |
+| 15 Dec | Hole 1's budget; who builds, when, where, tools | "We are going to figure that out" | The team's to work out |
+| 15 Dec | The ramp fix (8.2) | "Fix it with that fix" | Yes: the ramp stands on the floor |
 
 ## 6. Round 2: the island version (15 Dec)
 
@@ -269,10 +283,10 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 |---|---|
 | Overall | 359 long × 164 wide |
 | Lane | 60 wide inside the rails. Tee 30 from the back rail, then 120 flat to the ramp. Rails 10 above the base |
-| Ramp | 75 long. Rises 8.8 from the lane base to the island top (≈ 6.7°). Walls 10 above the ramp surface |
+| Ramp | 75 long, standing on the floor (no base under it). Its surface starts level with the lane base it butts against and rises 8.8 to the island top (≈ 6.7°). Walls 10 above the ramp surface (11.2 tall at the foot, 20 at the island) |
 | Island | ⌀ 120 circle with a straight 60 cm edge where the ramp meets it. Top 10 above the floor (12 mm top on 8.8 cm ribs). Hollow |
-| Statue | In the centre, on a bumper ⌀ 15 × 10 high; 45 cm print; torch ≈ 65 above the floor |
-| Cup | ⌀ 10.8, centre 35 behind the statue's centre (≈ 20 from the cup's edge to the back edge); sleeve 6.4 deep |
+| Statue | In the centre, on a bumper of 160 mm PVC pipe, 10 high; a 45 or 60 cm print (drawn at 45); torch ≈ 65 or 80 above the floor |
+| Cup | ⌀ 10.8, centre 35 straight behind the statue's centre (≈ 20 from the cup's edge to the back edge); sleeve 6.4 deep. No hole-in-one (decided) |
 | Water | A ring 20 wide at floor level; outer rail 10 high (lawn edging) |
 | Reach from outside | At most ≈ 70 (a ball beside the statue) |
 
@@ -282,14 +296,14 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 - Two of 12 mm (L.T, E0) at S$23.74 each.
 - One of 3.6 mm (L.T, E0) at S$11.75.
 - **Total S$59.23 including GST,** at Sing Mah Hup Kee's prices (the team member's screenshot, 15 Dec).
-- About 40% of the second 12 mm sheet and about 85% of the 3.6 mm sheet are left over for the next holes. Hole 1 itself uses about S$45 of plywood.
+- About 55% of the second 12 mm sheet (a 94 × 62 piece and a 244 × 39 strip) and about 85% of the 3.6 mm sheet are left over for the next holes. Hole 1 itself uses about S$36 of plywood (round 4, after the ramp fix).
 
 **Why these thicknesses:**
 - **12 mm for everything structural:** the island top, ribs, ramp, bases and rails. It holds screws in its edge (pre-drilled), stays flat over 30 cm, and S$5 more than 9 mm isn't worth a second thickness to manage.
 - **3.6 mm only for the band round the island,** because it has to bend round a 60 cm radius.
 - 5 mm and 9 mm aren't needed, and nor is 18 mm.
 
-**The cut list:**
+**The cut list (updated in round 4 for the ramp fix, 8.2):**
 
 | Sheet | Part | Size (cm) | Qty | Notes |
 |---|---|---|---|---|
@@ -297,15 +311,14 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 | A | A2, A3 island ribs | 110 × 8.8 | 2 | Run along the hole, 15 either side of the centre |
 | A | A4, A5 island ribs | 79 × 8.8 | 2 | 45 either side of the centre |
 | A | A6 block | 28.8 × 8.8 | 1 | Between the two middle ribs, under the statue |
-| A | A7 ramp top | 76 × 60 | 1 | Sand its lower edge to a thin feather, so there's no step where it meets the lane |
-| A | A8 ramp walls | 75 × 28.8, cut on the diagonal | 2 | Two trapezoids, 75 long, 10 tall at the foot and 18.8 at the island |
-| A | A9, A10 ramp ribs | 75 × 7.6, each cut on the diagonal | 3 (+1 spare) | Right triangles; they stand on the ramp base |
-| B, 12 mm | B1 lane base | 150 × 62.4 | 1 | |
-| B | B2 ramp base | 75 × 62.4 | 1 | Separate, so every piece fits a car; butts against B1 |
+| A | A7 ramp top | 76 × 60 | 1 | Trim to fit. Its lower end rests on the floor and butts against the lane base, so the two surfaces meet level |
+| A | A8 ramp walls | 75 × 31.2, cut on the diagonal | 2 | Two trapezoids, 75 long, 11.2 tall at the foot and 20 at the island; they stand on the floor |
+| A | A9, A10 ramp ribs | 75 × 8.8, each cut on the diagonal | 3 (+1 spare) | Right triangles; they stand on the floor |
+| B, 12 mm | B1 lane base | 150 × 62.4 | 1 | The ramp butts against its end. (Round 3's B2 ramp base is gone) |
 | B | B3, B4 side rails | 148.8 × 10 | 2 | On top of the base, screwed from below |
 | B | B5 back rail | 62.4 × 10 | 1 | Across the end |
 | C, 3.6 mm | C1–C3 island band | 122 × 10, cut across the sheet | 3 | 314 cm needed round the island (not along the straight edge) |
-| Spare | Statue bumper | 8 squares of 15 × 15, stacked | 1 set | Or use a 160 mm PVC pipe offcut 10 cm long instead |
+| Spare (A) | Bumper discs | 2 discs, cut to fit inside the PVC pipe (≈ 15) | 2 | One screwed to the island over the block, one on top for the statue |
 
 **At the shop:**
 - **Ask them to make the straight cuts** (the 122 × 122 square, the 8.8, 7.6 and 10 cm strips, the 62.4 cm pieces). It's faster and straighter than doing it ourselves, and the pieces then fit in a car.
@@ -323,8 +336,9 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 | Blue felt or carpet for the water | ≈ 170 × 170 | ≈ 10–25 |
 | Lawn edging 10 cm × 10 m (outer rail) | 1 roll (≈ 5.2 m used) | 39.90 (found) |
 | 110 mm uPVC offcut (cup sleeve) | 10 cm | ≈ 10–30 |
-| Statue bumper: 160 mm PVC offcut, or spare plywood | 10 cm | 0–15 |
-| Filament for a 45 cm statue | ≈ 0.5 kg | ≈ 8 |
+| Statue bumper: 160 mm PVC pipe offcut (chosen) | 10 cm | ≈ 5–15 |
+| Filament for the statue | ≈ 0.5–0.6 kg (45 cm) or ≈ 1 kg (60 cm) | ≈ 8–16 |
+| 2 flat steel mending plates (lane-to-ramp join) | 2 | ≈ 2–5 |
 | Screws, wood glue, EVA pads, sandpaper | Shared with other holes | ≈ 30–50 to start |
 | **Hole 1 in all, with the plywood** | | **≈ S$190–260**, within its share of S$3–4k (about S$300–450 a hole) |
 
@@ -334,15 +348,15 @@ Tools to borrow: a jigsaw (for the circle), a drill-driver with a countersink bi
 
 1. Screw the four ribs and the block to the underside of the island top (pre-drill and countersink), ribs 30 cm apart.
 2. Glue and staple the band round the edge, butting the three strips onto small blocks.
-3. Stand the three ramp ribs on the ramp base, screw the walls to the outer two, and fix the ramp top.
+3. Stand the three ramp ribs on the floor, screw the walls to the outer two, and fix the ramp top. Butt the ramp against the lane base so the top surfaces meet, and screw a mending plate across the outside of each rail-to-wall join.
 4. Screw the rails onto the lane base from below.
-5. Cut the cup hole 35 cm behind the centre, and fix the bumper at the centre.
+5. Cut the cup hole 35 cm behind the centre. Screw one bumper disc over the block at the centre, slip the pipe over it and screw through the pipe wall, then fit the top disc the same way.
 6. Glue on the grass, running one piece over the ramp's foot and up the ramp.
 7. Lay the water ring and the edging round it.
 
 The full step-by-step comes once the design is frozen.
 
-### 7.6 Round 3 questions
+### 7.6 Round 3 questions (answered 15 Dec: see the answers log and section 8)
 
 1. **Should a hole-in-one be possible?** With the cup straight behind her there's no ace; offset it 10–15 cm to one side and a brave line exists.
 2. **The water rule:** 1 penalty stroke and replay from where it went in (quick), or back to the ramp's foot? And a stroke cap of 5?
@@ -350,6 +364,95 @@ The full step-by-step comes once the design is frozen.
 4. **The bumper:** a PVC pipe offcut (round, and the quickest) or stacked plywood squares (square)? Round bounces balls off at an angle; square gives straight rebounds.
 5. **Did you picture the island taller than 10 cm** when you thought of curtains? If so, tell me how tall, and I'll check the ramp.
 6. **The shop:** will you phone Sing Mah Hup Kee to ask whether they'll cut to the list, or go straight to Chip Seng?
+
+## 8. Round 4: the answers, the ramp fix and the printer (15 Dec)
+
+Sections 7.2–7.5 now include these changes; this section says why.
+
+### 8.1 Claude's check of the answers
+
+**No hole-in-one (Q1): fine.** The cup stays 35 cm straight behind her. Every player needs at least two shots, so the hole is about pace and the water, not luck. Par stays 3.
+
+**"One stroke penalty and back to where it was" (Q2): right, and better than Claude's suggestion.**
+- **How Claude reads it:** add 1 stroke and replay from where you just hit the ball, as in real golf. Check that's what you meant.
+- **Good:** nobody has to judge where a ball crossed the shore, so there's nothing to argue about. The player also retakes the same shot, which is the point of a pace hole.
+- **Missed:** a first putt that goes in the water goes back to the tee. That's fine: it's the same 3–4 m putt.
+- **Still open: the stroke cap.** Every splash now costs a stroke, so a player who keeps going in could take 10 shots and hold up the queue. A cap (5, then pick up) fixes that. It's a course-wide choice (8.5 Q4).
+
+**The PVC pipe bumper (Q4): right.**
+- **What to buy:** 10 cm of 160 mm PVC pipe (160 mm outside). Shops may call it 150 mm or 6-inch, so measure it. Ask the shop that sells the 110 mm cup sleeve for an offcut of each.
+- **How it plays:** round, so a ball glances off at an angle that depends on where it hits. That adds a little skill and is fine.
+- **Fixing:** two 12 mm plywood discs cut to fit inside the pipe, from the spare on sheet A. Screw one to the island top over the block (A6) and put one at the top for the statue to screw onto. Fix each with three screws through the pipe wall.
+
+**Keep the island low (Q5): right, and it's already low.**
+- **It's 10 cm now:** about ankle height, or two and a half balls. The ball sits 10 cm above your feet, so putting it feels close to putting on the floor.
+- **Lower gains little:**
+  - The cup sleeve needs about 6.4 cm under the surface, so about 7 cm is the least possible.
+  - At 7 cm the ramp would drop under 5°, where a weak putt can stop on it, unless the ramp is shortened.
+- **10 cm also gives the water a real edge.** A ball drops off the shore and stays in.
+- **So:** it stays at 10 cm, with the 3.6 mm band and no curtains.
+
+**The rest:** the ramp is made from plywood; the water is blue felt or carpet; no bicycle wheel or blue foam on this hole; the team works out hole 1's budget and who builds.
+
+### 8.2 The ramp fix
+
+**The problem (Claude's error in round 3):**
+- The sloping ramp board (A7) sat on a base board (B2), so its surface started 12 mm above the lane.
+- A golf ball is 4.3 cm across, so 12 mm is over half its radius, and the ball would hit it like a kerb.
+- "Sand it to a feather" meant taking a 15–20 cm wedge off 12 mm plywood down to nothing. That leaves an edge that splinters and peels.
+
+**The fix (agreed 15 Dec):**
+- **No base under the ramp.** B2 is gone. The ramp's ribs and the lower end of its top stand on the floor, so the top's surface starts 1.2 cm up, level with the lane base it butts against. One piece of grass runs over the join.
+- **Ribs:** right triangles 75 × 8.8 (were 7.6), cut from the same 8.8 cm strip as the island ribs.
+- **Walls:** they stand on the floor, 11.2 tall at the foot (level with the tops of the lane rails) and 20 at the island (still 10 above the ramp surface). Both come from one 75 × 31.2 piece cut on the diagonal.
+- **Keeping lane and ramp in line:** a flat steel mending plate screwed across the outside of each rail-to-wall join.
+- **The same:** the ramp still rises 8.8 cm over 75 cm (≈ 6.7°), and nothing else on the hole changes.
+- **Saved:** one 75 × 62.4 piece of 12 mm plywood. Sheet B now has about 55% spare.
+
+### 8.3 The statue on the Bambu Lab H2C
+
+The printer's facts, and what they mean for the whole course: `docs/25-printer-h2c.md`. For the statue:
+- **It prints pieces up to about 30 × 32 × 32 cm.** With the right-hand (Vortek) nozzle Bambu gives 305 × 320 mm, and its pages say 320 or 325 mm for the height. Plan on pieces no taller than 30 cm.
+- **So both sizes print in two pieces,** joined with a printed peg and glue.
+- **Width isn't a problem.** On the real statue, heel to top of head is 74% of the height (111 ft 1 in of 151 ft 1 in) and the waist is 23% (35 ft), per NPS.
+
+| | 45 cm | 60 cm |
+|---|---|---|
+| Pieces | 2 (split ≈ 22 cm up, at the waist) | 2 (split ≈ 30 cm up) |
+| Waist width | ≈ 10 cm | ≈ 14 cm |
+| Torch tip above the floor (on the 10 cm bumper and 10 cm island) | ≈ 65 cm (knee to thigh) | ≈ 80 cm (thigh to hip) |
+| Filament (2 walls, light infill, supports) | ≈ 0.5–0.6 kg | ≈ 1 kg |
+| Print time with the 0.6 mm hotend | ≈ 8–14 h | ≈ 16–26 h |
+| Print time with the 0.4 mm hotend | ≈ 12–21 h | ≈ 24–39 h |
+
+**About the print times:**
+- They're Claude's estimates: surface ≈ 1.2 × height², 1.3 mm walls, lightning infill and about 25% extra for supports.
+- They assume an average flow of 9–15 mm³/s with the 0.6 mm hotend and 6–10 with the 0.4. That's well under Bambu's rated 30 and 25 mm³/s, because a figure is mostly short, curved moves.
+- For the real number, load the model in Bambu Studio at both sizes. That takes two minutes.
+
+**Practical points:**
+- **Print the flame as its own small piece:** yellow, or translucent with a battery LED behind it. The statue is then one green filament, with no painting and no multi-colour print.
+- **The 0.6 mm hotend is faster and tougher.** The face comes out a little softer, but nobody sees that from 1–3 m away. A reseller's box list includes one 0.6 mm hotend with the AMS combo; check your box.
+- **Fixing her down:** screw her base onto the bumper's top disc, or glue a printed plate under her and screw that.
+
+**Claude's recommendation (not decided):** 60 cm with the 0.6 mm hotend, if the other holes don't need the printer much this week.
+- **Why:** she's half the island's width, so she's in proportion, she photographs better, and she's two long overnight prints.
+- **If the printer queue is tight:** 45 cm saves about half a day to a day of printing.
+
+### 8.4 Hole 1 now: what's settled
+
+- **The design:** the statue in the middle on a 10 cm PVC pipe bumper, and the cup 35 cm straight behind her (no ace). The water is a floor-level ring round a hollow island 10 cm high and 120 cm across, and the ramp stands on the floor. 359 × 164 cm overall.
+- **Play:** players stand outside the hole. A ball in the water costs 1 stroke, and you replay from where you just played.
+- **Materials:** plywood (two 12 mm sheets and one 3.6 mm sheet, S$59.23) and blue felt or carpet for the water. No blue foam, no curtains and no bicycle wheel.
+- **The statue:** printed on the team's Bambu H2C in two pieces. The size is still open.
+
+### 8.5 Round 4 questions
+
+1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable.
+2. **Do you have a 0.6 mm hotend for the H2C?** And is yours the AMS combo or the Laser Full Combo? With the laser, signs could be cut on it too.
+3. **The model: have you found one?** If not, should Claude look on MakerWorld and Printables for one that's free to use at an event, and check where it splits?
+4. **Stroke cap:** 5 shots, then pick up? This is course-wide, and it matters more now that every splash costs a stroke.
+5. **After you phone Sing Mah Hup Kee:** do they cut to the list, and when can you collect? If they won't cut, try Chip Seng Timber in the same estate (7.3).
 
 ## Sources
 
@@ -360,3 +463,5 @@ The full step-by-step comes once the design is frozen.
 - Skate ramps: [Desertcart GX ramp](https://www.desertcart.sg/products/307997502-gx-skate-trick-park-ramp.md), [Shein](https://m.shein.com/sg/Skateboard-Ramp-p-292564071.html)
 - Ramp physics: a rolling ball needs v ≥ √(10gh/7) to climb h, plus drag; carpet drag 0.6 m/s² from doc 14; 1.0 m/s² for grass is an assumption to measure.
 - Print times: Claude's estimate (statue surface ≈ 1.2 × height², 1.3 mm shell, PLA). Slice the real model to check.
+- Statue proportions: [NPS, Statue Statistics](https://www.nps.gov/stli/historyculture/statue-statistics.htm) (heel to top of head 111 ft 1 in; waist 35 ft; right arm 42 ft)
+- The printer: see the sources in `docs/25-printer-h2c.md`. Statue print times in 8.3 are Claude's estimates; slice the real model to check.

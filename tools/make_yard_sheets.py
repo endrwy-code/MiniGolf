@@ -48,7 +48,7 @@ H1 = {
     "island_d": 1.20, "dock": 0.60,                                    # straight edge where the ramp meets it
     "moat_w": 0.20, "edge_t": 0.02,
     "cup_d": 0.108, "sleeve": 0.064, "cup_at": 0.35,                   # cup centre behind the island centre
-    "bump_d": 0.15, "bump_h": 0.10, "fig_h": 0.45,                     # low bumper base, no tall pedestal
+    "bump_d": 0.16, "bump_h": 0.10, "fig_h": 0.45,                     # bumper: 10 cm of 160 mm PVC pipe; no pedestal
     "ribs_y": (-0.45, -0.15, 0.15, 0.45),                              # ribs run along the hole
 }
 _r = H1["island_d"] / 2
@@ -235,7 +235,7 @@ def hole1_sheet():
     half, rt = h["lane_w"] / 2, max(h["rail_t"], 0.016)
     xd = cx - h["dock_off"]
     cupx = cx + h["cup_at"]
-    b = [t(40, 44, "Hole 1, Statue of Liberty, version 2: statue in the middle, cup behind her (15 Dec)", 24, INK, weight="bold"),
+    b = [t(40, 44, "Hole 1, Statue of Liberty, version 2 (round 4): statue in the middle, cup behind her (15 Dec)", 24, INK, weight="bold"),
          t(40, 70, "Putt up the ramp onto Liberty Island, then go round the statue to the cup without falling into the water. "
                    "Players stand outside. To scale; sizes in cm; a proposal, not a decision.", 14, INK2),
          t(40, 108, "From above", 17, INK, weight="bold")]
@@ -299,11 +299,13 @@ def hole1_sheet():
     b.append(f'<line x1="{X(-0.25)}" y1="{Ys(0)}" x2="{X(h["length"]+0.25)}" y2="{Ys(0)}" stroke="{INK}" stroke-width="2"/>')
     b.append(t(X(-0.25), Ys(0) + 18, "floor", 12, INK2))
     bt = h["base_t"]
-    b.append(f'<rect x="{X(0)}" y="{Ys(bt)}" width="{h["ramp_x1"]*S}" height="{bt*S}" fill="{WOOD}" stroke="#a88b5c"/>')
+    b.append(f'<rect x="{X(0)}" y="{Ys(bt)}" width="{h["ramp_x0"]*S}" height="{bt*S}" fill="{WOOD}" stroke="#a88b5c"/>')
     b.append(f'<rect x="{X(-rt)}" y="{Ys(bt + h["rail_h"])}" width="{(h["ramp_x0"]+rt)*S}" height="{h["rail_h"]*S}" fill="#efe2cc" stroke="{WOOD}"/>')
     rx0, rx1, rise = h["ramp_x0"], h["ramp_x1"], h["rise"]
-    b.append(f'<path d="M{X(rx0)},{Ys(bt+h["rail_h"])} L{X(rx1)},{Ys(rise+h["rail_h"])} L{X(rx1)},{Ys(bt)} L{X(rx0)},{Ys(bt)} Z" fill="none" stroke="{WOOD}" stroke-dasharray="5 4"/>')
-    b.append(f'<path d="M{X(rx0)},{Ys(bt)} L{X(rx1)},{Ys(rise)} L{X(rx1)},{Ys(bt)} Z" fill="#8cc777" stroke="{GRASS_D}" stroke-width="1.5"/>')
+    tt = h["top_t"]
+    b.append(f'<path d="M{X(rx0)},{Ys(bt+h["rail_h"])} L{X(rx1)},{Ys(rise+h["rail_h"])} L{X(rx1)},{Ys(0)} L{X(rx0)},{Ys(0)} Z" fill="none" stroke="{WOOD}" stroke-dasharray="5 4"/>')
+    b.append(f'<path d="M{X(rx0)},{Ys(0)} L{X(rx1)},{Ys(rise-tt)} L{X(rx1)},{Ys(0)} Z" fill="none" stroke="#2d5e23" stroke-dasharray="5 4"/>')
+    b.append(f'<path d="M{X(rx0)},{Ys(0)} L{X(rx0)},{Ys(bt)} L{X(rx1)},{Ys(rise)} L{X(rx1)},{Ys(rise-tt)} Z" fill="#8cc777" stroke="{GRASS_D}" stroke-width="1.5"/>')
     ix1 = cx + r_i
     b.append(f'<rect x="{X(rx1)}" y="{Ys(rise)}" width="{(ix1-rx1)*S}" height="{h["top_t"]*S}" fill="#9ad08a" stroke="{GRASS_D}"/>')
     b.append(f'<rect x="{X(rx1)}" y="{Ys(rise - h["top_t"])}" width="{(ix1-rx1)*S}" height="{(rise-h["top_t"])*S}" fill="none" stroke="#2d5e23" stroke-dasharray="5 4"/>')
@@ -323,13 +325,15 @@ def hole1_sheet():
     b.append(t(X(cupx), Ys(0) + 20, "cup", 11, INK2, "middle"))
     b.append(t(X(cx + r_i + h["moat_w"]/2), Ys(0) + 20, "water", 12, WATER_D, "middle", "bold"))
     b.append(t(X(0.2), Ys(bt + h["rail_h"]) - 8, "lane rails 10 cm above the base", 11, INK2))
+    b.append(t(X(rx0) - 4, Ys(bt + h["rail_h"]) - 26, "ramp stands on the floor, no base under it:", 11, INK2))
+    b.append(t(X(rx0) - 4, Ys(bt + h["rail_h"]) - 12, "its surface starts level with the lane", 11, INK2))
     ny = SIDEY + 75
     b.append(t(40, ny, "How it's built and played", 15, INK, weight="bold"))
     notes = [
         "Hollow island: a 12 mm top on four 12 mm ribs 8.8 cm tall, and a thin 3.6 mm band round the edge so a ball can't roll in underneath. Nobody stands on it, but a stray foot won't break it.",
-        "No tall pedestal: the statue stands on a low round bumper (15 cm across, 10 cm tall) so the ball hits something solid and bounces predictably, not the print.",
-        f"The ramp rises 8.8 cm from the lane base (about 6.7°): a weak putt rolls back. The island is {cm(h['island_d'])} across, so there's room to go round her.",
-        "Reach from outside: at most about 70 cm (a ball beside the statue). Water rule and stroke cap still to choose.",
+        "No tall pedestal: the statue stands on 10 cm of 160 mm PVC pipe, so the ball hits something solid and bounces predictably, not the print.",
+        f"The ramp stands on the floor and butts against the lane base, so there's no step; it rises 8.8 cm (about 6.7°), so a weak putt rolls back. The island is {cm(h['island_d'])} across.",
+        "Water: 1 penalty stroke, replay from where you just played. Reach from outside: at most about 70 cm (a ball beside the statue). Stroke cap still to choose.",
     ]
     for i, n in enumerate(notes):
         b.append(t(40, ny + 24 + i * 21, "•  " + n, 13, INK2))
@@ -347,7 +351,9 @@ def cut_parts():
     rib = [round(rib_len(y) * 100) for y in H1["ribs_y"]]           # 79, 110, 110, 79
     k = KERF
     rw = (H1["rise"] - H1["top_t"]) * 100                            # island rib height 8.8
-    rr = (H1["rise"] - H1["base_t"] - H1["top_t"]) * 100             # ramp rib height 7.6 (it stands on the ramp base)
+    rr = (H1["rise"] - H1["top_t"]) * 100                            # ramp rib height 8.8 (it stands on the floor)
+    w0 = (H1["base_t"] + H1["rail_h"]) * 100                         # ramp wall at its foot: 11.2, level with the lane rails
+    w1 = (H1["rise"] + H1["rail_h"]) * 100                           # ramp wall at the island: 20
     a = [("A1", 0, 0, 122, 122, f"island top: ⌀{H1['island_d']*100:.0f} circle with a {H1['dock']*100:.0f} cm straight edge", "island")]
     y = 0
     for i, L in enumerate(sorted(rib, reverse=True)):
@@ -356,26 +362,25 @@ def cut_parts():
     a.append(("A6", 122 + k + 80, 2 * (rw + k), 28.8, rw, "block 28.8 × 8.8", "rect"))
     y_r = y
     a.append(("A7", 122 + k, y_r, 76, 60, "ramp top 76 × 60", "rect"))
-    a.append(("A8", 122 + k + 76 + k, y_r, 28.8, 75, "2 ramp walls", "walls"))
+    a.append(("A8", 122 + k + 76 + k, y_r, w0 + w1, 75, "2 ramp walls", "walls"))
     a.append(("A9", 122 + k, y_r + 60 + k, 75, rr, "2 ramp ribs", "tri"))
     a.append(("A10", 122 + k, y_r + 60 + 2 * k + rr, 75, rr, "2 ramp ribs (1 spare)", "tri"))
     bb = [("B1", 0, 0, 150, 62.4, "lane base 150 × 62.4", "rect"),
-          ("B2", 150 + k, 0, 75, 62.4, "ramp base 75 × 62.4", "rect"),
           ("B3", 0, 62.4 + k, 148.8, 10, "side rail 148.8 × 10", "rect"),
           ("B4", 0, 72.4 + 2 * k, 148.8, 10, "side rail 148.8 × 10", "rect"),
           ("B5", 150 + k, 62.4 + k, 62.4, 10, "back rail 62.4 × 10", "rect")]
     n_band = math.ceil(band_len() * 100 / 122)
     c = [(f"C{i+1}", i * (10 + k), 0, 10, 122, "band 122 × 10", "rect") for i in range(n_band)]
-    return [("A", "12 mm", a), ("B", "12 mm", bb), ("C", "3.6 mm", c)], rib, rw
+    return [("A", "12 mm", a), ("B", "12 mm", bb), ("C", "3.6 mm", c)], rib, rw, rr, w0, w1
 
 
 def cut_sheets():
-    sheets, rib, rw = cut_parts()
+    sheets, rib, rw, rr, w0, w1 = cut_parts()
     S = 3.4
     W = int(244 * S + 120 + 360)
     top0, gap = 130, 122 * S + 95
     H = int(top0 + 3 * gap + 40)
-    b = [t(40, 44, "Hole 1, version 2: plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
+    b = [t(40, 44, "Hole 1, version 2 with the ramp fix: plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
          t(40, 70, "Three 4 × 8 ft sheets (122 × 244 cm). Saw cuts allow 0.3 cm. Hatched = spare for the next holes. "
                    "Ask the shop to make the long straight cuts; curves are cut at home with a jigsaw.", 14, INK2)]
     for si, (name, thick, parts) in enumerate(sheets):
@@ -400,11 +405,11 @@ def cut_sheets():
                 b.append(t(X(cxp), Y(cyp) + 45, "(jigsaw at home)", 11, INK2, "middle"))
                 continue
             if shape == "walls":
-                b.append(f'<line x1="{X(x + 10):.1f}" y1="{Y(y):.1f}" x2="{X(x + 18.8):.1f}" y2="{Y(y + hh):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
+                b.append(f'<line x1="{X(x + w0):.1f}" y1="{Y(y):.1f}" x2="{X(x + w1):.1f}" y2="{Y(y + hh):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
                 b.append(t(X(x + w/2), Y(y + hh/2) - 8, pid, 12, INK, "middle", "bold"))
                 b.append(t(X(x + w/2), Y(y + hh/2) + 8, "walls", 10, INK2, "middle"))
                 b.append(t(X(x + w/2), Y(y + hh/2) + 21, "75 long,", 10, INK2, "middle"))
-                b.append(t(X(x + w/2), Y(y + hh/2) + 34, "10 → 18.8", 10, INK2, "middle"))
+                b.append(t(X(x + w/2), Y(y + hh/2) + 34, f"{w0:.1f} → {w1:.0f}", 10, INK2, "middle"))
                 continue
             if shape == "tri":
                 b.append(f'<line x1="{X(x):.1f}" y1="{Y(y + hh):.1f}" x2="{X(x + w):.1f}" y2="{Y(y):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
@@ -420,11 +425,12 @@ def cut_sheets():
             lines = ["A1: the island's top. The shop cuts", "the 122 × 122 square; cut the circle", "at home (string compass + jigsaw).",
                      f"A2–A5: ribs, {rw:.1f} tall, cut to", f"{', '.join(str(r) for r in sorted(rib, reverse=True))} long.",
                      "A6: block under the statue.", "A7: the ramp's top (76 × 60).",
-                     "A8: two ramp walls, cut on the", "diagonal (10 → 18.8 tall, 75 long).", "A9–A10: three ramp ribs: right",
-                     "triangles 75 × 7.6 (cut diagonally).", "Spare: statue bumper squares,", "blocks, joins."]
+                     "A8: two ramp walls, cut on the", f"diagonal ({w0:.1f} → {w1:.0f} tall, 75 long).", "A9–A10: three ramp ribs: right",
+                     f"triangles 75 × {rr:.1f} (cut diagonally).", "The ramp stands on the floor.", "Spare: 2 discs for the bumper pipe,", "blocks, joins."]
         elif name == "B":
-            lines = ["B1, B2: the lane base, in two", "pieces so they fit in a car;", "they butt together on the floor.",
-                     "B3–B5: rails, 10 tall, on top", "of the base; the back rail runs", "across the end, the side rails", "butt against it.", "", "Spare ≈ 40% of the sheet:", "the start of the next hole."]
+            lines = ["B1: the lane base. The ramp has", "no base: it stands on the floor", "and butts against B1's end.",
+                     "B3–B5: rails, 10 tall, on top", "of the base; the back rail runs", "across the end, the side rails", "butt against it.", "",
+                     "Spare ≈ 55% of the sheet: a", "94 × 62 piece and a 244 × 39", "strip, for the next holes."]
         else:
             n = len(parts)
             lines = [f"C1–C{n}: band round the island,", f"{band_len()*100:.0f} cm in all, 10 tall.", "Cut across the sheet (bends",
