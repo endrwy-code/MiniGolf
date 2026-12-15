@@ -450,9 +450,30 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 
 1. **The statue: 45 or 60 cm?** How much printing do the other holes need this week? That decides whether 60 is affordable.
 2. **Do you have a 0.6 mm hotend for the H2C?** And is yours the AMS combo or the Laser Full Combo? With the laser, signs could be cut on it too.
-3. **The model: have you found one?** If not, should Claude look on MakerWorld and Printables for one that's free to use at an event, and check where it splits?
+3. **The model: have you found one?** See 8.6. If not, should Claude shortlist three, with the licence, the pedestal and where it splits checked?
 4. **Stroke cap:** 5 shots, then pick up? This is course-wide, and it matters more now that every splash costs a stroke.
 5. **After you phone Sing Mah Hup Kee:** do they cut to the list, and when can you collect? If they won't cut, try Chip Seng Timber in the same estate (7.3).
+
+### 8.6 The statue model: download and resize one (Claude's recommendation, 15 Dec)
+
+The team member asked whether to make their own model in Blender or resize one found online.
+- **Resize one.**
+  - A recognisable figure (face, robe folds, hand, crown) is the hardest kind of 3D modelling. It's sculpting, an artist's skill that takes weeks to learn.
+  - In 16 days a beginner's statue would look low quality; a downloaded one won't.
+- **Free models exist** (web search, 15 Dec):
+  - MakerWorld lists several: a "high detail" one, and stylised and low-poly ones.
+  - CGTrader lists a free low-poly one.
+  - None found so far is a scan of the real statue.
+  - Not checked yet: each one's licence, whether it has a pedestal, and how thick the raised arm is.
+- **The rest is done in Bambu Studio, with no Blender:**
+  - Scale her to 45 or 60 cm and cut off any pedestal (she stands on the PVC pipe).
+  - Cut her at the waist with connectors. Bambu's cut tool offers plug, dowel and snap.
+  - Cut the flame off as its own piece, and add a screw hole in the base.
+  - Slice for the real print time and grams.
+- **A known bug:** a forum report (Bambu Studio 2.9.1.70) says the connectors didn't appear when the model was taller than the printer. If that happens, cut without connectors and glue a short wooden dowel into holes drilled in both halves.
+- **Licence:** "free" often means personal use only, and the event charges entry. Pick a model whose licence allows this use (for example CC BY, with a small credit by the hole), or message the designer and ask.
+- **When to make your own:** simple geometric parts, such as an adapter onto the PVC pipe, signs or letters. Use Tinkercad, or Bambu Studio's own shapes and text tool, or Claude can generate them as STL files.
+- **Blender** is only needed to repair or change a downloaded mesh. Its 3D-Print Toolbox add-on checks that a model is printable.
 
 ## Sources
 
@@ -465,3 +486,5 @@ The printer's facts, and what they mean for the whole course: `docs/25-printer-h
 - Print times: Claude's estimate (statue surface ≈ 1.2 × height², 1.3 mm shell, PLA). Slice the real model to check.
 - Statue proportions: [NPS, Statue Statistics](https://www.nps.gov/stli/historyculture/statue-statistics.htm) (heel to top of head 111 ft 1 in; waist 35 ft; right arm 42 ft)
 - The printer: see the sources in `docs/25-printer-h2c.md`. Statue print times in 8.3 are Claude's estimates; slice the real model to check.
+- Statue models (web search, 15 Dec; licences not yet checked): [MakerWorld, "The Statue of Liberty - High Detail Monument"](https://makerworld.com/models/1868396), [CGTrader, free low-poly Statue of Liberty](https://www.cgtrader.com/free-3d-print-models/art/sculpture/low-poly-statue-of-liberty-09e40fb2-0f48-4d48-b2e3-def18c053c87)
+- Splitting: [Bambu Studio cut tool (wiki)](https://wiki.bambulab.com/en/software/bambu-studio/cut-tool); [forum bug report: connectors missing on oversized models](https://forum.bambulab.com/t/bug-cut-tool-fails-to-generate-connectors-on-oversized-models/263637)
