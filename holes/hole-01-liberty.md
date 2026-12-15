@@ -412,7 +412,7 @@ Sections 7.2–7.5 now include these changes; this section says why.
 ### 8.3 The statue on the Bambu Lab H2C
 
 The printer's facts, and what they mean for the whole course: `docs/25-printer-h2c.md`. For the statue:
-- **It prints pieces up to about 30 × 32 × 32 cm.** With the right-hand (Vortek) nozzle Bambu gives 305 × 320 mm, and its pages say 320 or 325 mm for the height. Plan on pieces no taller than 30 cm.
+- **It prints pieces up to about 30 × 32 × 32 cm.** Bambu's spec sheet gives 305 × 320 × 325 mm with one nozzle (`reference/printer/bambu-h2c-spec-sheet.pdf`).
 - **So both sizes print in two pieces,** joined with a printed peg and glue.
 - **Width isn't a problem.** On the real statue, heel to top of head is 74% of the height (111 ft 1 in of 151 ft 1 in) and the waist is 23% (35 ft), per NPS.
 

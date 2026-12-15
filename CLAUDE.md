@@ -18,7 +18,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos); the team member is phoning them;
   - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
   - open: statue 45 or 60 cm, the model, the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
-- **Printer:** one Bambu Lab H2C; pieces up to about 30 × 30 × 30 cm; roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
+- **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
