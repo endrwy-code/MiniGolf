@@ -1,12 +1,14 @@
 # MiniGolf: countdown party course
 
-A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2026**, set up in the auditorium. It's a one-off event: we want the best value that still looks custom and plays well on the night.
+An indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2026**. It's a one-off event. **Since 15 Dec** the team is building it themselves from off-the-shelf and found objects on about **S$3–4k**, following the team's own slide deck; the venue on the deck's plan may not be the auditorium used in the earlier plans (to confirm).
 
 > Private repo. Internal data only. Don't add personal details, credentials or system configs. Anything AI-drafted here must be read, edited and owned by a team member before it's used.
 
 ## Start here
 
-**Latest (11 Dec):** [The pilot hole](docs/23-pilot-hole.md): build hole 8 (Hot Dog Cart) first. **How to build it, step by step, and where to buy everything in Singapore: [`pilot/hole8-step-by-step.md`](pilot/hole8-step-by-step.md)**; drawings and cut list in [`pilot/hole8-build-sheets.pdf`](pilot/hole8-build-sheets.pdf). Before that (28 Nov) [a DIY course on about S$3k](docs/22-diy-3k-build.md), a simpler, volunteer-built alternative; and before that (27 Nov) the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md). `CLAUDE.md` opens with where things stand.
+**Latest (15 Dec): the team's DIY plan.** [The team's deck, transcribed](docs/24-team-deck.md) (the event, a new floor plan, ten hole ideas, the questions for the whole course; slides in [`reference/team-deck-2026-12-15/`](reference/team-deck-2026-12-15/)), and the hole-by-hole working sheets in [`holes/`](holes/), starting with [hole 1, Statue of Liberty](holes/hole-01-liberty.md). The other docs below are **backlog**: earlier routes, summarised with what's still reusable in [the backlog](docs/backlog.md). `CLAUDE.md` opens with where things stand.
+
+Earlier (backlog): 11 Dec [the pilot hole](docs/23-pilot-hole.md) and [`pilot/hole8-step-by-step.md`](pilot/hole8-step-by-step.md) (its Singapore sourcing section is still useful); 28 Nov [a DIY course on about S$3k](docs/22-diy-3k-build.md); 27 Nov the [Kulnari benchmark](docs/13-kulnari-benchmark.md) and [New York iteration 1](docs/14-new-york-iteration-1.md).
 
 1. **[How to think about this](docs/01-how-to-think-about-this.md)**: the constraints, seven truths to align on, and the decision order.
 2. **[Sourcing: Huadong Play and the alternatives](docs/04-sourcing.md)**: who to buy, rent or build from, and why.
@@ -16,6 +18,9 @@ A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2
 
 | Doc | What it's for |
 |---|---|
+| **[The team's deck](docs/24-team-deck.md)** | **15 Dec, current: the factory route dropped (quote ≈ S$12k, ≈ S$3k of it shipping), budget about S$3–4k, a DIY build from found objects. The event programme, the new floor plan (8 holes placed), ten hole ideas, and the questions for the whole course** |
+| **[Hole working sheets](holes/)** | **15 Dec, current: one per hole, worked through one at a time. [Hole 1, Statue of Liberty](holes/hole-01-liberty.md): the facts behind the idea (print time, ramp physics, where players stand, rails, grass, cup), questions for the team, and walk-in sources in Singapore** |
+| **[Backlog](docs/backlog.md)** | **15 Dec: every earlier route, why it was parked, what's reusable, the auditorium in brief, and the full project memory as of 11 Dec. Every row below this one is backlog** |
 | [Reference decoder](docs/02-reference-decoder.md) | What each inspiration photo really is, and what to copy |
 | [10-hole spec sheet](docs/03-hole-spec-sheet.md) | Build standard plus the 10 holes, for the builder and turf supplier |
 | **[Kulnari benchmark](docs/13-kulnari-benchmark.md)** | **The team's visit to Kulnari Mystery Golf (24 Nov; written 26 Nov). A library of 14 of its 18 holes with stills and a footage index ([`reference/kulnari/`](reference/kulnari/README.md)), ten lessons, a logic check of the team's observations, and a gimmick catalogue** |
@@ -48,30 +53,17 @@ A 10-hole indoor mini golf course for the HOGC countdown party on **Thu 31 Dec 2
 | [Project brief](docs/project-brief.md) | Original context, floorplan decode, earlier research and the **decision log** |
 | [`CLAUDE.md`](CLAUDE.md) | Project memory for Claude Code sessions |
 
-## Status (18 Nov 2026)
+## Status (15 Dec 2026)
 
-**Decided:** one night only · 31 Dec 2026 · 10 holes · temporary, movable set-up (no permanent install, no reuse).
-
-**Needed by Fri 20 Nov (Gate 0):**
-- [ ] Budget ceiling
-- [ ] Expected crowd, and the hours golf runs
-- [ ] Who builds: church crew, split, or outsourced?
-- [ ] Install window confirmed (are 26–27 Dec used for services?)
-
-**Team input 18 Nov:** the central strip is a raised runway (part of the stage). Design brief: one coherent "city", not a line; fun holes; a story that works in any order. New tape measurements (width 25.6 m, runway 22.54 × 2.4 m) and the golf zone: golf stays on the stage side of a line 27 m from the stage front. Later: a New York direction (Times Square on countdown night), holes like the hot dog and bicycle-wheel photos, lighting like the Electric Greens photo.
-
-**From the team's photos (19 Nov, estimates; length revised 20 Nov):** the room is ≈ 20 m deep past the golf limit (the team's sense of it, matching the old cable plan; the photos had suggested ≈ 10 m), so the party side has ≈ 470 m² and the countdown crowd may fit there; two exits in the 11.65 m wall must stay clear; the side trusses over the golf districts can light the course. See [the auditorium from photos](docs/20-auditorium-from-photos.md).
-
-**Since then (26–27 Nov):** the team played Kulnari Mystery Golf; Claude built a benchmark library and logic check ([doc 13](docs/13-kulnari-benchmark.md)) and New York iteration 1 ([doc 14](docs/14-new-york-iteration-1.md)). The team now needs to approve iteration 1 or pick fallbacks, and to decide on its cost and labour. Hole 3 is the prototype for Fri 4 Dec.
-
-**Recommended, not decided:** hybrid local build · New York Countdown look and ten New York holes · layout v3: two 5-hole districts beside the runway sharing one hub at the tip · 4 hero holes (8, 6, 2, 1) · see [New York Countdown](docs/10-new-york-concept.md).
+See the top of [`CLAUDE.md`](CLAUDE.md): the pivot, the open questions (venue, 8 or 10 holes, 10 minutes a team, scoring) and the decisions so far. The decision log is at the end of the [project brief](docs/project-brief.md).
 
 ## Folder map
 
 ```
-docs/          planning documents (numbered in reading order); working-papers/ holds raw agent outputs
+docs/          planning documents; 24-team-deck.md is current, backlog.md summarises the rest; working-papers/ holds raw agent outputs
+holes/         one working sheet per hole of the team's deck (15 Dec onward)
 floorplan/     auditorium plan v2, dimensions JSON (v2; v1 kept), draft layouts, source sketch and screenshots
-reference/     inspiration photos and video stills; kulnari/ is the benchmark footage index and stills
+reference/     inspiration photos and video stills; team-deck-2026-12-15/ is the team's deck; kulnari/ is the benchmark footage index and stills
 concepts/      isometric concept renders of the holes and the whole course (two art directions)
 pilot/         the pilot hole's build pack (hole 8): build sheets PDF/PNG, cut list, print/ (OpenSCAD parts, STLs)
 tools/         make_pilot_hole.py and make_pilot_prints.py (pilot pack) · video_sheets.py (frames and overview sheets from clips) · make_floorplan.py (plan v2) · make_layout_nyc.py (layout v3, checks, 3D data) · make_layout_svg.py (layout v1) · make_zone_options.py (zones, layout v2) · flow_sim.py (capacity) · make_concepts.py (renders) · make_standalone.py (offline copies)
