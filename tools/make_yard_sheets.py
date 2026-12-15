@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_yard_sheets.py
 Writes: floorplan/yard/yard-plan.svg and .png
-        holes/hole-01-plan.svg and .png
+        holes/hole-01-plan.svg and .png (version 2: statue in the middle)
+        holes/hole-01-cutting.svg and .png (plywood cutting diagram, cm)
 
 Every size lives in the tables below. Measured values come from the team's sketch of 15 Dec
 (floorplan/yard/source-sketch-2026-12-15.png); estimated ones are marked and drawn dashed.
@@ -38,18 +39,35 @@ DOORS = [  # (x, y, orientation): wall doors, positions approximate
 ]
 EXT_ROOM = (15.2, 10.8, 18.1, 13.7)
 
-# ---- hole 1 (metres). x along the hole from the back rail; y across, 0 on the centre line ----
+# ---- hole 1, version 2 (metres inside; drawings label in cm) ----
+# x along the hole from the back rail; y across, 0 on the centre line. The statue stands in the middle
+# of the island on a low round bumper; the cup is behind her. The island is a hollow plywood box.
 H1 = {
-    "lane_w": 0.60, "rail_t": 0.03, "rail_h": 0.10,
-    "tee_x": 0.30, "ramp_x0": 1.50, "ramp_x1": 2.25, "rise": 0.10,
-    "island_d": 1.00, "moat_w": 0.20, "edge_t": 0.02,
-    "cup_d": 0.108, "sleeve": 0.064,
-    "ped": 0.19, "ped_h": 0.27, "fig_h": 0.45, "ped_at": (0.20, -0.25),  # pedestal centre from island centre
+    "lane_w": 0.60, "rail_t": 0.012, "rail_h": 0.10, "base_t": 0.012, "top_t": 0.012,
+    "tee_x": 0.30, "ramp_x0": 1.50, "ramp_x1": 2.25, "rise": 0.10,   # island top 10 cm above the floor
+    "island_d": 1.20, "dock": 0.60,                                    # straight edge where the ramp meets it
+    "moat_w": 0.20, "edge_t": 0.02,
+    "cup_d": 0.108, "sleeve": 0.064, "cup_at": 0.35,                   # cup centre behind the island centre
+    "bump_d": 0.15, "bump_h": 0.10, "fig_h": 0.45,                     # low bumper base, no tall pedestal
+    "ribs_y": (-0.45, -0.15, 0.15, 0.45),                              # ribs run along the hole
 }
-H1["island_cx"] = H1["ramp_x1"] + H1["island_d"] / 2
-H1["outer_r"] = H1["island_d"] / 2 + H1["moat_w"]
+_r = H1["island_d"] / 2
+H1["dock_off"] = (_r**2 - (H1["dock"] / 2) ** 2) ** 0.5               # centre to the dock edge
+H1["island_cx"] = H1["ramp_x1"] + H1["dock_off"]
+H1["outer_r"] = _r + H1["moat_w"]
 H1["length"] = H1["island_cx"] + H1["outer_r"] + H1["edge_t"]
 H1["width"] = 2 * (H1["outer_r"] + H1["edge_t"])
+
+
+def rib_len(y):
+    """Length of an island rib at offset y: from the dock (or the circle) to the far edge."""
+    half = (_r**2 - y**2) ** 0.5
+    return half + min(half, H1["dock_off"])
+
+
+def band_len():
+    import math as _m
+    return _r * (2 * _m.pi - 2 * _m.asin(H1["dock"] / 2 / _r))
 
 
 def t(x, y, s, size=13, fill=INK, anchor="start", weight="normal", extra=""):
@@ -198,119 +216,222 @@ def statue(x, base_y, S, h):
     return out
 
 
+def cm(m):
+    return f"{m*100:.0f} cm"
+
+
 def hole1_sheet():
     h = H1
-    S = 230
-    W = int(h["length"] * S + 2 * 150 + 330)
-    TOPY = 360                                   # centre line of the top view
-    SIDEY = TOPY + 470                           # floor line of the side view
-    H = SIDEY + 250
+    S = 210
+    W = int(h["length"] * S + 150 + 420)
+    TOPY = 360
+    SIDEY = TOPY + 450
+    H = SIDEY + 290
     OX = 150
     X = lambda m: OX + m * S
     Yt = lambda m: TOPY + m * S
     Ys = lambda m: SIDEY - m * S
     cx, r_i, r_o = h["island_cx"], h["island_d"] / 2, h["outer_r"]
-    half, rt = h["lane_w"] / 2, h["rail_t"]
-    b = [t(40, 44, "Hole 1, Statue of Liberty: a sketch with measurements (15 Dec)", 24, INK, weight="bold"),
-         t(40, 70, "The team's idea: putt up a ramp onto Liberty Island; too soft rolls back to you, too hard drops "
-                   "into the water. Players stand outside the hole. To scale; a proposal to argue with, not a decision.", 14, INK2),
-         t(40, 110, "From above", 17, INK, weight="bold")]
-    # moat and outer rail (drawn first; the ramp sits on top)
+    half, rt = h["lane_w"] / 2, max(h["rail_t"], 0.016)
+    xd = cx - h["dock_off"]
+    cupx = cx + h["cup_at"]
+    b = [t(40, 44, "Hole 1, Statue of Liberty, version 2: statue in the middle, cup behind her (15 Dec)", 24, INK, weight="bold"),
+         t(40, 70, "Putt up the ramp onto Liberty Island, then go round the statue to the cup without falling into the water. "
+                   "Players stand outside. To scale; sizes in cm; a proposal, not a decision.", 14, INK2),
+         t(40, 108, "From above", 17, INK, weight="bold")]
+    # water and outer rail
     b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{(r_o + h["edge_t"])*S}" fill="{WATER}" stroke="#555" stroke-width="{h["edge_t"]*S:.1f}"/>')
     for k in range(5):
-        rr = (r_i + 0.04 + k * 0.035) * S
+        rr = (r_i + 0.03 + k * 0.035) * S
         b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{rr:.1f}" fill="none" stroke="#a9d2f2" stroke-width="1"/>')
-    # lane (tee to ramp top), with rails
-    lane_end = cx - math.sqrt(r_i**2 - half**2)
-    b.append(f'<rect x="{X(0)}" y="{Yt(-half)}" width="{lane_end*S}" height="{h["lane_w"]*S}" fill="{GRASS}"/>')
-    b.append(f'<rect x="{X(h["ramp_x0"])}" y="{Yt(-half)}" width="{(lane_end-h["ramp_x0"])*S}" height="{h["lane_w"]*S}" fill="#8cc777"/>')
+    # lane and ramp
+    b.append(f'<rect x="{X(0)}" y="{Yt(-half)}" width="{h["ramp_x1"]*S}" height="{h["lane_w"]*S}" fill="{GRASS}"/>')
+    b.append(f'<rect x="{X(h["ramp_x0"])}" y="{Yt(-half)}" width="{(h["ramp_x1"]-h["ramp_x0"])*S}" height="{h["lane_w"]*S}" fill="#8cc777"/>')
     for k in range(7):
         xx = h["ramp_x0"] + 0.1 + k * 0.1
         if xx < h["ramp_x1"]:
             b.append(f'<line x1="{X(xx)}" y1="{Yt(-half)+8}" x2="{X(xx)}" y2="{Yt(half)-8}" stroke="{GRASS_D}" stroke-width="1" stroke-dasharray="2 4"/>')
     b.append(t(X((h["ramp_x0"]+h["ramp_x1"])/2), Yt(0)+5, "ramp ↑", 13, INK, "middle", "bold"))
-    for s in (-1, 1):
-        y0 = Yt(s * (half + rt/2))
-        b.append(f'<line x1="{X(-rt)}" y1="{y0}" x2="{X(lane_end)}" y2="{y0}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
+    for sgn in (-1, 1):
+        y0 = Yt(sgn * (half + rt/2))
+        b.append(f'<line x1="{X(-rt)}" y1="{y0}" x2="{X(h["ramp_x1"])}" y2="{y0}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
     b.append(f'<line x1="{X(-rt/2)}" y1="{Yt(-half-rt)}" x2="{X(-rt/2)}" y2="{Yt(half+rt)}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
-    # island, cup, pedestal
-    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{r_i*S}" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
-    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["cup_d"]/2*S}" fill="#222"/>')
-    px_, py_ = h["ped_at"]
-    p = h["ped"]
-    b.append(f'<rect x="{X(cx+px_-p/2)}" y="{Yt(py_-p/2)}" width="{p*S}" height="{p*S}" fill="{STONE}" stroke="#8b8270"/>')
-    b.append(f'<circle cx="{X(cx+px_)}" cy="{Yt(py_)}" r="{p*0.28*S}" fill="{STATUE}" stroke="#3f7366"/>')
-    b.append(t(X(cx+px_), Yt(py_-p/2)-8, "statue", 12, INK, "middle", "bold"))
-    # tee and ball
+    # island with its straight dock
+    b.append(f'<path d="M{X(xd)},{Yt(-h["dock"]/2)} A{r_i*S},{r_i*S} 0 1 1 {X(xd)},{Yt(h["dock"]/2)} Z" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
+    for y in h["ribs_y"]:
+        L = rib_len(y)
+        x_back = cx + (r_i**2 - y**2) ** 0.5
+        b.append(f'<line x1="{X(x_back - L)}" y1="{Yt(y)}" x2="{X(x_back)}" y2="{Yt(y)}" stroke="#2d5e23" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>')
+    b.append(t(X(cx - 0.42), Yt(0.30) + 4, "ribs underneath (dashed)", 11, "#2d5e23"))
+    # statue bumper, cup, suggested line
+    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="{STONE}" stroke="#8b8270" stroke-width="2"/>')
+    b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]*0.28*S}" fill="{STATUE}" stroke="#3f7366"/>')
+    b.append(t(X(cx), Yt(-h["bump_d"]/2) - 8, "statue", 12, INK, "middle", "bold"))
+    b.append(f'<circle cx="{X(cupx)}" cy="{Yt(0)}" r="{h["cup_d"]/2*S}" fill="#222"/>')
+    b.append(t(X(cupx), Yt(h["cup_d"]/2) + 16, "cup", 12, INK, "middle", "bold"))
+    b.append(f'<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a3fa0"/></marker></defs>')
+    p1 = (cx - 0.30, -0.26)
+    b.append(f'<path d="M{X(h["tee_x"])},{Yt(0)} L{X(xd - 0.05)},{Yt(-0.04)} L{X(p1[0])},{Yt(p1[1])}" fill="none" stroke="#7a3fa0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>')
+    b.append(f'<path d="M{X(p1[0])},{Yt(p1[1])} L{X(cupx - 0.06)},{Yt(-0.02)}" fill="none" stroke="#7a3fa0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ar)"/>')
+    b.append(t(X(1.0), Yt(-half) - 44, "a typical par 3: 1 up the ramp, 1 round her, 1 in", 13, "#7a3fa0", "middle", "bold"))
+    b.append(t(X(cx + r_o + 0.08), Yt(-0.06), "water on every side:", 13, "#c0392b", weight="bold"))
+    b.append(t(X(cx + r_o + 0.08), Yt(-0.06) + 17, "too hard, or off line,", 13, "#c0392b"))
+    b.append(t(X(cx + r_o + 0.08), Yt(-0.06) + 34, "and you're in", 13, "#c0392b"))
+    # tee
     b.append(f'<rect x="{X(h["tee_x"]-0.06)}" y="{Yt(-0.12)}" width="{0.12*S}" height="{0.24*S}" fill="#e8f3e2" stroke="{GRASS_D}" stroke-dasharray="3 2"/>')
     b.append(f'<circle cx="{X(h["tee_x"])}" cy="{Yt(0)}" r="{0.0214*S:.1f}" fill="#fff" stroke="#333"/>')
-    b.append(t(X(h["tee_x"]), Yt(-half) - 14, "tee", 12, INK, "middle", "bold"))
-    # play arrows
-    b.append(f'<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="{INK2}"/></marker></defs>')
-    b.append(f'<line x1="{X(cx+0.12)}" y1="{Yt(0.03)}" x2="{X(cx+r_o-0.04)}" y2="{Yt(0.03)}" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>')
-    b.append(t(X(cx+r_o+0.08), Yt(0.0)-6, "too hard:", 13, "#c0392b", weight="bold"))
-    b.append(t(X(cx+r_o+0.08), Yt(0.0)+11, "into the water,", 13, "#c0392b"))
-    b.append(t(X(cx+r_o+0.08), Yt(0.0)+28, "back to the tee", 13, "#c0392b"))
-    b.append(f'<line x1="{X(h["ramp_x0"]+0.05)}" y1="{Yt(half+0.12)}" x2="{X(h["tee_x"]+0.25)}" y2="{Yt(half+0.12)}" stroke="{INK2}" stroke-width="1.5" marker-end="url(#ar)"/>')
-    b.append(t(X((h["ramp_x0"]+h["tee_x"])/2+0.1), Yt(half+0.12)+18, "too soft: rolls back down to you", 13, INK2, "middle"))
-    # dimensions (top view)
-    yd = Yt(-r_o - h["edge_t"]) - 34
-    b.append(dim(X(0), yd, X(h["length"]), yd, f"{h['length']:.2f} m overall", -12, INK, size=13))
-    b.append(dim(X(h["tee_x"]), Yt(-half)+34, X(h["ramp_x0"]), Yt(-half)+34, f"{h['ramp_x0']-h['tee_x']:.2f} m", -12, INK2))
-    b.append(dim(X(h["ramp_x0"]), Yt(-half)-20, X(h["ramp_x1"]), Yt(-half)-20, f"ramp {h['ramp_x1']-h['ramp_x0']:.2f} m", -11, INK2))
-    b.append(dim(X(-rt) - 22, Yt(-half), X(-rt) - 22, Yt(half), f"{h['lane_w']:.2f} m", 12, INK2, side=-1))
-    xr = X(cx + r_o + h["edge_t"]) + 26
-    b.append(dim(xr + 150, Yt(-r_o - h["edge_t"]), xr + 150, Yt(r_o + h["edge_t"]), f"{h['width']:.2f} m overall", 13, INK, side=1))
-    b.append(dim(X(cx - r_i), Yt(r_o) + 40, X(cx + r_i), Yt(r_o) + 40, f"island ⌀ {h['island_d']:.2f} m", 12, INK2))
-    b.append(dim(X(cx + r_i), Yt(r_o) + 40, X(cx + r_o), Yt(r_o) + 40, f"{h['moat_w']*100:.0f} cm", 12, WATER_D))
-    b.append(t(X(cx) + 12, Yt(0.08) + 4, "cup", 12, "#fff", weight="bold"))
-
+    b.append(t(X(h["tee_x"]), Yt(half) + 22, "tee", 12, INK, "middle", "bold"))
+    # dimensions (cm)
+    yd = Yt(-r_o - h["edge_t"]) - 30
+    b.append(dim(X(0), yd, X(h["length"]), yd, f"{cm(h['length'])} overall", -12, INK, size=13))
+    b.append(dim(X(h["tee_x"]), Yt(half) + 40, X(h["ramp_x0"]), Yt(half) + 40, cm(h["ramp_x0"] - h["tee_x"]), 12, INK2))
+    b.append(dim(X(h["ramp_x0"]), Yt(half) + 40, X(h["ramp_x1"]), Yt(half) + 40, "ramp " + cm(h["ramp_x1"] - h["ramp_x0"]), 12, INK2))
+    b.append(dim(X(-rt) - 22, Yt(-half), X(-rt) - 22, Yt(half), cm(h["lane_w"]), 12, INK2, side=-1))
+    xr = X(cx + r_o + h["edge_t"]) + 175
+    b.append(dim(xr, Yt(-r_o - h["edge_t"]), xr, Yt(r_o + h["edge_t"]), f"{cm(h['width'])} overall", 13, INK, side=1))
+    yb = Yt(r_o + h["edge_t"]) + 30
+    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, f"island ⌀ {cm(h['island_d'])}", 12, INK2))
+    b.append(dim(X(cx + r_i), yb, X(cx + r_o), yb, cm(h["moat_w"]), 12, WATER_D))
+    b.append(dim(X(cx), Yt(0.17), X(cupx), Yt(0.17), cm(h["cup_at"]), 10, INK2, size=11))
+    b.append(t(X(xd) + 6, Yt(-h["dock"]/2) + 15, f"straight {cm(h['dock'])} edge", 11, INK2))
     # ---- side view ----
-    b.append(t(40, SIDEY - 235, "From the side (true scale, no stretching)", 17, INK, weight="bold"))
+    b.append(t(40, SIDEY - 190, "From the side (true scale; dashed = hidden parts)", 17, INK, weight="bold"))
     b.append(f'<line x1="{X(-0.25)}" y1="{Ys(0)}" x2="{X(h["length"]+0.25)}" y2="{Ys(0)}" stroke="{INK}" stroke-width="2"/>')
     b.append(t(X(-0.25), Ys(0) + 18, "floor", 12, INK2))
-    # lane rails (behind)
-    b.append(f'<rect x="{X(-rt)}" y="{Ys(h["rail_h"])}" width="{(lane_end+rt)*S}" height="{h["rail_h"]*S}" fill="#efe2cc" stroke="{WOOD}"/>')
-    # ramp and island
+    bt = h["base_t"]
+    b.append(f'<rect x="{X(0)}" y="{Ys(bt)}" width="{h["ramp_x1"]*S}" height="{bt*S}" fill="{WOOD}" stroke="#a88b5c"/>')
+    b.append(f'<rect x="{X(-rt)}" y="{Ys(bt + h["rail_h"])}" width="{(h["ramp_x0"]+rt)*S}" height="{h["rail_h"]*S}" fill="#efe2cc" stroke="{WOOD}"/>')
     rx0, rx1, rise = h["ramp_x0"], h["ramp_x1"], h["rise"]
-    b.append(f'<path d="M{X(rx0)},{Ys(0)} L{X(rx1)},{Ys(rise)} L{X(rx1)},{Ys(0)} Z" fill="#8cc777" stroke="{GRASS_D}" stroke-width="1.5"/>')
-    b.append(f'<rect x="{X(rx1)}" y="{Ys(rise)}" width="{h["island_d"]*S}" height="{rise*S}" fill="#9ad08a" stroke="{GRASS_D}" stroke-width="1.5"/>')
-    b.append(f'<rect x="{X(0)}" y="{Ys(0.012)}" width="{rx0*S}" height="{0.012*S}" fill="{GRASS}"/>')
-    # water
+    b.append(f'<path d="M{X(rx0)},{Ys(bt+h["rail_h"])} L{X(rx1)},{Ys(rise+h["rail_h"])} L{X(rx1)},{Ys(bt)} L{X(rx0)},{Ys(bt)} Z" fill="none" stroke="{WOOD}" stroke-dasharray="5 4"/>')
+    b.append(f'<path d="M{X(rx0)},{Ys(bt)} L{X(rx1)},{Ys(rise)} L{X(rx1)},{Ys(bt)} Z" fill="#8cc777" stroke="{GRASS_D}" stroke-width="1.5"/>')
+    ix1 = cx + r_i
+    b.append(f'<rect x="{X(rx1)}" y="{Ys(rise)}" width="{(ix1-rx1)*S}" height="{h["top_t"]*S}" fill="#9ad08a" stroke="{GRASS_D}"/>')
+    b.append(f'<rect x="{X(rx1)}" y="{Ys(rise - h["top_t"])}" width="{(ix1-rx1)*S}" height="{(rise-h["top_t"])*S}" fill="none" stroke="#2d5e23" stroke-dasharray="5 4"/>')
+    b.append(f'<rect x="{X(ix1)-2}" y="{Ys(rise)}" width="3" height="{rise*S}" fill="#7d6a52"/>')
     b.append(f'<rect x="{X(cx + r_i)}" y="{Ys(0.008)}" width="{h["moat_w"]*S}" height="{0.008*S}" fill="{WATER_D}"/>')
     b.append(f'<rect x="{X(cx + r_o)}" y="{Ys(h["rail_h"])}" width="{h["edge_t"]*S}" height="{h["rail_h"]*S}" fill="#555"/>')
-    # cup sleeve
-    b.append(f'<rect x="{X(cx - h["cup_d"]/2)}" y="{Ys(rise)}" width="{h["cup_d"]*S}" height="{h["sleeve"]*S}" fill="#333"/>')
-    # pedestal and statue
-    pcx = cx + h["ped_at"][0]
-    b.append(f'<rect x="{X(pcx - p/2)}" y="{Ys(rise + h["ped_h"])}" width="{p*S}" height="{h["ped_h"]*S}" fill="{STONE}" stroke="#8b8270"/>')
-    b += statue(X(pcx), Ys(rise + h["ped_h"]), S, h["fig_h"])
-    top = rise + h["ped_h"] + h["fig_h"]
-    b.append(t(X(pcx), Ys(rise + h["ped_h"]/2) + 4, "pedestal", 10, INK, "middle"))
-    b.append(t(X(pcx) - 24, Ys(rise + h["ped_h"] + h["fig_h"]*0.45), "statue", 11, INK, "end"))
-    # side-view dimensions
-    b.append(dim(X(rx0) - 2, Ys(0) + 30, X(rx1), Ys(0) + 30, f"{rx1-rx0:.2f} m, rises {rise*100:.0f} cm (≈ {math.degrees(math.atan(rise/(rx1-rx0))):.1f}°)", 12, INK2))
-    b.append(t(X(rx1) + 10, Ys(rise) - 8, "island 10 cm high", 11, INK2))
-    b.append(dim(X(pcx) + 50, Ys(rise), X(pcx) + 50, Ys(rise + h["ped_h"]), f"{h['ped_h']*100:.0f} cm", 14, INK2, size=11, side=1))
-    b.append(dim(X(pcx) + 50, Ys(rise + h["ped_h"]), X(pcx) + 50, Ys(top), f"{h['fig_h']*100:.0f} cm", 14, INK2, size=11, side=1))
-    b.append(dim(X(h["length"]) + 90, Ys(0), X(h["length"]) + 90, Ys(top), f"≈ {top:.2f} m to the torch", 14, INK, size=12, side=-1))
-    b.append(t(X(cx) + 2, Ys(0) + 40, "cup sleeve 64 mm", 11, INK2, "middle"))
-    b.append(t(X(cx + r_i + h["moat_w"]/2), Ys(0) + 22, "water", 12, WATER_D, "middle", "bold"))
-    b.append(t(X(cx + r_o) + 6, Ys(h["rail_h"]) - 6, "rail 10 cm", 11, INK2))
-    b.append(t(X(0.2), Ys(h["rail_h"]) - 8, "lane rails 10 cm", 11, INK2))
-    # numbers box
-    ny = SIDEY + 80
-    b.append(t(40, ny, "The numbers behind it", 15, INK, weight="bold"))
+    b.append(f'<rect x="{X(cupx - h["cup_d"]/2)}" y="{Ys(rise)}" width="{h["cup_d"]*S}" height="{h["sleeve"]*S}" fill="#333"/>')
+    b.append(f'<rect x="{X(cx - h["bump_d"]/2)}" y="{Ys(rise + h["bump_h"])}" width="{h["bump_d"]*S}" height="{h["bump_h"]*S}" fill="{STONE}" stroke="#8b8270"/>')
+    b += statue(X(cx), Ys(rise + h["bump_h"]), S, h["fig_h"])
+    top = rise + h["bump_h"] + h["fig_h"]
+    b.append(dim(X(rx0), Ys(0) + 32, X(rx1), Ys(0) + 32, f"75 cm, rises {(rise - bt)*100:.1f} cm (≈ {math.degrees(math.atan((rise-bt)/(rx1-rx0))):.1f}°)", 12, INK2))
+    b.append(dim(X(cx) + 55, Ys(rise), X(cx) + 55, Ys(rise + h["bump_h"]), cm(h["bump_h"]), 14, INK2, size=11, side=1))
+    b.append(dim(X(cx) + 55, Ys(rise + h["bump_h"]), X(cx) + 55, Ys(top), cm(h["fig_h"]), 14, INK2, size=11, side=1))
+    b.append(dim(X(h["length"]) + 80, Ys(0), X(h["length"]) + 80, Ys(top), f"≈ {cm(top)} to the torch", 14, INK, size=12, side=-1))
+    b.append(t(X(cx) - 52, Ys(rise + h["bump_h"]/2) + 4, "bumper", 11, INK, "end"))
+    b.append(t(X(rx1) + 8, Ys(0) + 38, "island: 10 cm high, hollow", 11, INK2))
+    b.append(t(X(cupx), Ys(0) + 20, "cup", 11, INK2, "middle"))
+    b.append(t(X(cx + r_i + h["moat_w"]/2), Ys(0) + 20, "water", 12, WATER_D, "middle", "bold"))
+    b.append(t(X(0.2), Ys(bt + h["rail_h"]) - 8, "lane rails 10 cm above the base", 11, INK2))
+    ny = SIDEY + 75
+    b.append(t(40, ny, "How it's built and played", 15, INK, weight="bold"))
     notes = [
-        "Speed window: from the tee it takes the same hit as a flat putt of about 3.1 m just to get up, and the ball stays on the island only up to about 4.1 m. "
-        "So the shot is: stop a 3–4 m putt inside a 1 m window.",
-        "Reach: players stand outside. The farthest a ball can sit from the outer rail is about 0.7 m (at the cup). Fine for adults; a stretch for small children.",
-        "Statue: off the putting line, so a too-hard ball goes into the water instead of bouncing off her. Put her on the line and the pedestal becomes a backstop instead.",
-        "Assumptions: carpet drag 0.6 m/s² (doc 14); short grass is slower, but the 1 m window stays about the same. Print time for a 45 cm figure ≈ 13–17 h on a fast printer (estimate).",
+        "Hollow island: a 12 mm top on four 12 mm ribs 8.8 cm tall, and a thin 3.6 mm band round the edge so a ball can't roll in underneath. Nobody stands on it, but a stray foot won't break it.",
+        "No tall pedestal: the statue stands on a low round bumper (15 cm across, 10 cm tall) so the ball hits something solid and bounces predictably, not the print.",
+        f"The ramp rises 8.8 cm from the lane base (about 6.7°): a weak putt rolls back. The island is {cm(h['island_d'])} across, so there's room to go round her.",
+        "Reach from outside: at most about 70 cm (a ball beside the statue). Water rule and stroke cap still to choose.",
     ]
     for i, n in enumerate(notes):
         b.append(t(40, ny + 24 + i * 21, "•  " + n, 13, INK2))
-    return wrap_svg(W, H, "Hole 1 sketch", b), W, H
+    return wrap_svg(W, H, "Hole 1 version 2", b), W, H
+
+
+# ---- the cutting diagram (cm) ----
+SHEET = (244.0, 122.0)    # 8 x 4 ft, as sold
+KERF = 0.3
+PRICES = {"12": 23.74, "3.6": 11.75}   # Sing Mah Hup Kee price list, team's screenshot 15 Dec, incl. GST
+
+
+def cut_parts():
+    """Parts per sheet, in cm: (id, x, y, w, h, label, shape). The sheet is 244 wide (x) and 122 tall (y)."""
+    rib = [round(rib_len(y) * 100) for y in H1["ribs_y"]]           # 79, 110, 110, 79
+    k = KERF
+    rw = (H1["rise"] - H1["top_t"]) * 100                            # island rib height 8.8
+    rr = (H1["rise"] - H1["base_t"] - H1["top_t"]) * 100             # ramp rib height 7.6 (it stands on the ramp base)
+    a = [("A1", 0, 0, 122, 122, f"island top: ⌀{H1['island_d']*100:.0f} circle with a {H1['dock']*100:.0f} cm straight edge", "island")]
+    y = 0
+    for i, L in enumerate(sorted(rib, reverse=True)):
+        a.append((f"A{i+2}", 122 + k, y, L, rw, f"rib {L} × {rw:.1f}", "rect"))
+        y += rw + k
+    a.append(("A6", 122 + k + 80, 2 * (rw + k), 28.8, rw, "block 28.8 × 8.8", "rect"))
+    y_r = y
+    a.append(("A7", 122 + k, y_r, 76, 60, "ramp top 76 × 60", "rect"))
+    a.append(("A8", 122 + k + 76 + k, y_r, 28.8, 75, "2 ramp walls", "walls"))
+    a.append(("A9", 122 + k, y_r + 60 + k, 75, rr, "2 ramp ribs", "tri"))
+    a.append(("A10", 122 + k, y_r + 60 + 2 * k + rr, 75, rr, "2 ramp ribs (1 spare)", "tri"))
+    bb = [("B1", 0, 0, 150, 62.4, "lane base 150 × 62.4", "rect"),
+          ("B2", 150 + k, 0, 75, 62.4, "ramp base 75 × 62.4", "rect"),
+          ("B3", 0, 62.4 + k, 148.8, 10, "side rail 148.8 × 10", "rect"),
+          ("B4", 0, 72.4 + 2 * k, 148.8, 10, "side rail 148.8 × 10", "rect"),
+          ("B5", 150 + k, 62.4 + k, 62.4, 10, "back rail 62.4 × 10", "rect")]
+    n_band = math.ceil(band_len() * 100 / 122)
+    c = [(f"C{i+1}", i * (10 + k), 0, 10, 122, "band 122 × 10", "rect") for i in range(n_band)]
+    return [("A", "12 mm", a), ("B", "12 mm", bb), ("C", "3.6 mm", c)], rib, rw
+
+
+def cut_sheets():
+    sheets, rib, rw = cut_parts()
+    S = 3.4
+    W = int(244 * S + 120 + 360)
+    top0, gap = 130, 122 * S + 95
+    H = int(top0 + 3 * gap + 40)
+    b = [t(40, 44, "Hole 1, version 2: plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
+         t(40, 70, "Three 4 × 8 ft sheets (122 × 244 cm). Saw cuts allow 0.3 cm. Hatched = spare for the next holes. "
+                   "Ask the shop to make the long straight cuts; curves are cut at home with a jigsaw.", 14, INK2)]
+    for si, (name, thick, parts) in enumerate(sheets):
+        ox, oy = 60, top0 + si * gap
+        X = lambda v: ox + v * S
+        Y = lambda v: oy + v * S
+        price = PRICES["12" if thick == "12 mm" else "3.6"]
+        b.append(t(ox, oy - 14, f"Sheet {name}: {thick} plywood, 122 × 244 cm (S${price:.2f} incl. GST)", 16, INK, weight="bold"))
+        b.append(f'<defs><pattern id="h{si}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>')
+        b.append(f'<rect x="{X(0)}" y="{Y(0)}" width="{244*S}" height="{122*S}" fill="url(#h{si})" stroke="{INK}" stroke-width="2"/>')
+        for (pid, x, y, w, hh, label, shape) in parts:
+            fill = "#f3e3c6" if thick == "12 mm" else "#f6ecdc"
+            b.append(f'<rect x="{X(x):.1f}" y="{Y(y):.1f}" width="{w*S:.1f}" height="{hh*S:.1f}" fill="{fill}" stroke="#8b6b3d" stroke-width="1.2"/>')
+            if shape == "island":
+                r = H1["island_d"] / 2 * 100
+                cxp, cyp = x + 61, y + 61
+                d = H1["dock_off"] * 100
+                b.append(f'<path d="M{X(cxp - d):.1f},{Y(cyp - 30):.1f} A{r*S:.1f},{r*S:.1f} 0 1 1 {X(cxp - d):.1f},{Y(cyp + 30):.1f} Z" fill="#fbf4e6" stroke="#8b6b3d" stroke-dasharray="6 4"/>')
+                b.append(t(X(cxp), Y(cyp) - 6, pid, 16, INK, "middle", "bold"))
+                b.append(t(X(cxp), Y(cyp) + 14, "island top ⌀120", 13, INK, "middle"))
+                b.append(t(X(cxp), Y(cyp) + 30, "straight 60 cm edge for the ramp", 11, INK2, "middle"))
+                b.append(t(X(cxp), Y(cyp) + 45, "(jigsaw at home)", 11, INK2, "middle"))
+                continue
+            if shape == "walls":
+                b.append(f'<line x1="{X(x + 10):.1f}" y1="{Y(y):.1f}" x2="{X(x + 18.8):.1f}" y2="{Y(y + hh):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
+                b.append(t(X(x + w/2), Y(y + hh/2) - 8, pid, 12, INK, "middle", "bold"))
+                b.append(t(X(x + w/2), Y(y + hh/2) + 8, "walls", 10, INK2, "middle"))
+                b.append(t(X(x + w/2), Y(y + hh/2) + 21, "75 long,", 10, INK2, "middle"))
+                b.append(t(X(x + w/2), Y(y + hh/2) + 34, "10 → 18.8", 10, INK2, "middle"))
+                continue
+            if shape == "tri":
+                b.append(f'<line x1="{X(x):.1f}" y1="{Y(y + hh):.1f}" x2="{X(x + w):.1f}" y2="{Y(y):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
+            if w * S > 60 and hh * S > 22:
+                b.append(t(X(x + w/2), Y(y + hh/2) + 5, f"{pid}  {label}", 11 if hh * S < 40 else 13, INK, "middle"))
+            elif hh * S > 60:
+                b.append(t(X(x + w/2), Y(y + hh/2), pid, 10, INK, "middle", extra=f'transform="rotate(-90 {X(x + w/2):.1f} {Y(y + hh/2):.1f})"'))
+        b.append(dim(X(0), Y(122) + 16, X(244), Y(122) + 16, "244", 12, INK2, size=11))
+        b.append(dim(X(0) - 16, Y(0), X(0) - 16, Y(122), "122", 14, INK2, size=11, side=-1))
+        # notes beside each sheet
+        nx = X(244) + 24
+        if name == "A":
+            lines = ["A1: the island's top. The shop cuts", "the 122 × 122 square; cut the circle", "at home (string compass + jigsaw).",
+                     f"A2–A5: ribs, {rw:.1f} tall, cut to", f"{', '.join(str(r) for r in sorted(rib, reverse=True))} long.",
+                     "A6: block under the statue.", "A7: the ramp's top (76 × 60).",
+                     "A8: two ramp walls, cut on the", "diagonal (10 → 18.8 tall, 75 long).", "A9–A10: three ramp ribs: right",
+                     "triangles 75 × 7.6 (cut diagonally).", "Spare: statue bumper squares,", "blocks, joins."]
+        elif name == "B":
+            lines = ["B1, B2: the lane base, in two", "pieces so they fit in a car;", "they butt together on the floor.",
+                     "B3–B5: rails, 10 tall, on top", "of the base; the back rail runs", "across the end, the side rails", "butt against it.", "", "Spare ≈ 40% of the sheet:", "the start of the next hole."]
+        else:
+            n = len(parts)
+            lines = [f"C1–C{n}: band round the island,", f"{band_len()*100:.0f} cm in all, 10 tall.", "Cut across the sheet (bends",
+                     "more easily); test-bend one", "in the shop.", "", "Spare ≈ 85%: signs, flats,", "other holes."]
+        for i, ln in enumerate(lines):
+            b.append(t(nx, Y(0) + 14 + i * 17, ln, 12, INK2))
+    return wrap_svg(W, H, "Hole 1 cutting diagram", b), W, H
 
 
 if __name__ == "__main__":
@@ -319,4 +440,7 @@ if __name__ == "__main__":
     render(svg, w, h, os.path.join(ROOT, "floorplan", "yard", "yard-plan"))
     svg, w, h = hole1_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-plan"))
-    print(f"hole 1: {H1['length']:.2f} x {H1['width']:.2f} m")
+    svg, w, h = cut_sheets()
+    render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-cutting"))
+    print(f"hole 1: {H1['length']*100:.0f} x {H1['width']*100:.0f} cm; ribs "
+          + ", ".join(f"{rib_len(y)*100:.0f}" for y in H1["ribs_y"]) + f" cm; band {band_len()*100:.0f} cm")

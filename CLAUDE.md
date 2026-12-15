@@ -11,7 +11,12 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - **Practical beats perfect.** "It's not a coding project": it must not look low quality, but uniform top quality everywhere isn't the goal.
   - **Buy in person in Singapore.** Speed matters more than the last dollar.
 - **The working plan is the team's deck:** `docs/24-team-deck.md`, transcribed, with slide images in `reference/team-deck-2026-12-15/`. It has ten hole ideas, eight of them placed on a new floor plan. Nothing in it is fixed.
-- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 2: the team member's Liberty Island design, with Claude's measurements (3.47 × 1.44 m) and drawing `holes/hole-01-plan.png`; round 2 questions in its section 6.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 3. **Version 2** (section 7) is the team member's Liberty Island design:
+  - the statue in the middle, the cup behind her, water at floor level round a hollow 10 cm plywood island;
+  - 359 × 164 cm;
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos);
+  - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
+  - round 3 questions in its section 7.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
@@ -61,6 +66,8 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 - **Robustness:** every hole has a fallback for a miss; no loose props; nowhere a ball can stop out of reach; nothing to trip on; props fixed down; think about where players stand.
 - **No real logos or trademarks.** The round numbered subway "bullet" is close to the transit authority's licensed symbols (doc 13 §5.8).
 - **Buying:**
+  - Sing Mah Hup Kee (1078 Eunos Ave 6, the team member's price list, 15 Dec, incl. GST, 122 × 244 cm sheets): 3 mm S$10.79, 3.6 mm S$11.75, 5 mm S$14.99, 9 mm S$18.58, 12 mm S$23.74, 18 mm S$31.17. Cutting service unconfirmed; Chip Seng Timber in the same estate is listed as cutting.
+  - Give sizes in cm (the team member asked, 15 Dec).
   - Plywood merchants (Sungei Kadut, Defu) mostly serve the trade: phone first. Many close Saturday afternoon and Sunday. They cut straight lines on a panel saw.
   - 8 × 4 ft sheets don't fit in a car.
   - Walk-in sources so far: `pilot/hole8-step-by-step.md` B.1 and `holes/hole-01-liberty.md` §4 (grass and edging at Garden Group, Kallang Pudding).

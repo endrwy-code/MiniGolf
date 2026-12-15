@@ -4,7 +4,12 @@ Started 15 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `docs/24-team-deck.md`.
 
-**Where it stands (15 Dec, round 2):** the team member answered round 1 (section 5). The hole is now **Liberty Island**: putt up a ramp onto a raised island with the statue on it. Water at floor level surrounds the island; too soft rolls back to you, too hard drops into the water and you restart. Players stand outside the hole. Claude's check and measurements: section 6. The drawing is `holes/hole-01-plan.png`, made by `tools/make_yard_sheets.py`. **Round 2 questions: section 6.6.** Sections 2–4 are round 1 and still hold except where section 6 says otherwise.
+**Where it stands (15 Dec, round 3):** **version 2** is in section 7, and it wins over section 6 where they differ.
+- **The design (the team member's):** the statue stands in the middle of the island and the cup is behind her, so you play round her without falling into the water.
+- **Build:** the island is a hollow plywood box, with no tall pedestal.
+- **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices.
+- **Drawings:** `holes/hole-01-plan.png` and the cutting diagram `holes/hole-01-cutting.png` (all in cm), both made by `tools/make_yard_sheets.py`.
+- **Round 3 questions:** section 7.6.
 
 ## 1. The idea, as the team described it
 
@@ -156,6 +161,10 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | 3. Standing on it | No: "I don't think the structural integrity would support a person". Play it from outside the course with the putter | Yes, players stand outside (see 6.1 on why it must still survive a stray foot) |
 | 15 Dec | 7. Size | Asked Claude for the measurements, given the room (section 6) | Claude's proposal; not decided |
 | | 2, 5, 6, 8, 9, 10 | Not answered yet (5 is now 6.6 Q1; 6 is 6.6 Q3) | |
+| 15 Dec | 6.6 Q1, where the statue goes | In the middle of the island, with the cup behind her: several shots round her, with the water in play on every one | Team member's design (version 2) |
+| 15 Dec | The platform | Doesn't need to be solid, only stable enough not to shake; maybe curtains round the side to hide the gaps | Partly: hollow, yes; curtains, no (7.1) |
+| 15 Dec | The pedestal | "I don't think we need it" | Partly: no tall pedestal, but a low solid bumper (7.1) |
+| 15 Dec | Plywood | Asked for sheets, thicknesses, quantities and price, in cm, from Sing Mah Hup Kee's price list | Answered in 7.3–7.4 |
 
 ## 6. Round 2: the island version (15 Dec)
 
@@ -229,11 +238,125 @@ For more presence without more printing: an LED in the torch, a spotlight on her
 5. **The ramp: are you happy to make it as a wedge** (plywood, or blue foam with a thin plywood top) rather than buy a skateboard ramp?
 6. **What's the water made of?** Blue carpet or felt on the floor is cheapest. Any preference?
 
+## 7. Round 3: version 2, statue in the middle, hollow island (15 Dec)
+
+Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`. All sizes in cm.
+
+### 7.1 Claude's check of the three ideas
+
+**1. A hollow platform that only has to stand steady: partly right.**
+- **Right:** nobody stands on it, so it needn't be solid. A 12 mm top on four ribs 30 cm apart is plenty. That's roughly a sheet of plywood less than a solid box.
+- **Missed: it has to stay flat, not just steady.** A top that sags where a slow ball stops makes the ball drift. With ribs 30 cm apart, a 12 mm top bends less than 1 mm under a hand, and survives a child's foot.
+- **Missed: balls mustn't get underneath.** A curtain on a 10 cm-high island is really a 10 cm skirt, and a ball that drops into the water can push under it into the hollow, where nobody can reach it. A band of 3.6 mm plywood round the edge is safer and costs less: it uses about 15% of an S$11.75 sheet. Wrap felt or paint over it for the look.
+- **Missed: height.** Curtains suit a taller platform, but a taller island needs a much harder putt (a 30 cm climb takes about twice the hit). Keep it at 10 cm.
+- **Add:** rubber or EVA pads under the ribs, so it doesn't slide on the floor.
+
+**2. Statue in the middle, cup behind her: right, and it's a better hole.**
+- **Good:** it adds a real choice. Play safe up the middle (the statue stops a too-hard putt) and use an extra shot to go round, or aim to one side of the ramp to set up the angle and risk the water. The water now matters on every shot, and the statue sits where she reads best, in the centre.
+- **Missed: the first putt changes.** A too-hard first putt no longer goes into the water: it hits the statue and comes back, maybe down the ramp. That's fine, but the rule is now "the water catches anything off line or too firm round the island".
+- **Missed: it needs room.** The island goes from 100 to 120 cm across, so there's space to go round her. The hole is now 359 × 164 cm, still within its share of the room (6.4).
+- **Missed: time.** Par is about 3, so four players take perhaps 4 minutes, more with water. Sending players back to the tee every time is too slow. Use "1 penalty stroke, replay from where it went in" and a stroke cap.
+- **Missed: no hole-in-one.** With the cup straight behind her, an ace is impossible. Offsetting the cup 10–15 cm to one side would make a brave line possible (7.6 Q1).
+
+**3. No pedestal: partly right.**
+- **Right:** a tall granite pedestal isn't needed.
+- **Missed: she still needs a low, solid base.** She's in the middle now, so the ball will hit her feet every few shots. A printed hem cracks and bounces unpredictably, and the base is also what you screw down.
+- **So:** a round bumper about 15 cm across and 10 cm high, from a 160 mm PVC pipe offcut or eight stacked 15 × 15 cm plywood squares. Without the pedestal the torch is at about 65 cm for a 45 cm statue (knee to thigh height), or about 80 cm for a 60 cm statue.
+
+### 7.2 The measurements (cm)
+
+| Part | Size |
+|---|---|
+| Overall | 359 long × 164 wide |
+| Lane | 60 wide inside the rails. Tee 30 from the back rail, then 120 flat to the ramp. Rails 10 above the base |
+| Ramp | 75 long. Rises 8.8 from the lane base to the island top (≈ 6.7°). Walls 10 above the ramp surface |
+| Island | ⌀ 120 circle with a straight 60 cm edge where the ramp meets it. Top 10 above the floor (12 mm top on 8.8 cm ribs). Hollow |
+| Statue | In the centre, on a bumper ⌀ 15 × 10 high; 45 cm print; torch ≈ 65 above the floor |
+| Cup | ⌀ 10.8, centre 35 behind the statue's centre (≈ 20 from the cup's edge to the back edge); sleeve 6.4 deep |
+| Water | A ring 20 wide at floor level; outer rail 10 high (lawn edging) |
+| Reach from outside | At most ≈ 70 (a ball beside the statue) |
+
+### 7.3 Plywood: what to buy
+
+**Three 4 × 8 ft sheets (122 × 244 cm):**
+- Two of 12 mm (L.T, E0) at S$23.74 each.
+- One of 3.6 mm (L.T, E0) at S$11.75.
+- **Total S$59.23 including GST,** at Sing Mah Hup Kee's prices (the team member's screenshot, 15 Dec).
+- About 40% of the second 12 mm sheet and about 85% of the 3.6 mm sheet are left over for the next holes. Hole 1 itself uses about S$45 of plywood.
+
+**Why these thicknesses:**
+- **12 mm for everything structural:** the island top, ribs, ramp, bases and rails. It holds screws in its edge (pre-drilled), stays flat over 30 cm, and S$5 more than 9 mm isn't worth a second thickness to manage.
+- **3.6 mm only for the band round the island,** because it has to bend round a 60 cm radius.
+- 5 mm and 9 mm aren't needed, and nor is 18 mm.
+
+**The cut list:**
+
+| Sheet | Part | Size (cm) | Qty | Notes |
+|---|---|---|---|---|
+| A, 12 mm | A1 island top | 122 × 122, then a ⌀ 120 circle with a straight 60 cm edge | 1 | The shop cuts the square; the circle is cut at home (string compass and jigsaw) |
+| A | A2, A3 island ribs | 110 × 8.8 | 2 | Run along the hole, 15 either side of the centre |
+| A | A4, A5 island ribs | 79 × 8.8 | 2 | 45 either side of the centre |
+| A | A6 block | 28.8 × 8.8 | 1 | Between the two middle ribs, under the statue |
+| A | A7 ramp top | 76 × 60 | 1 | Sand its lower edge to a thin feather, so there's no step where it meets the lane |
+| A | A8 ramp walls | 75 × 28.8, cut on the diagonal | 2 | Two trapezoids, 75 long, 10 tall at the foot and 18.8 at the island |
+| A | A9, A10 ramp ribs | 75 × 7.6, each cut on the diagonal | 3 (+1 spare) | Right triangles; they stand on the ramp base |
+| B, 12 mm | B1 lane base | 150 × 62.4 | 1 | |
+| B | B2 ramp base | 75 × 62.4 | 1 | Separate, so every piece fits a car; butts against B1 |
+| B | B3, B4 side rails | 148.8 × 10 | 2 | On top of the base, screwed from below |
+| B | B5 back rail | 62.4 × 10 | 1 | Across the end |
+| C, 3.6 mm | C1–C3 island band | 122 × 10, cut across the sheet | 3 | 314 cm needed round the island (not along the straight edge) |
+| Spare | Statue bumper | 8 squares of 15 × 15, stacked | 1 set | Or use a 160 mm PVC pipe offcut 10 cm long instead |
+
+**At the shop:**
+- **Ask them to make the straight cuts** (the 122 × 122 square, the 8.8, 7.6 and 10 cm strips, the 62.4 cm pieces). It's faster and straighter than doing it ourselves, and the pieces then fit in a car.
+- **The biggest piece is the 122 × 122 square.** Measure the car boot's opening before going, because a stiff board won't go through a gap smaller than itself.
+- **Sight along each sheet's edge before buying.** Cheap light plywood can be warped, and a warped island top makes the ball drift.
+- **Where:**
+  - **Sing Mah Hup Kee:** 1078 Eunos Avenue 6, #01-170, Eunos Industrial Estate, S409634, tel 6747 7538 ([directory listing](https://recordowl.com/company/sing-mah-hup-kee-trading-co-pte-ltd)). It isn't confirmed that they cut to size, so phone first.
+  - **Chip Seng Timber:** 1049 Eunos Avenue 6, #01-136, in the same estate, is listed as offering wood cutting ([FunEmpire list](https://old.funempire.com/sg/blog/wood-cutting-service-singapore)). Use them if Sing Mah Hup Kee won't cut.
+
+### 7.4 Everything else for hole 1 (estimates unless marked found)
+
+| Item | Amount | S$ |
+|---|---|---|
+| Artificial grass (lane, ramp, island) | About 2 × 2.5 m from a 2 m-wide roll, so there's no join on the island | ≈ 35–70 (found S$13.90/m² for 15 mm; ask for the 8 mm in that size) |
+| Blue felt or carpet for the water | ≈ 170 × 170 | ≈ 10–25 |
+| Lawn edging 10 cm × 10 m (outer rail) | 1 roll (≈ 5.2 m used) | 39.90 (found) |
+| 110 mm uPVC offcut (cup sleeve) | 10 cm | ≈ 10–30 |
+| Statue bumper: 160 mm PVC offcut, or spare plywood | 10 cm | 0–15 |
+| Filament for a 45 cm statue | ≈ 0.5 kg | ≈ 8 |
+| Screws, wood glue, EVA pads, sandpaper | Shared with other holes | ≈ 30–50 to start |
+| **Hole 1 in all, with the plywood** | | **≈ S$190–260**, within its share of S$3–4k (about S$300–450 a hole) |
+
+Tools to borrow: a jigsaw (for the circle), a drill-driver with a countersink bit, a 111 mm hole saw (cup), a sander (the ramp's feather edge), a staple gun (band, felt), clamps, a tape measure and a string for the compass.
+
+### 7.5 How it goes together (short version)
+
+1. Screw the four ribs and the block to the underside of the island top (pre-drill and countersink), ribs 30 cm apart.
+2. Glue and staple the band round the edge, butting the three strips onto small blocks.
+3. Stand the three ramp ribs on the ramp base, screw the walls to the outer two, and fix the ramp top.
+4. Screw the rails onto the lane base from below.
+5. Cut the cup hole 35 cm behind the centre, and fix the bumper at the centre.
+6. Glue on the grass, running one piece over the ramp's foot and up the ramp.
+7. Lay the water ring and the edging round it.
+
+The full step-by-step comes once the design is frozen.
+
+### 7.6 Round 3 questions
+
+1. **Should a hole-in-one be possible?** With the cup straight behind her there's no ace; offset it 10–15 cm to one side and a brave line exists.
+2. **The water rule:** 1 penalty stroke and replay from where it went in (quick), or back to the ramp's foot? And a stroke cap of 5?
+3. **Statue size, now there's no pedestal:** 45 cm (torch ≈ 65 cm off the floor) or 60 cm (≈ 80 cm)? And which printer is it? (Still the one unanswered question that decides the statue.)
+4. **The bumper:** a PVC pipe offcut (round, and the quickest) or stacked plywood squares (square)? Round bounces balls off at an angle; square gives straight rebounds.
+5. **Did you picture the island taller than 10 cm** when you thought of curtains? If so, tell me how tall, and I'll check the ramp.
+6. **The shop:** will you phone Sing Mah Hup Kee to ask whether they'll cut to the list, or go straight to Chip Seng?
+
 ## Sources
 
 - Statue dimensions: [NPS, Statue Statistics](https://home.nps.gov/stli/learn/historyculture/statue-statistics.htm) (statue 151 ft 1 in, pedestal 89 ft, foundation 65 ft, 305 ft 1 in in all)
 - Garden Group (Singapore): [contact and hours](https://www.gardensingapore.com/pages/contact-us), [8 mm grass](https://www.gardensingapore.com/collections/artificial-grass-turf/products/artificial-grass-carpet-8mm-best-carpet-for-event-decorations-and-display), [15 mm grass](https://www.gardensingapore.com/collections/artificial-grass-turf/products/151-artificial-grass-sunturf-ecoturf-15mm-per-square-meter), [lawn edging](https://www.gardensingapore.com/collections/lawn-edging/products/lawn-edging-l-shape-garden-edge-10m-l-x-5cm-height-black)
 - XPS: [eezee.sg SY blue XPS](https://eezee.sg/product/sy-extruded-polystyrene-foam-insulation-blue-0f0e888ac5), [Kingspan XPS Singapore](https://www.insulation.kingspan.com/sg/en/campaigns/xps)
+- Plywood: Sing Mah Hup Kee price list (team member's screenshot, 15 Dec); [Sing Mah Hup Kee listing](https://recordowl.com/company/sing-mah-hup-kee-trading-co-pte-ltd); [wood cutting services list](https://old.funempire.com/sg/blog/wood-cutting-service-singapore)
 - Skate ramps: [Desertcart GX ramp](https://www.desertcart.sg/products/307997502-gx-skate-trick-park-ramp.md), [Shein](https://m.shein.com/sg/Skateboard-Ramp-p-292564071.html)
 - Ramp physics: a rolling ball needs v ≥ √(10gh/7) to climb h, plus drag; carpet drag 0.6 m/s² from doc 14; 1.0 m/s² for grass is an assumption to measure.
 - Print times: Claude's estimate (statue surface ≈ 1.2 × height², 1.3 mm shell, PLA). Slice the real model to check.

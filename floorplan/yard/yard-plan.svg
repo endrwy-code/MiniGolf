@@ -92,11 +92,11 @@
 <line x1="251.3" y1="495.8" x2="241.3" y2="495.8" stroke="#1d2433" stroke-width="1.2"/>
 <line x1="251.3" y1="804.0" x2="241.3" y2="804.0" stroke="#1d2433" stroke-width="1.2"/>
 <text x="258.3" y="649.9" font-size="12" fill="#1d2433" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 258.3 649.9)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">6.7 m taped</text>
-<rect x="740.8" y="338.02" width="101.19999999999999" height="30.359999999999996" fill="#6fb35a" stroke="#3f7f32"/>
-<circle cx="867.3000000000001" cy="353.20000000000005" r="33.12" fill="#7fb8e6" stroke="#2f6fa8"/>
-<circle cx="867.3000000000001" cy="353.20000000000005" r="23.0" fill="#6fb35a" stroke="#3f7f32"/>
-<text x="820.6" y="404.3" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 1 as sketched: 3.47 × 1.44 m</text>
-<text x="820.6" y="420.3" font-size="11" fill="#4a5263" text-anchor="middle" font-weight="normal" >position roughly as on the deck; not a layout</text>
+<rect x="740.8" y="338.848" width="97.5023011444505" height="28.704" fill="#6fb35a" stroke="#3f7f32"/>
+<circle cx="868.2023011444505" cy="353.20000000000005" r="37.720000000000006" fill="#7fb8e6" stroke="#2f6fa8"/>
+<circle cx="868.2023011444505" cy="353.20000000000005" r="27.599999999999998" fill="#6fb35a" stroke="#3f7f32"/>
+<text x="823.4" y="408.9" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 1 as sketched: 3.59 × 1.64 m</text>
+<text x="823.4" y="424.9" font-size="11" fill="#4a5263" text-anchor="middle" font-weight="normal" >position roughly as on the deck; not a layout</text>
 <text x="40.0" y="982.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Reading it</text>
 <text x="40.0" y="1006.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Measured by the team (15 Dec): main room 15 m across; HeartTots Room 4.5 m wide; 6.7 m of the side, taped from the entrance wall; media area 6.45 × 3 m.</text>
 <text x="40.0" y="1027.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Estimated: the side the tape didn't reach. On the sketch the taped 6.7 m is about 47% of the whole side, so the side is ≈ 14 m (the sketch's width-to-depth shape gives ≈ 13 m).</text>
