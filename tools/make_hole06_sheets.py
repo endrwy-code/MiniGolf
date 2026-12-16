@@ -2,18 +2,19 @@
 """Draw hole 6 (Pipes): how Claude reads the team's slide, round 1 (16 Dec), for the team member to correct.
 
 Usage:  python3 tools/make_hole06_sheets.py
-Writes: holes/hole-06-reading.svg and .png
+Writes: holes/hole-06-reading.svg and .png (round 1: Claude's reading of the slide)
+        holes/hole-06-twist-box.svg and .png (round 2: a short twist box no ball can stop in)
 
 Left: the hole as Claude reads slide 9 (an L-shaped lane, a board with three holes, three pipes that cross,
 three exits in the second leg, the goal). Sizes are only there to draw the picture; nothing is proposed.
 Right: the deck's hole 5 and 6 blocks traced onto The Yard (positions estimated: the deck plan isn't to scale).
 Uses the drawing helpers and the room tables in make_yard_sheets.py. PNGs need node and Playwright.
 """
-import os, sys
+import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_yard_sheets import (ROOT, INK, INK2, INK3, PAPER, GRASS, GRASS_D, WOOD, EST, ROOM, DOORS,
-                              t, render, wrap_svg)
+                              t, dim, render, wrap_svg)
 
 RAIL = "#a8743f"
 PIPE = ["#d9472b", "#e8893a", "#b8322a"]
@@ -37,6 +38,24 @@ DECK = {
     "right_block": [(2.94, 10.66), (3.81, 11.79), (3.03, 12.54), (2.13, 11.39)],
     "dot_top": (-0.68, 9.97), "dot_right": (2.73, 11.33),
     "badge6": (3.72, 11.4), "badge5": (-2.39, 12.31),
+}
+
+# ---- round 2: the twist box (cm). s along the lane from the tee end, u across from the left rail ----
+# Every route falls all the way. The closed pipe (right in, left out) rides over the two open channels;
+# where it crosses one, its bottom is at least 6 cm above the channel's bottom (rim 5.2 + 0.3 wall + 0.5 gap).
+TB = {
+    "lane_w": 60, "length": 420, "tee_s": 30,
+    "ramp_s0": 100, "ramp_s1": 200, "crest": 14,          # 14 cm over 100 cm, about 8 degrees
+    "box_s0": 200, "box_len": 70, "box_h": 27,
+    "mouths_u": (12, 30, 48), "pipe_od": 11.0, "pipe_id": 10.4, "wall": 0.3,
+    "cup_s": 340, "cup_u": 48, "cup_d": 10.8,       # on the lucky pipe's line: it leaves the box heading 14° right
+    "floor_hi": 7,                                    # the box floor falls from 7 cm to green level: a ball that jumps a channel rolls out
+    # (name, mouth u, exit u, kind, profile of the inside bottom as (s inside the box, height))
+    "routes": [
+        ("left in, middle out", 12, 30, "open", [(0, 14), (47, 2.5), (70, 0)]),
+        ("middle in, right out", 30, 48, "open", [(0, 14), (23, 5.0), (70, 0)]),
+        ("right in, left out", 48, 12, "closed", [(0, 14), (47, 14 - 47 * math.tan(math.radians(6))), (70, 0)]),
+    ],
 }
 
 
@@ -202,6 +221,166 @@ def reading_sheet():
     return wrap_svg(W, H, "Hole 6 reading, round 1", b), W, H
 
 
+def height_at(prof, x):
+    for (a, ha), (b, hb) in zip(prof, prof[1:]):
+        if a <= x <= b:
+            return ha + (hb - ha) * (x - a) / (b - a)
+    return prof[-1][1]
+
+
+def twist_sheet():
+    W, H = 1600, 1170
+    T = TB
+    b = [t(40, 46, "Hole 6, round 2: the twist box. Short pipes that can't hold a ball (a concept for you to change)", 24, INK, weight="bold"),
+         t(40, 72, "Straight lane, a ramp up to three mouths, a box where the pipes swap places under a lift-off lid, "
+                   "and a green with the cup. All sizes in cm. Claude's proposal, not decided.", 14, INK2)]
+    # ---------- top view ----------
+    S, ox, oy = 2.6, 60, 175
+    X = lambda v: ox + v * S
+    Y = lambda v: oy + v * S
+    w, L = T["lane_w"], T["length"]
+    b.append(t(40, 118, "1. From above, lid off", 17, INK, weight="bold"))
+    b.append(f'<rect x="{X(0):.1f}" y="{Y(0):.1f}" width="{L*S:.1f}" height="{w*S:.1f}" fill="{GRASS}" stroke="{RAIL}" stroke-width="{3.5*S:.1f}"/>')
+    r0, r1 = T["ramp_s0"], T["ramp_s1"]
+    b.append(f'<rect x="{X(r0):.1f}" y="{Y(0):.1f}" width="{(r1-r0)*S:.1f}" height="{w*S:.1f}" fill="{WOOD}" fill-opacity="0.8"/>')
+    for k in range(1, 10):
+        b.append(f'<line x1="{X(r0 + k*10):.1f}" y1="{Y(0):.1f}" x2="{X(r0 + k*10):.1f}" y2="{Y(w):.1f}" stroke="{RAIL}" stroke-opacity="0.35"/>')
+    b.append(t(X((r0 + r1) / 2), Y(w / 2) + 5, f"ramp up {T['crest']} cm", 13, INK, "middle", "bold"))
+    b0, bl = T["box_s0"], T["box_len"]
+    b.append(f'<rect x="{X(b0):.1f}" y="{Y(-3):.1f}" width="{bl*S:.1f}" height="{(w+6)*S:.1f}" fill="#efe3cd" stroke="{RAIL}" stroke-width="2.5"/>')
+    b.append(f'<rect x="{X(b0 - 1.2):.1f}" y="{Y(-3):.1f}" width="{2.4*S:.1f}" height="{(w+6)*S:.1f}" fill="#f4f1ea" stroke="{INK2}" stroke-width="1.2"/>')
+    cols = {"open": ("#e8893a", 0.95), "closed": ("#c0392b", 0.95)}
+    order = sorted(T["routes"], key=lambda r: r[3] == "closed")      # the closed pipe drawn on top
+    b.append(f'<defs><clipPath id="boxclip"><rect x="{X(b0):.1f}" y="{Y(-3):.1f}" width="{bl*S:.1f}" height="{(w+6)*S:.1f}"/></clipPath></defs><g clip-path="url(#boxclip)">')
+    for (name, mu, eu, kind, prof) in order:
+        col, op = cols[kind]
+        wdt = T["pipe_od"] if kind == "closed" else T["pipe_od"]
+        b.append(f'<line x1="{X(b0):.1f}" y1="{Y(mu):.1f}" x2="{X(b0 + bl):.1f}" y2="{Y(eu):.1f}" stroke="#fff" stroke-width="{wdt*S + 4:.1f}"/>')
+        b.append(f'<line x1="{X(b0):.1f}" y1="{Y(mu):.1f}" x2="{X(b0 + bl):.1f}" y2="{Y(eu):.1f}" stroke="{col}" stroke-width="{wdt*S:.1f}" stroke-opacity="{op}"/>')
+        if kind == "open":
+            b.append(f'<line x1="{X(b0):.1f}" y1="{Y(mu):.1f}" x2="{X(b0 + bl):.1f}" y2="{Y(eu):.1f}" stroke="#7a3d12" stroke-width="2" stroke-dasharray="5 5"/>')
+    b.append('</g>')
+    for mu in T["mouths_u"]:
+        b.append(f'<rect x="{X(b0 - 1.2):.1f}" y="{Y(mu - 5.2):.1f}" width="{2.4*S:.1f}" height="{10.4*S:.1f}" fill="#222"/>')
+    # green and cup
+    cs, cu = T["cup_s"], T["cup_u"]
+    ang = math.atan2(cu - 30, cs - b0 - bl)
+    b.append(f'<line x1="{X(b0 + bl):.1f}" y1="{Y(30):.1f}" x2="{X(cs - 6*math.cos(ang)):.1f}" y2="{Y(cu - 6*math.sin(ang)):.1f}" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>')
+    b.append(f'<circle cx="{X(cs):.1f}" cy="{Y(cu):.1f}" r="{T["cup_d"]/2*S:.1f}" fill="#111" stroke="#fff" stroke-width="2"/>')
+    b.append(t(X(cs), Y(w) + 22, "cup", 13, INK, "middle", "bold"))
+    ts = T["tee_s"]
+    b.append(f'<circle cx="{X(ts):.1f}" cy="{Y(30):.1f}" r="{5*S:.1f}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    b.append(t(X(ts), Y(w) + 22, "tee", 13, INK, "middle", "bold"))
+    b.append(f'<line x1="{X(ts + 7):.1f}" y1="{Y(30):.1f}" x2="{X(b0 - 4):.1f}" y2="{Y(12):.1f}" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>')
+    # labels round the box
+    b.append(t(X(b0 + bl/2), Y(-3) - 30, "the box: 70 long, 27 tall, lift-off lid", 13, INK, "middle", "bold"))
+    b.append(t(X(b0 + bl/2), Y(-3) - 12, "(players never see inside)", 12, INK2, "middle"))
+    b.append(t(X(b0 - 4), Y(w + 3) + 22, "3 mouths, 10.4 wide", 12, INK2, "end"))
+    lx = X(L) + 22
+    leg = [("#e8893a", "open channel: 110 mm uPVC pipe cut in half lengthways"),
+           ("#c0392b", "closed pipe: 110 mm uPVC, rides over the two channels")]
+    for i, (c, s_) in enumerate(leg):
+        b.append(f'<rect x="{lx}" y="{Y(2) + i*24 - 11}" width="26" height="12" fill="{c}"/>')
+        b.append(t(lx + 34, Y(2) + i*24, s_, 12, INK2))
+    rows = ["Where each mouth leads:",
+            "•  left in → middle out: its line runs on to",
+            "   the cup (the lucky one)",
+            "•  middle in → right out",
+            "•  right in → left out, over the other two",
+            "Every pipe is under 80 long and falls",
+            "all the way to the green."]
+    for i, r in enumerate(rows):
+        b.append(t(lx, Y(2) + 60 + i*20, r, 13, INK if i in (0, 5, 6) else INK2, weight="bold" if i == 0 else "normal"))
+    b.append(dim(X(0), Y(w) + 52, X(L), Y(w) + 52, "420 (tee to back rail; lane 60 wide)", 14, INK2, size=12))
+    for (a, c_, lab) in ((0, r0, "100"), (r0, r1, "100"), (b0, b0 + bl, "70"), (b0 + bl, L, "150")):
+        b.append(dim(X(a), Y(w) + 82, X(c_), Y(w) + 82, lab, 13, INK3, size=11))
+    # ---------- side view ----------
+    S2, sx0, base = 5.0, 100, 640
+    X2 = lambda s_: 60 + (s_ - sx0) * S2
+    Y2 = lambda h: base - h * S2
+    b.append(t(40, 470, "2. From the side (true scale): every route falls all the way, so no ball can stop inside", 17, INK, weight="bold"))
+    b.append(f'<line x1="{X2(sx0) - 20:.1f}" y1="{Y2(0):.1f}" x2="{X2(310):.1f}" y2="{Y2(0):.1f}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<polygon points="{X2(r0):.1f},{Y2(0):.1f} {X2(r1):.1f},{Y2(0):.1f} {X2(r1):.1f},{Y2(T["crest"]):.1f}" fill="{WOOD}" stroke="{RAIL}" stroke-width="1.5"/>')
+    b.append(f'<rect x="{X2(b0):.1f}" y="{Y2(T["box_h"]):.1f}" width="{bl*S2:.1f}" height="{T["box_h"]*S2:.1f}" fill="#f6efe2" stroke="{RAIL}" stroke-width="2"/>')
+    b.append(f'<line x1="{X2(b0) - 6:.1f}" y1="{Y2(T["box_h"]) - 8:.1f}" x2="{X2(b0 + bl) + 6:.1f}" y2="{Y2(T["box_h"]) - 8:.1f}" stroke="{INK2}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(t(X2(b0 + bl/2), Y2(T["box_h"]) - 16, "lift-off lid", 12, INK2, "middle"))
+    b.append(f'<rect x="{X2(b0 + bl):.1f}" y="{Y2(0) - 3:.1f}" width="{(310 - b0 - bl)*S2:.1f}" height="3" fill="{GRASS}"/>')
+    b.append(f'<line x1="{X2(b0):.1f}" y1="{Y2(T["floor_hi"]):.1f}" x2="{X2(b0 + bl):.1f}" y2="{Y2(0):.1f}" stroke="{RAIL}" stroke-width="2.5" stroke-dasharray="8 4"/>')
+    b.append(f'<line x1="{X2(b0 + bl):.1f}" y1="{Y2(0) - 1:.1f}" x2="{X2(b0 + bl):.1f}" y2="{Y2(6):.1f}" stroke="#f6efe2" stroke-width="5"/>')
+    b.append(t(X2(b0 + 4), Y2(T["floor_hi"]) + 14, "box floor", 11, RAIL))
+    pc = {"left in, middle out": "#e8893a", "middle in, right out": "#b5651d", "right in, left out": "#c0392b"}
+    for (name, mu, eu, kind, prof) in T["routes"]:
+        pts = " ".join(f"{X2(b0 + a):.1f},{Y2(h):.1f}" for a, h in prof)
+        b.append(f'<polyline points="{pts}" fill="none" stroke="{pc[name]}" stroke-width="3.5"/>')
+        if kind == "closed":
+            top = " ".join(f"{X2(b0 + a):.1f},{Y2(h + T['pipe_id']):.1f}" for a, h in prof)
+            b.append(f'<polyline points="{top}" fill="none" stroke="{pc[name]}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    # crossing checks
+    hi = T["routes"][2][4]
+    for (sc, low) in ((23, T["routes"][1][4]), (47, T["routes"][0][4])):
+        hh, hl = height_at(hi, sc), height_at(low, sc)
+        xs = X2(b0 + sc)
+        b.append(f'<line x1="{xs:.1f}" y1="{Y2(hl):.1f}" x2="{xs:.1f}" y2="{Y2(hh):.1f}" stroke="{INK}" stroke-width="1.2"/>')
+        b.append(f'<circle cx="{xs:.1f}" cy="{Y2(hl):.1f}" r="3" fill="{INK}"/><circle cx="{xs:.1f}" cy="{Y2(hh):.1f}" r="3" fill="{INK}"/>')
+        b.append(t(xs + 6, Y2((hh + hl) / 2) + 4, f"{hh - hl:.1f}", 12, INK, weight="bold"))
+    b.append(t(X2(b0 + 35), Y2(0) + 22, "black ticks: where the closed pipe crosses a channel; its bottom is 6.6 cm above the channel's (6 is the least that clears it)", 12, INK, "middle"))
+    b.append(t(X2(r0 + 50), Y2(0) + 22, "ramp ≈ 8°", 12, INK2, "middle"))
+    b.append(t(X2(r1) - 4, Y2(T["crest"]) - 8, f"mouths' sills at {T['crest']}", 12, INK, "end", "bold"))
+    b.append(t(X2(b0 + bl) + 8, Y2(0) - 26, "all three come out at green level;", 12, INK2))
+    b.append(t(X2(b0 + bl) + 8, Y2(0) - 10, "the far wall is open at the bottom", 12, INK2))
+    # route list beside the side view
+    rx = X2(310) + 30
+    b.append(t(rx, Y2(27), "The lines are the inside bottom of each pipe:", 13, INK, weight="bold"))
+    slopes = {"left in, middle out": "13° for 47, then 6°", "middle in, right out": "21° for 23, then 6°",
+              "right in, left out": "5° for 47, then 19° (closed)"}
+    for i, (name, mu, eu, kind, prof) in enumerate(T["routes"]):
+        y = Y2(27) + 26 + i * 24
+        b.append(f'<line x1="{rx}" y1="{y - 5}" x2="{rx + 26}" y2="{y - 5}" stroke="{pc[name]}" stroke-width="3.5"/>')
+        b.append(t(rx + 34, y, f"{name}: {slopes[name]}", 13, INK2))
+    notes = ["Smooth PVC and never under 5°: a ball can't stop.",
+             "Steep first (the lead-in), so a slow ball is taken in.",
+             "The box floor falls toward the green too, and the far",
+             "wall stops 6 cm short of it: a ball that jumps a",
+             "channel still rolls out. The open channels lie on",
+             "that floor for their lower half."]
+    for i, n in enumerate(notes):
+        b.append(t(rx, Y2(27) + 112 + i * 20, n, 12, INK2))
+    # ---------- how much twist ----------
+    ty = 760
+    b.append(t(40, ty, "3. How much twist? Each crossing needs height, and the ramp has to climb it", 17, INK, weight="bold"))
+    head = ["Twist", "Inside the box", "Mouths' sills", "Ball speed needed at the ramp foot"]
+    cx = [40, 420, 860, 1060]
+    data = [
+        ("None: the routes are hidden but don't cross", "three open channels side by side", "≈ 9 cm", "≈ 1.1 m/s (hole 1's ramp, copied)"),
+        ("Two swap places", "a closed pipe over one channel; one straight", "≈ 13 cm", "≈ 1.35 m/s"),
+        ("All three change (drawn above)", "a closed pipe over two channels", "≈ 14 cm", "≈ 1.4 m/s"),
+        ("Keep the L: pipes turn the corner in the box", "closed pipes with bends, stacked", "≈ 20 cm or more (rough)", "≈ 1.7 m/s: hard for kids"),
+    ]
+    b.append(f'<rect x="30" y="{ty + 14}" width="1540" height="30" fill="#eef0f4"/>')
+    for j, h_ in enumerate(head):
+        b.append(t(cx[j], ty + 34, h_, 13, INK, weight="bold"))
+    for i, row in enumerate(data):
+        y = ty + 66 + i * 30
+        if i == 2:
+            b.append(f'<rect x="30" y="{y - 20}" width="1540" height="30" fill="#fff4d6"/>')
+        for j, c_ in enumerate(row):
+            b.append(t(cx[j], y, c_, 13, INK if j == 0 else INK2, weight="bold" if j == 0 else "normal"))
+    b.append(t(40, ty + 200, "Speeds are the least a rolling ball needs to climb that height, before drag (v ≥ √(10gh/7)); "
+                              "turf on the ramp adds to it. Sills from the 6 cm crossing gap plus 5° or more of fall.", 12, INK3))
+    # ---------- why the long pipes would hold a ball ----------
+    wy = ty + 250
+    b.append(t(40, wy, "4. Why long, ribbed, crossing pipes would hold a ball (your worry, checked)", 17, INK, weight="bold"))
+    why = ["A crossing makes one pipe go up and over: a soft ball stops at the bottom of the climb, inside.",
+           "Flexible duct sags between supports: a ball settles in the low point.",
+           "Ribbed duct holds a stopped ball: with ribs 6–8 mm apart it won't roll on until the pipe tilts more than about 8–11° (Claude's geometry, not tested).",
+           "Out of reach of an arm or a putter, nobody can get it out."]
+    for i, r in enumerate(why):
+        b.append(t(50, wy + 26 + i * 21, "•  " + r, 13, INK2))
+    return wrap_svg(W, H, "Hole 6 twist box, round 2", b), W, H
+
+
 if __name__ == "__main__":
     svg, w, h = reading_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-reading"))
+    svg, w, h = twist_sheet()
+    render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-twist-box"))
