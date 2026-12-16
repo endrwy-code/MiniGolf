@@ -8,7 +8,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 |---|---|---|---|---|---|
 | 1 | Statue of Liberty | **Settled** (16 Dec) | 359 × 164 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | **Yes, now** |
 | 2 | Bike wheels | **Settled** (16 Dec): whole 16-inch wheels through slots in a 10 cm deck. Still to do: order the wheels, design 3 printed fillers | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | **Yes, now** |
-| 3 | Loop | **Not started** | – | – | No |
+| 3 | Loop | **Ideas, round 1** (16 Dec): Claude's reading with proposed sizes; 8 questions open | ≈ 61 × 332 | No (rough guess: 2 × 12 mm) | No |
 | 4 | Broadway | **Not started** | – | – | No |
 | 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six equal cups laid out as the team's photo, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the photo layout on the ramp, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
 | 6 | Pipes | **Round 3 answered; build drawn and reviewed (16 Dec):** raised deck, 3 pipes, Wrong Way back to the tee, subway theme. Waiting for the team's OK on the build | 332.4 × 262.4 (L), ≈ 332 × 298 with the tray | **Yes:** 4 × 12 mm, S$94.96 | After the team's OK |
@@ -19,6 +19,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 - **Wood ready for the cutter:** holes 1, 2, 5 and 6. That's 12 × 12 mm and 2 × 3.6 mm sheets, S$308.38 at Sing Mah Hup Kee's prices. Every cut is in `for-the-carpenter/`.
 - **Holes 1 and 2 are confirmed,** so they're the ones to cut today: 6 × 12 mm and 1 × 3.6 mm, S$154.18.
+- **Deck height (16 Dec): 10 cm stays** for holes 1 and 2. For more "wow", every hole gets an LED glow strip under the deck's edge and painted or printed sides (agreed in principle; not designed yet).
 - **Who did what:**
   - **Holes 1 and 2:** this project's main sessions.
   - **Holes 5, 6 and 7:** a second team member's sessions (branches `friendly-maxwell`, `bold-noether` and `funny-feynman`), all merged here on 16 Dec.
@@ -53,6 +54,9 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 - **2 Bike wheels:**
   - A straight grass lane, 120 wide, on a deck 10 cm high (four modules).
   - Four whole 16-inch wheels stand on the floor through slots, a quarter hidden. They zigzag across it, so there's no straight putt. Par 3.
+- **3 Loop:**
+  - A straight grey-carpet "road" with a funnel into a 3D-printed loop ≈ 42 across.
+  - Putt hard through it; a foam bumper stops the ball; then a short putt. Par 2–3.
 - **5 Arcade Board:**
   - Putt up a 12° varnished-plywood ramp into one of six cups laid out as the team's reference photo, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
   - A Coney Island boardwalk arcade sign, "BOARDWALK ROLL".

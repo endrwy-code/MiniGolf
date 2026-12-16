@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Draw hole 3 (Loop), round 1: Claude's reading of the team's slide 6, for the team to correct.
+
+Usage:  python3 tools/make_hole03_sheet.py
+Writes: holes/03-loop/plan.svg and .png (from above, and the loop from the side)
+
+Every size lives in the H3 table below, in cm, and must match holes/03-loop/working-sheet.md section 2.
+Nothing here is decided: it's a proposal. No cutting diagram yet (it comes once the sizes are confirmed).
+Reuses the drawing helpers in make_yard_sheets.py. PNGs need node and Playwright (pre-installed in cloud sessions).
+"""
+import math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_yard_sheets import (ROOT, INK, INK2, INK3, WOOD, EST, t, dim, render, wrap_svg)  # noqa: E402
+
+ROAD, ROAD_D, LINE_Y, PRINT, FOAM, NO, ROUTE = "#5b6068", "#3f444b", "#f2c230", "#e9eef5", "#f08a5d", "#c0392b", "#2f6fa8"
+
+# a = along the lane from the inside face of the tee-end rail; c = across, 0 on the centre line, + to the right from the tee
+H3 = {
+    "base_w": 61.0,          # half a sheet's width: the lane is 58.6 inside, rails on top of the base
+    "rail_t": 1.2, "rail_h": 10, "deck_h": 10,   # 10 cm deck like holes 1 and 2 (12 mm top on 8.8 ribs), for the cup
+    "lane_l": 330.0,         # inside
+    "tee_a": 30,
+    "funnel_a": (105, 150),  # the funnel narrows the lane to the loop's mouth
+    "loop_a": 150,           # the loop's entry
+    "loop_d": 42.3,          # across the track floor: slide 6's "133" read as the length of the strip (133 / pi)
+    "track_w": 11.0,         # slide 6: "11"
+    "lip_h": 2.0,            # slide 6: "2", read as the lip on each side of the track
+    "shift": 13.0,           # the track comes out this far to the side of where it went in (track + lips)
+    "cup_a": 290, "cup_c": -18, "cup_d": 10.8,
+    "foam": 6,               # pool-noodle bumper on the end rail
+    "ball_d": 4.27,
+}
+h = H3
+h["lane_w"] = h["base_w"] - 2 * h["rail_t"]
+h["base_l"] = h["lane_l"] + 2 * h["rail_t"]
+h["entry_c"] = -h["shift"] / 2
+h["exit_c"] = h["shift"] / 2
+h["loop_len"] = h["loop_d"] + 2           # along the lane: the loop plus its walls (the slide's base: 44)
+
+
+def loop_speed(d_cm):
+    """Least speed into a loop (m/s) for a rolling ball, before losses: v^2 = 27/7 g (R - r)."""
+    return math.sqrt(27 / 7 * 9.81 * (d_cm / 2 - h["ball_d"] / 2) / 100)
+
+
+def top_view(x0, y0, s):
+    L, W, rt = h["lane_l"], h["lane_w"], h["rail_t"]
+    X = lambda a: x0 + a * s
+    Y = lambda c: y0 + (c + W / 2) * s
+    o = []
+    band = 25
+    for c0 in (-W / 2 - rt - band, W / 2 + rt):
+        o.append(f'<rect x="{X(0):.1f}" y="{Y(c0):.1f}" width="{L*s:.1f}" height="{band*s:.1f}" fill="#f1f3f6"/>')
+    o.append(t(X(L / 2), Y(-W / 2 - rt - band / 2) + 5, "players stand here, outside the rail", 13, INK3, "middle"))
+    o.append(t(X(L / 2), Y(W / 2 + rt + band) - 10, "players stand here, outside the rail", 13, INK3, "middle"))
+    o.append(f'<rect x="{X(-rt):.1f}" y="{Y(-W/2-rt):.1f}" width="{(L+2*rt)*s:.1f}" height="{(W+2*rt)*s:.1f}" fill="{WOOD}"/>')
+    o.append(f'<rect x="{X(0):.1f}" y="{Y(-W/2):.1f}" width="{L*s:.1f}" height="{W*s:.1f}" fill="{ROAD}"/>')
+    # road markings: dashed centre line before the funnel, a crosswalk near the cup
+    o.append(f'<line x1="{X(10):.1f}" y1="{Y(0):.1f}" x2="{X(h["funnel_a"][0]-5):.1f}" y2="{Y(0):.1f}" stroke="{LINE_Y}" stroke-width="2.5" stroke-dasharray="12 10"/>')
+    for i in range(6):
+        cy = -W / 2 + 3 + i * 9.4
+        o.append(f'<rect x="{X(240):.1f}" y="{Y(cy):.1f}" width="{14*s:.1f}" height="{5*s:.1f}" fill="#ffffff" opacity="0.8"/>')
+    o.append(t(X(247), Y(-W / 2) - 6, "crosswalk (paint)", 11, INK3, "middle"))
+    # funnel walls
+    f0, f1 = h["funnel_a"]
+    mouth = h["track_w"] + 2 * 0.4
+    for side in (-1, 1):
+        cw = h["entry_c"] + side * mouth / 2
+        o.append(f'<line x1="{X(f0):.1f}" y1="{Y(side*W/2):.1f}" x2="{X(f1):.1f}" y2="{Y(cw):.1f}" stroke="{WOOD}" stroke-width="{1.2*s+2:.1f}" stroke-linecap="round"/>')
+    o.append(t(X(f0) - 4, Y(-W / 2) - 6, "funnel", 11, INK3, "start"))
+    # the loop: entry track, the circle seen from above (a band), exit track
+    la, ll = h["loop_a"], h["loop_len"]
+    o.append(f'<rect x="{X(la):.1f}" y="{Y(-mouth/2-h["shift"]/2):.1f}" width="{ll*s:.1f}" height="{(mouth+h["shift"])*s:.1f}" fill="{PRINT}" stroke="{INK2}" stroke-width="1.5"/>')
+    o.append(f'<line x1="{X(la):.1f}" y1="{Y(h["entry_c"]):.1f}" x2="{X(la+ll):.1f}" y2="{Y(h["exit_c"]):.1f}" stroke="{INK3}" stroke-dasharray="4 3"/>')
+    o.append(t(X(la + ll / 2), Y(-W / 2) - 6, "THE LOOP (3D printed)", 12, INK, "middle", "bold"))
+    # foam bumper on the end rail
+    o.append(f'<rect x="{X(L-h["foam"]):.1f}" y="{Y(-W/2):.1f}" width="{h["foam"]*s:.1f}" height="{W*s:.1f}" rx="6" fill="{FOAM}"/>')
+    o.append(t(X(L) + 14, Y(0) + 4, "foam bumper", 11, INK2, "start"))
+    # tee and cup
+    o.append(f'<rect x="{X(h["tee_a"])-12:.1f}" y="{Y(0)-12:.1f}" width="24" height="24" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>')
+    o.append(t(X(h["tee_a"]), Y(0) + 32, "tee", 13, INK, "middle", "bold"))
+    o.append(f'<circle cx="{X(h["cup_a"]):.1f}" cy="{Y(h["cup_c"]):.1f}" r="{h["cup_d"]/2*s:.1f}" fill="#11151a" stroke="#fff" stroke-width="1.5"/>')
+    o.append(t(X(h["cup_a"]), Y(h["cup_c"]) - 28, "cup", 13, "#fff", "middle", "bold"))
+    # the ball's line
+    pts = [(h["tee_a"], 0), (f1, h["entry_c"])]
+    o.append(f'<line x1="{X(pts[0][0]):.1f}" y1="{Y(0):.1f}" x2="{X(f1):.1f}" y2="{Y(h["entry_c"]):.1f}" stroke="{ROUTE}" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>')
+    o.append(f'<line x1="{X(la+ll):.1f}" y1="{Y(h["exit_c"]):.1f}" x2="{X(L-h["foam"]):.1f}" y2="{Y(h["exit_c"]):.1f}" stroke="{ROUTE}" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>')
+    o.append(f'<circle cx="{X(L-h["foam"]-28):.1f}" cy="{Y(h["exit_c"]):.1f}" r="{h["ball_d"]/2*s+1:.1f}" fill="#fff" stroke="{ROUTE}" stroke-width="1.5"/>')
+    o.append(t(X(L - h["foam"] - 28), Y(h["exit_c"]) + 26, "stops ≈ 30 off the foam", 11, "#fff", "middle"))
+    # dimensions
+    o.append(dim(X(-rt), Y(W / 2 + rt) + 32 * s, X(L + rt), Y(W / 2 + rt) + 32 * s,
+                 f"≈ {h['base_l']:.0f} outside ({L:.0f} inside)", 14, EST))
+    o.append(dim(X(L + rt) + 110, Y(-W / 2 - rt), X(L + rt) + 110, Y(W / 2 + rt), f"{h['base_w']:.0f} outside ({W:.1f} inside)", 16, EST, side=-1))
+    marks = [("tee", h["tee_a"]), ("funnel", f0), ("loop", la), ("", la + ll), ("cup", h["cup_a"]), ("", L)]
+    for (n1, a1), (n2, a2) in zip(marks, marks[1:]):
+        o.append(dim(X(a1), Y(W / 2 + rt) + 12 * s, X(a2), Y(W / 2 + rt) + 12 * s, f"{a2-a1:.0f}", 12, INK2, size=11))
+    o.append(dim(X(0), Y(W / 2 + rt) + 12 * s, X(h["tee_a"]), Y(W / 2 + rt) + 12 * s, f"{h['tee_a']}", 12, INK2, size=11))
+    o.append(t(X(-rt) - 10, Y(0) - 4, "TEE END", 13, INK2, "end", "bold"))
+    return o
+
+
+def side_view(x0, ybase, s):
+    """The loop seen from the side: lane surface, the loop, the speeds."""
+    D = h["loop_d"]
+    R = D / 2
+    o = []
+    top = ybase - h["deck_h"] * s
+    span = (D + 160) * s
+    o.append(f'<rect x="{x0:.1f}" y="{top:.1f}" width="{span:.1f}" height="{h["deck_h"]*s:.1f}" fill="#f3e3c6" stroke="{WOOD}"/>')
+    o.append(f'<line x1="{x0:.1f}" y1="{top:.1f}" x2="{x0+span:.1f}" y2="{top:.1f}" stroke="{ROAD_D}" stroke-width="4"/>')
+    o.append(t(x0 + 10, top + h["deck_h"] * s / 2 + 4, "10 cm deck (as holes 1 and 2)", 11, INK3, "start"))
+    cx = x0 + 80 * s + R * s
+    cy = top - R * s
+    o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R*s:.1f}" fill="none" stroke="{INK2}" stroke-width="{1.6*s:.1f}"/>')
+    o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{(R+0.8)*s:.1f}" fill="none" stroke="#c7ced8" stroke-width="{0.6*s:.1f}"/>')
+    # entry and exit run along the surface into the bottom of the loop
+    o.append(f'<path d="M{cx-60*s:.1f},{top-0.8*s:.1f} L{cx:.1f},{top-0.8*s:.1f}" stroke="{INK2}" stroke-width="{1.6*s:.1f}"/>')
+    br = h["ball_d"] / 2 * s
+    for ang, lab in ((200, ""), (90, ""), (330, "")):
+        a = math.radians(ang)
+        bx, by = cx + (R - h["ball_d"] / 2) * s * math.cos(a), cy - (R - h["ball_d"] / 2) * s * math.sin(a)
+        o.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{br:.1f}" fill="#fff" stroke="{ROUTE}" stroke-width="1.5"/>')
+    o.append(f'<path d="M{cx-55*s:.1f},{top-br-14:.1f} L{cx-20*s:.1f},{top-br-14:.1f}" stroke="{ROUTE}" stroke-width="2" marker-end="url(#ar)"/>')
+    o.append('<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="' + ROUTE + '"/></marker></defs>')
+    o.append(dim(cx - R * s - 24, top, cx - R * s - 24, top - D * s, f"≈ {D:.0f} across", 14, EST, size=11))
+    o.append(t(cx, cy + 5, "loop", 13, INK2, "middle"))
+    lx = cx + R * s + 40
+    v = loop_speed(D)
+    lines = [
+        (cy - R * s + 10, f"Slide 6's loop: \"133\" read as the length of the strip, so ≈ {D:.0f} across;", INK),
+        (cy - R * s + 30, f"track {h['track_w']:.0f} wide with {h['lip_h']:.0f} cm lips; base 44 × 17 (the slide's numbers).", INK),
+        (cy - R * s + 56, f"Least speed into it: {v:.1f} m/s (physics); plan on ≈ {v*1.2:.1f} m/s with losses.", INK),
+        (cy - R * s + 76, "That's a firm putt: on carpet it would roll ≈ 8 m.", INK),
+        (cy - R * s + 102, f"A smaller loop is easier: ⌀ 30 needs ≈ {loop_speed(30)*1.2:.1f} m/s; ⌀ 60 needs ≈ {loop_speed(60)*1.2:.1f}.", INK2),
+        (cy - R * s + 128, "Too soft: the ball drops back and rolls to the player. Play it again.", INK2),
+        (cy - R * s + 148, "The loop must be hard and smooth inside, and flush with the road where it starts.", INK2),
+    ]
+    for (yy, txt, col) in lines:
+        o.append(t(lx, yy, txt, 12, col, "start"))
+    return o
+
+
+def sheet():
+    w, H = 1650, 1290
+    body = [
+        t(50, 52, "Hole 3, Loop: round 1 (16 Dec), Claude's reading of slide 6, for the team to correct", 26, INK, "start", "bold"),
+        t(50, 82, "Everything in orange is Claude's proposal. cm. A straight \"road\": putt firmly through the loop, then a short putt to the cup. "
+                  "Players stand outside the rails.", 14, INK2),
+        t(50, 104, "The cup is off the loop's exit line on purpose: a ball that bounces straight back off the foam would otherwise drop in too often.", 14, INK2),
+    ]
+    body += top_view(170, 240, 4.0)
+    body.append(t(50, 770, "The loop from the side (1.75× the scale of the plan above)", 17, INK, "start", "bold"))
+    body += side_view(60, 1180, 7.0)
+    body += [
+        t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the foam stops the ball near the end; a short putt in. "
+                    "Par 2–3. Kids may need two tries at the loop.", 13, INK2),
+        t(50, 1255, "Details: holes/03-loop/working-sheet.md. Change a number in tools/make_hole03_sheet.py and re-run.", 13, INK3),
+    ]
+    return wrap_svg(w, H, "Hole 3 Loop: round 1", body), w, H
+
+
+if __name__ == "__main__":
+    svg, w, H = sheet()
+    render(svg, w, H, os.path.join(ROOT, "holes", "03-loop", "plan"))
+    print(f"lane {h['lane_w']:.1f} x {h['lane_l']:.0f} inside; loop {h['loop_d']:.1f}: "
+          f"{loop_speed(h['loop_d']):.2f} m/s least, ≈ {loop_speed(h['loop_d'])*1.2:.2f} planned")
