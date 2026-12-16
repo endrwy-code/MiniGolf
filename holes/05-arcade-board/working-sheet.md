@@ -218,6 +218,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | 9.13, the layout | Sent a reference photo (six numbered cups scattered on a board). "Top 1, then make the holes not as uniform; the harder to score, the lower the number; easier, the higher." Claude's check and layout in 9.14 | **Yes: scattered holes, top 1, numbered by difficulty** (team member). Where each hole goes is Claude's proposal |
 | 16 Dec | 9.14, spacing | "Make it all more spread out a bit, it's too close; the 6 could be more central. That's all." Claude moved the holes (9.14, update) | **Yes** (team member) |
 | 16 Dec | 9.14, layout again | Sent the reference photo again: "How about just replicate this." Claude copied it (9.15) | **Yes: the photo's layout** (team member). Replaces 9.14's layouts |
+| 16 Dec | 9.15, the 2 | "Shift the 2 away from the 3 and the 1, toward the right. That's all." Moved from −6.5 to −15 across (9.15, update) | **Yes** (team member) |
 | 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
 | 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
@@ -559,6 +560,10 @@ The team member sent a photo of a home-made board with six numbered cups scatter
 - **A correction to 9.14:** there, the photo's 6 under the 1 swallowed most failed aces. That test used a big ⌀14 6 right on the centre line. With the photo's equal small cups and the 6 a little off-centre, it doesn't: the order runs hardest to easiest for an average player, and going for the 1 is the best plan at every level.
 - **Watch in the putting test:** good putters find the 3 and the 4 about as hard as the 1, and for beginners the 5 is easier than the 6. Swap painted numbers if the real board disagrees.
 - Going for the 1: good putter about 2.2 strokes, average 3.6, beginner 4.5.
+
+**Update, same day: the 2 moved right,** from −6.5 to −15 across (team member: away from the 1 and the 3). Not further: at −19 it would sit right above the 4, and about 30% of putts at the 2 would roll back into the 4. At −15 about 16% still do.
+- Average player, aiming at each hole: the 1 sinks 27%, the 2 27%, then 34, 43, 57 and 62%. The order holds, and going for the 1 is still best.
+- **The cost:** the 2 no longer sits under the 1, so it stops catching short putts at the 1. Going for the 1, an average player now scores about 4.1 (a 7 38% of the time), against 3.6 before; a beginner about 4.8. Hole 5 plays like a par 4.
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 

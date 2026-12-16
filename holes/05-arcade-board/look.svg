@@ -86,9 +86,9 @@
 <polygon points="720.6,418.3 717.2,418.0 713.7,418.0 710.2,418.2 706.7,418.7 703.4,419.4 700.3,420.4 697.5,421.6 695.1,423.1 693.1,424.6 691.5,426.3 690.5,428.1 690.1,429.9 690.1,431.7 690.8,433.4 692.0,435.1 693.7,436.6 695.9,437.9 698.5,439.1 701.5,440.0 704.8,440.6 708.3,441.0 711.9,441.0 715.5,440.8 719.1,440.3 722.5,439.5 725.6,438.5 728.4,437.2 730.9,435.7 732.8,434.1 734.3,432.4 735.2,430.6 735.6,428.8 735.4,427.0 734.7,425.3 733.4,423.6 731.6,422.2 729.4,420.9 726.8,419.8 723.8,418.9" fill="#c8323c" stroke="#9e2430" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="718.4,421.4 715.9,421.2 713.4,421.2 710.9,421.3 708.4,421.7 706.0,422.2 703.8,422.9 701.8,423.8 700.1,424.8 698.6,425.9 697.5,427.2 696.8,428.4 696.5,429.7 696.6,431.0 697.0,432.3 697.9,433.4 699.1,434.5 700.7,435.5 702.6,436.3 704.7,436.9 707.1,437.4 709.6,437.6 712.1,437.7 714.7,437.5 717.3,437.1 719.7,436.6 721.9,435.8 724.0,434.9 725.7,433.9 727.1,432.8 728.2,431.5 728.8,430.2 729.1,428.9 729.0,427.7 728.5,426.4 727.6,425.3 726.3,424.2 724.7,423.3 722.8,422.5 720.7,421.9" fill="#23262d" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <text transform="matrix(2.8067,0.4176,-1.0631,1.4972,700.77,446.12)" x="0" y="0" font-size="5.6" font-weight="bold" fill="#c8323c" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">1</text>
-<polygon points="729.2,443.4 725.6,443.0 722.0,442.9 718.4,443.2 714.8,443.7 711.4,444.5 708.2,445.5 705.3,446.8 702.8,448.3 700.8,450.0 699.2,451.8 698.2,453.6 697.7,455.6 697.8,457.5 698.5,459.4 699.7,461.1 701.5,462.8 703.8,464.2 706.6,465.4 709.7,466.4 713.1,467.1 716.7,467.5 720.4,467.6 724.2,467.4 727.8,466.8 731.4,466.0 734.6,464.9 737.5,463.5 740.0,462.0 742.1,460.3 743.6,458.4 744.5,456.5 744.9,454.6 744.6,452.7 743.8,450.8 742.5,449.1 740.6,447.5 738.3,446.1 735.6,444.9 732.5,444.0" fill="#c8323c" stroke="#9e2430" stroke-width="0.8" stroke-linejoin="round" />
-<polygon points="726.9,446.7 724.4,446.4 721.8,446.4 719.2,446.5 716.6,446.9 714.2,447.5 711.9,448.2 709.8,449.1 708.0,450.2 706.5,451.4 705.4,452.7 704.7,454.0 704.4,455.4 704.5,456.8 705.0,458.1 705.9,459.4 707.2,460.6 708.8,461.6 710.7,462.5 713.0,463.2 715.4,463.7 718.0,463.9 720.6,464.0 723.3,463.8 725.9,463.4 728.5,462.9 730.8,462.1 732.9,461.1 734.7,460.0 736.1,458.8 737.2,457.5 737.9,456.1 738.1,454.7 738.0,453.4 737.4,452.0 736.5,450.8 735.2,449.6 733.5,448.6 731.5,447.8 729.3,447.1" fill="#23262d" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
-<text transform="matrix(2.9128,0.4572,-1.0855,1.5985,708.96,473.00)" x="0" y="0" font-size="5.6" font-weight="bold" fill="#c8323c" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">2</text>
+<polygon points="753.4,446.9 749.8,446.6 746.2,446.5 742.5,446.7 738.9,447.2 735.5,448.0 732.3,449.1 729.4,450.4 726.9,451.9 724.9,453.6 723.4,455.4 722.4,457.3 722.0,459.3 722.1,461.2 722.9,463.1 724.2,464.9 726.1,466.5 728.4,468.0 731.2,469.3 734.4,470.2 737.8,470.9 741.5,471.3 745.3,471.4 749.1,471.2 752.8,470.7 756.3,469.8 759.6,468.7 762.5,467.4 765.0,465.8 767.0,464.0 768.4,462.2 769.3,460.3 769.6,458.3 769.3,456.3 768.5,454.5 767.1,452.7 765.1,451.1 762.7,449.7 759.9,448.5 756.8,447.6" fill="#c8323c" stroke="#9e2430" stroke-width="0.8" stroke-linejoin="round" />
+<polygon points="751.3,450.3 748.7,450.0 746.0,449.9 743.4,450.1 740.8,450.5 738.4,451.1 736.1,451.8 734.0,452.8 732.2,453.8 730.8,455.0 729.7,456.4 729.0,457.7 728.7,459.1 728.8,460.5 729.4,461.9 730.3,463.1 731.7,464.3 733.4,465.4 735.4,466.3 737.6,467.0 740.1,467.5 742.7,467.7 745.4,467.8 748.1,467.6 750.8,467.2 753.3,466.7 755.6,465.9 757.7,464.9 759.5,463.8 760.9,462.5 762.0,461.2 762.6,459.8 762.8,458.4 762.6,457.0 762.0,455.7 761.0,454.4 759.7,453.3 757.9,452.3 755.9,451.4 753.7,450.7" fill="#23262d" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
+<text transform="matrix(2.9594,0.4645,-1.0486,1.6184,733.89,476.91)" x="0" y="0" font-size="5.6" font-weight="bold" fill="#c8323c" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">2</text>
 <polygon points="653.3,451.9 649.8,451.6 646.3,451.5 642.6,451.7 639.0,452.2 635.6,453.0 632.3,454.1 629.3,455.4 626.7,456.9 624.5,458.6 622.8,460.4 621.6,462.3 621.0,464.2 620.9,466.2 621.4,468.1 622.4,469.9 624.1,471.5 626.2,473.0 628.8,474.2 631.8,475.2 635.1,475.9 638.6,476.3 642.3,476.4 646.0,476.2 649.7,475.6 653.3,474.8 656.6,473.7 659.6,472.3 662.3,470.8 664.4,469.0 666.1,467.2 667.2,465.3 667.8,463.3 667.7,461.3 667.1,459.5 666.0,457.7 664.3,456.1 662.1,454.7 659.5,453.5 656.5,452.6" fill="#c8323c" stroke="#9e2430" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="650.8,455.3 648.3,455.0 645.7,454.9 643.1,455.1 640.5,455.5 638.0,456.0 635.7,456.8 633.6,457.7 631.7,458.8 630.1,460.0 628.9,461.3 628.0,462.7 627.6,464.1 627.5,465.5 627.9,466.8 628.7,468.1 629.8,469.3 631.4,470.3 633.2,471.2 635.4,471.9 637.7,472.4 640.2,472.7 642.9,472.8 645.5,472.6 648.2,472.2 650.7,471.6 653.1,470.8 655.3,469.9 657.1,468.8 658.7,467.5 659.9,466.2 660.7,464.8 661.1,463.4 661.1,462.0 660.7,460.7 659.8,459.4 658.6,458.3 657.1,457.3 655.2,456.4 653.1,455.7" fill="#23262d" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <text transform="matrix(2.8421,0.4659,-1.2289,1.6159,630.42,481.88)" x="0" y="0" font-size="5.6" font-weight="bold" fill="#c8323c" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">3</text>
@@ -115,10 +115,10 @@
 <circle cx="712.8" cy="429.5" r="2.5" fill="#1d2433" stroke="#1d2433" stroke-width="0" />
 <circle cx="734.8" cy="415.5" r="12.0" fill="#1d2433" stroke="#ffffff" stroke-width="1.5" />
 <text x="734.8" y="420.5" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" >1</text>
-<line x1="721.2" y1="455.2" x2="745.2" y2="449.2" stroke="#1d2433" stroke-width="1.2" />
-<circle cx="721.2" cy="455.2" r="2.5" fill="#1d2433" stroke="#1d2433" stroke-width="0" />
-<circle cx="745.2" cy="449.2" r="12.0" fill="#1d2433" stroke="#ffffff" stroke-width="1.5" />
-<text x="745.2" y="454.2" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" >2</text>
+<line x1="745.7" y1="458.9" x2="769.7" y2="452.9" stroke="#1d2433" stroke-width="1.2" />
+<circle cx="745.7" cy="458.9" r="2.5" fill="#1d2433" stroke="#1d2433" stroke-width="0" />
+<circle cx="769.7" cy="452.9" r="12.0" fill="#1d2433" stroke="#ffffff" stroke-width="1.5" />
+<text x="769.7" y="457.9" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" >2</text>
 <line x1="622.6" y1="542.0" x2="592.6" y2="554.0" stroke="#1d2433" stroke-width="1.2" />
 <circle cx="622.6" cy="542.0" r="2.5" fill="#1d2433" stroke="#1d2433" stroke-width="0" />
 <circle cx="592.6" cy="554.0" r="12.0" fill="#1d2433" stroke="#ffffff" stroke-width="1.5" />
@@ -191,37 +191,36 @@
 <text x="1215.0" y="560.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Model odds, going for the ace (one putt): best case</text>
 <text x="1215.0" y="584.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="normal" >If every player's pace is right on average. Estimates from tools/hole05_board_sim.py; test once built.</text>
 <text x="1215.0" y="632.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Good putter</text>
-<rect x="1345.0" y="615.0" width="322.2" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
-<text x="1506.1" y="633.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >54%</text>
-<rect x="1667.2" y="615.0" width="65.7" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
-<text x="1700.0" y="633.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >11%</text>
-<rect x="1732.9" y="615.0" width="18.9" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
-<rect x="1751.8" y="615.0" width="47.7" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
-<text x="1775.7" y="633.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >8%</text>
-<rect x="1799.5" y="615.0" width="145.5" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
-<text x="1872.3" y="633.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >24%</text>
+<rect x="1345.0" y="615.0" width="322.5" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
+<text x="1506.2" y="633.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >54%</text>
+<rect x="1667.5" y="615.0" width="22.8" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
+<rect x="1690.3" y="615.0" width="18.9" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
+<rect x="1709.2" y="615.0" width="75.0" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
+<text x="1746.7" y="633.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >12%</text>
+<rect x="1784.2" y="615.0" width="160.8" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
+<text x="1864.6" y="633.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >27%</text>
 <text x="1215.0" y="670.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Average</text>
-<rect x="1345.0" y="653.0" width="136.5" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
-<text x="1413.2" y="671.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >23%</text>
-<rect x="1481.5" y="653.0" width="120.9" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
-<text x="1542.0" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >20%</text>
-<rect x="1602.4" y="653.0" width="48.0" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
-<text x="1626.4" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >8%</text>
-<rect x="1650.4" y="653.0" width="68.7" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
-<text x="1684.8" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >11%</text>
-<rect x="1719.1" y="653.0" width="225.9" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
-<text x="1832.1" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >38%</text>
+<rect x="1345.0" y="653.0" width="137.4" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
+<text x="1413.7" y="671.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >23%</text>
+<rect x="1482.4" y="653.0" width="60.9" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
+<text x="1512.9" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >10%</text>
+<rect x="1543.3" y="653.0" width="44.7" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
+<text x="1565.7" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >7%</text>
+<rect x="1588.0" y="653.0" width="105.3" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
+<text x="1640.7" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >18%</text>
+<rect x="1693.3" y="653.0" width="251.7" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
+<text x="1819.2" y="671.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >42%</text>
 <text x="1215.0" y="708.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Beginner</text>
-<rect x="1345.0" y="691.0" width="71.7" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
-<text x="1380.8" y="709.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >12%</text>
-<rect x="1416.7" y="691.0" width="105.3" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
-<text x="1469.4" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >18%</text>
-<rect x="1522.0" y="691.0" width="65.4" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
-<text x="1554.7" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >11%</text>
-<rect x="1587.4" y="691.0" width="93.6" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
-<text x="1634.2" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >16%</text>
-<rect x="1681.0" y="691.0" width="264.0" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
-<text x="1813.0" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >44%</text>
+<rect x="1345.0" y="691.0" width="72.6" height="26.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1.2" />
+<text x="1381.3" y="709.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" >12%</text>
+<rect x="1417.6" y="691.0" width="80.7" height="26.0" fill="#86c592" stroke="#ffffff" stroke-width="1.2" />
+<text x="1457.9" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >13%</text>
+<rect x="1498.3" y="691.0" width="56.1" height="26.0" fill="#bfe0c3" stroke="#ffffff" stroke-width="1.2" />
+<text x="1526.3" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >9%</text>
+<rect x="1554.4" y="691.0" width="114.0" height="26.0" fill="#e7e9ee" stroke="#ffffff" stroke-width="1.2" />
+<text x="1611.4" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >19%</text>
+<rect x="1668.4" y="691.0" width="276.6" height="26.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1.2" />
+<text x="1806.7" y="709.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >46%</text>
 <rect x="1345.0" y="732.0" width="14.0" height="14.0" fill="#3f8f4a" stroke="#ffffff" stroke-width="1" />
 <text x="1364.0" y="744.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >ace 1</text>
 <rect x="1450.0" y="732.0" width="14.0" height="14.0" fill="#86c592" stroke="#ffffff" stroke-width="1" />
@@ -233,11 +232,11 @@
 <rect x="1765.0" y="732.0" width="14.0" height="14.0" fill="#f2c9c9" stroke="#ffffff" stroke-width="1" />
 <text x="1784.0" y="744.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >gutter</text>
 <text x="1215.0" y="766.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Less ideal (pace 10% off either way, or holes that catch faster balls): an average</text>
-<text x="1215.0" y="786.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >player's ace 14–29%, misses 25–72%. That's why rule 3 gives a second putt.</text>
+<text x="1215.0" y="786.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >player's ace 15–30%, misses 38–77%. That's why rule 3 gives a second putt.</text>
 <text x="1215.0" y="828.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >With the 'putt once more' rule (rule 3), best case</text>
-<text x="1215.0" y="858.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Good putter: about 2.2 strokes on average; ace 54%, a 7 10%; 1.3 putts each</text>
-<text x="1215.0" y="882.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Average: about 3.6 strokes on average; ace 25%, a 7 27%; 1.5 putts each</text>
-<text x="1215.0" y="906.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Beginner: about 4.5 strokes on average; ace 12%, a 7 39%; 1.6 putts each</text>
+<text x="1215.0" y="858.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Good putter: about 2.5 strokes on average; ace 54%, a 7 16%; 1.4 putts each</text>
+<text x="1215.0" y="882.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Average: about 4.1 strokes on average; ace 25%, a 7 38%; 1.6 putts each</text>
+<text x="1215.0" y="906.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >Beginner: about 4.8 strokes on average; ace 11%, a 7 46%; 1.6 putts each</text>
 <text x="1215.0" y="952.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Putt strength</text>
 <text x="1215.0" y="980.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >The ace needs a medium putt: on a carpet green the same hit would</text>
 <text x="1215.0" y="1002.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >roll about 3.7 m. The big 5 and 6 need less, like a 2.3 m putt on carpet.</text>

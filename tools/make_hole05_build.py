@@ -42,7 +42,7 @@ H5 = {
     # (across 1:1 to the 80 cm width; along squeezed to fit between the floor and the gutter). All ⌀11.1: one hole saw.
     "rows": [             # (s, [(y, finished hole diameter, score), ...]); y + is left, facing the sign
         (116, [(2, 11.1, "1")]),
-        (101, [(-6.5, 11.1, "2")]),
+        (101, [(-15, 11.1, "2")]),       # moved right, away from the 1 and the 3 (team member, 16 Dec)
         (89, [(16, 11.1, "3")]),
         (72, [(-22, 11.1, "4")]),
         (65, [(29.5, 11.1, "5")]),
@@ -480,7 +480,7 @@ def look_sheet():
     # numbered markers on the drawing, with a key underneath (no long leader lines)
     marks = [
         (c.p(ramp_pt(116, 2, 0)), (22, -14), "the 1: top middle, the hardest"),
-        (c.p(ramp_pt(101, -6.5, 0)), (24, -6), "six equal ⌀11.1 cups, laid out as the team's photo"),
+        (c.p(ramp_pt(101, -15, 0)), (24, -6), "six equal ⌀11.1 cups, laid out as the team's photo"),
         (c.p(ramp_pt(46, 5, 0)), (-30, 12), "6: low, near the middle: the easiest"),
         (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard. Putt once more, +1"),
         (c.p((g["x_g1"], 20, 86)), (-30, -10), "sign: red and white stripes, marquee bulbs (LED string)"),

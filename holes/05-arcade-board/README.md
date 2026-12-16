@@ -13,7 +13,7 @@ The full reasoning (four ideas, the physics, the review) is in `working-sheet.md
 | Scores | Where | Up | Across | ⌀ | Average player sinks it (aiming at it, one putt) |
 |---|---|---|---|---|---|
 | 1 | top, near the middle | 116 | +2 | 11.1 | 27% |
-| 2 | just below the 1, a little right | 101 | −6.5 | 11.1 | 28% |
+| 2 | below the 1, toward the right (moved 16 Dec) | 101 | −15 | 11.1 | 27% |
 | 3 | left | 89 | +16 | 11.1 | 33% |
 | 4 | right | 72 | −22 | 11.1 | 43% |
 | 5 | far left | 65 | +29.5 | 11.1 | 57% |
@@ -21,7 +21,7 @@ The full reasoning (four ideas, the physics, the review) is in `working-sheet.md
 
   Measured off the photo: across 1:1 to the 80 cm width, along squeezed to fit between the floor and the gutter. All six use the 111 mm hole saw. Two ribs under the ramp moved (to 55.5 and 80.5) so every cup box fits between them.
 - **A miss** (rolls back, or the gutter, proposal): putt once more, +1. Two misses: write 7.
-- **The model, best case:** going for the 1 is the best plan at every level. Going for it, an average player scores about 3.6 (ace 25%, a 7 27%) and a beginner about 4.5, so hole 5 plays like a par 3–4. For beginners the 5 is a little easier than the 6, so check those two in the putting test.
+- **The model, best case:** going for the 1 is the best plan at every level. Going for it, an average player scores about 4.1 (ace 25%, a 7 38%) and a beginner about 4.8, so hole 5 plays like a par 4. For beginners the 5 is a little easier than the 6, so check those two in the putting test.
 - **Pace:** a group of four takes about 2 minutes.
 - **The look:** a Coney Island boardwalk arcade, with the score painted beside each hole. Red rails, painted planks and an arched striped sign: **"BOARDWALK ROLL"** (the team's OK, 16 Dec).
 
