@@ -10,7 +10,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 2 | Bike wheels | **Designed; waiting for the team's OK** on the size and 16-inch wheels | 122 × 487 | **Yes:** 3 × 12 mm, S$71.22 | After the OK |
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
-| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed;** 8 round 2 questions open (none change the wood much) | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
+| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** points not strokes, name BOARDWALK ROLL, space OK. 4 questions left (point values and 2 balls, scorecard, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
 | 6 | Pipes | **Ideas, round 3:** a proposal with rough sizes; 5 questions open | ≈ 340 × 300 (L shape) | No ("to work out") | No |
 | 7 | Bridge | **Ideas, round 1:** Claude's reading with proposed sizes; no answers yet (8 questions) | ≈ 360 × 132 | No (rough guess: 2 × 12 mm) | No |
 | 8 | Sand | **Not started** (an 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in the archive) | – | – | No |
@@ -71,7 +71,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
 2. **Holes 3, 4, 8, 9 and 10:** not started. The team said 10 holes, probably cut to 8: which ones go?
 3. **Course-wide rules:**
-   - scoring (strokes or points);
+   - scoring: strokes, except hole 5, which scores points (16 Dec). How hole 5's points go on the card is open (Claude suggests a separate high score);
    - a stroke cap;
    - turn order (each player finishes the hole, or shot by shot);
    - one putter each or shared.
@@ -85,14 +85,14 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
    - whether the External Meeting Room is in;
    - whether other activities share the rooms.
 6. **Overlaps between holes:**
-   - Hole 4's marquee and hole 5 are both "aim at holes for a score" in the same room: one needs a different twist.
-   - The deck's plan joins holes 5 and 6 across the HeartTots wall: what does that mean?
+   - Hole 4's marquee and hole 5 are both "aim at holes for a score" in the same room: one needs a different twist (parked by the team, 16 Dec).
+   - The deck's plan joins holes 5 and 6 across the HeartTots wall: what does that mean? (Parked: hole 5 first.)
 
 ## Next steps, in order
 
 1. **Phone the shop** about cutting. Order hole 1's three sheets now, using `for-the-carpenter/`.
 2. **Answer hole 2's two questions** (`holes/02-bike-wheels/README.md`). Then its three sheets can join the order, and someone can start phoning bike shops for 16-inch wheels.
-3. **Answer hole 5's round 2 questions.** Then its three sheets can join the order.
+3. **Answer hole 5's last 4 questions** (`holes/05-arcade-board/README.md`). None changes the wood, so its three sheets can join the order once the team OKs the size.
 4. **Answer holes 6 and 7's questions.** Each then gets a cut list.
 5. **Start holes 3 and 4,** and decide which of 8–10 stay.
 6. **Lay out every hole on the room plan.**

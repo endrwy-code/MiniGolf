@@ -4,6 +4,8 @@ Started 16 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/08-hole-5-wooden-ramp.jpg`. Deck summary: `docs/team-deck.md`.
 
+**Update (16 Dec, round 2 answers):** points, not strokes; the name BOARDWALK ROLL; transport, space, hole 4 and hole 6 settled or parked. See the answers log (section 8) and Claude's check of the points rule (9.12). Four questions are left (README).
+
 **Where it stands (16 Dec, round 2):** the team member chose **idea B, the Arcade Board** ("Ok lets do B"). The design is in **section 9**, and it wins over sections 4 and 5 where they differ.
 - **Drawings:**
   - `holes/05-arcade-board/look.png`: how it looks from behind the tee, and how it plays.
@@ -211,6 +213,12 @@ Things every idea needs. The full list comes once the idea is chosen.
 |---|---|---|---|
 | 16 Dec | How could hole 5 play? | The team member asked for ideas: "two references basically drilling multiple holes into one golf course". Claude's ideas A–F (section 4) and its lean, A (section 5) | No: round 1 questions in section 6 |
 | 16 Dec | Which idea? | "Ok lets do B": the Arcade Board. Asked how it will look, how it plays and how it's built | **Yes: idea B** (team member). Claude's design in section 9 is a proposal |
+| 16 Dec | 9.10 Q1, rules | "Hole 5 uses a point system instead of strokes, unlike the rest of the course." Claude's check in 9.12: right for an arcade hole, but points can't be added to stroke totals, and "putt once more, +1" no longer fits | **Yes: points** (team member). The values (100/50/10), the 2-ball rule and how it goes on the scorecard are Claude's proposal (9.12) |
+| 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
+| 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
+| 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
+| 16 Dec | 9.10 Q7, space | "Yes, enough space" | **Yes:** both sides open, about 1 m, sign end to a wall |
+| 16 Dec | 9.10 Q8, holes 5 and 6 | "Do hole 5 first" | Parked until hole 6 |
 
 ## 9. Round 2: the Arcade Board (idea B), designed (16 Dec)
 
@@ -445,6 +453,21 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
 6. **The shop:** will you phone Sing Mah Hup Kee (or Chip Seng) to cut both holes' pieces in one trip?
 7. **Space:** can both sides of hole 5 stay open (about 1 m each), with the sign end against a wall?
 8. **Still open from round 1:** what does joining holes 5 and 6 across the wall mean, and is there a door at that spot (Q6)?
+
+### 9.12 Points, not strokes (team member, 16 Dec): Claude's check
+
+**Verdict: right for this hole, with two things to settle.**
+- **Right:** an arcade board scored 100/50/10 feels like the Skee Roll it copies, and a miss scores 0, so no penalty strokes or "write 4" to explain.
+- **Missed 1: points and strokes don't add.** The rest of the course counts strokes (lowest wins). Adding 100s to a stroke total breaks it. Options:
+  - **a separate score (Claude's pick):** a "Boardwalk Roll high score" box on the card, and a whiteboard beside the hole for the night's best. The stroke total ignores it. Simple, and it gives a second thing to win;
+  - convert: 100 = 1 stroke, 50 = 2, 10 = 3, a miss = 4. That's the old rule under another name, so it loses what the team wanted;
+  - a bonus off the stroke total (e.g. −1 per 100). Fiddly to add up at a party.
+- **Missed 2: the second putt.** "Putt once more, +1" was a stroke penalty, so it no longer fits. With one putt only, the model gives an average player a 0 about half the time, which feels bad. **Proposal: 2 balls each, added (most 200),** as on an arcade lane. Each player putts their own ball, lifts it out, and putts again. A group of four still takes about 2 minutes (8 putts, against about 5.6 before).
+- **Model, best case, going for the ace with both balls** (`tools/hole05_board_sim.py`, not measured): good putter about 131 points, 8% score 0; average about 77, 22% score 0; beginner about 57, 29% score 0.
+- **Values:** 100/50/10 match the deck's hole 4 marquee. If hole 4 keeps points too, the same scorecard rule covers both (hole 4's overlap is parked).
+- **Wood:** no change. The painted numbers, the sign's key and the look sheet now say 100 · 50 · 10 (`tools/make_hole05_build.py`, `POINTS`).
+
+Sections 9.2 and 9.4 still describe the stroke version where they differ; this section wins.
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 
