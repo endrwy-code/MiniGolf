@@ -27,23 +27,26 @@ H5 = {
     "t": 1.2,             # 12 mm plywood
     "skin": 0.36,         # 3.6 mm plywood skin over the whole playing surface: no joints for the ball to hit
     "rail": 10,           # rails stand at least 10 above the playing surface
-    "tee_x": 20,          # the tee spot, from the outside of the back rail
+    "tee_x": 40,          # the tee spot, from the outside of the back rail (room for a backswing: review, 16 Dec)
     "foot_x": 118,        # where the flat line and the ramp line meet (the curve rounds this corner)
     "angle": 12,          # ramp angle (degrees)
     "R": 150,             # radius of the curved joint between the flat and the ramp
     "top_s": 125,         # ramp length up the slope, from the foot to the gutter's edge
-    "rows": [             # (s, [(y, hole diameter, score), ...])
-        (45, [(-27, 14, "3"), (0, 10.8, "3"), (27, 14, "3")]),
+    "rows": [             # (s, [(y, finished hole diameter, score), ...])
+        (45, [(-27, 14, "3"), (0, 8.9, "3"), (27, 14, "3")]),   # the middle 3 is small so ace putts roll over it
         (75, [(-13, 13, "2"), (13, 13, "2")]),
-        (105, [(0, 10.8, "1")]),
+        (105, [(0, 11.1, "1")]),                                # 111 mm hole saw (hole 1's)
     ],
     "ribs_s": (20, 60, 90, 124.4),   # cross ribs under the deck (centres, s); the last one closes the deck's top end
     "gutter": 12, "gutter_depth": 8,
     "sign_h": 98, "sign_arch": 18,  # the sign stands on the floor between the side boards; arched top
     "box_side": 6.0,      # cup boxes: sides hang 6 below the deck
-    "box_gap": 0.5,       # box inside = hole + 2 x 0.5
+    "box_gap": 0.5,       # box inside = deck hole = finished hole + 2 x 0.5 (so the skin's hole may sit 5 mm off)
     "foam": 1.0,          # foam in the bottom of each box
     "kerf": 0.4,          # saw cut allowance in the cutting diagram
+    "formers": 6,         # curve formers across the lane (about 15 cm apart, so a foot can't crack the skin)
+    "tongue": 4,          # module 1's base runs 4 under module 2's skin: both skins meet on one board
+    "skin_extra": 1.0,    # the ramp skin is cut 1 long and trimmed at the gutter edge after gluing
 }
 
 
@@ -67,8 +70,12 @@ def geo():
     g["side_h1"] = g["z_top"] + H5["rail"]                       # and at the top
     g["arc_len"] = H5["R"] * a
     g["deck_len"] = H5["top_s"] - half
-    g["rib_h"] = [s * math.sin(a) for s in H5["ribs_s"]]         # the deck's underside, ribs stand on the floor
+    # ribs stand on the floor with a square top edge that touches the deck at its downhill face (no bevel needed)
+    g["rib_h"] = [(s - H5["t"] / 2) * math.sin(a) for s in H5["ribs_s"]]
     g["former_h"] = g["zc1"] - H5["skin"]
+    g["rail1_h"] = g["side_h0"] - H5["t"]                        # run-up rails sit on the base; tops level with module 2
+    g["former_x0"] = g["xc0"] + H5["tongue"]                     # formers start where module 1's tongue ends
+    g["former_len"] = g["xc1"] - g["former_x0"]
     return g
 
 
@@ -90,6 +97,21 @@ def ramp_pt(s, y, lift=0.0):
     """A point on the ramp, s up the slope from the foot, y across; lift = off the surface along its normal."""
     a = G5["a"]
     return (H5["foot_x"] + s * math.cos(a) - lift * math.sin(a), y, G5["z0"] + s * math.sin(a) + lift * math.cos(a))
+
+
+def former_offsets(step=5.0):
+    """Heights of a former's top edge (cm), measured along it from its low end: mark these and join them."""
+    g, out, d = G5, [], 0.0
+    while d < g["former_len"] - 1e-6:
+        out.append((d, surf_z(g["former_x0"] + d) - H5["skin"]))
+        d += step
+    out.append((g["former_len"], surf_z(g["xc1"]) - H5["skin"]))
+    return out
+
+
+def skin_pos(s):
+    """Distance along the ramp skin from its front (lower) edge to a point s up the slope."""
+    return G5["arc_len"] + (s - G5["s_c"])
 
 
 def holes():
@@ -133,23 +155,24 @@ def parts():
     g, w, T = G5, H5["w"], H5["t"]
     r1 = lambda v: round(v + 1e-9, 1)
     P = [
-        ("1A", "run-up base", 12, r1(g["xc0"]), r1(g["outer_w"]), 1, "flat on the floor; the rails sit on its edges"),
-        ("1B", "run-up rails", 12, r1(g["xc0"]), 10, 2, "on the base's edges, screwed from below"),
-        ("1C", "back rail (tee end)", 12, w, 10, 1, "between the run-up rails"),
+        ("1A", "run-up base", 12, r1(g["xc0"] + H5["tongue"]), r1(g["outer_w"]), 1,
+         f"flat on the floor; the last {H5['tongue']} notched to {w} wide: a tongue under the ramp skin's front edge"),
+        ("1B", "run-up rails", 12, r1(g["xc0"]), r1(g["rail1_h"]), 2, "on the base's edges: glued, and screwed from below every 15 cm"),
+        ("1C", "back rail (tee end)", 12, w, r1(g["rail1_h"]), 1, "between the run-up rails, glued and screwed"),
         ("1D", "run-up skin", 3.6, r1(g["xc0"] - T), w, 1, "glued to the base between the rails"),
         ("2A", "side boards", 12, r1(g["x_end"] - g["xc0"]), r1(g["side_h1"]), 2,
          f"{g['side_h0']:.1f} high at the joint, {g['side_h1']:.1f} at the top: cut as a nested pair"),
         ("2B", "cross ribs", 12, w, None, 4, "heights " + ", ".join(f"{h:.1f}" for h in g["rib_h"]) +
-         "; stand on the floor; sand the top edge to the slope"),
+         "; stand on the floor; square top edge, no bevel"),
         ("2C", "ramp deck", 12, r1(g["deck_len"]), w, 1, "on the ribs, between the side boards; the six holes go through it"),
-        ("2D", "curve formers", 12, r1(H5["R"] * math.sin(g["a"])), r1(g["former_h"]), 3,
-         f"top edge cut to a {H5['R']} cm radius (string compass); under the curve"),
-        ("2E", "front strip", 12, w, 4, 1, "flat on the floor at the joint; carries the skin's front edge"),
+        ("2D", "curve formers", 12, r1(g["former_len"]), r1(g["former_h"]), H5["formers"],
+         "top edge from the offsets on the plan sheet (mark, join with a bent batten, jigsaw); stand on the floor about 15 apart"),
         ("2F", "gutter floor", 12, w, H5["gutter"], 1, f"top {g['z_gf']:.1f} above the floor, {H5['gutter_depth']} below the ramp's edge; felt on top"),
         ("2G", "gutter cleats", 12, H5["gutter"], 3, 2, "screwed to the side boards under the gutter floor"),
-        ("2H", "sign", 12, H5["sign_h"], w, 1, f"stands on the floor between the side boards; arched top ({H5['sign_arch']} rise)"),
-        ("2J", "ramp skin", 3.6, r1(g["arc_len"] + g["deck_len"]), w, 1, "glued over the formers and the deck in one piece, round the curve"),
-        ("3A", "cup box sides", 12, None, H5["box_side"], 24, "four per hole, cut from one 6 cm strip"),
+        ("2H", "sign", 12, H5["sign_h"], w, 1, f"on the floor between the side boards; arched top ({H5['sign_arch']} rise), corners rounded"),
+        ("2J", "ramp skin", 3.6, r1(g["arc_len"] + g["deck_len"] + H5["skin_extra"]), w, 1,
+         f"one piece over formers and deck; cut {H5['skin_extra']:g} long, trim at the gutter edge"),
+        ("3A", "cup box sides", 12, None, H5["box_side"], 24, "four per hole, cut from two 6 cm strips"),
         ("3B", "cup box bottoms", 3.6, None, None, 6, "one per box, plus 1 cm foam inside"),
     ]
     return P
@@ -173,24 +196,22 @@ def layout_sheets():
     # sheet 1: deck, run-up base, the two short ribs, rails, back rail, gutter floor, strips, formers, cleats
     dl, bl = g["deck_len"], g["xc0"]
     s1.append(("2C", "deck", R_(0, 0, dl, w)))
-    s1.append(("1A", "run-up base", R_(dl + k, 0, bl, g["outer_w"])))
-    x = dl + k + bl + k
+    s1.append(("1A", "run-up base", R_(dl + k, 0, bl + H5["tongue"], g["outer_w"])))
+    x = dl + k + bl + H5["tongue"] + k
     for i in (0, 1):
         h = g["rib_h"][i]
         s1.append(("2B", f"rib {h:.1f}", R_(x, 0, h, w)))
         x += h + k
     y0 = g["outer_w"] + k
-    s1.append(("1B", "rail", R_(0, y0, bl, 10)))
-    s1.append(("1B", "rail", R_(0, y0 + 10 + k, bl, 10)))
-    s1.append(("1C", "back rail", R_(bl + k, y0, w, 10)))
-    s1.append(("2F", "gutter floor", R_(bl + k, y0 + 10 + k, w, H5["gutter"])))
+    rh = g["rail1_h"]
+    s1.append(("1B", "rail", R_(0, y0, bl, rh)))
+    s1.append(("1B", "rail", R_(0, y0 + rh + k, bl, rh)))
+    s1.append(("1C", "back rail", R_(bl + k, y0, w, rh)))
+    s1.append(("2F", "gutter floor", R_(bl + k, y0 + rh + k, w, H5["gutter"])))
     xf = bl + k + w + k
-    fl, fh = H5["R"] * math.sin(g["a"]), g["former_h"]
-    for j in range(2):
-        s1.append(("2D", "former", R_(xf, y0 + j * (fh + k), fl, fh)))
-    s1.append(("2G", "cleat", R_(xf + fl + k, y0, H5["gutter"], 3)))
-    s1.append(("2G", "cleat", R_(xf + fl + k, y0 + 3 + k, H5["gutter"], 3)))
-    ys = y0 + 10 + k + H5["gutter"] + k
+    s1.append(("2G", "cleat", R_(xf, y0, H5["gutter"], 3)))
+    s1.append(("2G", "cleat", R_(xf, y0 + 3 + k, H5["gutter"], 3)))
+    ys = y0 + rh + k + H5["gutter"] + k
     sides = box_sides()
     total = sum(sides) + k * len(sides)
     first = min(244.0, total)
@@ -198,8 +219,6 @@ def layout_sheets():
     rest = total - first
     ys2 = ys + H5["box_side"] + k
     s1.append(("3A", "box-side strip", R_(0, ys2, rest, H5["box_side"])))
-    s1.append(("2E", "front strip", R_(rest + k, ys2, w, 4)))
-    s1.append(("2D", "former", R_(rest + k + w + k, ys2, fl, fh)))
     # sheet 2: the side boards as a nested pair, the two tall ribs, the sign
     L = g["x_end"] - g["xc0"]
     prof = [(px - g["xc0"], pz) for px, pz in side_profile()]
@@ -218,11 +237,15 @@ def layout_sheets():
         h = g["rib_h"][i]
         s2.append(("2B", f"rib {h:.1f}", R_(0, y, w, h)))
         y += h + k
+    fl, fh = g["former_len"], g["former_h"]
+    for j in range(H5["formers"]):
+        col, row = j % 2, j // 2
+        s2.append(("2D", "former", R_(w + k + col * (fl + k), Hp + k + row * (fh + k), fl, fh)))
     sx = L + k
     s2.append(("2H", "sign", sign_outline(sx, 0)))
     # 3.6 mm sheet: the two skins, the six box bottoms
     s3.append(("1D", "run-up skin", R_(0, 0, g["xc0"] - H5["t"], w)))
-    s3.append(("2J", "ramp skin", R_(g["xc0"] - H5["t"] + k, 0, g["arc_len"] + g["deck_len"], w)))
+    s3.append(("2J", "ramp skin", R_(g["xc0"] - H5["t"] + k, 0, g["arc_len"] + g["deck_len"] + H5["skin_extra"], w)))
     xb = 0
     for s, yy, d, lab in holes():
         b = d + 2 * H5["box_gap"] + 2 * H5["t"]
@@ -432,7 +455,7 @@ def perspective(c):
 
 
 def look_sheet():
-    W, H = 2060, 1260
+    W, H = 2060, 1290
     c = Cam(eye=(-150, -135, 165), target=(150, 0, 18), f=1250, cx=620, cy=540)
     g = G5
     b = [t(40, 56, "Hole 5, the Arcade Board: how it looks and how it plays", 30, INK, weight="bold"),
@@ -445,15 +468,15 @@ def look_sheet():
     b += perspective(c)
     # numbered markers on the drawing, with a key underneath (no long leader lines)
     marks = [
-        (c.p(ramp_pt(105, 0, 0)), (22, -14), "the ace: one ⌀10.8 hole up the middle, scores 1"),
+        (c.p(ramp_pt(105, 0, 0)), (22, -14), "the ace: one ⌀11.1 hole up the middle, scores 1"),
         (c.p(ramp_pt(75, -13, 0)), (24, -6), "two ⌀13 holes, score 2"),
-        (c.p(ramp_pt(45, -27, 0)), (28, 2), "three holes, score 3 (outer two ⌀14, middle ⌀10.8)"),
+        (c.p(ramp_pt(45, -27, 0)), (28, 2), "three holes, score 3: outer ⌀14; middle ⌀8.9, small so ace putts roll over it"),
         (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard. Putt once more, +1"),
         (c.p((g["x_g1"], 20, 86)), (-30, -10), "sign: red and white stripes, marquee bulbs (LED string)"),
         (c.p((g["xc1"] - 8, 20, surf_z(g["xc1"] - 8))), (-34, 0), "curved joint: no bump where the ramp starts"),
         (c.p((70, 22, g["z0"])), (-34, 0), "wooden run-up: varnished plywood, painted planks"),
         (c.p((H5["tee_x"], 0, g["z0"])), (-36, 14), f"tee: {H5['foot_x'] - H5['tee_x']} cm from the foot of the ramp"),
-        (c.p((150, -g["outer_w"] / 2, 16)), (0, 34), "red rails 10 cm above the surface; the sign end goes against a wall"),
+        (c.p((150, -g["outer_w"] / 2, 16)), (0, 34), "red rails 10 cm above the surface; sign end to a wall; keep both sides open"),
     ]
     for i, ((X, Y), (dx, dy), _) in enumerate(marks):
         b.append(line(X, Y, X + dx, Y + dy, INK, 1.2))
@@ -468,10 +491,11 @@ def look_sheet():
         b.append(t(kx, ky + row * 26, str(i + 1), 12, "#ffffff", "middle", "bold"))
         b.append(t(kx + 18, ky + row * 26, txt, 14.5, INK))
     # gameplay panel
-    from hole05_board_sim import layout_from_h5, retry_rule, odds
+    from hole05_board_sim import layout_from_h5, retry_rule, odds, sensitivity, putt_speed, targets
     lay = layout_from_h5()
     od = odds(lay)
     rr = retry_rule(lay)
+    sens = sensitivity(lay)
     px = 1215
     b.append(t(px, 170, "How it plays", 24, INK, weight="bold"))
     rules = [
@@ -489,13 +513,14 @@ def look_sheet():
         "The ball runs up the planks, slows on the slope and either",
         "drops into a hole or stops and rolls back, crossing the",
         "holes again on the way down. Wherever it stops, everyone",
-        "waiting can see it. The ace hole is small and in the middle;",
-        "the bigger 3s on the sides catch the near misses.",
+        "waiting can see it. The ace is straight up the middle; the",
+        "big 3s on the sides catch near misses; the middle 3 is small,",
+        "so only a weak putt drops into it.",
     ]
     for i, r_ in enumerate(seen):
         b.append(t(px, 412 + i * 23, r_, 15.5, INK2))
-    b.append(t(px, 560, "Model odds, going for the ace (one putt)", 20, INK, weight="bold"))
-    b.append(t(px, 584, "Estimates from tools/hole05_board_sim.py, not measured: test it once it's built.", 13, INK3))
+    b.append(t(px, 560, "Model odds, going for the ace (one putt): best case", 20, INK, weight="bold"))
+    b.append(t(px, 584, "If every player's pace is right on average. Estimates from tools/hole05_board_sim.py; test once built.", 13, INK3))
     cols = [("1", "#3f8f4a", "ace"), ("2", "#86c592", "2"), ("3", "#bfe0c3", "3"), ("back", "#e7e9ee", "back"),
             ("over", "#f2c9c9", "gutter")]
     names = {"good": "Good putter", "average": "Average", "beginner": "Beginner"}
@@ -518,8 +543,12 @@ def look_sheet():
         b.append(rect(x, y + 6, 14, 14, colr, "#ffffff", 1))
         b.append(t(x + 19, y + 18, lab, 13, INK2))
         x += 105
-    y += 52
-    b.append(t(px, y, "With the 'putt once more' rule (rule 3)", 20, INK, weight="bold"))
+    y += 40
+    a0, a1, m0, m1 = sens["average"]
+    b.append(t(px, y, f"Less ideal (pace 10% off either way, or holes that catch faster balls): an average", 14, INK2))
+    b.append(t(px, y + 20, f"player's ace {a0 * 100:.0f}–{a1 * 100:.0f}%, misses {m0 * 100:.0f}–{m1 * 100:.0f}%. That's why rule 3 gives a second putt.", 14, INK2))
+    y += 62
+    b.append(t(px, y, "With the 'putt once more' rule (rule 3), best case", 20, INK, weight="bold"))
     y += 30
     for sk in ("good", "average", "beginner"):
         avg, putts, dist = rr[sk]
@@ -529,8 +558,11 @@ def look_sheet():
     y += 22
     b.append(t(px, y, "Putt strength", 20, INK, weight="bold"))
     y += 28
-    b += [t(px, y, "The ace needs a medium putt: on a carpet green the same hit would", 15, INK2),
-          t(px, y + 22, "roll about 3.4 m. The 3s need less, like a 2 m putt on carpet.", 15, INK2),
+    tg = targets(lay)
+    v1 = putt_speed(lay, tg["1"][0] + tg["1"][2] / 2 + 0.08, tg["1"][1])
+    v3 = putt_speed(lay, tg["3"][0] + tg["3"][2] / 2 + 0.08, tg["3"][1])
+    b += [t(px, y, f"The ace needs a medium putt: on a carpet green the same hit would", 15, INK2),
+          t(px, y + 22, f"roll about {v1 * v1 / 1.2:.1f} m. The big 3s need less, like a {v3 * v3 / 1.2:.1f} m putt on carpet.", 15, INK2),
           t(px, y + 44, "Players stand beside the run-up, outside the rail, as on hole 1.", 15, INK2)]
     b.append(t(40, H - 18, "Proposal, not decided: the size, rules and look are for the team to change. Ball model assumptions are "
                            "listed at the top of tools/hole05_board_sim.py.", 13, INK3))
@@ -541,7 +573,7 @@ def look_sheet():
 def plan_sheet():
     g, w, T = G5, H5["w"], H5["t"]
     S = 3.4
-    W, H = 1900, 1660
+    W, H = 1900, 1720
     ox, oy_plan, oy_side = 120, 450, 1200
     X = lambda x: ox + x * S
     Yp = lambda y: oy_plan + y * S
@@ -575,8 +607,9 @@ def plan_sheet():
         b.append(t(X(xh), Yp(y) + ry + 18, f"⌀{d:g}", 12.5, INK2, "middle"))
     b.append(circle(X(H5["tee_x"]), Yp(0), 2.135 * S, "#ffffff", INK, 1.2))
     b.append(t(X(H5["tee_x"]), Yp(0) + 26, "tee", 13, INK2, "middle"))
+    b.append(rect(X(g["xc0"]), Yp(-hw), H5["tongue"] * S, w * S, "none", INK, 1.2, 'stroke-dasharray="3 3"'))
     b.append(line(X(g["xc0"]), Yp(-ow) - 6, X(g["xc0"]), Yp(ow) + 6, INK, 2, 'stroke-dasharray="6 4"'))
-    b.append(t(X(g["xc0"]), Yp(ow) + 22, "joint between the modules", 12.5, INK, "middle"))
+    b.append(t(X(g["xc0"]), Yp(ow) + 22, f"joint; module 1's base runs {H5['tongue']} under module 2's skin (dashed)", 12.5, INK, "middle"))
     # plan dims
     yd = Yp(-ow) - 30
     b.append(dim(X(0), yd, X(H5["tee_x"]), yd, f"{H5['tee_x']}", 12, INK2, size=12.5, side=-1))
@@ -592,25 +625,30 @@ def plan_sheet():
     # hole position table under the plan
     yt = Yp(ow) + 60
     b.append(t(X(0), yt, "Holes (centres)", 15, INK, weight="bold"))
-    b.append(t(X(0) + 150, yt, "up the slope from the foot", 13, INK2))
-    b.append(t(X(0) + 380, yt, "across from the centre line", 13, INK2))
-    b.append(t(X(0) + 620, yt, "diameter", 13, INK2))
-    b.append(t(X(0) + 720, yt, "cut with", 13, INK2))
-    yy = yt + 22
+    cols_ = [(120, "up the slope"), (230, "along the skin from"), (390, "across from the"), (530, "finished hole"),
+             (640, "deck hole"), (740, "skin hole cut with")]
+    for dx, h_ in cols_:
+        b.append(t(X(0) + dx, yt, h_, 13, INK2))
+    b.append(t(X(0) + 230, yt + 16, "its front edge", 13, INK2))
+    b.append(t(X(0) + 390, yt + 16, "centre line", 13, INK2))
+    b.append(t(X(0) + 640, yt + 16, "(+1, jigsaw)", 13, INK2))
+    yy = yt + 38
     for s, row in H5["rows"]:
         for y, d, lab in row:
-            tool = "111 mm hole saw (hole 1's)" if abs(d - 10.8) < 0.01 else "jigsaw, string compass"
+            tool = {11.1: "111 mm hole saw (hole 1's)", 8.9: "89 mm hole saw; cut it last (9.9)"}.get(d, "jigsaw, string compass")
             b.append(t(X(0), yy, f"score {lab}", 13.5, RED, weight="bold"))
-            b.append(t(X(0) + 150, yy, f"{s}", 13.5, INK))
-            b.append(t(X(0) + 380, yy, f"{y:+g}" if y else "0 (centre)", 13.5, INK))
-            b.append(t(X(0) + 620, yy, f"{d:g}", 13.5, INK))
-            b.append(t(X(0) + 720, yy, tool, 13.5, INK2))
+            b.append(t(X(0) + 120, yy, f"{s}", 13.5, INK))
+            b.append(t(X(0) + 230, yy, f"{skin_pos(s):.1f}", 13.5, INK))
+            b.append(t(X(0) + 390, yy, f"{y:+g}" if y else "0", 13.5, INK))
+            b.append(t(X(0) + 530, yy, f"{d:g}", 13.5, INK))
+            b.append(t(X(0) + 640, yy, f"{d + 2 * H5['box_gap']:g}", 13.5, INK))
+            b.append(t(X(0) + 740, yy, tool, 13.5, INK2))
             yy += 20
     # ---- side view
     b.append(t(40, oy_side - 360, "From the side (near side board removed)", 18, INK, weight="bold"))
     b.append(line(X(-10), Zs(0), X(g["x_end"] + 40), Zs(0), INK3, 1))
-    b.append(rect(X(0), Zs(T), g["xc0"] * S, T * S, WOOD_D, INK, 0.8))                        # 1A
-    b.append(rect(X(0), Zs(T + H5["rail"]), T * S, H5["rail"] * S, RED, RED_D, 0.8))         # 1C
+    b.append(rect(X(0), Zs(T), (g["xc0"] + H5["tongue"]) * S, T * S, WOOD_D, INK, 0.8))       # 1A with its tongue
+    b.append(rect(X(0), Zs(T + g["rail1_h"]), T * S, g["rail1_h"] * S, RED, RED_D, 0.8))      # 1C
     prof = side_profile()
     b.append(poly([(X(x), Zs(z)) for x, z in prof], "#f3d3d6", RED_D, 1, 'stroke-dasharray="5 3"'))   # far side board
     b.append(t(X(g["x_top"] - 60), Zs(g["side_h1"]) - 10, "far side board (2A), 10 above the surface", 12.5, RED_D, "middle"))
@@ -618,9 +656,8 @@ def plan_sheet():
         xr = H5["foot_x"] + r * math.cos(g["a"])
         b.append(rect(X(xr - T / 2), Zs(h), T * S, h * S, WOOD_D, INK, 0.8))
     # formers
-    fx = [g["xc0"] + (g["xc1"] - g["xc0"]) * i / 20 for i in range(21)]
-    b.append(poly([(X(x), Zs(surf_z(x) - H5["skin"])) for x in fx] + [(X(g["xc1"]), Zs(0)), (X(g["xc0"]), Zs(0))], WOOD_D, INK, 0.8))
-    b.append(rect(X(g["xc0"]), Zs(T), 4 * S, T * S, WOOD_E, INK, 0.8))
+    fx = [g["former_x0"] + g["former_len"] * i / 20 for i in range(21)]
+    b.append(poly([(X(x), Zs(surf_z(x) - H5["skin"])) for x in fx] + [(X(g["xc1"]), Zs(0)), (X(g["former_x0"]), Zs(0))], WOOD_D, INK, 0.8))
     # deck
     d0, d1 = ramp_pt(g["s_c"], 0, -H5["skin"]), ramp_pt(H5["top_s"], 0, -H5["skin"])
     d2, d3 = ramp_pt(H5["top_s"], 0, -H5["skin"] - T), ramp_pt(g["s_c"], 0, -H5["skin"] - T)
@@ -655,7 +692,9 @@ def plan_sheet():
     b.append(dim(X(-14), Zs(0), X(-14), Zs(g["z0"]), "", 8, INK2, size=11))
     b.append(t(X(-20), Zs(g["z0"]) + 4, f"{g['z0']:.2f}", 11.5, INK2, "end"))
     b.append(dim(X(g["xc0"]), Zs(-14), X(g["xc1"]), Zs(-14), f"curve R {H5['R']}", 12, INK2, size=12))
-    b.append(t(X(g["xc0"]), Zs(-44), "formers (2D) under the curve; front strip (2E)", 12, INK2))
+    b.append(t(X(g["xc0"]), Zs(-44), f"{H5['formers']} formers (2D) on the floor under the curve, after module 1's {H5['tongue']} cm tongue", 12, INK2))
+    offs = "  ·  ".join(f"{d_:.0f} → {h_:.2f}" if abs(d_ - round(d_)) < 1e-6 else f"{d_:.1f} → {h_:.2f}" for d_, h_ in former_offsets())
+    b.append(t(X(g["xc0"]), Zs(-64), "Former top edge, height above the floor at cm along it from the low end:  " + offs, 12, INK2))
     b.append(t(X(H5["foot_x"] + 30 * math.cos(a)), Zs(-30), "", 12, INK2))
     ax = ramp_pt(40, 0, 16)
     b.append(t(X(ax[0]), Zs(ax[2]), f"{H5['angle']}°", 16, INK, "middle", "bold"))
@@ -674,7 +713,8 @@ def plan_sheet():
     b.append(rect(L0, top_y, wide * sc, H5["skin"] * sc, WOOD_E, INK, 0.6))
     b.append(rect(L0, top_y + H5["skin"] * sc, wide * sc, T * sc, WOOD_D, INK, 0.6))
     hx0 = L0 + (wide - d) / 2 * sc
-    b.append(rect(hx0, top_y - 1, d * sc, (H5["skin"] + T) * sc + 2, "#ffffff", "none", 0))
+    b.append(rect(hx0, top_y - 1, d * sc, H5["skin"] * sc + 2, "#ffffff", "none", 0))
+    b.append(rect(L0 + (wide - inner) / 2 * sc, top_y + H5["skin"] * sc, inner * sc, T * sc + 1, "#ffffff", "none", 0))
     bx0 = L0 + (wide - inner - 2 * T) / 2 * sc
     by0 = top_y + (H5["skin"] + T) * sc
     b.append(rect(bx0, by0, T * sc, H5["box_side"] * sc, WOOD_D, INK, 0.6))
@@ -692,26 +732,27 @@ def plan_sheet():
     b.append(t(bx0 - 8, by0 + H5["box_side"] * sc / 2, f"sides {H5['box_side']:g}", 12, INK3, "end"))
     b.append(t(bx0 + (T + inner / 2) * sc, by0 + (H5["box_side"] + 6.4) * sc, "foam 1 · bottom 3.6", 12, INK3, "middle"))
     low = min(c_[4] for c_ in box_clearance())
-    notes = ["Four sides from the 6 cm strip (3A), glued and pinned,",
-             "screwed up into the deck; a 3.6 mm bottom (3B); 1 cm",
-             "foam inside (EVA or carpet offcut) so the ball can't",
-             "bounce out. Inside = hole + 1 cm, room for fingers.",
-             f"Lowest box corner: {low:.1f} cm above the floor (bottom",
-             "row), which is why that row starts 45 cm up the slope."]
+    notes = ["The deck hole and the box are 1 cm wider than the finished",
+             "hole in the skin, so the skin may sit 5 mm off without a",
+             "ledge. Sides (3A) screwed down through the deck from",
+             "above before the skin goes on (pilot holes, 30 mm screws);",
+             "bottom (3B) glued and pinned last; 1 cm foam inside so the",
+             f"ball can't bounce out. Lowest box corner: {low:.1f} cm above",
+             "the floor, which is why the bottom row is 45 up the slope."]
     for i, n_ in enumerate(notes):
         b.append(t(dx0, dy0 + 150 + i * 20, n_, 13.5, INK2))
     # build notes
-    nx, ny = 40, 1380
+    nx, ny = 40, 1460
     b.append(t(nx, ny, "Build order (short)", 18, INK, weight="bold"))
     steps = [
-        "1. Shop: have the straight pieces cut (cutting sheet). Cut the side boards' long diagonal, the formers' curve and the sign's arch with a jigsaw.",
-        "2. Module 1: screw the rails (1B) and back rail (1C) to the base (1A) from below; glue the run-up skin (1D) between them.",
-        "3. Module 2: stand the four ribs (2B) between the side boards (2A), screwed through the boards; add the formers (2D) and front strip (2E).",
-        "4. Lay the deck (2C) on the ribs. Glue the ramp skin (2J) over formers and deck in one piece, weighted overnight, pinned at the edges.",
-        "5. Mark the six hole centres from the table; cut through skin and deck; sand the edges smooth and very slightly rounded.",
-        "6. Screw a cup box under each hole. Fit the gutter cleats (2G), the gutter floor (2F) with felt, and the sign (2H) with four steel angle brackets.",
-        "7. Paint the rails and sign red, the rings red, the planks and numbers; two coats of clear water-based varnish on the surface.",
-        "8. Bolt the modules together on the flat (two connector plates on the outside of the rails). Test 20 putts at each target before the night.",
+        "1. Shop: the rectangles and strips (cutting sheet). At home: the side boards' diagonal, the formers' tops (offsets above), the sign's arch, 1A's notch.",
+        "2. Module 1: glue the rails (1B) and back rail (1C) onto the base (1A) and screw from below every 15 cm; glue the run-up skin (1D) up to the tongue.",
+        "3. Module 2: stand the four ribs (2B) and six formers (2D) on the floor between the side boards (2A); screw through the boards into the ribs.",
+        "4. Deck (2C), on the bench: cut the six deck holes 1 cm wider than the finished holes; screw each box's sides (3A) down through it from above; fix the deck on the ribs.",
+        "5. Ramp skin (2J), on the bench: cut five finished holes (table; not the middle 3), sand the edges. Glue it over formers and deck, weighted overnight; pin along every former and rib.",
+        "6. Putt 20 balls at the ace: if they roll over the middle 3's taped spot without slowing much, cut it (89 mm saw, centre drilled from below). Glue and pin the box bottoms (3B), foam inside.",
+        "7. Gutter cleats (2G), gutter floor (2F) with felt; the sign (2H) with four angle brackets and M6 bolts, felt below the side boards' tops. Paint, then two coats of varnish.",
+        "8. On site: non-slip underlay under it all; slide module 1's tongue under module 2's skin; two flat plates across the joint on the outside (12 mm screws).",
     ]
     for i, s_ in enumerate(steps):
         b.append(t(nx, ny + 30 + i * 22, s_, 13.5, INK2))
@@ -726,8 +767,8 @@ def cutting_sheet():
     b = [t(40, 56, "Hole 5, the Arcade Board: cutting diagram and parts (cm)", 30, INK, weight="bold"),
          t(40, 90, "Three sheets of 122 × 244: two of 12 mm and one of 3.6 mm (S$59.23 at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {H5['kerf']} between parts.", 16, INK2),
-         t(40, 114, "Rectangles and strips: ask the shop. The diagonal (2A), arcs (2D, 2H) and holes: at home with a jigsaw. "
-                    "The built ramp box is about 151 × 82 × 38 (the sign unscrews): measure the car first.", 16, INK2)]
+         t(40, 114, "Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); "
+                    "cut the diagonal, the curves, 1A's notch and the holes at home. Measure the car: the longest pieces are 151 cm.", 16, INK2)]
     cols = {"1": "#f3e3c9", "2": "#e6d2b2", "3": "#d9e6f2"}
     y0 = 150
     for name, items in S_.items():
@@ -794,13 +835,15 @@ def cutting_sheet():
         ty += 19
     ty += 22
     b.append(t(tx, ty, "Hardware (not plywood)", 15, INK, weight="bold"))
-    hw = ["Wood screws 30–40 mm (≈ 100), panel pins, PVA wood glue",
-          "Four steel angle brackets (sign); two flat connector plates and",
-          "  four short bolts (module joint)",
-          "Felt for the gutter; 1 cm EVA foam for six box bottoms",
-          "EVA or rubber pads under both modules (no sliding)",
+    hw = ["Wood screws: 30 mm (≈ 100) and 12 mm (≈ 20); panel pins; PVA glue",
+          "Sign: four 50 mm steel angle brackets, eight M6 × 30 bolts,",
+          "  washers and nuts (through the side boards and the sign)",
+          "Joint: two flat mending plates, with 12 mm screws",
+          "Non-slip rug underlay, about 260 × 85, under the whole hole",
+          "Felt for the gutter floor and the sign's face behind it",
+          "1 cm EVA foam for the six box bottoms",
           "Red paint, white paint, clear water-based varnish (satin)",
-          "Optional: a warm-white LED string for the sign's bulbs"]
+          "Optional: warm-white LED string; suction-cup ball pick-ups"]
     for i, h_ in enumerate(hw):
         b.append(t(tx, ty + 22 + i * 19, h_, 13, INK2))
     return wrap_svg(W, H, "Hole 5 cutting", b), W, H
