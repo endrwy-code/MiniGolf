@@ -92,12 +92,12 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 | 2G | Gutter cleats | 12 | 12 × 3 | 2 | Under the gutter floor |
 | 2H | Sign | 12 | 98 × 80 | 1 | Arched top (18 rise), cut at home |
 | 2J | Ramp skin | 3.6 | 141.7 × 80 | 1 | One piece over the formers and the deck; cut 1 long, trim at the gutter |
-| 3A | Cup box sides | 12 | 6 high | 24 | Four per box: 15.0, 15.0, 17.4, 17.4 for the ⌀ 14 hole; 14.0, 14.0, 16.4, 16.4 for each ⌀ 13 (two); 13.0, 13.0, 15.4, 15.4 for each ⌀ 12 (two); 12.1, 12.1, 14.5, 14.5 for the ⌀ 11.1 ace |
+| 3A | Cup box sides | 12 | 6 high | 24 | Four per box: 15.0, 15.0, 17.4, 17.4 for the ⌀ 14 hole; 14.0, 14.0, 16.4, 16.4 for each ⌀ 13 (two); 13.0, 13.0, 15.4, 15.4 for the ⌀ 12; 12.1, 12.1, 14.5, 14.5 for each ⌀ 11.1 (two) |
 | 3B | Cup box bottoms | 3.6 | The box's outside size | 6 | 1 cm foam inside each |
 
 **The holes, at home:**
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
-- **Skin:** cut to the finished sizes: ⌀ 14, ⌀ 13 × 2 and ⌀ 12 × 2 (jigsaw), and ⌀ 11.1 (111 mm hole saw). The holes are scattered (16 Dec): positions in `holes/05-arcade-board/plan.png`.
+- **Skin:** cut to the finished sizes: ⌀ 14, ⌀ 13 × 2 and ⌀ 12 (jigsaw), and ⌀ 11.1 × 2 (111 mm hole saw). The holes are scattered (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
 ## Bought with the wood (same trip if possible)
 

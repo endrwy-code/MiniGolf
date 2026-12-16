@@ -216,6 +216,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | 9.10 Q1, rules | "Hole 5 uses a point system instead of strokes, unlike the rest of the course." Claude's check in 9.12: right for an arcade hole, but points can't be added to stroke totals, and "putt once more, +1" no longer fits | **Yes: points** (team member). The values (100/50/10), the 2-ball rule and how it goes on the scorecard are Claude's proposal (9.12) |
 | 16 Dec | 9.10 Q1 again | "Overall our score counts in strokes... make it a 6 point system: top 1, second 2, ... sixth 6. Each hole is worth different points." Claude's check in 9.13 | **Yes: strokes, six holes worth 1–6** (team member). Replaces the points answer above. Which hole gets which number and the miss rule are Claude's proposal |
 | 16 Dec | 9.13, the layout | Sent a reference photo (six numbered cups scattered on a board). "Top 1, then make the holes not as uniform; the harder to score, the lower the number; easier, the higher." Claude's check and layout in 9.14 | **Yes: scattered holes, top 1, numbered by difficulty** (team member). Where each hole goes is Claude's proposal |
+| 16 Dec | 9.14, spacing | "Make it all more spread out a bit, it's too close; the 6 could be more central. That's all." Claude moved the holes (9.14, update) | **Yes** (team member) |
 | 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
 | 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
@@ -518,6 +519,24 @@ The team member sent a photo of a home-made board with six numbered cups scatter
 - **The cost:** hole 5 gets harder. Average player about 3.7 strokes, beginner about 4.5 (9.13's pyramid: 3.1 and 3.8). With a course stroke cap, keep 7 for two misses or lower it.
 - **Test once built:** putt 20 balls at each hole. If the order is off, swap the painted numbers; the wood doesn't change.
 - **Fixed on the way:** the plan sheet's top view had left and right mirrored against the 3D view. It didn't show while the holes were symmetric.
+
+**Update, same day: spread out, the 6 more central** (team member: "too close"). The table above is replaced by:
+
+| Scores | Up | Across | ⌀ | Sinks it, aiming at it: good / average / beginner | Average strokes aiming at it (average player) |
+|---|---|---|---|---|---|
+| 1 | 112 | 0 | 11.1 | 56 / 28 / 13% | 4.0 |
+| 2 | 106 | −28 | 11.1 | 55 / 36 / 24% | 4.0 |
+| 3 | 80 | +27 | 12 | 73 / 51 / 34% | 4.3 |
+| 4 | 70 | −9 | 13 | 87 / 60 / 33% | 4.4 |
+| 5 | 48 | −29 | 13 | 93 / 77 / 61% | 5.3 |
+| 6 | 46 | +12 | 14 | 98 / 79 / 55% | 6.1 |
+
+- Across, the holes now reach close to the rails (box edges 1–3 cm inside the side boards). Up the slope they can't spread further without moving the ribs (the boxes must sit between them) or putting the lowest boxes on the floor.
+- The 2 is now ⌀11.1, so it uses the same 111 mm hole saw as the 1. Moving it higher made it harder, so the order still holds.
+- The order holds for average players. For beginners the 5 and the 6 come out about even, so check them in the putting test.
+- The 6 no longer sits under the 3, so that consolation is gone. Nothing sits directly below another hole.
+- Going for the 1 ties with going for the 2 for an average player (about 4.0 each) and is best for good putters. Going for the 1, the average is about 4.1 strokes; a beginner's is about 4.9.
+- Every box clears the ribs. The lowest, the 6's, clears the floor by 1.5 cm.
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 

@@ -12,16 +12,16 @@ The full reasoning (four ideas, the physics, the review) is in `working-sheet.md
 
 | Scores | Where | Up | Across | ⌀ | Average player sinks it (aiming at it, one putt) |
 |---|---|---|---|---|---|
-| 1 | top, straight up the middle | 108 | 0 | 11.1 | 28% |
-| 2 | top right corner | 100 | −24 | 12 | 32% |
-| 3 | left, halfway up | 78 | +20 | 12 | 40% |
-| 4 | just right of centre | 72 | −8 | 13 | 56% |
-| 5 | low right | 50 | −25 | 13 | 75% |
-| 6 | low left, under the 3 | 46 | +24 | 14 | 83% |
+| 1 | top, straight up the middle | 112 | 0 | 11.1 | 28% |
+| 2 | top right corner | 106 | −28 | 11.1 | 36% |
+| 3 | left, halfway up | 80 | +27 | 12 | 51% |
+| 4 | just right of centre | 70 | −9 | 13 | 60% |
+| 5 | low right | 48 | −29 | 13 | 77% |
+| 6 | low, a little left of centre | 46 | +12 | 14 | 79% |
 
-  A short ball rolls straight back down the slope, so no hole sits directly below the 1, 2 or 4: it would catch their near misses and make them easier. The 6 sits below the 3 on purpose, as a consolation.
+  Spread out further on 16 Dec at the team member's request, with the 6 moved toward the centre. A short ball rolls straight back down the slope, so no hole sits directly below another one: it would catch its near misses and make it easier.
 - **A miss** (rolls back, or the gutter, proposal): putt once more, +1. Two misses: write 7.
-- **The model, best case:** going for the 1 is still the best plan. An average player scores about 3.7 that way (ace 27%, a 7 24%), against about 4.1–4.7 aiming at the 2, 3 or 4 and 6.1 at the 6. Beginners average about 4.5, so hole 5 plays like a par 4.
+- **The model, best case:** going for the 1 is still the best plan, tied with the 2 for an average player (about 4.0 strokes either way, against 4.3 at the 3 or 4 and 6.1 at the 6). Going for the 1, an average player scores about 4.1 (ace 25%, a 7 27%) and a beginner about 4.9, so hole 5 plays like a par 4.
 - **Pace:** a group of four takes about 2 minutes.
 - **The look:** a Coney Island boardwalk arcade, with the score painted beside each hole. Red rails, painted planks and an arched striped sign: **"BOARDWALK ROLL"** (the team's OK, 16 Dec).
 
