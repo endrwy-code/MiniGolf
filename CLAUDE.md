@@ -21,6 +21,14 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - left to do: plywood (the call), printing, building; the stroke cap is now course-wide. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Hole 2 (Bike wheels, `holes/hole-02-bike-wheels.md`), 16 Dec:** the team member's answers: four half wheels facing the player, the ball always goes round, medium, buy the wheels, the New York touch later. Claude's proposal, waiting for confirmation: 122 × 487 cm, built as four modules on 6 cm ribs (the cup needs depth), 16-inch wheels (§6–7). Cut list: three 12 mm sheets, S$71.22 (§7.3, `holes/hole-02-cutting.png`); drawing `holes/hole-02-plan.png`; both from `tools/make_hole02_sheets.py`. Walk-in wheel sources §6.5.
 - **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
+- **Hole 5 (`holes/hole-05-ramp.md`) is on round 2 (16 Dec): the team member chose idea B, the Arcade Board.** Claude's design (section 9, a proposal):
+  - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits;
+  - "putt once more, +1" after a miss;
+  - a Coney Island boardwalk arcade look;
+  - 253.5 × 82.4 cm in two modules;
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23; ≈ S$135–195 in all (estimate);
+  - drawings `holes/hole-05-look.png`, `-plan.png` and `-cutting.png` (from `tools/make_hole05_build.py`); odds from `tools/hole05_board_sim.py`;
+  - questions in section 9.10, including how hole 4 (same room, also aim-at-holes) should differ and what joining holes 5 and 6 means.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
@@ -53,6 +61,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 23 Nov: the team's only marketplace account is Taobao (it also signs in to Tmall and 1688).
 - 11 Dec (a team member): pilot hole 8 Hot Dog Cart. **Overtaken by 15 Dec** unless the team says otherwise.
 - 15 Dec (a team member, after a team discussion): factory route dropped; budget about S$3–4k at most; DIY with found objects; the deck is the plan; earlier work goes to the backlog.
+- 16 Dec (a team member): hole 5 is **idea B, the Arcade Board**: a ramp with several scoring holes, played for aim and pace (`holes/hole-05-ramp.md` §9; the size, rules and look are Claude's proposal).
 - 15 Dec (a team member): the venue is The Yard (TLR 1): the main room and the HeartTots Room, with the measurements above. Hole 1 statue: "life-sized" means in proportion to the hole (playable, printable, visible), not person-sized; players play from outside the holes rather than standing on them.
 - 15 Dec (a team member): hole 1's statue is The Kracken's model at 60 cm ("the cleaner one"; Claude's reading, over the bronze scan).
 - 16 Dec (a team member): **hole 1 is settled**: version 2 as in `holes/hole-01-liberty.md` §7–8.

@@ -2,7 +2,8 @@
 """One plywood cutting sheet for every hole so far: an order summary on top, then each hole's cutting diagram.
 Usage:  python3 tools/make_cut_list.py
 Writes: holes/plywood-cut-list.svg and .png
-The diagrams come from tools/make_yard_sheets.py (hole 1) and tools/make_hole02_sheets.py (hole 2): change a size
+The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2) and
+tools/make_hole05_build.py (hole 5): change a size
 there, re-run those and then this. The text version is holes/plywood-cut-list.md; keep the two in step.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
@@ -11,6 +12,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_yard_sheets as Y          # noqa: E402
 import make_hole02_sheets as H2M      # noqa: E402
+import make_hole05_build as H5M       # noqa: E402
 
 from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  # noqa: E402
 
@@ -18,6 +20,8 @@ from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  
 HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "size not confirmed yet: don't cut until the team member OKs 122 × 487 cm", 3, 0, H2M.cut_sheets, "p2"),
+    ("Hole 5, the Arcade Board", "Claude's design, round 2 questions open (hole sheet §9.10): confirm before cutting", 2, 1,
+     H5M.cutting_sheet, "p5"),
 ]
 
 
@@ -25,6 +29,7 @@ def nest(svg, x, y, prefix, hole_label):
     """Put one hole's whole diagram inside the sheet at (x, y), with its pattern ids made unique."""
     svg = svg.replace('id="h', f'id="{prefix}').replace('url(#h', f'url(#{prefix}')
     svg = svg.replace(">Sheet ", f">{hole_label} · sheet ")
+    svg = svg.replace(">12 mm sheet", f">{hole_label} · 12 mm sheet").replace(">3.6 mm sheet", f">{hole_label} · 3.6 mm sheet")
     return svg.replace("<svg ", f'<svg x="{x}" y="{y}" ', 1)
 
 
@@ -37,13 +42,13 @@ def cut_list():
         t(40, 84, f"Buy: {n12} sheets of 12 mm and {n36} of 3.6 mm plywood, each 122 × 244 cm: S${total:.2f} incl. GST at "
                   "Sing Mah Hup Kee's prices (1078 Eunos Ave 6).", 16, INK),
         t(40, 108, "The shop makes the straight cuts (squares, strips, pieces across the sheet). At home: the island circle, "
-                   "the diagonals, short trims and the cup holes. Saw cuts allow 0.3 cm.", 15, INK2),
+                   "the diagonals, arcs, short trims and the cup holes. Saw cuts allow 0.3–0.4 cm.", 15, INK2),
     ]
     y = 140
     for i, (name, status, a, b, _, _) in enumerate(HOLES):
         mat = f"{a} × 12 mm" + (f" + {b} × 3.6 mm" if b else "")
         cost = a * PRICES["12"] + b * PRICES["3.6"]
-        head.append(t(40, y + i * 24, f"• {name}: {mat} (S${cost:.2f}); {status}.", 15, EST if "not" in status else INK))
+        head.append(t(40, y + i * 24, f"• {name}: {mat} (S${cost:.2f}); {status}.", 15, INK if "cut it" in status else EST))
     y0 = y + len(HOLES) * 24 + 20
     body, w, oy = list(head), 0, y0
     for (name, status, a, b, build, prefix) in HOLES:
