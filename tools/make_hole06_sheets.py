@@ -3,7 +3,11 @@
 
 Usage:  python3 tools/make_hole06_sheets.py
 Writes: holes/hole-06-reading.svg and .png (round 1: Claude's reading of the slide)
-        holes/hole-06-twist-box.svg and .png (round 2: a short twist box no ball can stop in)
+        holes/hole-06-twist-box.svg and .png (round 2: a straight twist box; its crossings clash, see the round 3 note)
+        holes/hole-06-L-box.svg and .png (round 3: the L kept, the box after the corner, lucky and unlucky pipes)
+
+Every pipe layout is checked by clearance(): where two pipes' footprints overlap, the upper one's underside
+must be at least 0.5 cm above the lower one's top (an open channel's top edge, or a closed pipe's crown).
 
 Left: the hole as Claude reads slide 9 (an L-shaped lane, a board with three holes, three pipes that cross,
 three exits in the second leg, the goal). Sizes are only there to draw the picture; nothing is proposed.
@@ -57,6 +61,55 @@ TB = {
         ("right in, left out", 48, 12, "closed", [(0, 14), (47, 14 - 47 * math.tan(math.radians(6))), (70, 0)]),
     ],
 }
+
+# ---- round 3: the L kept; the box sits just after the corner, at the start of leg 2 (cm) ----
+# Plan: x right, y down, origin at the L's outer corner. Leg 1 runs down (x 0..60), leg 2 runs right (y 0..60).
+# Leg 1, the corner and the first 30 cm of leg 2 are a raised deck 14 cm high (the team's "floorboards"):
+# its height replaces round 2's ramp. In the box, s runs along leg 2 from the mouths; u = y (0 = outer rail).
+_f3 = math.hypot(62, 33) / 62
+LB = {
+    "w": 60, "leg1": 260, "leg2": 330, "chamfer": 30, "deck_h": 14,
+    "box_x0": 90, "box_len": 70, "box_h": 27, "floor_hi": 7,
+    "tee": (30, 235), "cup": (230, 32),
+    "tray": (137, -36, 30, 30),             # x, y, w, h: a shallow tray (rim 6 cm or less) outside the outer rail
+    # (name, outcome, kind, mouth u, (exit s, exit u), inside-bottom profile [(s, h)])
+    "routes": [
+        ("Local", "middle", "open", 12, (70, 12), [(0, 14), (13.2, 6.4), (70, 0.3)]),
+        ("Wrong way", "unlucky", "closed", 30, (62, -3), [(0, 14), (62, 14 - 62 * _f3 * math.tan(math.radians(5)))]),
+        ("Express", "lucky", "open", 48, (70, 40), [(0, 14), (20, 9), (70, 0.3)]),
+    ],
+}
+
+
+def clearance(routes, L=70, n=700):
+    """Smallest vertical gap between each pair of pipes wherever their footprints overlap (cm), and each pipe's slopes."""
+    OD, WALL, RIM = 11.0, 0.3, 5.2
+
+    def at(r, s_):
+        kind, u0, (se, ue), prof = r[-4], r[-3], r[-2], r[-1]
+        if s_ > se:
+            return None
+        h = height_at(prof, s_)
+        return u0 + (ue - u0) * s_ / se, h - WALL, h + (RIM if kind == "open" else 10.4 + WALL)
+    pairs = []
+    for i in range(len(routes)):
+        for j in range(i + 1, len(routes)):
+            best = (None, None)
+            for k in range(n + 1):
+                s_ = L * k / n
+                a, b = at(routes[i], s_), at(routes[j], s_)
+                if not a or not b or abs(a[0] - b[0]) >= OD:
+                    continue
+                gap = max(a[1] - b[2], b[1] - a[2])
+                if best[0] is None or gap < best[0]:
+                    best = (gap, s_)
+            pairs.append((i, j) + best)
+    slopes = []
+    for r in routes:
+        u0, (se, ue), prof = r[-3], r[-2], r[-1]
+        f = math.hypot(se, ue - u0) / se
+        slopes.append(([math.degrees(math.atan((ha - hb) / ((b - a) * f))) for (a, ha), (b, hb) in zip(prof, prof[1:])], se * f))
+    return pairs, slopes
 
 
 def reading_panel(ox, oy, S):
@@ -233,7 +286,9 @@ def twist_sheet():
     T = TB
     b = [t(40, 46, "Hole 6, round 2: the twist box. Short pipes that can't hold a ball (a concept for you to change)", 24, INK, weight="bold"),
          t(40, 72, "Straight lane, a ramp up to three mouths, a box where the pipes swap places under a lift-off lid, "
-                   "and a green with the cup. All sizes in cm. Claude's proposal, not decided.", 14, INK2)]
+                   "and a green with the cup. All sizes in cm. Claude's proposal, not decided.", 14, INK2),
+         t(40, 96, "Superseded by round 3 (holes/hole-06-L-box.png). Correction: these crossings were checked only along the pipes' centre lines; "
+                   "across their full width they clash by up to 2.9 cm.", 14, "#b2222f", weight="bold")]
     # ---------- top view ----------
     S, ox, oy = 2.6, 60, 175
     X = lambda v: ox + v * S
@@ -379,8 +434,152 @@ def twist_sheet():
     return wrap_svg(W, H, "Hole 6 twist box, round 2", b), W, H
 
 
+def l_sheet():
+    W, H = 1600, 1090
+    T = LB
+    w, c = T["w"], T["chamfer"]
+    b = [t(40, 46, "Hole 6, round 3: the L, with a lucky pipe and an unlucky one (a concept for you to change)", 24, INK, weight="bold"),
+         t(40, 72, "Leg 1 and the corner are a raised deck, 14 cm high. The box sits just after the corner, so its pipes point at the cup. "
+                   "All sizes in cm. Claude's proposal, not decided.", 14, INK2)]
+    cols = {"lucky": "#2f9e44", "middle": "#e8a33a", "unlucky": "#c0392b"}
+    # ---------- top view ----------
+    S, ox, oy = 2.0, 110, 300
+    X = lambda v: ox + v * S
+    Y = lambda v: oy + v * S
+    b.append(t(40, 118, "1. From above, lid off", 17, INK, weight="bold"))
+    L1, L2 = T["leg1"], T["leg2"]
+    lane = [(0, L1), (0, c), (c, 0), (L2, 0), (L2, w), (w, w), (w, L1)]
+    d = "M" + " L".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in lane) + " Z"
+    b.append(f'<path d="{d}" fill="{GRASS}" stroke="{RAIL}" stroke-width="{3.5*S:.1f}" stroke-linejoin="round"/>')
+    x0 = T["box_x0"]
+    deck = [(0, L1), (0, c), (c, 0), (x0, 0), (x0, w), (w, w), (w, L1)]
+    dd = "M" + " L".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in deck) + " Z"
+    b.append(f'<path d="{dd}" fill="#9fd08a" fill-opacity="0.55" stroke="none"/>')
+    b.append(t(X(w) + 14, Y(150), "← raised deck,", 13, INK, weight="bold"))
+    b.append(t(X(w) + 14, Y(150) + 16, f"   {T['deck_h']} cm high (leg 1, the corner", 12, INK))
+    b.append(t(X(w) + 14, Y(150) + 32, "   and the first 30 cm of leg 2)", 12, INK))
+    # box and routes
+    bl = T["box_len"]
+    b.append(f'<rect x="{X(x0):.1f}" y="{Y(-3):.1f}" width="{bl*S:.1f}" height="{(w+6)*S:.1f}" fill="#efe3cd" stroke="{RAIL}" stroke-width="2.5"/>')
+    b.append(f'<defs><clipPath id="lclip"><rect x="{X(x0):.1f}" y="{Y(-3):.1f}" width="{bl*S:.1f}" height="{(w+6)*S:.1f}"/></clipPath></defs><g clip-path="url(#lclip)">')
+    for (name, out, kind, mu, (se, ue), prof) in sorted(T["routes"], key=lambda r: r[2] == "closed"):
+        b.append(f'<line x1="{X(x0):.1f}" y1="{Y(mu):.1f}" x2="{X(x0 + se):.1f}" y2="{Y(ue):.1f}" stroke="#fff" stroke-width="{11*S + 4:.1f}"/>')
+        b.append(f'<line x1="{X(x0):.1f}" y1="{Y(mu):.1f}" x2="{X(x0 + se):.1f}" y2="{Y(ue):.1f}" stroke="{cols[out]}" stroke-width="{11*S:.1f}"/>')
+        if kind == "open":
+            b.append(f'<line x1="{X(x0):.1f}" y1="{Y(mu):.1f}" x2="{X(x0 + se):.1f}" y2="{Y(ue):.1f}" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>')
+    b.append('</g>')
+    for (name, out, kind, mu, (se, ue), prof) in T["routes"]:
+        b.append(f'<rect x="{X(x0) - 3:.1f}" y="{Y(mu - 5.2):.1f}" width="6" height="{10.4*S:.1f}" fill="#222"/>')
+    # tray
+    tx, ty_, tw, th = T["tray"]
+    b.append(f'<rect x="{X(tx):.1f}" y="{Y(ty_):.1f}" width="{tw*S:.1f}" height="{th*S:.1f}" rx="6" fill="#f3d6d1" stroke="{cols["unlucky"]}" stroke-width="2"/>')
+    b.append(t(X(tx + tw) + 8, Y(ty_ + 12), "tray: \"wrong way,", 12, cols["unlucky"], weight="bold"))
+    b.append(t(X(tx + tw) + 8, Y(ty_ + 12) + 15, "back to the start\"", 12, cols["unlucky"], weight="bold"))
+    # tee, cup, paths
+    tx0, ty0 = T["tee"]
+    cx, cy = T["cup"]
+    b.append(f'<circle cx="{X(tx0):.1f}" cy="{Y(ty0):.1f}" r="{5*S:.1f}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    b.append(t(X(tx0), Y(ty0) + 32, "tee", 13, INK, "middle", "bold"))
+    b.append(f'<path d="M{X(tx0):.1f},{Y(ty0 - 7):.1f} L{X(30):.1f},{Y(28):.1f} Q{X(33):.1f},{Y(22):.1f} {X(x0 - 4):.1f},{Y(30):.1f}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>')
+    ex = T["routes"][2][4]
+    b.append(f'<line x1="{X(x0 + ex[0]):.1f}" y1="{Y(ex[1]):.1f}" x2="{X(cx - 6):.1f}" y2="{Y(cy + 0.7):.1f}" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>')
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{5.4*S:.1f}" fill="#111" stroke="#fff" stroke-width="2"/>')
+    b.append(t(X(cx), Y(w) + 22, "cup", 13, INK, "middle", "bold"))
+    # outcome labels beside the exits
+    b.append(t(X(x0 + bl) + 10, Y(12) + 4, "Local", 12, "#8a5a00", weight="bold"))
+    b.append(t(X(x0 + bl) + 10, Y(44) + 4, "Express", 12, "#1f6e30", weight="bold"))
+    b.append(t(X(x0 + bl / 2), Y(w) + 24, "the box: 70 long, 27 tall,", 12, INK, "middle", "bold"))
+    b.append(t(X(x0 + bl / 2), Y(w) + 40, "lift-off lid", 12, INK, "middle", "bold"))
+    # dims (leg 2's above the lane, leg 1's to its left)
+    b.append(dim(X(0), Y(L1) + 46, X(w), Y(L1) + 46, "60", 12, INK2, size=11))
+    b.append(dim(X(0) - 24, Y(0), X(0) - 24, Y(L1), f"{L1}", 14, INK2, size=11, side=-1))
+    b.append(dim(X(0), Y(-82), X(L2), Y(-82), f"{L2}", -12, INK2, size=11))
+    for (a_, c_, lab) in ((0, x0, "deck 90"), (x0, x0 + bl, "box 70"), (x0 + bl, L2, "green 170")):
+        b.append(dim(X(a_), Y(-56), X(c_), Y(-56), lab, -12, INK3, size=11))
+    # legend
+    ly = Y(L1) + 90
+    for i, (k, lab) in enumerate((("lucky", "Express (lucky): open channel, its line runs to the cup"),
+                                  ("middle", "Local (middle): open channel, out beside the cup"),
+                                  ("unlucky", "Wrong way (unlucky): closed pipe over the Local channel, out to the tray"))):
+        b.append(f'<rect x="{40}" y="{ly + i*22 - 11}" width="26" height="12" fill="{cols[k]}"/>')
+        b.append(t(74, ly + i * 22, lab, 13, INK2))
+    # ---------- side view of the box ----------
+    S2, base = 5.0, 400
+    sx = 830
+    X2 = lambda s_: sx + (s_ + 30) * S2
+    Y2 = lambda h: base - h * S2
+    b.append(t(800, 118, "2. The box from the side (true scale)", 17, INK, weight="bold"))
+    b.append(t(800, 140, "Lines: each pipe's inside bottom. Every one falls all the way.", 13, INK2))
+    b.append(f'<line x1="{X2(-30):.1f}" y1="{Y2(0):.1f}" x2="{X2(110):.1f}" y2="{Y2(0):.1f}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="{X2(-30):.1f}" y="{Y2(T["deck_h"]):.1f}" width="{30*S2:.1f}" height="{T["deck_h"]*S2:.1f}" fill="#9fd08a" fill-opacity="0.55" stroke="{GRASS_D}"/>')
+    b.append(t(X2(-15), Y2(T["deck_h"] / 2) + 4, "deck", 12, INK, "middle"))
+    b.append(f'<rect x="{X2(0):.1f}" y="{Y2(T["box_h"]):.1f}" width="{bl*S2:.1f}" height="{T["box_h"]*S2:.1f}" fill="#f6efe2" stroke="{RAIL}" stroke-width="2"/>')
+    b.append(f'<line x1="{X2(0):.1f}" y1="{Y2(T["floor_hi"]):.1f}" x2="{X2(bl):.1f}" y2="{Y2(0):.1f}" stroke="{RAIL}" stroke-width="2.5" stroke-dasharray="8 4"/>')
+    b.append(f'<line x1="{X2(bl):.1f}" y1="{Y2(0) - 1:.1f}" x2="{X2(bl):.1f}" y2="{Y2(6):.1f}" stroke="#f6efe2" stroke-width="5"/>')
+    b.append(t(X2(4), Y2(T["floor_hi"]) + 14, "box floor", 11, RAIL))
+    b.append(f'<rect x="{X2(bl):.1f}" y="{Y2(0) - 3:.1f}" width="{40*S2:.1f}" height="3" fill="{GRASS}"/>')
+    b.append(t(X2(bl + 25), Y2(0) + 18, "green", 12, INK2))
+    for (name, out, kind, mu, (se, ue), prof) in T["routes"]:
+        pts = " ".join(f"{X2(a_):.1f},{Y2(h):.1f}" for a_, h in prof)
+        b.append(f'<polyline points="{pts}" fill="none" stroke="{cols[out]}" stroke-width="3.5"/>')
+        if kind == "closed":
+            top = " ".join(f"{X2(a_):.1f},{Y2(h + 10.4):.1f}" for a_, h in prof)
+            b.append(f'<polyline points="{top}" fill="none" stroke="{cols[out]}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+            se_, he = prof[-1]
+            b.append(t(X2(bl) + 8, Y2(he) + 4, "out through the side wall,", 11, cols[out]))
+            b.append(t(X2(bl) + 8, Y2(he) + 18, "into the tray", 11, cols[out]))
+    pairs, slopes = clearance([r[2:] for r in T["routes"]])
+    rows = []
+    for (name, out, kind, mu, ex_, prof), (sl, ln) in zip(T["routes"], slopes):
+        rows.append((cols[out], f"{name}: {kind}, {ln:.0f} long, falls " + " then ".join(f"{v:.0f}°" for v in sl)))
+    for i, (col, r) in enumerate(rows):
+        y = Y2(0) + 36 + i * 22
+        b.append(f'<line x1="800" y1="{y - 5}" x2="826" y2="{y - 5}" stroke="{col}" stroke-width="3.5"/>')
+        b.append(t(834, y, r, 13, INK2))
+    gaps = [g for (_, _, g, _) in pairs if g is not None]
+    b.append(t(800, Y2(0) + 36 + 3 * 22 + 6,
+               f"Checked across each pipe's full width: where the closed pipe passes over the Local channel, the smallest gap is {min(gaps):.1f} cm (0.5 needed).",
+               12, INK, weight="bold"))
+    b.append(t(800, Y2(0) + 36 + 3 * 22 + 24, "The Local channel starts with a steep drop so the closed pipe can pass over it. A ball that bounces out lands on the box floor,", 12, INK2))
+    b.append(t(800, Y2(0) + 36 + 3 * 22 + 41, "which falls to a gap under the far wall: it still comes out on the green, as a Local would.", 12, INK2))
+    # ---------- the three outcomes ----------
+    oy2 = 610
+    b.append(t(800, oy2, "3. The three pipes", 17, INK, weight="bold"))
+    head = ["Mouth (from the outer rail)", "Pipe", "Where the ball ends up"]
+    cx_ = [800, 1010, 1150]
+    b.append(f'<rect x="790" y="{oy2 + 14}" width="780" height="28" fill="#eef0f4"/>')
+    for j, h_ in enumerate(head):
+        b.append(t(cx_[j], oy2 + 33, h_, 13, INK, weight="bold"))
+    data = [("lucky", "Inner", "Express", "On the cup's line, 70 short of it: now and then it drops in"),
+            ("middle", "Outer", "Local", "On the green, about 20 to the side of the cup"),
+            ("unlucky", "Middle (the one", "Wrong way", "In the tray: back to the tee to play again"),
+            (None, "everyone aims at)", "", "")]
+    for i, (k, m_, p_, e_) in enumerate(data):
+        y = oy2 + 64 + i * 24
+        b.append(t(cx_[0], y, m_, 13, INK2))
+        b.append(t(cx_[1], y, p_, 13, cols[k] if k else INK2, weight="bold"))
+        b.append(t(cx_[2], y, e_, 13, INK2))
+    notes = ["Why the box is after the corner: pipes that turn a corner need bends and much more height.",
+             "After the corner, short straight pipes can aim at the cup, so the lucky and unlucky outcomes are real.",
+             "Why a raised deck instead of a ramp: no ball has to climb, so a soft putt just stops on the deck,",
+             "in reach, and the next putt is a short one at the mouths. A ball that hits between the mouths bounces back.",
+             "Pipe: about 1.4 m of 110 mm uPVC. One 70 piece cut in half lengthways makes both open channels;",
+             "a 71 piece stays whole for the closed pipe."]
+    for i, n_ in enumerate(notes):
+        b.append(t(800, oy2 + 180 + i * 20, n_, 12, INK2))
+    b.append(t(40, H - 30, "Footprint ≈ 3.4 × 3.0 m with the tray (estimate). Tray rim 6 cm or less; the Wrong way pipe lets the ball out at 7.8 cm, so it drops into the tray.", 12, INK3))
+    return wrap_svg(W, H, "Hole 6, round 3: the L box", b), W, H
+
+
 if __name__ == "__main__":
     svg, w, h = reading_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-reading"))
     svg, w, h = twist_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-twist-box"))
+    svg, w, h = l_sheet()
+    render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-L-box"))
+    for label, routes in (("round 2", [(k, mu, (70, eu), pr) for (_, mu, eu, k, pr) in TB["routes"]]), ("round 3", [r[2:] for r in LB["routes"]])):
+        pairs, slopes = clearance(routes)
+        print(label, "smallest gaps where footprints overlap (cm):",
+              ", ".join("never overlap" if g is None else f"{g:.2f} at s={s_:.0f}" for (_, _, g, s_) in pairs))
+        print(label, "slopes (deg) and lengths (cm):", "; ".join(" then ".join(f"{v:.1f}" for v in sl) + f" over {ln:.0f}" for sl, ln in slopes))

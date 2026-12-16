@@ -4,14 +4,16 @@ Started 16 Dec. This is a working sheet: the team's idea, how Claude reads it, t
 
 Picture: `reference/team-deck-2026-12-15/09-hole-6-pipes.jpg`. Deck summary: `docs/24-team-deck.md`.
 
-**Where it stands (16 Dec, round 2):** the team member confirmed the heart of it: the pipes twist, and players can't tell which pipe goes where. But the pipes looked too long and complicated, and a ball could get stuck. Section 5 checks that worry (right) and proposes **the twist box**, which is Claude's proposal and not decided:
-- a straight lane, 420 × 60 cm;
-- a ramp up 14 cm to three mouths;
-- a 70 cm box with a lift-off lid, holding three short pipes that all run downhill: two open half-pipes, with one closed pipe riding over them;
-- a green with the cup on the lucky pipe's line;
-- a sloped floor inside the box, so no ball is ever left in it.
+**Where it stands (16 Dec, round 3):** the team member wants to keep the L shape, and wants the pipes to have clear lucky and unlucky ones. Section 6 is Claude's proposal for that, not decided:
+- **The deck:** leg 1, the corner and the first 30 cm of leg 2 are a raised deck, 14 cm high, which replaces round 2's ramp.
+- **The box:** 70 cm long, with a lift-off lid, just after the corner. Its three short pipes point at the cup.
+- **The pipes:**
+  - **Express (lucky):** out on the cup's line.
+  - **Local (middle):** out beside the cup.
+  - **Wrong way (unlucky):** the middle mouth, the one everyone aims at. Its closed pipe crosses over the Local channel and drops the ball into a tray outside the hole: back to the tee.
+- **Correction:** round 2's crossings clash when checked across the pipes' full width, not just their centre lines (5.0). The drawing script now checks every layout that way.
 
-Drawing: `holes/hole-06-twist-box.png`. Round 2 questions: §5.6.
+Drawing: `holes/hole-06-L-box.png`. Round 3 questions: §6.5.
 
 ## 1. The idea, as the team described it
 
@@ -61,8 +63,13 @@ Drawing: `holes/hole-06-reading.png` (made by `tools/make_hole06_sheets.py`). Th
 | Date | Question | Answer (team member) | What it changes |
 |---|---|---|---|
 | 16 Dec | 1, the play | "The pipes are a bit too long and complicated. I want it to twist and have an element of surprise, where they wouldn't know which pipe goes to where, but right now the ball might get stuck in the pipes and it may be too complicated" | The twist and the surprise stay. The pipes get short, all run downhill and sit in one box (section 5). Questions 2–5 are still open; 5.6 asks them again where they still matter |
+| 16 Dec | 5.6 Q1 and Q3 | "Maybe keep the L shape, the pipes should have a more lucky and unlucky ones" | The L stays, with the box after the corner on a raised deck. Three clearly different pipes: lucky, middle and unlucky (section 6) |
 
 ## 5. Round 2: the twist box (16 Dec)
+
+### 5.0 Correction (16 Dec, round 3)
+
+The crossings in 5.3 and in `holes/hole-06-twist-box.png` were checked only where the pipes' centre lines cross. Checked across each pipe's full width (11 cm), the closed pipe clashes with both channels: by up to 2.9 cm, near the mouths and near the exits. So round 2 as drawn can't be built. `clearance()` in `tools/make_hole06_sheets.py` now checks every layout across the full width, and round 3 passes. The rules in 5.2 still hold.
 
 ### 5.1 Claude's check of the worry: right
 
@@ -132,6 +139,61 @@ The speeds come from v ≥ √(10gh/7). Turf on the ramp adds drag, so a painted
 3. **Lucky and unlucky:** should the lucky pipe line up with the cup, so a hole-in-one is possible? (Hole 1 has no ace.) Should one pipe be unlucky, for example by shooting the ball into a corner?
 4. **The lid:** fully covered, or a small clear window over the exits so players see the ball shoot out? Do you want red duct on the outside for the look?
 5. **The New York story:** what is the box? Keep away from real logos (no subway line bullets).
+
+## 6. Round 3: the L, with lucky and unlucky pipes (16 Dec)
+
+Drawing: `holes/hole-06-L-box.png` (from `tools/make_hole06_sheets.py`; the numbers below come from its `LB` table).
+
+### 6.1 Claude's check of the two answers
+
+**Keep the L: right, as long as the box isn't in the corner.**
+- Pipes that turn the corner need bends, so they must be closed, and closed pipes stacked need about 20 cm of height (5.4).
+- Put the box just after the corner, and its pipes are short, straight and point at the cup.
+- The corner keeps its own job: you bank the ball off it toward the mouths. That's a skill shot, not only luck.
+
+**Lucky and unlucky pipes: right.** Without them, the surprise is only which hole the ball comes out of. With them, the surprise changes your score, so it matters.
+- **What's easy to miss:** chance holes are seasoning. Earlier work suggests two or three on a 10-hole course (doc 13 §5.6). Hole 5 (plinko, skee-roll) is chance too, so keep the rest skill-based.
+- **The unlucky pipe costs strokes**, so a stroke cap matters more here. The cap is still a course-wide question.
+
+### 6.2 The design
+
+- **The lane:** an L, 60 cm wide. Leg 1 is 260 cm. Leg 2 is 330 cm along its outer side: 90 cm of deck, the 70 cm box, then 170 cm of green. With the tray, the footprint is about 3.4 × 3.0 m (estimate). It might fit the main room's bottom-left corner without going through the door into the HeartTots Room. Check that against hole 5.
+- **The raised deck:** 14 cm high, under leg 1, the corner (with its 45° bank) and the first 30 cm of leg 2. You tee off on the deck. A soft putt stops on the deck, within reach, so nothing has to climb and the next putt at the mouths is short. A ball that hits between the mouths bounces back onto the deck.
+- **The box:** 70 cm long and 27 cm tall, with a lift-off lid. Three mouths 10.4 cm wide are in its front face, level with the deck, 12, 30 and 48 cm from the outer rail. The box floor falls from 7 cm to green level. The far wall stops 6 cm short of the floor, so a ball that bounces out of a channel still rolls out onto the green.
+- **The three pipes** (each runs downhill all the way; slopes are measured along the pipe):
+
+| Mouth | Pipe | Route | Where the ball ends up |
+|---|---|---|---|
+| Inner (48 from the outer rail) | **Express (lucky):** open half-pipe | 70 long; falls 14° for 20 cm, then 10°. Out through the far wall, heading 6.5° toward the outer rail | On the cup's line, 70 cm short of the cup. Now and then it drops in |
+| Outer (12) | **Local (middle):** open half-pipe | 70 long. Starts with a 30° drop for 13 cm so the closed pipe can pass over it, then falls 6°. Straight out through the far wall | On the green, about 20 cm to the side of the cup: one or two more putts |
+| Middle (30), the one everyone aims at | **Wrong way (unlucky):** closed 110 mm pipe | 70 long, falling 5° all the way. It crosses over the Local channel, with at least 0.8 cm to spare across the full width (0.5 needed), and leaves through the box's outer side wall 7.8 cm above the floor | In a shallow tray outside the hole (rim 6 cm or less, fixed down): "wrong way, back to the start" |
+
+- **The cup:** 70 cm past the box, 2 cm off the centre line, on the Express's line.
+- **Pipe:** about 1.4 m of 110 mm uPVC. A 70 cm piece cut in half lengthways makes both open channels. A 71 cm piece stays whole for the Wrong way pipe. The same pipe makes hole 1's cup sleeves.
+- **Where people stand:** outside the L, and inside its corner. The tray is on the outer side next to the box. Keep it reachable, not against a wall.
+
+### 6.3 Why a raised deck rather than a ramp
+
+The mouths have to be 14 cm up, so the Wrong way pipe can pass over the Local channel and still fall 5°.
+- **A ramp** in leg 1 would need about 1.4 m/s at its foot (before drag), and then the ball still has to bank round the corner.
+- **A deck** needs no climb at all.
+- **The cost:** a hollow deck like hole 1's island, about 60 × 330 cm of 12 mm top on ribs. That's more plywood, to be listed once the design settles.
+
+### 6.4 Still to work out (after your answers)
+
+- The deck and box cutting list.
+- The rails: 10 cm above the deck, so 24 cm above the floor along leg 1.
+- How the channels' ends meet the green.
+- The tray.
+- Testing a hard putt at the mouths, with the real pipes, before the lid goes on.
+
+### 6.5 Round 3 questions
+
+1. **The box after the corner, on a raised deck:** does that work for you? Or would you rather have a ramp in leg 1 (harder to play)?
+2. **How many pipes:** three, one each of lucky, middle and unlucky? Or more? A fourth needs a box about 75 cm wide, and crossings get harder to fit.
+3. **How unlucky:** back to the tee with that shot counted, or +1 as well? Or something milder, such as coming out behind an obstacle?
+4. **The lucky pipe:** should it be able to give a hole-in-one?
+5. **The New York story:** subway trains, as in Express, Local and Wrong Way (made-up names, no real line symbols)? Or something else?
 
 ## Sources
 
