@@ -2,11 +2,21 @@
 
 Started 16 Dec. This is a working sheet: the team's idea, Claude's reading of it, the facts that fill its gaps, the questions to settle, and the answers as they come. Nothing here is decided until the answers log says so.
 
-Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summary: `docs/24-team-deck.md`. Drawing of Claude's reading: `holes/hole-02-reading.png` (made by `tools/make_hole02_sheets.py`; change a number there and re-run).
+Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summary: `docs/24-team-deck.md`. Drawing of version 2: `holes/hole-02-plan.png` (made by `tools/make_hole02_sheets.py`; change a number there and re-run).
 
-**Where it stands (16 Dec): Claude's first reading (section 2), waiting for the team member's corrections.**
-- The team member asked Claude to describe its reading of hole 2 in detail, including how the game flows, so they can correct it and describe what they picture.
-- The previous session's opening questions about hole 2 were only in that chat and are lost. Section 4 asks them again.
+**Where it stands (16 Dec): version 2 (section 6), after the team member's answers to Claude's first reading.**
+- **Settled by the team member:**
+  - four half wheels, standing across the lane and facing the player;
+  - the ball always goes round them, never through;
+  - medium difficulty;
+  - the wheels are bought;
+  - the New York touch comes later.
+- **Claude's proposal, waiting for confirmation:**
+  - a lane one plywood sheet wide and two sheets long, 122 × 488 cm outside;
+  - 16-inch wheels;
+  - the layout in `holes/hole-02-plan.png`.
+- **Next:** confirm the size, find the wheels (6.5), then the cut list and the printed feet.
+- Sections 2–4 are Claude's first reading and the questions it answered. Where they differ, section 6 wins.
 
 ## 1. The idea, as the team described it
 
@@ -25,9 +35,9 @@ Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summar
 - **`docs/25-printer-h2c.md`:** the printer makes "clamps to stand the half wheels upright".
 - **The team's reference photo 08 (18 Nov):** whole wheels standing upright along a straight lane, as a slalom.
 
-## 2. Claude's reading (16 Dec): correct anything
+## 2. Claude's first reading (16 Dec)
 
-Drawing: `holes/hole-02-reading.png`. Every number is a guess.
+The team member's answers (section 5) changed this; version 2 is in section 6. The first drawing was replaced by `holes/hole-02-plan.png` and is in the git history. Every number here was a guess.
 
 ### 2.1 The hole
 
@@ -152,6 +162,107 @@ Everything here is Claude's general bike knowledge, not checked against a suppli
 
 | Date | Question | Answer | Decided? |
 |---|---|---|---|
+| 16 Dec | 1. Which way the wheels face | "Facing the player" | Yes |
+| 16 Dec | 2. Three wheels or four | "Four is good" | Yes: four |
+| 16 Dec | 3. Through a wheel | "I don't think it should" | Yes: always round; no spokes taken out |
+| 16 Dec | 4. Wheel size, and own wheels | "I think we should buy. Can you source them, where I can buy them" | Buy them (6.5). Size: Claude proposes 16-inch (6.2); not confirmed |
+| 16 Dec | 5. The lane | Whatever is in proportion to the room and the wheels, with nobody standing on it: "big enough to play but not so small it's miniature", like Kulnari's first hole, "where we stand off the platform but it's not small" | Claude's proposal in 6.2: 122 × 488 cm; not confirmed |
+| 16 Dec | 6. Easy or hard | "Medium" | Yes |
+| 16 Dec | 7. New York touch | "We can figure that out later" | Later |
+| | 8. Turn order (whole course) | Not answered yet | Asked again (6.6) |
+
+## 6. Round 2: the answers and version 2 (16 Dec)
+
+Drawing: `holes/hole-02-plan.png`. Sizes in orange on the drawing are Claude's proposal.
+
+### 6.1 Claude's check of the answers
+
+- **Four wheels facing the player, never through them: right.**
+  - It's the simplest version to build: no spokes to take out and no window to line up.
+  - It still gives a real choice of route (6.3).
+- **Buy the wheels: right.** Speed matters more than the last dollar. Condition doesn't matter (flat tyres, rust, a bent spoke are all fine), which opens up scrap and second-hand wheels (6.5).
+- **"Not miniature, like Kulnari's first hole": right, and two things set the size.**
+  - **Kulnari's first hole.** Its green was a pad about 1.2 × 2 m inside a 10 cm kerb, with players standing round it (`docs/working-papers/kulnari-hole-library-full.md`, K01).
+  - **Reach.** From outside the rail, about 60 cm in is a comfortable lean with a putter; hole 1's furthest ball is about 70 cm away. A lane played from both sides can therefore be about 120 cm wide at most, which is exactly one plywood sheet's width.
+  - The length then follows from four wheels with room to play round each: about 80 cm between them, so two sheets long (6.2).
+- **Medium: right for hole 2.** With 16-inch wheels in that lane it's a par 3. A good bank gives a 2, and bad pace costs a 4. There's no realistic hole-in-one (6.3).
+- **Still open:** question 8, the turn order for the whole course. It matters more here than on hole 1: four balls among four wheels will knock each other about.
+
+### 6.2 Version 2: the measurements (cm; Claude's proposal, confirm)
+
+| Part | Size |
+|---|---|
+| Overall | 122 × 488 outside, two 12 mm plywood sheets end to end; 120 × 486 inside the rails |
+| Base | Four 122 × 122 squares: the shop cuts each sheet once, so the pieces fit in a car. They lie tight on the floor, and the rails tie them together (6.4) |
+| Rails | 12 mm plywood, 10 high, on top of the base, as on hole 1 |
+| Tee | On the centre line, 35 from the back rail |
+| Wheels | Four 16-inch kids' wheels, each cut 3 below the hub: ≈ 40 across at the floor and ≈ 23 tall, facing the player. From the tee, 80 apart: **W1** against the left rail (115 from the back rail), **W2** in the centre (195; 40 clear on each side), **W3** against the right rail (275), **W4** against the left rail (355). Left and right as seen from the tee |
+| Cup | On the centre line, 440 from the back rail (46 from the far rail); a 110 mm uPVC sleeve, as on hole 1 |
+| Reach | Nowhere on the lane is more than ≈ 60 from a rail (hole 1: ≈ 70) |
+| Footprint with standing room | ≈ 2.8 × 6.1 m (lane, 80 cm to stand on each side, 1.2 m for the waiting group) ≈ 17 m², within the ≈ 19–21 m² a hole |
+| In the room | As on the deck's plan, straight out from the stage's middle: tee end at the stage, toward the entrance. A rough fit check against The Yard's plan (estimated depth): it fits, with ≈ 4 m to spare before the entrance wall. Placing every hole comes later |
+
+**Why 16-inch wheels (Claude's pick):**
+- They read as bike wheels from across the room. A 16-inch half wheel is ≈ 23 tall, more than twice the rail's height.
+- 16-inch is a very common kids' size: Decathlon Singapore alone lists several 16-inch bikes (6.5), so wheels should be easy to find.
+- In a 120 lane they give a medium hole: 40 clear on each side of W2, and a gap of about 10 cm to thread on the left (6.3).
+- 12-inch wheels would make it easier and look small. With 20-inch wheels (≈ 50 across), W2 leaves only 35 on each side and the hole gets hard.
+
+### 6.3 How it plays now
+
+Checked by tracing straight putt lines from the tee, with rebounds treated as mirrors. The angles are approximate: a real ball comes off a rail more steeply than a mirror would.
+- **The straight putt is blocked by W2.**
+- **Route A, the bank:** off the right rail between W1 and W2, past W2's right end, back across in front of W3, and the ball stops in the middle between W3 and W4.
+  - The second putt to the cup is then short and open.
+  - The window of aim is about 6°, the easier of the two ways.
+  - Pace is the skill: too hard and the ball runs on into W4; too soft and it stops before W2.
+- **Route B, the thread:** no rail. Past W1's end, then left of W2 through a gap about 10 cm wide (a window of aim of about 3.5°).
+  - The ball ends on the left, where W4 guards the cup, so it's often a 3.
+- **A two-rail bank** (a window of about 3°) also gets past.
+- **Hole-in-one:** the only line found needs five rail bounces inside a 0.7° window, so there's no realistic ace.
+- **Par 3.** Good players take 2, and bad pace takes 4. A group of four takes about 3–4 minutes (estimate).
+
+### 6.4 What it needs (estimates; the cut list comes once the size is confirmed)
+
+| Item | Quantity | Cost (S$) |
+|---|---|---|
+| 12 mm plywood | **3 sheets:** two for the base (four squares) and one cut into two squares. One square is ripped into 10 cm strips for the rails (11 strips; 10 needed); the other is left over for later holes. Hole 1's leftover strip could save some of the third sheet | 71.22 at Sing Mah Hup Kee's prices (3 × 23.74) |
+| Short grass (8 mm) | ≈ 5.8 m² inside the rails. From a 2 m-wide roll that's one 4.9 m length (the 0.8 m offcut goes to another hole), or three 2 m pieces laid across the lane | Found: S$13.90/m² for the 15 mm at Garden Group; ask for the 8 mm |
+| 16-inch kids' wheels | 4, or 2 if they're cut through the hub (6.5) | 6.5 |
+| Printed feet | 4, each ≈ 42 × 10 × 3. That's longer than the H2C's bed (≈ 30 × 32), so print each in two halves, or as two end clamps plus a hub saddle | Filament; ≈ 5–8 h and 150–200 g each (estimate; slice to check) |
+| Cup sleeve, screws, glue | As hole 1 | Small |
+
+- **How the base holds together:** cut the rails in 122 lengths and stagger their joints 61 from the base joints. Each rail piece then bridges a base joint and ties the squares together, so no battens are needed underneath.
+- **Where the joints fall:** the base joints are at 121, 243 and 365 from the inside of the back rail, so no wheel's foot sits on one (the feet are at 110–120, 190–200, 270–280 and 350–360).
+
+### 6.5 Where to buy the wheels
+
+**How many:**
+- **Four wheels** if they're cut at home with a hacksaw, keeping the hub whole (3.3). One half wheel comes from each.
+- **Two wheels** if a metal shop cuts straight through the hub. Take the axle out first, then cut the hub shell. Each wheel then gives two halves, ≈ 20 tall.
+- **Front wheels are simpler** for the second way: there are no gears or brake parts inside the hub.
+
+**What to ask for:** "old or spoilt 16-inch kids' bike wheels, any condition: we're cutting them in half for a mini golf prop." Tyres on is better (the look), and more spokes is better (a denser wall).
+
+**Where, fastest first** (found on the web on 16 Dec; none called yet; phone before going):
+
+| Where | What | Notes |
+|---|---|---|
+| **Neighbourhood bike repair shops** | Old wheels they swap out. Most likely the cheapest, maybe free | Examples: **Bike Station**, Blk 608 Ang Mo Kio Ave 5, #01-2793 (sells spare parts; workshop at 3 Ang Mo Kio St 62, #04-15). **Chapter 2 Cycle**, Blk 451 Ang Mo Kio Ave 10, #01-1761, tel 6452 7168. Any repair shop near you is worth the same question |
+| **Hup Leong Company** | Long-established bike shop that sells kids' bikes | 51 Chin Swee Road, #01-107, S160051, tel 6532 3700. Mon–Sat from 11 am, closing 6.30 or 7.30 pm (sources differ); closed Sundays and public holidays |
+| **Decathlon** | Sells 16-inch kids' replacement wheels in Europe (front about CHF 30–35), but none was found on decathlon.sg: **ask a store's workshop** | If they have none, the cheapest whole 16-inch bike is the **500 Heroboy, S$160** (steel frame, aluminium rims), or a **refurbished 900 Racing 16-inch, S$150**. One bike = two wheels = four halves if cut through the hub |
+| **Carousell** | Used 16-inch kids' bikes and loose wheels; same-day meet-ups | Branded used 16-inch bikes were listed at about S$100–350 (asking prices seen 16 Dec). Look for cheap or "spoilt" bikes and "16 inch wheel" listings |
+| **Rodalink** | Sells rims and spare parts | Check whether they stock 16-inch |
+
+Online shops (Lazada, Shopee) only if nothing walk-in works: delivery takes days.
+
+### 6.6 Round 2 questions
+
+1. **Size:** 122 × 488 (two sheets long, wheels 80 apart)? Or shorter at 122 × 366 (one and a half sheets, wheels 60 apart: more cramped and harder)?
+2. **16-inch wheels:** OK?
+3. **Cutting:** at home with a hacksaw, keeping the hub whole (4 wheels), or at a metal shop through the hub (2 wheels)?
+4. **Who phones the bike shops,** and is there a repair shop near anyone on the team?
+5. **For the whole course (still open):** does each player play to the cup before the next starts, or does everyone take turns shot by shot?
 
 ## Sources
 
@@ -161,3 +272,10 @@ Everything here is Claude's general bike knowledge, not checked against a suppli
 - Spoke counts, cutting steps and ages: Claude's knowledge and estimates. Check them on the first wheel.
 - Earlier bike-wheel work: `docs/10-new-york-concept.md` and `docs/14-new-york-iteration-1.md` (backlog).
 - Rebounds, ball traps and drag: the lessons in `CLAUDE.md`.
+- Kulnari's first hole: `docs/working-papers/kulnari-hole-library-full.md`, K01 (a pad about 1.2 × 2 m inside a 10 cm kerb).
+- Putt lines (6.3): Claude's ray trace, with rebounds as mirrors and a 4.27 cm ball, for the version 2 layout. A real ball comes off a rail more steeply, so treat the angles as approximate.
+- Wheel sources (web search, 16 Dec; none called):
+  - Bike Station and Chapter 2 Cycle: bike-shop guides ([The Smart Local](https://thesmartlocal.com/read/bicycle-shops/), [Honeycombers](https://thehoneycombers.com/singapore/bicycle-shops-in-singapore/)); [Chapter 2 Cycle, about us](https://chapter2cycle.sg/pages/about-us).
+  - Hup Leong: [togoparts listing](https://www.togoparts.com/bikeshops/bike-shop/16/hup-leong-company) and [Little Steps Asia](https://www.littlestepsasia.com/singapore/shop/shops-for-parents/buy-bicycles-singapore/).
+  - Decathlon: [500 Heroboy 16-inch, S$160](https://www.decathlon.sg/p/8391522-112321-heroboy-500-kids-16quote-bike.html), [refurbished 900 Racing 16-inch, S$150](https://www.decathlon.sg/p/refurbished-lightly-used-900-racing-lightboy-16-inch-aluminium-kids-bike-4-6-btwin-1b3e5745-bc28-401f-a4ac-3db835c44294.html), [Decathlon Singapore kids' bikes](https://www.decathlon.sg/c/cycling/kids-cycling/kids-bikes.html). Replacement 16-inch wheels in Europe: [front, silver](https://www.decathlon.ch/en/p/kids-bike-wheel-16-front-silver/201161/c2m8537215), [rear, black](https://www.decathlon.ch/en/p/kids-bike-wheel-16-rear-black/193594/m8406047).
+  - [Carousell, 16-inch wheels](https://www.carousell.sg/16-inch-wheels/q/); [Rodalink rims](https://www.rodalink.com/sg/wheels-tire/rim.html).
