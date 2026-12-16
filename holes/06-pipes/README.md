@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-**Status: ideas, round 3 (16 Dec).** The team member's direction is set, but the design is Claude's proposal, with five questions open. **There's no cut list yet,** so it isn't ready for the carpenter.
+**Status: round 3 answered (16 Dec); the cut list is being drawn.** The team member chose all five: the raised deck with the box after the corner, three pipes, Wrong Way sends you back to the tee with the shot counted, the Express can give a hole-in-one, and the New York subway theme. **No cut list yet,** so it isn't ready for the carpenter.
 
 The full reasoning and every round are in `working-sheet.md`; section 6 is the current proposal. This page is the short version.
 

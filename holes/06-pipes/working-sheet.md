@@ -64,6 +64,11 @@ Drawing: `holes/06-pipes/reading.png` (made by `tools/make_hole06_sheets.py`). T
 |---|---|---|---|
 | 16 Dec | 1, the play | "The pipes are a bit too long and complicated. I want it to twist and have an element of surprise, where they wouldn't know which pipe goes to where, but right now the ball might get stuck in the pipes and it may be too complicated" | The twist and the surprise stay. The pipes get short, all run downhill and sit in one box (section 5). Questions 2–5 are still open; 5.6 asks them again where they still matter |
 | 16 Dec | 5.6 Q1 and Q3 | "Maybe keep the L shape, the pipes should have a more lucky and unlucky ones" | The L stays, with the box after the corner on a raised deck. Three clearly different pipes: lucky, middle and unlucky (section 6) |
+| 16 Dec | 6.5 Q1 | The raised deck, with the box after the corner | **Decided.** No ramp in leg 1 |
+| 16 Dec | 6.5 Q2 | Three pipes | **Decided:** Express (lucky), Local (middle), Wrong Way (unlucky) |
+| 16 Dec | 6.5 Q3 | Wrong Way: back to the tee, and the shot counts (no extra +1) | **Decided** |
+| 16 Dec | 6.5 Q4 | The Express can now and then give a hole-in-one | **Decided:** keep it aimed on the cup's line |
+| 16 Dec | 6.5 Q5 | The New York subway theme: Express, Local and Wrong Way, made-up names, no real line symbols | **Decided.** Next: the cut list (section 7) |
 
 ## 5. Round 2: the twist box (16 Dec)
 

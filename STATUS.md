@@ -11,7 +11,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
 | 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six equal cups laid out as the team's photo, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the photo layout on the ramp, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
-| 6 | Pipes | **Ideas, round 3:** a proposal with rough sizes; 5 questions open | ≈ 340 × 300 (L shape) | No ("to work out") | No |
+| 6 | Pipes | **Round 3 answered (16 Dec):** raised deck, 3 pipes (Express, Local, Wrong Way), Wrong Way back to the tee with the shot counted, subway theme. Cut list next | ≈ 340 × 300 (L shape) | Not yet | No |
 | 7 | Bridge | **Ideas, round 1:** Claude's reading with proposed sizes; no answers yet (8 questions) | ≈ 360 × 132 | No (rough guess: 2 × 12 mm) | No |
 | 8 | Sand | **Not started** (an 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in the archive) | – | – | No |
 | 9 | Hoops | **Not started** | – | – | No |
