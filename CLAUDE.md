@@ -17,6 +17,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos);
   - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
   - round 3 questions in its section 7.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **Hole 5 (`holes/hole-05-ramp.md`) is on round 1 (16 Dec):** the team member asked how a ramp with several holes could play. Four ideas side by side in `holes/hole-05-ideas.png`: A, the Ladder (pace); B, the Arcade Board (aim and pace); C, Manhole Dash (traps); D, Putt and Drop (luck). Claude leans to A as Coney Island's boardwalk; nothing chosen. Questions in its section 6, including what joining holes 5 and 6 across the wall means (a door is there).
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
