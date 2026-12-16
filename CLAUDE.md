@@ -21,11 +21,11 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - open: the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Hole 5 (`holes/hole-05-ramp.md`) is on round 2 (16 Dec): the team member chose idea B, the Arcade Board.** Claude's design (section 9, a proposal):
-  - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits;
+  - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits; adversarially reviewed 16 Dec, nine fixes made (§9.11);
   - "putt once more, +1" after a miss;
   - a Coney Island boardwalk arcade look;
   - 253.5 × 82.4 cm in two modules;
-  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23; ≈ S$135–195 in all (estimate);
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23; ≈ S$160–240 in all (estimate);
   - drawings `holes/hole-05-look.png`, `-plan.png` and `-cutting.png` (from `tools/make_hole05_build.py`); odds from `tools/hole05_board_sim.py`;
   - questions in section 9.10, including how hole 4 (same room, also aim-at-holes) should differ and what joining holes 5 and 6 means.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.

@@ -10,7 +10,7 @@ Picture: `reference/team-deck-2026-12-15/08-hole-5-wooden-ramp.jpg`. Deck summar
   - `holes/hole-05-plan.png`: from above and from the side, every size in cm.
   - `holes/hole-05-cutting.png`: two 12 mm sheets and one 3.6 mm sheet (S$59.23), and the parts list.
 - **Made by:** `tools/make_hole05_build.py`. The odds come from `tools/hole05_board_sim.py`.
-- **Round 2 questions:** section 9.10.
+- **Round 2 questions:** section 9.10. An adversarial review found no blockers; its nine fixes are in (9.11).
 - **Round 1 (the four ideas, the physics):** sections 2–6, kept for the reasoning.
 
 ## 1. The idea, as the team described it
@@ -214,7 +214,12 @@ Things every idea needs. The full list comes once the idea is chosen.
 
 ## 9. Round 2: the Arcade Board (idea B), designed (16 Dec)
 
-Drawings: `holes/hole-05-look.png` (how it looks and plays), `holes/hole-05-plan.png` (sizes), `holes/hole-05-cutting.png` (cut list). All sizes are in cm and come from `H5` in `tools/make_hole05_build.py`. The odds come from `tools/hole05_board_sim.py`: they're model estimates, not measurements.
+Drawings:
+- `holes/hole-05-look.png`: how it looks and plays.
+- `holes/hole-05-plan.png`: the sizes, the build order, the formers' heights.
+- `holes/hole-05-cutting.png`: the cut list.
+
+All sizes are in cm and come from `H5` in `tools/make_hole05_build.py`. The odds come from `tools/hole05_board_sim.py`: they're model estimates, not measurements. An adversarial review on 16 Dec found no blockers and nine fixes, all made (9.11).
 
 ### 9.1 Claude's check of the choice: right, with two things to watch
 
@@ -224,9 +229,9 @@ Drawings: `holes/hole-05-look.png` (how it looks and plays), `holes/hole-05-plan
   - It's still a plywood box you can build in about two days.
   - The arcade look suits it.
 - **Watch 1: hole 4 is next door and plays the same game.** Hole 4's marquee is also "aim at holes for a score", in the same room. One of the two needs a different twist (Q3).
-- **Watch 2: the first-guess layout missed too often.** In the model, round 1's six equal holes left about a third of the lines up the board with no hole on them, and 30–65% of putts missed every hole. Section 9.3 changes the layout:
-  - 79% of lines now have a hole on them.
-  - An average player going for the ace still misses about 4 putts in 10, mostly by hitting too hard into the gutter. That's why rule 3 gives a second try: with it, about 1 player in 5 ends on a 4.
+- **Watch 2: misses.** In the model, round 1's six equal holes left about a third of the lines up the board with no hole on them, and 30–65% of putts missed every hole.
+  - The layout in 9.3 puts a hole on 79% of the lines.
+  - An average player going for the ace still misses about 1 putt in 2 in the best case, mostly by hitting too hard into the gutter. That's why rule 3 gives a second try: with it, about 1 player in 5 ends on a 4.
 
 ### 9.2 How it plays
 
@@ -239,32 +244,49 @@ Drawings: `holes/hole-05-look.png` (how it looks and plays), `holes/hole-05-plan
 With points instead of strokes, the holes are worth 100, 50 and 10, and a miss scores 0.
 
 **What players see:** the ball runs up the painted planks, slows on the slope, and either drops into a hole or stops and rolls back, crossing the holes again on the way down. Everyone in the queue can see where it ends.
-- The ace is small and straight up the middle.
-- The bigger 3s on the sides catch the near misses.
+- The ace is straight up the middle.
+- The big 3s on the sides catch near misses.
+- The middle 3 is small (⌀8.9), so only a weak putt drops into it and ace putts roll over it.
 - Going for the ace is always the best plan, which is how an arcade game should feel.
 
-**Odds from the model, going for the ace with one putt:**
+**Odds from the model, going for the ace with one putt.** This is the **best case**: it assumes every player's pace is right on average.
 
 | Player | Ace (1) | 2 | 3 | Rolls back | Gutter |
 |---|---|---|---|---|---|
-| Good putter | 53% | 14% | 4% | 12% | 18% |
-| Average | 23% | 27% | 7% | 13% | 31% |
-| Beginner | 12% | 30% | 8% | 13% | 37% |
+| Good putter | 59% | 12% | 0% | 13% | 15% |
+| Average | 26% | 25% | 2% | 17% | 30% |
+| Beginner | 14% | 29% | 4% | 17% | 36% |
 
-**With rule 3 (one more putt after a miss):**
+**Less ideal cases.** Two things can make it worse than the best case:
+- players hit 10% too hard or too soft on average, as they will on a new, fast wooden surface;
+- holes catch faster balls than the model's simple rule. A published putting study gives about 1.6 m/s for a centred ball in a real cup, against the rule's 1.3 m/s.
+
+Across those cases the model gives:
+
+| Player | Ace | Misses |
+|---|---|---|
+| Good | 22–67% | 17–60% |
+| Average | 17–33% | 30–70% |
+| Beginner | 10–16% | 33–68% |
+
+So the test in 9.9 matters, and so does the second putt.
+
+**With rule 3 (one more putt after a miss), best case:**
 
 | Player | Average score | Ace | Scores 4 | Putts each |
 |---|---|---|---|---|
-| Good putter | 1.75 | 53% | 10% | 1.3 |
-| Average | 2.36 | 24% | 21% | 1.4 |
-| Beginner | 2.72 | 11% | 29% | 1.5 |
+| Good putter | 1.58 | 60% | 8% | 1.3 |
+| Average | 2.27 | 28% | 21% | 1.4 |
+| Beginner | 2.66 | 13% | 29% | 1.5 |
 
 **Putt strength:**
 - The ace needs a medium putt, the same hit that would roll about 3.4 m on a carpet green.
-- The 2s need a 2.6 m hit and the 3s a 1.9 m hit.
-- The surface is varnished wood, so hitting too hard is the most common miss (the gutter column).
+- The 2s need a 2.6 m hit and the big 3s a 1.8 m hit.
+- The surface is varnished wood, so hitting too hard is the most common miss.
 
 **Where players stand:** beside the run-up, outside the rail, as on hole 1. Nobody stands on the hole.
+
+**Backswing:** the tee is 40 from the outside of the back rail, so there's about 35 cm of clear room behind the ball for the backswing.
 
 **What the model assumes:** a player's direction varies by 1° (good), 1.75° (average) or 3° (beginner), and their strength by 6%, 10% or 15%. That's a guess, so test it (9.9).
 
@@ -274,13 +296,13 @@ With points instead of strokes, the holes are worth 100, 50 and 10, and a miss s
 |---|---|---|---|
 | Ramp angle | 15° | **12°** | A gentler putt, so less force is needed |
 | Inside width | 90 | **80** | Less board with no hole on it |
-| Holes | six ⌀10.8 | **3s: ⌀14, ⌀10.8, ⌀14 · 2s: ⌀13, ⌀13 · 1: ⌀10.8** | Bigger holes on the sides catch near misses. The ace stays small. The middle 3 stays small, so it doesn't swallow balls heading for the ace (section 3, rule 2) |
+| Holes (finished size) | six ⌀10.8 | **3s: ⌀14, ⌀8.9, ⌀14 · 2s: ⌀13, ⌀13 · 1: ⌀11.1** | Big holes on the sides catch near misses. The ace is a 111 mm hole saw's size. The middle 3 is small so it doesn't swallow ace putts (section 3, rule 2; review finding 1) |
 | Rows, up the slope from the foot | 30, 60, 90 | **45, 75, 105** | The cup boxes need about 7 cm under the bottom row. At 45 the lowest box corner clears the floor by 1.3 cm |
-| Tee to the foot of the ramp | 130 | **98** | Shorter putts stay straighter |
+| Tee to the foot of the ramp | 130 | **78** | Shorter putts stay straighter, and the tee needs 40 cm behind it for a backswing (review finding 2) |
 | Surface | carpet run-up | **varnished plywood everywhere** | The deck says "wooden ramp". Cheaper, no carpet joins, a gentler putt, and slightly better odds in the model |
 | Top of the ramp | gutter | **gutter (kept)** | Too hard must cost something, or the hardest hit wins. Fallback in 9.9 |
 
-**Together**, for an average player going for the ace with one putt, the changes take the model's ace from 19% to 23%, and its misses (rolled back or into the gutter) from 63% to 44%.
+**Together**, for an average player going for the ace with one putt (best case), the changes take the model's ace from 19% to 26%, and its misses from 63% to 47%.
 
 ### 9.4 How it looks (Claude's proposal)
 
@@ -288,37 +310,46 @@ With points instead of strokes, the holes are worth 100, 50 and 10, and a miss s
 - **The sign:** an arched board 98 cm tall at the top of the ramp, in red and white stripes like the Skee Roll photo.
   - A cream panel carries the name and "top 1 · middle 2 · bottom 3".
   - Marquee bulbs round the arch: a warm-white LED string, for the glow-lighting brief.
+  - The arch's corners are rounded, because they're at a small child's face height.
   - The name is a placeholder, **"BOARDWALK ROLL"**. Avoid real brand and ride names ("Skee-Ball", "Wonder Wheel", "Cyclone", any food brand).
 - **Optional:** a bicycle-wheel Ferris wheel on top of the sign (buy it with hole 2's wheels). It must be screwed down, not loose.
-- **Placement:** the sign end goes against a wall of the HeartTots Room, with the tee facing into the room. It needs about 1 m of standing room behind the tee and along one side, clear of the door paths.
+- **Placement:** the sign end goes against a wall of the HeartTots Room, with the tee facing into the room. Keep **both sides open** (about 1 m), and 1 m behind the tee, clear of the door paths. From either side, every hole and the whole gutter are within about 40 cm reach over the rail; from one side only, the far holes would be 68–80 cm in and players would climb on (review finding 6).
 
 ### 9.5 How it's built
 
-**Two modules that bolt together on the flat**, so each one fits a car:
-- **Module 1, the run-up** (102.2 × 82.4 × 11.2): a 12 mm base on the floor with rails screwed on its edges, and a 3.6 mm skin glued between them.
+**Two modules**, so each one fits a car:
+- **Module 1, the run-up** (106.2 × 82.4 × 11.6):
+  - a 12 mm base on the floor, with rails glued and screwed on its edges (10.4 tall, so their tops are level with module 2's);
+  - a 3.6 mm skin glued between the rails;
+  - the base runs 4 cm past the rails as a **tongue**, notched to 80 wide, which slides under module 2's skin. Both skins then meet on one board and there's no step where the ball is fastest (review finding 5).
 - **Module 2, the ramp box** (151.2 × 82.4 × 37.5, plus the sign):
-  - **Frame:** two side boards, which are both the frame and the rails, with four cross ribs standing on the floor between them.
-  - **Curve:** three curved formers make the joint into the slope (radius 150).
+  - **Frame:** two side boards, which are both the frame and the rails, with four cross ribs standing on the floor between them. The ribs' top edges are cut square, to the height at their downhill face, so there's no bevel to sand.
+  - **Curve:** six formers about 15 cm apart make the curve into the slope (radius 150), so a foot can't crack the skin there (review finding 4). Mark each former's top from the heights on the plan sheet (0, 5, 10, 15, 20, 25 and 27.2 cm along it: 1.25, 1.47, 1.85, 2.41, 3.13, 4.03 and 4.48 above the floor) and join the marks with a bent batten. No 150 cm string compass is needed.
   - **Deck:** a 12 mm deck on the ribs.
-  - **Skin:** one 3.6 mm sheet glued over the formers and the deck in a single piece. The ball never crosses a joint except the hairline where the modules meet, on the flat.
+  - **Skin:** one 3.6 mm sheet glued over the formers and the deck in a single piece, pinned along every former and rib.
 
-**Layers:** 12 mm for the structure, plus a 3.6 mm skin over the whole playing surface. The skin is what makes the curve smooth and hides every joint.
+**The holes and cups:** done in this order so every screw is reachable (review finding 3):
+1. **Deck, on the bench:** cut six deck holes 1 cm wider than the finished holes (jigsaw). Screw each cup box's four 6 cm sides down through the deck from above (pilot holes, countersunk 30 mm screws). Then fix the deck on the ribs.
+2. **Skin, on the bench:** cut five finished holes at the positions in the plan sheet's table, measured along the skin from its front edge: 60.7, 90.7 and 120.7. Use the 111 mm hole saw for the ace and a jigsaw with a string compass for the ⌀13 and ⌀14 holes; sand the edges smooth and slightly rounded. Leave the middle 3 uncut. Glue the skin on. The deck holes are 1 cm wider, so the skin can sit 5 mm off without a ledge showing.
+3. **Test, then the middle 3:** putt 20 balls at the ace. If they roll over the middle 3's taped spot without slowing much, cut it: drill its centre from below, through the open box, then use an 89 mm hole saw from above.
+4. **Box bottoms:** glue and pin a 3.6 mm bottom on each box, with 1 cm of foam inside. That's 6.6 cm deep to the foam, which meets the 60–68 mm rule.
 
-**The holes:** cut through skin and deck together after gluing.
-- The two ⌀10.8 holes: hole 1's 111 mm hole saw.
-- The ⌀13 and ⌀14 holes: a jigsaw and a string compass.
-- Sand every edge smooth and very slightly rounded. Tape the line first, so the skin doesn't splinter.
+Why boxes, not pipe: 160 mm drain pipe for the big holes is sold in long lengths at high prices (one overseas listing: NZ$565 for 6 m), and offcut boxes cost nothing. Hole 1 is buying a 160 mm offcut for its statue bumper; if the piece is long, its spare could line the four big boxes instead.
 
-**The cups are plywood boxes, not pipe.**
-- Under each hole hangs a box of 12 mm offcut sides (6 cm), square to the deck, with a 3.6 mm bottom and 1 cm of foam inside.
-- That's 6.6 cm deep to the foam, which meets the 60–68 mm rule. The inside is the hole + 1 cm, so fingers can lift the ball out.
-- Why not pipe: 160 mm drain pipe for the big holes is sold in long lengths at high prices (one listing: NZ$565 for 6 m), and offcut boxes cost nothing.
+**The gutter:** 12 wide and 8 deep at the top of the ramp, with felt on its floor.
 
-**The gutter:** 12 wide and 8 deep at the top of the ramp, with felt on its floor. The sign is its back wall. Balls sit there until a player picks them out from the side.
+**The sign:**
+- It stands on the floor between the side boards, with felt on its face behind the gutter.
+- It's held by four 50 mm steel angle brackets with M6 × 30 bolts through the side boards and the sign (not wood screws, which would poke through 12 mm), and by the gutter floor.
+- It unbolts for transport.
+- If it can't go against a wall, add two offcut triangles behind it as braces.
 
-**The sign:** stands on the floor between the side boards, held by four steel angle brackets and the gutter floor. It unscrews for transport.
+**On site:**
+- A non-slip rug underlay under the whole hole, not spot pads, so the two modules sit on the same surface.
+- Slide the tongue under module 2's skin.
+- Screw two flat mending plates across the joint on the outside faces, with 12 mm screws.
 
-**The build order** is on the plan sheet: shop cuts, then module 1, the ramp frame, the deck and skin, holes and boxes, gutter and sign, paint and varnish, and a test.
+**The build order** is on the plan sheet: shop cuts, module 1, the ramp frame, deck and boxes, skin, test and the middle 3, box bottoms, gutter, sign, paint and varnish.
 
 ### 9.6 Materials and cost
 
@@ -326,13 +357,15 @@ With points instead of strokes, the holes are worth 100, 50 and 10, and a miss s
 |---|---|---|
 | 12 mm plywood (L.T, E0) | 2 sheets | 47.48 (found: the team member's price list) |
 | 3.6 mm plywood | 1 sheet | 11.75 (found) |
-| Screws 30–40 mm, panel pins, PVA glue, sandpaper | shared | ≈ 20–30 |
-| 4 steel angle brackets, 2 flat connector plates, 4 short bolts | | ≈ 10–20 |
-| Felt (gutter), 1 cm EVA foam (6 box bottoms), rubber or EVA pads | | ≈ 10–20 |
+| Wood screws 30 mm and 12 mm, panel pins, PVA glue, sandpaper | shared | ≈ 20–30 |
+| 4 angle brackets, 8 M6 bolts with nuts and washers, 2 mending plates | | ≈ 15–25 |
+| Felt (gutter, sign), 1 cm EVA foam (6 box bottoms) | | ≈ 5–10 |
+| Non-slip rug underlay, about 260 × 85 | 1 | ≈ 10–20 |
 | Red and white paint, clear water-based varnish (satin, about 1 L) | | ≈ 30–50 |
+| 89 mm hole saw (the middle 3) | 1 | ≈ 15–30 |
 | Warm-white LED string (optional) | 1 | ≈ 5–15 |
 | 111 mm hole saw | hole 1's | 0 |
-| **Hole 5 in all** | | **≈ S$135–195** (only the plywood is a found price) |
+| **Hole 5 in all** | | **≈ S$160–240** (only the plywood is a found price) |
 
 That's within the hole's share of S$3–4k (about S$300–450). The plywood happens to cost the same as hole 1's, so one shop trip covers both holes: four 12 mm and two 3.6 mm sheets.
 
@@ -341,25 +374,32 @@ That's within the hole's share of S$3–4k (about S$300–450). The plywood happ
 | Item | Where | Checked? |
 |---|---|---|
 | Plywood, cut to the cutting sheet | Sing Mah Hup Kee, 1078 Eunos Ave 6 (the team member's price list); if they won't cut, Chip Seng Timber, 1049 Eunos Ave 6, is listed as cutting (`holes/hole-01-liberty.md` §7.3) | Prices yes; cutting not confirmed: phone first |
-| Screws, brackets, plates, bolts, glue, paint, varnish, sandpaper | Any neighbourhood hardware shop | Not checked |
-| Felt, EVA foam, LED string | A craft shop or Daiso | Not checked |
+| Screws, brackets, bolts, plates, glue, paint, varnish, sandpaper, 89 mm hole saw | Any neighbourhood hardware shop | Not checked |
+| Felt, EVA foam, rug underlay, LED string | A craft or home shop, or Daiso | Not checked |
 
-**What to ask the shop to cut:** all the rectangles and strips on the cutting sheet:
-- the deck;
-- the base, the rails and the back rail;
-- the gutter floor;
-- the ribs (as rectangles);
-- the 6 cm strip;
-- the front strip;
-- the two skins;
-- the box bottoms (as squares).
+**What to ask the shop to cut:**
+- the deck (109.2 × 80);
+- the run-up base (106.2 × 82.4);
+- the rails (two at 102.2 × 10.4) and the back rail (80 × 10.4);
+- the gutter floor (80 × 12);
+- the four ribs as rectangles (80 long);
+- two 6 cm strips for the box sides;
+- a 4.5 cm strip for the formers and a 3 cm strip for the cleats;
+- the side-board blank (151.6 × 52);
+- the sign blank (80 × 98);
+- the two skins (101 × 80 and 141.7 × 80);
+- the box bottoms as squares.
+
+Narrow strips are easier for the shop than small pieces, so cut the strips to length at home.
 
 **Cut at home:**
 - the side boards' long diagonal, with a jigsaw or circular saw along a straightedge;
-- the formers' curve and the sign's arch, with a jigsaw;
+- the formers' tops;
+- the sign's arch;
+- the tongue's notch;
 - the holes.
 
-**Measure the car first:** the built ramp box is about 151 × 82 × 38, and the largest flat piece is the 141 × 80 ramp skin.
+**Measure the car first:** the longest pieces are the side boards (151 cm), and the built ramp box is about 151 × 82 × 38.
 
 ### 9.8 Time to build (estimate)
 
@@ -369,28 +409,30 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
 |---|---|
 | Cuts at home | 2–3 h |
 | Module 1 | 1 h |
-| Ramp frame and deck | 3–4 h |
+| Ramp frame | 2–3 h |
+| Deck, holes and box sides | 2–3 h |
 | Skin | 1 h, plus overnight |
-| Holes and boxes | 2–3 h |
+| Test, middle 3, box bottoms | 1–2 h |
 | Gutter and sign | 2 h |
 | Paint and two coats of varnish | 2 h, plus drying |
-| Test | 1 h |
 
-**Tools:** a jigsaw with a fine blade, a drill-driver with a countersink bit, the 111 mm hole saw, a sander, clamps, weights for the skin, and a string compass.
+**Tools:** a jigsaw with a fine blade, a drill-driver with a countersink bit, the 111 mm and 89 mm hole saws, a sander, clamps, weights for the skin, a long thin batten, and a spanner for the M6 bolts.
 
 ### 9.9 Robustness, safety and the test
 
-- **Nowhere for a ball to get lost.** The only openings are the six holes, into closed boxes, and the closed gutter. The skin meets the rails within 3 mm: about 24 mm traps balls, 3 mm doesn't.
+- **Nowhere for a ball to get lost.** The only openings are the six holes, into closed boxes, and the closed gutter. Nowhere on the surface can a slow ball come to rest: it drops in, goes into the gutter, or rolls back. The skin meets the rails within 3 mm: about 24 mm traps balls, 3 mm doesn't.
 - **Nothing loose:**
-  - Everything is screwed and the modules are bolted.
-  - Pads underneath stop it sliding.
-  - The sign is held by brackets and stands against a wall.
-- **Edges:** rail tops sanded round, for shins and hands.
-- **Trip points:** it's a low, bright-red box. Keep it out of door paths, with 1 m clear round the tee.
+  - Everything is screwed, glued or bolted.
+  - The underlay stops it sliding.
+  - The sign is bolted and stands against a wall.
+- **Edges:** rail tops and the sign's corners sanded round.
+- **Trip points:** it's a low, bright-red box. Keep it out of door paths, with 1 m clear round it.
+- **Reach:** both sides open (9.4). Optional suction-cup ball pick-ups on the putters save bending.
 - **Fire:** plywood, paint, a little felt and six small foam pads. No blue foam on this hole.
 - **The test:**
-  1. Before cutting the holes, putt 20 balls up the centre line. Check there's no hop at the curve and that the strength feels right.
-  2. After cutting, have two or three people of different skill take 20 putts at each target, and count the results.
+  1. Once the skin is on, putt 20 balls up the centre line: check there's no hop at the curve or at the joint, and that the strength feels right.
+  2. Then decide the middle 3 (9.5).
+  3. Finally have two or three people **who haven't played it** take putts at the ace, and count **first putts only**. That's the real crowd: one putt, a new surface.
 - **If too many balls go into the gutter:** lay a felt-covered strip in the gutter at deck level (an offcut on two 8 cm spacers). The sign then becomes a padded back wall and every ball comes back down the board. That's quick to do and to undo.
 
 ### 9.10 Round 2 questions
@@ -401,7 +443,35 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
 4. **Transport:** is there a van or an MPV? The ramp box is about 151 × 82 × 38.
 5. **Who builds, where and when?** Which of the tools in 9.8 does the team own?
 6. **The shop:** will you phone Sing Mah Hup Kee (or Chip Seng) to cut both holes' pieces in one trip?
-7. **Still open from round 1:** what does joining holes 5 and 6 across the wall mean, and is there a door at that spot (Q6)?
+7. **Space:** can both sides of hole 5 stay open (about 1 m each), with the sign end against a wall?
+8. **Still open from round 1:** what does joining holes 5 and 6 across the wall mean, and is there a door at that spot (Q6)?
+
+### 9.11 The adversarial review (16 Dec) and what changed
+
+A separate reviewer checked the physics, the parts, the cutting sheets, safety and consistency. It found no blockers.
+
+**What checks out:**
+- The rails stay at least 10 above the surface everywhere, curve included.
+- No part overlaps or leaves its sheet, and the side boards cut as a nested pair.
+- The boxes clear the ribs by at least 4, the side boards by 4.3 and the floor by 1.3.
+- No row shadows another, apart from the centre column (fixed below).
+- The putt speeds and the climb formula are consistent.
+- The R 150 curve is concave, so the ball doesn't hop, and 3.6 mm ply bends to it comfortably.
+- The drag guess barely matters.
+- The costs add up.
+- There are no trademarks or personal details.
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | The odds were a best case. The ⌀10.8 middle 3 could swallow slightly soft ace putts if real holes catch faster balls than the model assumes | Odds labelled best case, with ranges (9.2). Middle 3 now ⌀8.9, cut last after a test |
+| 2 | No room for a backswing: the tee was 19 cm from the back rail | Tee moved to 40 (78 from the foot); the odds held or improved |
+| 3 | Cup boxes couldn't be screwed on from below once the skin was on | Deck holes 1 cm wider; boxes screwed down through the deck before the skin; skin holes cut on the bench |
+| 4 | The skin over the curve spanned 38 cm between three formers, and the formers clashed with the front strip | Six formers, about 15 apart; a height table instead of a string compass; front strip dropped |
+| 5 | The module joint could step at the ball's fastest point | Module 1's base runs 4 under module 2's skin (the tongue); continuous underlay; plates outside |
+| 6 | Balls out of reach from one side, so players would climb | Both sides open; optional ball pick-ups |
+| 7 | Sign fixing unclear: wood screws would poke through 12 mm | M6 through-bolts; rounded corners; felt; braces if there's no wall |
+| 8 | Run-up rails 9.6 above the surface and only screwed | 10.4 tall, glued and screwed every 15 cm |
+| 9 | Hole saw size, shop list gaps, "largest piece" error, box strips, rib bevel, skin squaring | 11.1 used throughout; shop list completed; side boards named as the longest; two strips; square-topped ribs cut to the downhill height; ramp skin cut 1 long and trimmed |
 
 ## Sources
 
@@ -409,6 +479,7 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
 - Jeu Gruyère, the rope-and-holes board game: [Make:](https://makezine.com/projects/the-game-of-jeu-gruyere) and [Maker Camp](https://makercamp.make.co/projects/the-game-of-jeu-gruyere/).
 - Skee-ball: [Wikipedia](https://en.wikipedia.org/wiki/Skee-ball); the brand's own history: [skeeball.com](https://skeeball.com/our-story).
 - Plinko pegs, pipe sizes, plywood bending and lips: `docs/working-papers/kulnari-research.md` (backlog).
+- Capture speed of a real cup (about 1.6 m/s for a centred ball): B. Holmes, "Putting: how a golf ball and hole interact", American Journal of Physics, 1991, as cited by the reviewer; not checked here. Used only for the sensitivity range.
 - Carpet drag and the climb formula: doc 14 and CLAUDE.md (lessons). Skate ramp prices and the hole 1 shopping list: `holes/hole-01-liberty.md` §2.3, §4 and §7.
 - The ball models and the drawings: `tools/make_hole05_sheets.py` (round 1), `tools/hole05_board_sim.py` and `tools/make_hole05_build.py` (round 2). Claude's calculation; not measured.
 - The price of 150 mm drain pipe (overseas listing, for scale only): [Mitre 10, Marley DWV 150 mm × 6 m](https://www.mitre10.co.nz/shop/marley-dwv-pipe-150mm-x-6m-grey/p/300420).

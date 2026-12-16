@@ -8,7 +8,10 @@ It's a model, not a measurement. Assumptions (all estimates):
   - rolling drag 0.15 m/s^2 on varnished plywood (the 3D model's notes); gravity along the slope (5/7) g sin(angle);
   - a ball drops into a hole if it crosses it slower than (chord - r) / sqrt(2 r / g), r = ball radius;
   - the curved joint at the ramp's foot is smooth (no losses); rails return 60% of the sideways speed;
-  - players: direction spread (1 SD) 1.0° good, 1.75° average, 3.0° beginner; speed spread 6%, 10%, 15%.
+  - players: direction spread (1 SD) 1.0° good, 1.75° average, 3.0° beginner; speed spread 6%, 10%, 15%;
+  - every player's average pace is exactly right. That is a best case: sensitivity() shows what a 10% bias does,
+    and what happens if holes catch balls 24% faster than the simple rule (a published putting study gives about
+    1.6 m/s for a centred ball in a real cup, against this rule's 1.3 m/s).
 The layout comes from H5 in tools/make_hole05_build.py, so the drawings and the odds always match.
 """
 import math, os, random, sys
@@ -17,12 +20,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 G, RB = 9.81, 0.02135
 MU = 0.15
+CAPTURE = 1.0   # multiplier on the capture speed (sensitivity only)
 SKILL = {"good": (1.0, 0.06), "average": (1.75, 0.10), "beginner": (3.0, 0.15)}
 
 
 def vcap(chord, angle):
     gn = G * math.cos(math.radians(angle))
-    return max(0.0, (chord - RB) / math.sqrt(2 * RB / gn))
+    return CAPTURE * max(0.0, (chord - RB) / math.sqrt(2 * RB / gn))
 
 
 def chord_len(px, py, vx, vy, cx, cy, R):
@@ -107,11 +111,11 @@ def targets(lay):
     return tg
 
 
-def one_putt(lay, rng, skill, target):
+def one_putt(lay, rng, skill, target, bias=0.0):
     sa, sv = SKILL[skill]
     hs, hy, D = targets(lay)[target]
     aim = math.degrees(math.atan2(hy, lay["approach"] + hs))
-    v0 = putt_speed(lay, hs + D / 2 + 0.08, hy)
+    v0 = putt_speed(lay, hs + D / 2 + 0.08, hy) * (1 + bias)
     return simulate(lay, v0 * rng.gauss(1, sv), aim + rng.gauss(0, sa))
 
 
@@ -149,6 +153,25 @@ def retry_rule(lay, n=2000, seed=5):
     return out
 
 
+def sensitivity(lay, n=1200, seed=3):
+    """Ace and miss odds going for the ace, over pace bias -10/0/+10% and capture speed x1.0/x1.24."""
+    global CAPTURE
+    out = {sk: {"ace": [], "miss": []} for sk in SKILL}
+    for cap in (1.0, 1.24):
+        CAPTURE = cap
+        for bias in (-0.10, 0.0, 0.10):
+            rng = random.Random(seed)
+            for sk in SKILL:
+                c = {}
+                for _ in range(n):
+                    o = one_putt(lay, rng, sk, "1", bias)
+                    c[o] = c.get(o, 0) + 1
+                out[sk]["ace"].append(c.get("1", 0) / n)
+                out[sk]["miss"].append((c.get("back", 0) + c.get("over", 0)) / n)
+    CAPTURE = 1.0
+    return {sk: (min(v["ace"]), max(v["ace"]), min(v["miss"]), max(v["miss"])) for sk, v in out.items()}
+
+
 if __name__ == "__main__":
     lay = layout_from_h5()
     for (target, sk), d in odds(lay).items():
@@ -156,6 +179,9 @@ if __name__ == "__main__":
     print("One retry, everyone going for the ace:")
     for sk, (avg, putts, dist) in retry_rule(lay).items():
         print(f"  {sk:8s} avg {avg:.2f} strokes, {putts:.2f} putts; " + ", ".join(f"{k}:{v * 100:.0f}%" for k, v in dist.items()))
+    print("Sensitivity (pace bias ±10%, capture x1.0-1.24), going for the ace:")
+    for sk, (a0, a1, m0, m1) in sensitivity(lay).items():
+        print(f"  {sk:8s} ace {a0 * 100:.0f}-{a1 * 100:.0f}%, misses {m0 * 100:.0f}-{m1 * 100:.0f}%")
     for lab, (hs, hy, D) in sorted(targets(lay).items()):
         v = putt_speed(lay, hs + D / 2 + 0.08, hy)
         print(f"aim {lab}: {v:.2f} m/s from the putter; on carpet the same putt rolls {v * v / 1.2:.1f} m")
