@@ -21,9 +21,9 @@
 <rect x="287.0" y="313.6" width="6" height="20.8" fill="#222"/>
 <rect x="287.0" y="349.6" width="6" height="20.8" fill="#222"/>
 <rect x="287.0" y="385.6" width="6" height="20.8" fill="#222"/>
-<rect x="384.0" y="228.0" width="60.0" height="60.0" rx="6" fill="#f3d6d1" stroke="#c0392b" stroke-width="2"/>
-<text x="452.0" y="252.0" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray: "wrong way,</text>
-<text x="452.0" y="267.0" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >back to the start"</text>
+<rect x="408.0" y="237.6" width="60.0" height="60.0" rx="6" fill="#f3d6d1" stroke="#c0392b" stroke-width="2"/>
+<text x="476.0" y="261.6" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray: "wrong way,</text>
+<text x="476.0" y="276.6" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >back to the start"</text>
 <circle cx="170.0" cy="770.0" r="10.0" fill="#fff" stroke="#1d2433" stroke-width="2"/>
 <text x="170.0" y="802.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
 <path d="M170.0,756.0 L170.0,356.0 Q176.0,344.0 282.0,360.0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
@@ -75,19 +75,19 @@
 <text x="1000.0" y="379.0" font-size="11" fill="#a8743f" text-anchor="start" font-weight="normal" >box floor</text>
 <rect x="1330.0" y="397.0" width="200.0" height="3" fill="#6fb35a"/>
 <text x="1455.0" y="418.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >green</text>
-<polyline points="980.0,330.0 1046.0,368.0 1330.0,398.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
+<polyline points="980.0,330.0 1046.0,368.0 1330.0,394.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
 <polyline points="980.0,330.0 1290.0,360.7" fill="none" stroke="#c0392b" stroke-width="3.5"/>
 <polyline points="980.0,278.0 1290.0,308.7" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="1338.0" y="364.7" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal" >out through the side wall,</text>
 <text x="1338.0" y="378.7" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal" >into the tray</text>
-<polyline points="980.0,330.0 1080.0,355.0 1330.0,398.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
+<polyline points="980.0,330.0 1080.0,355.0 1330.0,394.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
 <line x1="800" y1="431.0" x2="826" y2="431.0" stroke="#e8a33a" stroke-width="3.5"/>
-<text x="834.0" y="436.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, 70 long, falls 30° then 6°</text>
+<text x="834.0" y="436.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, 70 long, falls 30° then 5°</text>
 <line x1="800" y1="453.0" x2="826" y2="453.0" stroke="#c0392b" stroke-width="3.5"/>
 <text x="834.0" y="458.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wrong way: closed, 70 long, falls 5°</text>
 <line x1="800" y1="475.0" x2="826" y2="475.0" stroke="#2f9e44" stroke-width="3.5"/>
-<text x="834.0" y="480.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, 70 long, falls 14° then 10°</text>
-<text x="800.0" y="508.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >Checked across each pipe's full width: where the closed pipe passes over the Local channel, the smallest gap is 0.8 cm (0.5 needed).</text>
+<text x="834.0" y="480.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, 70 long, falls 14° then 9°</text>
+<text x="800.0" y="508.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >Checked across each pipe's full width: where the closed pipe passes over the Local channel, the smallest gap is 0.6 cm (0.5 needed).</text>
 <text x="800.0" y="526.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The Local channel starts with a steep drop so the closed pipe can pass over it. A ball that bounces out lands on the box floor,</text>
 <text x="800.0" y="543.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >which falls to a gap under the far wall: it still comes out on the green, as a Local would.</text>
 <text x="800.0" y="610.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >3. The three pipes</text>
@@ -113,5 +113,5 @@
 <text x="800.0" y="850.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >in reach, and the next putt is a short one at the mouths. A ball that hits between the mouths bounces back.</text>
 <text x="800.0" y="870.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Pipe: about 1.4 m of 110 mm uPVC. One 70 piece cut in half lengthways makes both open channels;</text>
 <text x="800.0" y="890.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >a 71 piece stays whole for the closed pipe.</text>
-<text x="40.0" y="1060.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Footprint ≈ 3.4 × 3.0 m with the tray (estimate). Tray rim 6 cm or less; the Wrong way pipe lets the ball out at 7.8 cm, so it drops into the tray.</text>
+<text x="40.0" y="1060.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Footprint ≈ 3.3 × 3.0 m with the tray. The tray sits against the box, downstream of the Wrong way exit, with a back board at its far end (build.png).</text>
 </svg>

@@ -30,9 +30,12 @@
 <line x1="317.0" y1="362.6" x2="478.0" y2="362.6" stroke="#e8a33a" stroke-width="25.3" stroke-opacity="0.75"/>
 <line x1="317.0" y1="445.4" x2="478.0" y2="427.0" stroke="#2f9e44" stroke-width="25.3" stroke-opacity="0.75"/>
 <line x1="317.0" y1="404.0" x2="459.6" y2="328.1" stroke="#c0392b" stroke-width="25.3" stroke-opacity="0.75"/>
-<rect x="425.1" y="252.2" width="69.0" height="69.0" fill="#f3d6d1" stroke="#c0392b" stroke-width="2" rx="6"/>
-<text x="502.1" y="275.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray (7)</text>
-<text x="502.1" y="290.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >on the floor</text>
+<rect x="452.7" y="263.2" width="69.0" height="69.0" fill="#f3d6d1" stroke="#c0392b" stroke-width="2" rx="6"/>
+<text x="529.7" y="286.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray (7)</text>
+<text x="529.7" y="301.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >on the floor, screwed</text>
+<text x="529.7" y="316.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >to the box; back board</text>
+<text x="529.7" y="331.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >at the far end</text>
+<rect x="521.7" y="263.2" width="2.8" height="69.0" fill="#c0392b" stroke="#c0392b" stroke-width="1" />
 <circle cx="639.0" cy="408.6" r="12.8" fill="#111" stroke="#fff" stroke-width="2"/>
 <text x="639.0" y="434.6" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
 <circle cx="179.0" cy="875.5" r="9.2" fill="#fff" stroke="#1d2433" stroke-width="2"/>
@@ -112,41 +115,42 @@
 <rect x="1410.0" y="675.0" width="6.0" height="105.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
 <rect x="1054.0" y="669.0" width="362.0" height="6.0" fill="#c9a46c" stroke="#a8743f" stroke-width="1" />
 <text x="1235.0" y="665.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >lid (4E), lifts off</text>
-<line x1="1060.0" y1="775.0" x2="1410.0" y2="810.0" stroke="#a8743f" stroke-width="4"/>
+<line x1="1060.0" y1="771.0" x2="1410.0" y2="806.0" stroke="#a8743f" stroke-width="4"/>
 <text x="1210.0" y="830.0" font-size="12" fill="#a8743f" text-anchor="start" font-weight="normal" >box floor (4D), on cleats</text>
-<polyline points="1060.0,740.0 1126.0,778.0 1410.0,808.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
+<polyline points="1060.0,740.0 1126.0,778.0 1410.0,804.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
 <polyline points="1060.0,740.0 1370.0,770.7" fill="none" stroke="#c0392b" stroke-width="3.5"/>
 <polyline points="1060.0,688.0 1370.0,718.7" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
-<polyline points="1060.0,740.0 1160.0,765.0 1410.0,808.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
+<polyline points="1060.0,740.0 1160.0,765.0 1410.0,804.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
 <text x="1418.0" y="695.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C) stops</text>
 <text x="1418.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >6 above the green</text>
 <text x="1045.0" y="690.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >front wall (4B):</text>
 <text x="1045.0" y="705.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >the three mouths,</text>
 <text x="1045.0" y="720.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >bottoms at 24</text>
-<text x="1260.0" y="697.0" font-size="11.5" fill="#c0392b" text-anchor="middle" font-weight="normal" >Wrong Way (red): out through</text>
-<text x="1260.0" y="712.0" font-size="11.5" fill="#c0392b" text-anchor="middle" font-weight="normal" >the outer wall, into the tray</text>
+<text x="1418.0" y="735.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >Wrong Way (red) leaves</text>
+<text x="1418.0" y="750.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >through the outer wall</text>
+<text x="1418.0" y="765.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >into the tray</text>
 <text x="1570.0" y="744.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >24</text>
 <text x="1570.0" y="679.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >37</text>
 <text x="1570.0" y="814.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >10</text>
 <line x1="990" y1="891" x2="1014" y2="891" stroke="#e8a33a" stroke-width="3.5"/>
-<text x="1022.0" y="896.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, falls 30° then 6°</text>
+<text x="1022.0" y="896.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, falls 30° then 5°</text>
 <line x1="990" y1="912" x2="1014" y2="912" stroke="#c0392b" stroke-width="3.5"/>
 <text x="1022.0" y="917.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wrong way: closed, falls 5°</text>
 <line x1="990" y1="933" x2="1014" y2="933" stroke="#2f9e44" stroke-width="3.5"/>
-<text x="1022.0" y="938.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, falls 14° then 10°</text>
-<text x="990.0" y="963.0" font-size="12.5" fill="#1d2433" text-anchor="start" font-weight="normal" >The closed pipe clears the Local channel by 0.8 (0.5 needed). Pipe: about 1.5 m of 110 mm uPVC, cup included.</text>
+<text x="1022.0" y="938.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, falls 14° then 9°</text>
+<text x="990.0" y="963.0" font-size="12.5" fill="#1d2433" text-anchor="start" font-weight="normal" >The closed pipe clears the Local channel by 0.6 (0.5 needed). Pipe: about 1.6 m of 110 mm uPVC, cup included.</text>
 <text x="40.0" y="1020.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Building it</text>
-<text x="40.0" y="1050.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 3E, the bank's bevels (3C), the mouths, the cup hole and the Wrong Way slot.</text>
+<text x="40.0" y="1050.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 3E, trim the bank (3C) to fit, the mouths, the cup hole and the Wrong Way slot.</text>
 <text x="40.0" y="1072.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks (D1–D3) and greens (G1, G2): each a hollow box like hole 2's. Side boards stand on the floor and are the rails, 10 above the surface;</text>
 <text x="40.0" y="1094.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   ribs stand on the floor between them; the top sits on the ribs, glued and screwed. Pre-drill every edge screw (30 mm).</text>
-<text x="40.0" y="1116.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box (BX): stand the walls on the floor, screw the front and far walls between the sides, fix the floor on two cleats (7 high at the front,</text>
-<text x="40.0" y="1138.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   level with the green at the back). Lay the pipes on offcut cradles, glued; check every pipe falls all the way (a ball dropped in must roll out).</text>
-<text x="40.0" y="1160.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. The mouths: 111 mm hole saw through 4B, hole bottoms at 23.7 so each pipe's inside bottom is level with the deck (24).</text>
-<text x="40.0" y="1182.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. The Wrong Way leaves through the outer wall at a slant: hold the pipe in place and mark the slot round it (about 11.2 × 24), then jigsaw it.</text>
-<text x="40.0" y="1204.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. The cup: 111 mm hole in 5C; 10 cm of 110 mm uPVC stands on the floor under it, with a 3.6 cm foam pad inside (6.4 deep).</text>
+<text x="40.0" y="1116.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box (BX): stand the walls on the floor, screw the front and far walls between the sides; fix the floor on two cleats, 17.8 high at the</text>
+<text x="40.0" y="1138.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   front and 10.8 at the back (level with the green's grass). Pipes on offcut cradles, glued; open channels end resting on the grass.</text>
+<text x="40.0" y="1160.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. The mouths: 111 mm hole saw through 4B, hole bottoms at 24. Cut each pipe's end to its angle (the Wrong Way's is 28°) and butt it on the inside face.</text>
+<text x="40.0" y="1182.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. The Wrong Way leaves through the outer wall at a slant: hold the pipe in place, mark round it (about 19 × 11), then open the slot's downstream edge 2–3 cm.</text>
+<text x="40.0" y="1204.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. The cup: 111 mm hole in 5C; 10 cm of 110 mm uPVC stands on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
 <text x="40.0" y="1226.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Joints: two M6 bolts through each pair of touching ribs (D1-D2, D2-D3, D3-box front, G1-G2); mending plates on the outside of the box-G1 joint.</text>
-<text x="40.0" y="1248.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. Grass: one piece over D1-D3 and one over G1-G2, so no joint shows. Lid: painted as the subway sign (made-up names, no real line symbols).</text>
-<text x="40.0" y="1270.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Test before the lid goes on: 20 hard putts at the mouths, and 20 balls down each pipe. Fix the tray to the floor beside the box.</text>
+<text x="40.0" y="1248.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. Grass: join pieces mid-module, never over a module joint. Lid: painted as the subway sign (made-up names, no real line symbols); lid cleats flat.</text>
+<text x="40.0" y="1270.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Test with the lid off: 20 hard putts at the mouths, 20 balls down each pipe. Then screw the lid down for the night. Screw the tray to the box.</text>
 <text x="40.0" y="1316.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 4 sheets of 12 mm (S$94.96); the parts use 3.1 sheets' worth, so about half of sheet 4 is spare. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
 <text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build proposal from the round 3 design; heights and sizes are for the team to check. The footprint is ≈ 332 × 262 outside, ≈ 332 × 298 with the tray.</text>
 </svg>

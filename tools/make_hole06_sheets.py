@@ -71,12 +71,13 @@ LB = {
     "w": 60, "leg1": 260, "leg2": 330, "chamfer": 30, "deck_h": 14,
     "box_x0": 90, "box_len": 70, "box_h": 27, "floor_hi": 7,
     "tee": (30, 235), "cup": (230, 32),
-    "tray": (137, -36, 30, 30),             # x, y, w, h: a shallow tray (rim 6 cm or less) outside the outer rail
+    "tray": (149, -31.2, 30, 30),           # x, y, w, h (inside): against the box, downstream of the Wrong Way exit (review 16 Dec)
     # (name, outcome, kind, mouth u, (exit s, exit u), inside-bottom profile [(s, h)])
+    # The open channels end at 1.1: resting on the green's 8 mm grass, so the ball steps down onto it (review, 16 Dec).
     "routes": [
-        ("Local", "middle", "open", 12, (70, 12), [(0, 14), (13.2, 6.4), (70, 0.3)]),
+        ("Local", "middle", "open", 12, (70, 12), [(0, 14), (13.2, 6.4), (70, 1.1)]),
         ("Wrong way", "unlucky", "closed", 30, (62, -3), [(0, 14), (62, 14 - 62 * _f3 * math.tan(math.radians(5)))]),
-        ("Express", "lucky", "open", 48, (70, 40), [(0, 14), (20, 9), (70, 0.3)]),
+        ("Express", "lucky", "open", 48, (70, 40), [(0, 14), (20, 9), (70, 1.1)]),
     ],
 }
 
@@ -567,7 +568,7 @@ def l_sheet():
              "a 71 piece stays whole for the closed pipe."]
     for i, n_ in enumerate(notes):
         b.append(t(800, oy2 + 180 + i * 20, n_, 12, INK2))
-    b.append(t(40, H - 30, "Footprint ≈ 3.4 × 3.0 m with the tray (estimate). Tray rim 6 cm or less; the Wrong way pipe lets the ball out at 7.8 cm, so it drops into the tray.", 12, INK3))
+    b.append(t(40, H - 30, "Footprint ≈ 3.3 × 3.0 m with the tray. The tray sits against the box, downstream of the Wrong way exit, with a back board at its far end (build.png).", 12, INK3))
     return wrap_svg(W, H, "Hole 6, round 3: the L box", b), W, H
 
 

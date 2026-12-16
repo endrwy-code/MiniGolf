@@ -200,6 +200,36 @@ The mouths have to be 14 cm up, so the Wrong way pipe can pass over the Local ch
 4. **The lucky pipe:** should it be able to give a hole-in-one?
 5. **The New York story:** subway trains, as in Express, Local and Wrong Way (made-up names, no real line symbols)? Or something else?
 
+## 7. The build (16 Dec, after the round 3 answers)
+
+Drawings: `holes/06-pipes/build.png` and `for-the-carpenter/hole-06-cutting.png`, from `tools/make_hole06_build.py` (sizes in its `H6` table; the lane and pipes come from `LB` in `make_hole06_sheets.py`). Claude's proposal, checked by an adversarial review (7.2); the team hasn't OK'd it yet.
+
+### 7.1 What the build adds to the round 3 design
+
+- **The green is raised 10 cm.** A cup needs about 6.5 cm of depth under the surface (design rules), so the green can't lie on the floor. It's a hollow deck like holes 1 and 2, with the same cup: 10 cm of 110 mm uPVC standing on the floor under a 111 mm hole, a 3.6 cm foam pad inside (6.4 deep). Everything in round 3 is measured from the green, so the raised deck is 24 above the floor, the box top 37, and the rails' tops 34 on the deck and 20 on the green.
+- **Six modules, each small enough for a car:** D1 tee deck (60 × 100), D2 leg 1 deck (60 × 100), D3 corner deck (90 × 60, with the 45° bank), BX the pipe box (70 × 60), G1 the green with the cup (85 × 60), G2 the far end (85 × 60).
+- **Each deck is a hollow box:** side boards stand on the floor and are the rails; ribs stand on the floor between them; the top sits on the ribs. Neighbouring modules bolt together through their touching ribs (two M6 bolts a joint); the box and G1 join with mending plates. Grass goes on in two pieces, one over D1–D3 and one over G1–G2, so no joint shows.
+- **The box:** side walls, a front wall with the three mouths (111 mm hole saw, bottoms 23.7 so each pipe's inside bottom is level with the deck at 24), a far wall that stops 6 above the green, a floor sloping 7 over 70 on cleats, and a lift-off lid painted as the subway sign. The pipes sit on offcut cradles.
+- **The Wrong Way** leaves through the outer wall at a slant: mark the slot round the pipe (about 11.2 × 24) and jigsaw it. It drops the ball into a tray on the floor beside the box: 30 × 30 inside, an 8 cm rim, a 20 cm back board, 1 cm foam.
+- **Plywood:** 4 sheets of 12 mm, S$94.96. The parts use 3.1 sheets' worth, so about half of sheet 4 is spare. Every part is a rectangle the shop can cut; at home: the corner off the corner top, the bank's bevels, the mouths, the cup hole and the slot.
+- **Also:** about 1.6 m of 110 mm uPVC, ≈ 3.1 m² of 8 mm grass, foam, bolts, screws, glue and paint (`for-the-carpenter/README.md`).
+
+### 7.2 The adversarial review (16 Dec) and what changed
+
+A reviewer checked the build against the design rules, the parts and the ball's path. Two blockers, both fixed:
+1. **The Wrong Way pipe couldn't pass through the front wall.** It runs at 28° to the lane, so a 110 pipe crossing a 1.2 cm wall needs a 13.1 cm hole, not the hole saw's 11.1. **Now:** every pipe's end is cut to its angle and butts against the inside of the front wall, behind a round 111 mm hole whose bottom is level with the deck (24).
+2. **The tray was upstream of where the ball lands.** The ball leaves the Wrong Way at 0.9 m/s or more, heading mostly toward the green, so at 1 m/s it was still above the tray's far rim. **Now:** the tray is 30 × 30 inside at x 149–179, screwed against the box (no gap for a ball to wedge, nothing to slide or trip on), with the 20 cm back board at its far end.
+
+Fixes made:
+- The Wrong Way slot in the outer wall is about 19 × 11 (marked round the pipe), with its downstream edge opened 2–3 cm so the ball's side doesn't clip it.
+- 3D cut to 28.8 so it doesn't clash with 2A at the inside corner; the box floor 4D is 69.2 (bevelled ends); the lid 4E is 70 × 62.4 (it was 2.4 too long); the tray's parts now fit (two of its boards are 30); the bank 3C is cut 45 and trimmed to fit.
+- **No up-steps onto the green:** the open channels now end at 1.1 above the green's plywood, resting on its 8 mm grass, and the box floor ends level with the grass (10.8). Checked again: the closed pipe still clears the Local channel (0.55, 0.5 needed), and every slope is 5° or more.
+- **The cup:** with the 8 mm grass, a 3.6 cm pad left it 7.2 deep; a 4.4 cm pad makes it 6.4.
+- **The lid:** lift-off for testing, then screwed down for the night (at 37 cm the box is a seat, and children would lift it). Its cleats lie flat so they clear the Wrong Way pipe.
+- **Grass:** Garden Group's 1 × 2 m pieces can't cover the 260 cm L in one piece; join pieces mid-module, never over a module joint.
+
+Checked and fine: rib heights (22.8 and 8.8), the module joints, the 6 cm gap under the far wall (clears a ball by 1.7 above the grass), the pipe clearances, every module 101.2 or less (fits a car), reach about 30 everywhere, 4 sheets for 3.1 sheets of parts with straight-through (guillotine) cuts. Not fixed (unlikely, and hidden under the lid): a ball could in theory lodge between the Wrong Way pipe and the outer wall inside the box.
+
 ## Sources
 
 - Team deck, slides 1 and 9 (15 Dec): `reference/team-deck-2026-12-15/01-floor-plan.jpg`, `09-hole-6-pipes.jpg`.

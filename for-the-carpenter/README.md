@@ -3,7 +3,7 @@
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**
 
 - `all-holes.png`: the order, then every hole's cutting diagram on one picture.
-- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-05-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
+- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-05-cutting.png`, `hole-06-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
 - **Made by** `tools/make_cut_list.py` (the combined picture) and each hole's tool. When a hole's design changes, re-run its tool, update this file, then re-run `make_cut_list.py`.
 
 ## The order
@@ -13,9 +13,10 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Wait** for the round 2 answers (`holes/05-arcade-board/README.md`) |
-| **Total** | **8** | **2** | **213.42** | |
+| 6 Pipes | 4 | – | 94.96 | **Wait** for the team's OK on the build (`holes/06-pipes/README.md`). About half of sheet 4 is spare |
+| **Total** | **12** | **2** | **308.38** | |
 
-- **Holes 3, 4, 6, 7, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
+- **Holes 3, 4, 7, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
 - **Cutting service:** not confirmed, so phone first. Chip Seng Timber, in the same estate, is listed as cutting.
 - **The shop makes the straight cuts:** squares, strips and rectangles. Ask the price a cut.
@@ -99,6 +100,14 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
 - **Skin:** six ⌀ 11.1 holes, all with the 111 mm hole saw. The layout copies the team's reference photo (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
+## Hole 6, Pipes: wait for the team's OK on the build
+
+Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, every part a rectangle,** so the shop can cut them all.
+
+- **Six modules:** D1 tee deck and D2 leg 1 deck (60 × 100 each), D3 corner deck (90 × 60), BX the pipe box (70 × 60), G1 and G2 the green (85 × 60 each). Decks 24 high, green 10, box 37; side boards are the rails (10 above the surface).
+- **The parts** (cm): side boards 1A 101.2 × 34 (2), 2A 100 × 34 (2), 3A 60 × 34, 3B 30 × 34, 3C bank 45 × 34 (trim to fit), 3D 28.8 × 34, 5A 85 × 20 (2), 6A 86.2 × 20 (2); end rails 1B 60 × 34, 6B 60 × 20; tops 1C, 2C 60 × 100, 3E 90 × 60, 5C, 6C 60 × 85; ribs 60 × 22.8 (9: 1D, 2D, 3F) and 60 × 8.8 (6: 5D, 6D); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 21, 4D floor 60 × 69.2 (bevel both ends), 4E lid 62.4 × 70, 4F cleats 60 × 3 (4); tray 7A 32.4 × 32.4, 7B 32.4 × 8 (2), 7C 30 × 8, 7D back board 30 × 20.
+- **At home:** the 30 × 30 corner off 3E, the bevels on 3C, three 111 mm mouths in 4B, the 111 mm cup hole in 5C, and the Wrong Way slot in the outer 4A (mark it round the pipe, about 19 × 11, then open its downstream edge 2–3 cm).
+
 ## Bought with the wood (same trip if possible)
 
 - **Hole 1:**
@@ -117,4 +126,9 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
   - felt and 1 cm EVA foam;
   - non-slip rug underlay;
   - paint and varnish.
-- **Shared:** the 111 mm hole saw (holes 1, 2 and 5).
+- **Hole 6:**
+  - about 1.6 m of 110 mm uPVC (two open channels, the closed Wrong Way pipe, the cup sleeve);
+  - ≈ 3.1 m² of 8 mm grass and carpet tape (join pieces mid-module, not over a joint);
+  - 8 M6 × 50 bolts, 2 mending plates, 30 mm screws, PVA glue;
+  - 1 cm EVA foam and a 4.4 cm foam pad (the cup); paint for the subway sign.
+- **Shared:** the 111 mm hole saw (holes 1, 2, 5 and 6).

@@ -33,7 +33,9 @@ H6 = {
         ("G1", "green, with the cup", 160, 245, 0, 60),
         ("G2", "green, far end", 245, 330, 0, 60),
     ],
-    "cup_pipe": 10,      # 10 cm of 110 mm uPVC standing on the floor, 3.6 cm foam pad in it: 6.4 deep (as hole 2)
+    "grass": 0.8,        # 8 mm event grass on the decks and the green (hole 1's)
+    "cup_pipe": 10,      # 10 cm of 110 mm uPVC standing on the floor under the green
+    "cup_pad": 4.4,      # foam pad in it, so the cup is 10 + 0.8 - 4.4 = 6.4 deep below the grass (review, 16 Dec)
     "tray": {"side": 30, "rim": 8, "back": 20},   # inside 30 x 30, rim 8, a 20 tall back board; 1 cm foam inside
 }
 H6["deck"] = H6["green"] + LB["deck_h"]            # 24: the raised deck, level with the pipe mouths
@@ -60,16 +62,16 @@ def parts():
         ("2D", "leg 1 deck ribs", W, rib_d, 3, "shop", "at both ends and the middle"),
         ("3A", "corner outer side (leg 2)", 90 - c, side_d, 1, "shop", ""),
         ("3B", "corner outer side (leg 1)", W - c, side_d, 1, "shop", ""),
-        ("3C", "corner bank (45°)", round(c * math.sqrt(2) + T, 1), side_d, 1, "shop", "ends bevelled 22.5° at home"),
-        ("3D", "corner inner side", 90 - W, side_d, 1, "shop", "leg 2's first 30, inside the L"),
+        ("3C", "corner bank (45°)", 45, side_d, 1, "shop", "trim to fit at home (about 43.6–44.8)"),
+        ("3D", "corner inner side", 90 - W - T, side_d, 1, "shop", "leg 2's first 30 inside the L, less 2A's thickness"),
         ("3E", "corner top", 90, W, 1, "shop", f"cut the {c} × {c} corner off at home"),
         ("3F", "corner ribs", W, rib_d, 3, "shop", "one under the box end, one at leg 1, one between"),
-        ("4A", "box side walls", 70, bh, 2, "shop", "outer one: the Wrong way slot, at home"),
-        ("4B", "box front wall (mouths)", W, bh, 1, "shop", "three ⌀11.1 holes, 111 mm hole saw, at home"),
+        ("4A", "box side walls", 70, bh, 2, "shop", "outer one: the Wrong Way slot, at home"),
+        ("4B", "box front wall (mouths)", W, bh, 1, "shop", f"three ⌀11.1 holes, bottoms at {H6['deck']}, at home"),
         ("4C", "box far wall", W, bh - gr - 6, 1, "shop", "stops 6 above the green: balls roll out under it"),
-        ("4D", "box floor", W, round(math.hypot(70, LB["floor_hi"]), 1), 1, "shop", f"slopes {LB['floor_hi']} over 70"),
-        ("4E", "box lid", W + 2 * T, 70 + 2 * T, 1, "shop", "lift-off; the subway sign is painted on it"),
-        ("4F", "cleats", W, 3, 4, "shop", "two under the floor, two under the lid"),
+        ("4D", "box floor", W, round(math.hypot(70 - T, LB["floor_hi"]), 1), 1, "shop", f"slopes {LB['floor_hi']} over {70 - T:g}; bevel both ends"),
+        ("4E", "box lid", W + 2 * T, 70, 1, "shop", "subway sign painted on; screw down for the night"),
+        ("4F", "cleats", W, 3, 4, "shop", "two under the floor, two flat under the lid"),
         ("5A", "green sides (cup end)", 85, side_g, 2, "shop", ""),
         ("5C", "green top (cup end)", W, 85, 1, "shop", "⌀11.1 cup hole, 111 mm hole saw, at home"),
         ("5D", "green ribs (cup end)", W, rib_g, 3, "shop", "keep the middle one clear of the cup"),
@@ -78,8 +80,9 @@ def parts():
         ("6C", "green top (far end)", W, 85, 1, "shop", ""),
         ("6D", "green ribs (far end)", W, rib_g, 3, "shop", ""),
         ("7A", "tray base", tr["side"] + 2 * T, tr["side"] + 2 * T, 1, "shop", "1 cm foam on it"),
-        ("7B", "tray rims", tr["side"] + 2 * T, tr["rim"], 3, "shop", "two sides and the front"),
-        ("7C", "tray back board", tr["side"] + 2 * T, tr["back"], 1, "shop", "stops a lively ball"),
+        ("7B", "tray sides", tr["side"] + 2 * T, tr["rim"], 2, "shop", "along the box, and the outer side"),
+        ("7C", "tray upstream rim", tr["side"], tr["rim"], 1, "shop", "between the sides"),
+        ("7D", "tray back board", tr["side"], tr["back"], 1, "shop", "downstream end, between the sides: stops the ball"),
     ]
 
 
@@ -161,7 +164,10 @@ def build_sheet():
     tx, ty_, tw, th = LB["tray"]
     b.append(rect(X(tx), Y(ty_), tw * S, th * S, "#f3d6d1", COLS["unlucky"], 2, 'rx="6"'))
     b.append(t(X(tx + tw) + 8, Y(ty_ + 10), "tray (7)", 12, COLS["unlucky"], weight="bold"))
-    b.append(t(X(tx + tw) + 8, Y(ty_ + 10) + 15, "on the floor", 12, COLS["unlucky"]))
+    b.append(t(X(tx + tw) + 8, Y(ty_ + 10) + 15, "on the floor, screwed", 12, COLS["unlucky"]))
+    b.append(t(X(tx + tw) + 8, Y(ty_ + 10) + 30, "to the box; back board", 12, COLS["unlucky"]))
+    b.append(t(X(tx + tw) + 8, Y(ty_ + 10) + 45, "at the far end", 12, COLS["unlucky"]))
+    b.append(rect(X(tx + tw), Y(ty_), 1.2 * S, tw * S, COLS["unlucky"], COLS["unlucky"], 1))
     cx_, cy_ = LB["cup"]
     b.append(f'<circle cx="{X(cx_):.1f}" cy="{Y(cy_):.1f}" r="{5.55 * S:.1f}" fill="#111" stroke="#fff" stroke-width="2"/>')
     b.append(t(X(cx_), Y(cy_) + 26, "cup", 12, INK, "middle", "bold"))
@@ -211,7 +217,8 @@ def build_sheet():
     b.append(rect(X3(70), Z3(bt), T * S3, (bt - gr - 6) * S3, "#d8c39b", RAIL, 1))         # far wall
     b.append(rect(X3(-T), Z3(bt) - T * S3, (70 + 2 * T) * S3, T * S3, "#c9a46c", RAIL, 1))  # lid
     b.append(t(X3(35), Z3(bt) - 10, "lid (4E), lifts off", 12, INK, "middle"))
-    b.append(f'<line x1="{X3(0):.1f}" y1="{Z3(gr + LB["floor_hi"]):.1f}" x2="{X3(70):.1f}" y2="{Z3(gr):.1f}" stroke="{RAIL}" stroke-width="4"/>')
+    gs = H6["grass"]
+    b.append(f'<line x1="{X3(0):.1f}" y1="{Z3(gr + gs + LB["floor_hi"]):.1f}" x2="{X3(70):.1f}" y2="{Z3(gr + gs):.1f}" stroke="{RAIL}" stroke-width="4"/>')
     b.append(t(X3(30), Z3(gr) + 20, "box floor (4D), on cleats", 12, RAIL))
     for (name, out, kind, mu, (se, ue), prof) in LB["routes"]:
         pts = " ".join(f"{X3(a_):.1f},{Z3(h + gr):.1f}" for a_, h in prof)
@@ -236,22 +243,22 @@ def build_sheet():
     for i, (col, ln) in enumerate(lines):
         b.append(f'<line x1="990" y1="{sb + 36 + i * 21 - 5}" x2="1014" y2="{sb + 36 + i * 21 - 5}" stroke="{col}" stroke-width="3.5"/>')
         b.append(t(1022, sb + 36 + i * 21, ln, 13, INK2))
-    b.append(t(990, sb + 36 + 3 * 21 + 4, f"The closed pipe clears the Local channel by {gap:.1f} (0.5 needed). Pipe: about 1.5 m of 110 mm uPVC, cup included.", 12.5, INK))
+    b.append(t(990, sb + 36 + 3 * 21 + 4, f"The closed pipe clears the Local channel by {gap:.1f} (0.5 needed). Pipe: about 1.6 m of 110 mm uPVC, cup included.", 12.5, INK))
     # ---------- build notes ----------
     ny = 1020
     b.append(t(40, ny, "4. Building it", 18, INK, weight="bold"))
     notes = [
-        "1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 3E, the bank's bevels (3C), the mouths, the cup hole and the Wrong Way slot.",
+        "1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 3E, trim the bank (3C) to fit, the mouths, the cup hole and the Wrong Way slot.",
         f"2. Decks (D1–D3) and greens (G1, G2): each a hollow box like hole 2's. Side boards stand on the floor and are the rails, {H6['rail']} above the surface;",
         "   ribs stand on the floor between them; the top sits on the ribs, glued and screwed. Pre-drill every edge screw (30 mm).",
-        "3. Box (BX): stand the walls on the floor, screw the front and far walls between the sides, fix the floor on two cleats (7 high at the front,",
-        "   level with the green at the back). Lay the pipes on offcut cradles, glued; check every pipe falls all the way (a ball dropped in must roll out).",
-        f"4. The mouths: 111 mm hole saw through 4B, hole bottoms at {dk - 0.3:.1f} so each pipe's inside bottom is level with the deck ({dk}).",
-        "5. The Wrong Way leaves through the outer wall at a slant: hold the pipe in place and mark the slot round it (about 11.2 × 24), then jigsaw it.",
-        f"6. The cup: 111 mm hole in 5C; {H6['cup_pipe']} cm of 110 mm uPVC stands on the floor under it, with a 3.6 cm foam pad inside (6.4 deep).",
+        f"3. Box (BX): stand the walls on the floor, screw the front and far walls between the sides; fix the floor on two cleats, {gr + H6['grass'] + LB['floor_hi']:.1f} high at the",
+        f"   front and {gr + H6['grass']:.1f} at the back (level with the green's grass). Pipes on offcut cradles, glued; open channels end resting on the grass.",
+        f"4. The mouths: 111 mm hole saw through 4B, hole bottoms at {dk}. Cut each pipe's end to its angle (the Wrong Way's is 28°) and butt it on the inside face.",
+        "5. The Wrong Way leaves through the outer wall at a slant: hold the pipe in place, mark round it (about 19 × 11), then open the slot's downstream edge 2–3 cm.",
+        f"6. The cup: 111 mm hole in 5C; {H6['cup_pipe']} cm of 110 mm uPVC stands on the floor under it, a {H6['cup_pad']} cm foam pad inside (6.4 deep below the grass).",
         "7. Joints: two M6 bolts through each pair of touching ribs (D1-D2, D2-D3, D3-box front, G1-G2); mending plates on the outside of the box-G1 joint.",
-        "8. Grass: one piece over D1-D3 and one over G1-G2, so no joint shows. Lid: painted as the subway sign (made-up names, no real line symbols).",
-        "9. Test before the lid goes on: 20 hard putts at the mouths, and 20 balls down each pipe. Fix the tray to the floor beside the box.",
+        "8. Grass: join pieces mid-module, never over a module joint. Lid: painted as the subway sign (made-up names, no real line symbols); lid cleats flat.",
+        "9. Test with the lid off: 20 hard putts at the mouths, 20 balls down each pipe. Then screw the lid down for the night. Screw the tray to the box.",
     ]
     for i, n_ in enumerate(notes):
         b.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))
@@ -275,7 +282,7 @@ def cutting_sheet():
          t(40, 90, f"{n} sheets of 12 mm plywood, 122 × 244 (S${n * PRICES['12']:.2f} at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {H6['kerf']} between parts.", 16, INK2),
          t(40, 114, "Every part is a rectangle: the shop can cut them all. At home: the corner off 3E, the bevels on 3C, "
-                    "the three mouths (4B), the cup hole (5C) and the Wrong Way slot (4A).", 16, INK2)]
+                    "the three mouths (4B), the cup hole (5C) and the Wrong Way slot (4A). Cut 3C a little long and trim it.", 16, INK2)]
     cols = {"1": "#e3efd9", "2": "#e3efd9", "3": "#d3e8c4", "4": "#f3e3c9", "5": "#d9e6f2", "6": "#d9e6f2", "7": "#f3d6d1"}
     y0 = 140
     for i, items in enumerate(sheets):
@@ -304,10 +311,10 @@ def cutting_sheet():
         b.append(t(tx + 420, ty, note, 12, INK3))
     ty += 40
     b.append(t(tx, ty, "Also needed (not plywood)", 15, INK, weight="bold"))
-    hw = ["110 mm uPVC drainage pipe, about 1.5 m: one 70 piece halved lengthways (Express and Local),",
-          "  one 71 piece whole (Wrong Way), one 10 piece (the cup sleeve)",
+    hw = ["110 mm uPVC drainage pipe, about 1.6 m: one 72 piece halved lengthways (Express and Local),",
+          "  one 72 piece whole (Wrong Way), one 10 piece (the cup sleeve); cut the ends to fit",
           "111 mm hole saw (shared with holes 1, 2 and 5)",
-          "≈ 3.1 m² of grass, carpet tape; 1 cm EVA foam (tray) and a 3.6 cm foam pad (cup)",
+          "≈ 3.1 m² of 8 mm grass, carpet tape; 1 cm EVA foam (tray) and a 4.4 cm foam pad (cup)",
           "Wood screws 30 mm (≈ 200), PVA glue; 8 M6 × 50 bolts with washers and nuts; 2 mending plates",
           "Paint for the lid's subway sign and the box; non-slip rug underlay under every module"]
     for i, h_ in enumerate(hw):

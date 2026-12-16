@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-**Status: round 3 answered (16 Dec); the cut list is being drawn.** The team member chose all five: the raised deck with the box after the corner, three pipes, Wrong Way sends you back to the tee with the shot counted, the Express can give a hole-in-one, and the New York subway theme. **No cut list yet,** so it isn't ready for the carpenter.
+**Status: round 3 answered and the build drawn and reviewed (16 Dec); waiting for the team's OK to cut.** The team member chose all five: the raised deck with the box after the corner, three pipes, Wrong Way sends you back to the tee with the shot counted, the Express can give a hole-in-one, and the New York subway theme. The cut list is ready (4 sheets of 12 mm, S$94.96), but don't cut until the team OKs the build.
 
 The full reasoning and every round are in `working-sheet.md`; section 6 is the current proposal. This page is the short version.
 
@@ -23,17 +23,22 @@ The full reasoning and every round are in `working-sheet.md`; section 6 is the c
 
 Drawings: `L-box.png` (round 3, the current proposal), `twist-box.png` (round 2, superseded: its crossings clash) and `reading.png` (round 1).
 
-## Not done yet
+## The build (16 Dec, `working-sheet.md` §7)
 
-- The deck and box cutting list.
-- The rails (10 above the deck, so 24 above the floor along leg 1).
-- How the channel ends meet the green, and the tray.
-- A test of a hard putt at the mouths with the real pipes.
+- **The green is a hollow deck 10 high,** so the cup has depth (as holes 1 and 2). So the raised deck is 24 off the floor, the box 37, and the rails' tops 34 on the deck and 20 on the green.
+- **Six modules:** D1 tee deck and D2 leg 1 deck (60 × 100 each), D3 corner deck (90 × 60, with the bank), the pipe box (70 × 60), and the green in two (85 × 60 each).
+- **Plywood:** 4 sheets of 12 mm, S$94.96 (about half of sheet 4 spare). Every part is a rectangle the shop can cut.
+- **Also:** ≈ 1.6 m of 110 mm uPVC, ≈ 3.1 m² of 8 mm grass, a tray screwed to the box for the Wrong Way.
+- **Reviewed:** an adversarial review found two blockers (the slanted Wrong Way pipe couldn't pass the front wall; the tray was in the wrong place) and eight fixes, all made (`working-sheet.md` §7.2).
 
-## Open questions (`working-sheet.md` §6.5)
+Drawings: `build.png` (how it's built), `L-box.png` (round 3, how it plays). Cutting: `for-the-carpenter/hole-06-cutting.png`.
 
-1. Does the box after the corner, on a raised deck, work? Or would you rather have a ramp in leg 1 (harder to play)?
-2. How many pipes: three (lucky, middle, unlucky) or more?
-3. How unlucky is unlucky: back to the tee with the shot counted, +1 as well, or something milder?
-4. Can the lucky pipe give a hole-in-one?
-5. The New York story: subway trains (Express, Local, Wrong Way, made-up names), or something else?
+## Decided by the team member (16 Dec, round 3)
+
+The raised deck with the box after the corner; three pipes (Express, Local, Wrong Way); the Wrong Way sends you back to the tee, with that shot counted and no extra stroke; the Express can now and then give a hole-in-one; the New York subway theme, with made-up names and no real line symbols.
+
+## Still open
+
+1. **OK the build** (`build.png`): a green 10 high, decks 24, box 37, rails 34 on the deck. Then the 4 sheets can join the order.
+2. **Who builds,** and the subway sign's design for the lid.
+3. **Test once built:** 20 hard putts at the mouths and 20 balls down each pipe, with the lid off.
