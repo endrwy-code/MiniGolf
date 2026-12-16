@@ -1,6 +1,6 @@
 # STATUS: the source of truth (updated 16 Dec 2026)
 
-Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't. Update it whenever a hole changes.** Each hole's details are in its folder's `README.md`.
+Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't. Update it whenever a hole changes, and push to `main`:** both team members' sessions read from and push to `main` (`CLAUDE.md`, Git). Each hole's details are in its folder's `README.md`.
 
 ## The holes at a glance
 

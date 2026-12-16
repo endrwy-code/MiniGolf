@@ -2,7 +2,26 @@
 
 A team is building a DIY indoor mini golf course for a one-night New York countdown party on **Thu 31 Dec 2026** at The Yard (TLR 1), on a budget of about S$3–4k.
 
-**Read `STATUS.md` first.** It's the source of truth: what each hole is, what's done, what's not, and what to hand the carpenter. Cloud sessions start from a fresh clone, so anything not committed and pushed is lost.
+**Read `STATUS.md` first.** It's the source of truth: what each hole is, what's done, what's not, and what to hand the carpenter. Cloud sessions start from a fresh clone of `main`, so anything not committed and pushed to `main` is lost (see Git, below).
+
+## Git: everything goes to `main`, after every output (team rule, 16 Dec)
+
+Two team members work in separate Claude sessions on separate accounts. `main` on GitHub is the one place both see each other's work, so **every session, on any account, keeps `main` up to date.** This is the team's standing permission to push to `main`, whatever branch the session was told to work on.
+
+1. **At the start of a session, and before each piece of work:** `git fetch origin main` and merge it (`git merge origin/main`), so you build on the latest.
+2. **After every output that changes a file** (a design, a drawing, a cut list, an answer logged, a status change):
+   - update `STATUS.md` if anything in it changed;
+   - commit;
+   - push to `main` with `git push origin HEAD:main`, and to your session's own branch too if it has one.
+   - Don't batch work up for the end of the session: a session can end at any time, and unpushed work is lost.
+3. **If the push to `main` is rejected** because the other person pushed first:
+   - `git fetch origin main && git merge origin/main`;
+   - resolve any conflicts, keeping both people's work;
+   - re-run the affected tools if drawings clash;
+   - push again.
+   - **Never force-push `main`,** and never rewrite its history.
+   - If a conflict can't be resolved safely, stop and ask.
+4. **Tell the user** what you pushed, in one line.
 
 ## Where things are
 
@@ -28,7 +47,7 @@ A team is building a DIY indoor mini golf course for a one-night New York countd
 2. If sizes changed: change the numbers in its tool and re-run it.
 3. If wood changed: update `for-the-carpenter/README.md` and re-run `tools/make_cut_list.py`.
 4. Update `STATUS.md`. For a team decision, add a dated row to the decision log in `docs/project-brief.md`.
-5. Commit and push.
+5. Commit and push to `main` (see Git, above).
 
 **A new hole:**
 - create `holes/NN-name/` with a `README.md` and a `working-sheet.md`;
