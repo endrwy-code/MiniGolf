@@ -73,7 +73,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 1. **The room layout.** Nobody has placed all the holes on The Yard's plan yet (`venue/yard-plan.png` shows only hole 1).
    - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 3.4 × 3.0, hole 7 ≈ 3.6 × 1.3 plus standing room.
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
-2. **Holes 3, 4, 8, 9 and 10:** not started. The team said 10 holes, probably cut to 8: which ones go?
+2. **Holes 4, 8, 9 and 10:** not started (hole 3 is at round 1). The team said 10 holes, probably cut to 8: which ones go?
 3. **Course-wide rules:**
    - scoring: strokes on every hole (16 Dec); on hole 5 each hole is worth 1 to 6 strokes;
    - a stroke cap;
@@ -98,7 +98,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 2. **Hole 2 is settled:** order its four sheets with hole 1's, **order the four 16-inch wheels on Shopee now** (ask for front wheels, tube included, delivery by 18–20 Dec), measure them before cutting the slots, then design the three printed fillers.
 3. **Answer hole 5's last 4 questions** (`holes/05-arcade-board/README.md`). None changes the wood, so its three sheets can join the order once the team OKs the size.
 4. **OK hole 6's build** (`holes/06-pipes/build.png`), then its 4 sheets join the order. **Answer hole 7's questions;** it then gets a cut list.
-5. **Start holes 3 and 4,** and decide which of 8–10 stay.
+5. **Answer hole 3's round 1 questions, start hole 4,** and decide which of 8–10 stay.
 6. **Lay out every hole on the room plan.**
 
 ## Where everything is
