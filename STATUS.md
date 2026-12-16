@@ -7,7 +7,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | # | Hole (deck idea) | Stage | Size (cm) | Wood cut list | Can the carpenter have it? |
 |---|---|---|---|---|---|
 | 1 | Statue of Liberty | **Settled** (16 Dec) | 359 × 164 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | **Yes, now** |
-| 2 | Bike wheels | **Designed; waiting for the team's OK** on the size and 16-inch wheels | 122 × 487 | **Yes:** 3 × 12 mm, S$71.22 | After the OK |
+| 2 | Bike wheels | **Version 3 (16 Dec): whole wheels through slots in the deck.** 16-inch, Shopee and the slots are decided; **waiting for the OK** on the size and the 10 cm deck | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | After the OK |
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
 | 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six scattered holes, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the scattered layout, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
@@ -17,7 +17,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 9 | Hoops | **Not started** | – | – | No |
 | 10 | Quarter pipe | **Not started** | – | – | No |
 
-- **Wood ready for the cutter:** holes 1, 2 and 5. That's 7 × 12 mm and 2 × 3.6 mm sheets, S$189.68 at Sing Mah Hup Kee's prices. Every cut is in `for-the-carpenter/`.
+- **Wood ready for the cutter:** holes 1, 2 and 5. That's 8 × 12 mm and 2 × 3.6 mm sheets, S$213.42 at Sing Mah Hup Kee's prices. Every cut is in `for-the-carpenter/`.
 - **Only hole 1 is confirmed,** so it's the only one to cut today.
 - **Who did what:**
   - **Holes 1 and 2:** this project's main sessions.
@@ -51,8 +51,8 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
   - A 60 cm 3D-printed statue stands in the middle on a PVC pipe bumper, with the cup 35 cm behind her.
   - Water (blue felt) at floor level all round: +1 stroke, replay.
 - **2 Bike wheels:**
-  - A straight grass lane, 120 wide, on a deck 7.2 cm high (four modules).
-  - Four 16-inch half wheels zigzag across it, so there's no straight putt. Par 3.
+  - A straight grass lane, 120 wide, on a deck 10 cm high (four modules).
+  - Four whole 16-inch wheels stand on the floor through slots, a quarter hidden. They zigzag across it, so there's no straight putt. Par 3.
 - **5 Arcade Board:**
   - Putt up a 12° varnished-plywood ramp into one of six scattered holes, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
   - A Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
@@ -73,7 +73,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 3. **Course-wide rules:**
    - scoring: strokes on every hole (16 Dec); on hole 5 each hole is worth 1 to 6 strokes;
    - a stroke cap;
-   - turn order (each player finishes the hole, or shot by shot);
+   - turn order: **everyone at once, shot by shot** (16 Dec). Proposed with it, not confirmed: a coloured ball for each player, and a ball knocked by another goes back;
    - one putter each or shared.
 4. **People and logistics:**
    - who builds, where and when;
@@ -91,7 +91,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 ## Next steps, in order
 
 1. **Phone the shop** about cutting. Order hole 1's three sheets now, using `for-the-carpenter/`.
-2. **Answer hole 2's two questions** (`holes/02-bike-wheels/README.md`). Then its three sheets can join the order, and someone can start phoning bike shops for 16-inch wheels.
+2. **Answer hole 2's two questions** (size, 10 cm deck: `holes/02-bike-wheels/README.md`). Then its four sheets can join the order. **Order the four 16-inch wheels on Shopee now** (they don't depend on the answers), then design the three printed fillers.
 3. **Answer hole 5's last 4 questions** (`holes/05-arcade-board/README.md`). None changes the wood, so its three sheets can join the order once the team OKs the size.
 4. **Answer holes 6 and 7's questions.** Each then gets a cut list.
 5. **Start holes 3 and 4,** and decide which of 8–10 stay.

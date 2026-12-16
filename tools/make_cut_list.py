@@ -19,7 +19,7 @@ from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  
 # (hole, status, sheets of 12 mm, sheets of 3.6 mm, the hole's cutting-diagram builder, id prefix for its patterns)
 HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
-    ("Hole 2, Bike wheels", "size not confirmed yet: don't cut until the team member OKs 122 × 487 cm", 3, 0, H2M.cut_sheets, "p2"),
+    ("Hole 2, Bike wheels", "not confirmed yet: don't cut until the team member OKs 122 × 487 cm and the 10 cm deck", 4, 0, H2M.cut_sheets, "p2"),
     ("Hole 5, the Arcade Board", "designed and reviewed; round 2 questions open (holes/05-arcade-board/README.md): confirm before cutting", 2, 1,
      H5M.cutting_sheet, "p5"),
 ]

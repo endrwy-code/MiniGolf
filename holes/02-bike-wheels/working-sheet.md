@@ -2,21 +2,22 @@
 
 Started 16 Dec. This is a working sheet: the team's idea, Claude's reading of it, the facts that fill its gaps, the questions to settle, and the answers as they come. Nothing here is decided until the answers log says so.
 
-Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summary: `docs/team-deck.md`. Drawing of version 2: `holes/02-bike-wheels/plan.png` (made by `tools/make_hole02_sheets.py`; change a number there and re-run).
+Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summary: `docs/team-deck.md`. Drawing of version 3: `holes/02-bike-wheels/plan.png` (made by `tools/make_hole02_sheets.py`; change a number there and re-run).
 
-**Where it stands (16 Dec): version 2 (section 6), with the raised deck and the cut list (section 7).**
+**Where it stands (16 Dec): version 3 (section 8): whole wheels standing through slots in a 10 cm deck.**
 - **Settled by the team member:**
-  - four half wheels, standing across the lane and facing the player;
+  - four 16-inch wheels, standing across the lane and facing the player;
+  - whole wheels, dropped through the deck with about a quarter below the grass;
   - the ball always goes round them, never through;
   - medium difficulty;
-  - the wheels are bought;
+  - the wheels are bought on Shopee;
+  - everyone plays at once, shot by shot (whole course);
   - the New York touch comes later.
 - **Claude's proposal, waiting for confirmation:**
-  - a lane one plywood sheet wide and two sheets long, 122 × 488 cm outside;
-  - 16-inch wheels;
-  - the layout in `holes/02-bike-wheels/plan.png`.
-- **Next:** confirm the size and the wheels, then buy the plywood (cut list in 7.3) and find the wheels (6.5). After that, the printed feet.
-- Sections 2–4 are Claude's first reading and the questions it answered. Where they differ, section 6 wins.
+  - the size, 122 × 487 cm outside (8.1 says why it's in proportion);
+  - the 10 cm deck (8.3), which needs a fourth sheet of plywood.
+- **Next:** confirm those two, then order the wheels and the plywood (cut list in 8.5). The printed feet are no longer needed; three small printed fillers are (8.4).
+- Sections 2–4 are Claude's first reading and the questions it answered. Where they differ, section 8 wins.
 
 ## 1. The idea, as the team described it
 
@@ -169,7 +170,14 @@ Everything here is Claude's general bike knowledge, not checked against a suppli
 | 16 Dec | 5. The lane | Whatever is in proportion to the room and the wheels, with nobody standing on it: "big enough to play but not so small it's miniature", like Kulnari's first hole, "where we stand off the platform but it's not small" | Claude's proposal in 6.2: 122 × 488 cm; not confirmed |
 | 16 Dec | 6. Easy or hard | "Medium" | Yes |
 | 16 Dec | 7. New York touch | "We can figure that out later" | Later |
-| | 8. Turn order (whole course) | Not answered yet | Asked again (6.6) |
+| | 8. Turn order (whole course) | Not answered yet | Asked again (6.6); answered in round 3 |
+| 16 Dec | R2-1. Size 122 × 487 or 122 × 366 | Asked how it compares with hole 1, the wheels and the room | Claude's answer in 8.1: keep 122 × 487; not confirmed |
+| 16 Dec | R2-2. 16-inch wheels | "16 is okay" | Yes |
+| 16 Dec | R2-3. Cutting the wheels | Don't cut them: a hole in the deck the wheel drops through, with "around" a quarter of the wheel under the platform, and the platform not too tall | Yes: whole wheels through slots. Depth: Claude proposes a 10 cm deck, 24% of the wheel (8.3); not confirmed |
+| 16 Dec | R2-4. Who buys the wheels | "Buy from Shopee" (screenshot: an SG shop, kids' wheels with tyres, 12/14/16/18 × 2.125, S$19.90–29.90, 132 sold) | Yes (8.6) |
+| 16 Dec | R2-5. Turn order (whole course) | "I like the multiple players at once" | Yes: everyone plays at once, shot by shot (8.2) |
+| 16 Dec | R2-6. Car boot and the 6 cm rips | OK; asked what "rip" means | Explained in 8.7 |
+| 16 Dec | R3. Do the wheels need stands? | Asked | No: the slot and the floor hold them, with two guide strips under each slot (8.4) |
 
 ## 6. Round 2: the answers and version 2 (16 Dec)
 
@@ -321,6 +329,120 @@ The team member asked for every wood cut for hole 2 so far. Cutting diagram: `fo
   - drill the cup hole.
 - **Hole 1 and hole 2 together:** five 12 mm sheets and one 3.6 mm sheet, S$130.45 at Sing Mah Hup Kee's prices. Hole 1's leftovers could save part of hole 2's sheet C.
 
+## 8. Round 4: whole wheels through the deck (16 Dec)
+
+The team member's round 2 answers are in the answers log (section 5). This section replaces the half wheels, the printed feet and the cut list of sections 6–7. The layout and the way it plays stay the same.
+
+### 8.1 Is 122 × 487 in proportion? Yes, but it's the longest hole
+
+- **Next to the other holes:**
+
+  | Hole | Size (cm) | Area |
+  |---|---|---|
+  | 1 Statue of Liberty | 359 × 164 | ≈ 5.9 m² |
+  | 2 Bike wheels | 122 × 487 | ≈ 5.9 m² |
+  | 5 Arcade Board | 253.5 × 82.4 | ≈ 2.1 m² |
+  | 6 Pipes | ≈ 340 × 300 (L shape) | – |
+  | 7 Bridge | ≈ 360 × 132 | ≈ 4.8 m² |
+
+  - Hole 2 covers the same area as hole 1. It's narrower and 1.3 m longer: the longest hole so far.
+- **Next to the wheels:**
+  - each wheel takes a third of the lane's width;
+  - there are about 80 between wheels, two strides of a putt;
+  - nowhere is more than 60 from a rail, so a player outside can reach every ball.
+- **Next to real mini golf:**
+  - real mini golf lanes are often 4–10 m long (Claude's general knowledge);
+  - Kulnari's first hole is a pad of about 1.2 × 2 m;
+  - so 4.9 m isn't oversized.
+- **In the room (estimate):**
+  - with standing room on both sides and the tee end, it takes ≈ 6.1 × 2.8 m, about 17 m²;
+  - the venue budget is ≈ 19–21 m² a hole for 8 holes (`venue/README.md`);
+  - 6.1 m fits across the main room (15 m wide, measured) or along it (≈ 14 m deep, estimated).
+- **Verdict: keep 122 × 487.**
+  - Shortening it to 122 × 366 saves one module, about 3 m² of floor and roughly a sheet, but squeezes the wheels to 60 apart.
+  - Decide when the room layout is drawn; nobody has placed all the holes on the plan yet.
+
+### 8.2 Everyone at once, shot by shot
+
+- **Partly right.**
+  - **Good:** it keeps everyone in the group playing and talking, and it isn't slower overall.
+  - **What it costs:** on hole 2, four balls end up among four wheels. They'll hit each other, and players lose track of whose ball is whose.
+- **Two rules make it work** (for the whole course; not yet confirmed):
+  - **a coloured ball for each player** in the group (one each of 4 colours);
+  - **if another ball knocks yours, put yours back** where it was. That's the usual mini golf rule (Claude's general knowledge).
+- **Who goes next:** the ball farthest from the cup plays first.
+
+### 8.3 Whole wheels through the deck: right, and simpler than cutting
+
+- **Right.**
+  - **Nothing to cut:** no hacksaw, no metal shop, no loose spokes springing.
+  - **It looks like a real wheel rolling out of the ground,** not a cut half.
+  - **The printed feet go:** that saves about 20–30 printer-hours.
+- **How it works:** each wheel stands **on the floor** and passes up through a slot in the deck top. However deep the deck is, that much of the wheel is hidden.
+- **The wheel:** 16 × 2.125 (the Shopee listing). It's ≈ 41.3 across (30.5 bead seat plus two 5.4 tyre heights); measure the real ones.
+- **How deep (Claude's proposal: a 10 cm deck):**
+
+  | Deck height | Hidden | Showing | Width at the grass | Width the ball meets | Plywood |
+  |---|---|---|---|---|---|
+  | 7.2 (version 2) | 17% (≈ 1/6) | ≈ 34 | ≈ 31 | ≈ 35 | 3 sheets |
+  | **10 (proposed)** | **24% (≈ 1/4)** | **≈ 31** | **≈ 35** | **≈ 38** | **4 sheets** (+S$23.74) |
+  | 12 | 29% | ≈ 29 | ≈ 37 | ≈ 39 | 4 sheets |
+
+- **Why 10 cm:**
+  - it's the quarter the team member asked for;
+  - it's the same height as hole 1's island, so the course looks consistent;
+  - the rails' tops are only 20 off the floor, so it isn't tall;
+  - deeper is better for the spokes: where the wheel meets the grass, the spokes sit closer together, and the rim is below the grass;
+  - the cost is one more sheet, because the ribs grow from 6 to 8.8 cm. The spare half sheet can go to another hole.
+- **How it plays:** unchanged. Claude re-ran the ray trace with the new wheel widths: the bank off the right rail has a window of about 7° (before, 6.9°), and the straight putt is still blocked.
+
+### 8.4 Do the wheels need stands? No: the slot holds them
+
+- **The floor takes the weight,** and the slot through the 1.2 cm top stops the wheel falling over.
+- **On its own, the slot would let the wheel rock** a few degrees.
+  - So two **guide strips**, 34 × 8.8, are screwed under the top, one on each side of each slot, 6 apart.
+  - The wheel drops down between them, so the slot is effectively 10 deep, and it can't rock.
+  - It still lifts straight out for transport.
+- **What else the slots need:**
+  - **Slot:** 37 × 6 (the wheel's width at the grass plus 1, by the tyre plus 0.6). Measure a real wheel before cutting.
+  - **The grass goes over the slots.** Lay it, then cut a slit at each slot for the wheel. That closes the gaps beside the spokes, so no ball can catch in the slot.
+  - **The ribs dodge the wheels.** Under the top, a wheel is up to 34 wide, so each module's two inner ribs sit where no wheel is: module 1 at 52 and 88, module 2 at 30 and 91, module 3 at 46 and 76, module 4 at 40 and 80.8 (left faces from the left edge). Spans stay ≤ 60.
+  - **Three small printed fillers** (W1, W3, W4: the wheels against a rail).
+    - A whole wheel is widest at the hub, so at the grass there's a gap of ≈ 3.5 between the tyre and the rail. That's narrower than the ball, so a ball could wedge in it (`docs/design-rules.md`: ball traps).
+    - A small printed filler, ≈ 6 × 4 × 10, shaped to the tyre and screwed to the rail, closes it. About 1 hour each to print (estimate).
+  - **Spokes:** kids' wheels usually have 20–28 spokes. When the wheels come, push a golf ball against the bottom of each wheel at grass level.
+    - If it pokes through or sticks between spokes, weave two or three black zip ties across the gap.
+- **The module joints:** W1 moved from 115 to 112, so its slot is ≈ 6 from the joint between modules 1 and 2. W4's slot is ≈ 6 from the next joint.
+
+### 8.5 Cut list (12 mm plywood, cm)
+
+- **Four sheets, S$94.96:**
+  - **A and B:** module tops, each sheet cut once across. The slots (37 × 6) and the cup hole are cut at home.
+  - **C:** the left half ripped into 10 cm strips (rails and splice plates); the right half into 8.8 cm strips (8 edge ribs and 5 inner ribs).
+  - **D:** one half ripped into 8.8 cm strips: the last 3 inner ribs, 2 end caps and 8 wheel guides (34 long). The other half is spare.
+- Diagram: `for-the-carpenter/hole-02-cutting.png`; parts table: `for-the-carpenter/README.md`.
+- **The cup:** a 10 cm piece of 110 mm uPVC under the hole, standing on the floor, with a 3.6 cm foam pad inside: 6.4 deep.
+
+### 8.6 The wheels: Shopee
+
+- **The listing in the team member's screenshot:**
+  - "(SG shop) Kids bicycle rim Bike wheel with tyre 12/14/16/18" × 2.125";
+  - S$19.90–29.90, 132 sold, free shipping, "Get by 18 Dec".
+- **Order four 16-inch wheels:** about S$80–120 in all (estimate: the 16-inch price wasn't on the screenshot).
+- **Before ordering, ask the seller in chat:**
+  - Is it the front or the rear wheel? **Front** is better: the hub is plain, with no sprocket.
+  - Is an inner tube included? A tyre with no tube can sag off the rim. An empty tube is fine, as long as the tyre keeps its shape.
+  - Can they get four 16-inch wheels to you by 18–20 Dec?
+- **Spare:** order a fifth if it's cheap, in case one arrives bent.
+
+### 8.7 What "rip" means
+
+- **Ripping is cutting a sheet lengthwise into long, narrow strips.**
+- **Hole 2's strips:**
+  - 10 cm strips are the rails;
+  - 8.8 cm strips are the ribs (the "legs" under the deck) and the wheel guides.
+- **Ask the shop whether its panel saw can rip 8.8 cm strips.** Some shops won't cut very narrow strips. If they won't, ask for 30 cm strips, and cut the narrower ones at home with a circular saw or jigsaw.
+
 ## Sources
 
 - The team's deck, slides 1 and 5 (`reference/team-deck-2026-12-15/`); reference photo 08 (`reference/user-refs/08-bicycle-wheel-hole-found-objects.jpg`).
@@ -331,6 +453,7 @@ The team member asked for every wood cut for hole 2 so far. Cutting diagram: `fo
 - Rebounds, ball traps and drag: `docs/design-rules.md`.
 - Kulnari's first hole: `archive/docs/working-papers/kulnari-hole-library-full.md`, K01 (a pad about 1.2 × 2 m inside a 10 cm kerb).
 - Putt lines (6.3): Claude's ray trace, with rebounds as mirrors and a 4.27 cm ball, for the version 2 layout. A real ball comes off a rail more steeply, so treat the angles as approximate.
+- Round 3: the team member's Shopee screenshot (16 Dec); the deck-depth widths and the bank window are Claude's geometry (circle chords and a ray trace in a scratch script, not kept).
 - Wheel sources (web search, 16 Dec; none called):
   - Bike Station and Chapter 2 Cycle: bike-shop guides ([The Smart Local](https://thesmartlocal.com/read/bicycle-shops/), [Honeycombers](https://thehoneycombers.com/singapore/bicycle-shops-in-singapore/)); [Chapter 2 Cycle, about us](https://chapter2cycle.sg/pages/about-us).
   - Hup Leong: [togoparts listing](https://www.togoparts.com/bikeshops/bike-shop/16/hup-leong-company) and [Little Steps Asia](https://www.littlestepsasia.com/singapore/shop/shops-for-parents/buy-bicycles-singapore/).
