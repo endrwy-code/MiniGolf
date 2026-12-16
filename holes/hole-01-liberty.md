@@ -4,14 +4,20 @@ Started 15 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `docs/24-team-deck.md`.
 
-**Where it stands (15 Dec, round 4):** **version 2** is in section 7, updated with the round 4 answers and the ramp fix. Section 8 explains the changes. Section 7 wins over section 6 where they differ.
+**Where it stands (16 Dec): settled.** The team member signed it off: "okay great hole 1 settled".
+- **The design:** **version 2** in section 7, updated with the round 4 answers and the ramp fix. Section 8 explains the changes, and section 7 wins over section 6 where they differ.
+- **What's left is doing it:**
+  - buy and cut the plywood (the call to Sing Mah Hup Kee);
+  - print the statue (the handoff in `holes/hole-01-statue/`);
+  - build it.
+- **The stroke cap** is now a question for the whole course, not this hole.
 - **The design (the team member's):** the statue stands in the middle of the island on a PVC pipe bumper, and the cup is 35 cm straight behind her (no hole-in-one). You play round her without falling into the water.
 - **Water rule:** 1 penalty stroke, replay from where you just played.
 - **Build:** the island is a hollow plywood box 10 cm high. The ramp stands on the floor, so there's no step where it meets the lane.
 - **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
 - **The statue (decided 15 Dec): The Kracken's model at 60 cm** ("the cleaner one"). It's printed on the team's Bambu Lab H2C in three pieces, and the torch is about 80 cm above the floor. The print files and a handoff for whoever prints it are in `holes/hole-01-statue/` (section 8.7).
 - **Drawings:** `holes/hole-01-plan.png`, the same views with measurements only (`holes/hole-01-plan-simple.png`), and the cutting diagram `holes/hole-01-cutting.png`. All are in cm and made by `tools/make_yard_sheets.py`; the statue is drawn from the chosen model's outline.
-- **Round 4 questions:** section 8.5; the statue's are in 8.7.
+- **Still useful to hear back:** whether Sing Mah Hup Kee cut to the list, the hotend (0.6 or 0.4 mm), and the sliced time and grams for the statue (8.5, 8.7).
 
 ## 1. The idea, as the team described it
 
@@ -181,6 +187,7 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | The ramp fix (8.2) | "Fix it with that fix" | Yes: the ramp stands on the floor |
 | 15 Dec | 8.5 Q3, the model | Downloaded No. 1 (The Kracken, STL), No. 2 (the bronze scan, USDZ) and a third file of unknown source | Print files made for No. 1 and No. 2 at 45 and 60 cm (8.7); model and size not chosen |
 | 15 Dec | 8.7 Q1, model and size | "I think we do the cleaner one at 60cm" | Yes: The Kracken's model at 60 cm (Claude's reading of "cleaner"; say if it's the bronze). Handoff written for the printer (8.7) |
+| 16 Dec | The hole as a whole | "okay great hole 1 settled" | Yes: version 2 (sections 7–8) is the design. The stroke cap moves to the course-wide questions |
 
 ## 6. Round 2: the island version (15 Dec)
 
