@@ -13,10 +13,8 @@ Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summar
   - the wheels are bought on Shopee;
   - everyone plays at once, shot by shot (whole course);
   - the New York touch comes later.
-- **Claude's proposal, waiting for confirmation:**
-  - the size, 122 × 487 cm outside (8.1 says why it's in proportion);
-  - the 10 cm deck (8.3), which needs a fourth sheet of plywood.
-- **Next:** confirm those two, then order the wheels and the plywood (cut list in 8.5). The printed feet are no longer needed; three small printed fillers are (8.4).
+  - the size, 122 × 487 cm outside, and the 10 cm deck (4 sheets): "Hole 2 is OK" (16 Dec).
+- **Next:** order the wheels and the plywood (cut list in 8.5), measure the wheels before cutting the slots. The printed feet are no longer needed; three small printed fillers are (8.4).
 - Sections 2–4 are Claude's first reading and the questions it answered. Where they differ, section 8 wins.
 
 ## 1. The idea, as the team described it
@@ -178,6 +176,7 @@ Everything here is Claude's general bike knowledge, not checked against a suppli
 | 16 Dec | R2-5. Turn order (whole course) | "I like the multiple players at once" | Yes: everyone plays at once, shot by shot (8.2) |
 | 16 Dec | R2-6. Car boot and the 6 cm rips | OK; asked what "rip" means | Explained in 8.7 |
 | 16 Dec | R3. Do the wheels need stands? | Asked | No: the slot and the floor hold them, with two guide strips under each slot (8.4) |
+| 16 Dec | Version 3 as a whole (size 122 × 487, 10 cm deck, layout) | "Hole 2 is OK" | **Yes: settled.** Cut it. The coloured-ball and knocked-ball rules (8.2) weren't answered separately, so they stay proposed |
 
 ## 6. Round 2: the answers and version 2 (16 Dec)
 

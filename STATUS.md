@@ -7,7 +7,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | # | Hole (deck idea) | Stage | Size (cm) | Wood cut list | Can the carpenter have it? |
 |---|---|---|---|---|---|
 | 1 | Statue of Liberty | **Settled** (16 Dec) | 359 × 164 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | **Yes, now** |
-| 2 | Bike wheels | **Version 3 (16 Dec): whole wheels through slots in the deck.** 16-inch, Shopee and the slots are decided; **waiting for the OK** on the size and the 10 cm deck | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | After the OK |
+| 2 | Bike wheels | **Settled** (16 Dec): whole 16-inch wheels through slots in a 10 cm deck. Still to do: order the wheels, design 3 printed fillers | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | **Yes, now** |
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
 | 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six equal cups laid out as the team's photo, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the photo layout on the ramp, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
@@ -18,7 +18,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 10 | Quarter pipe | **Not started** | – | – | No |
 
 - **Wood ready for the cutter:** holes 1, 2 and 5. That's 8 × 12 mm and 2 × 3.6 mm sheets, S$213.42 at Sing Mah Hup Kee's prices. Every cut is in `for-the-carpenter/`.
-- **Only hole 1 is confirmed,** so it's the only one to cut today.
+- **Holes 1 and 2 are confirmed,** so they're the ones to cut today: 6 × 12 mm and 1 × 3.6 mm, S$154.18.
 - **Who did what:**
   - **Holes 1 and 2:** this project's main sessions.
   - **Holes 5, 6 and 7:** a second team member's sessions (branches `friendly-maxwell`, `bold-noether` and `funny-feynman`), all merged here on 16 Dec.
@@ -91,7 +91,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 ## Next steps, in order
 
 1. **Phone the shop** about cutting. Order hole 1's three sheets now, using `for-the-carpenter/`.
-2. **Answer hole 2's two questions** (size, 10 cm deck: `holes/02-bike-wheels/README.md`). Then its four sheets can join the order. **Order the four 16-inch wheels on Shopee now** (they don't depend on the answers), then design the three printed fillers.
+2. **Hole 2 is settled:** order its four sheets with hole 1's, **order the four 16-inch wheels on Shopee now** (ask for front wheels, tube included, delivery by 18–20 Dec), measure them before cutting the slots, then design the three printed fillers.
 3. **Answer hole 5's last 4 questions** (`holes/05-arcade-board/README.md`). None changes the wood, so its three sheets can join the order once the team OKs the size.
 4. **Answer holes 6 and 7's questions.** Each then gets a cut list.
 5. **Start holes 3 and 4,** and decide which of 8–10 stay.
