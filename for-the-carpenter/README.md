@@ -11,7 +11,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | Hole | 12 mm sheets | 3.6 mm sheets | S$ (incl. GST) | Status |
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
-| 2 Bike wheels | 4 | – | 94.96 | **Wait** for the team's OK on the size and the 10 cm deck |
+| 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Wait** for the round 2 answers (`holes/05-arcade-board/README.md`) |
 | **Total** | **8** | **2** | **213.42** | |
 
@@ -43,7 +43,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 
 **Shop cuts:** the 122 × 122 square; the 8.8 and 10 cm strips; the lane base 150 × 62.4; the ramp top 76 × 60; the 75 × 31.2 piece; the band strips.
 
-## Hole 2, Bike wheels: wait for the OK
+## Hole 2, Bike wheels: settled, cut now
 
 Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the deck, with about a quarter of each wheel below the grass. Four modules, each a hollow box: a 122 × 121.8 top on four 8.8 cm ribs, with 10 cm rails on top. The surface is 10 above the floor, the same as hole 1's island.
 

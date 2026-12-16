@@ -4,8 +4,8 @@ Usage:  python3 tools/make_hole02_sheets.py
 Writes: holes/02-bike-wheels/plan.svg and .png, for-the-carpenter/hole-02-cutting.svg and .png (plywood cutting diagram, cm)
 The numbers live in H2 below and must match holes/02-bike-wheels/working-sheet.md section 8. Settled by the team member
 (16 Dec): four 16-inch wheels facing the player, the ball always goes round them, medium difficulty, bought on Shopee,
-whole wheels dropped through slots in the deck with about a quarter below the surface. Claude's proposal, not yet
-confirmed: the 10 cm deck, the lane size and where each wheel stands.
+whole wheels dropped through slots in the deck with about a quarter below the surface. The team member OK'd the
+whole design (size, 10 cm deck, layout) on 16 Dec.
 Reuses the drawing helpers in make_yard_sheets.py. PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import math, os, sys
@@ -241,7 +241,7 @@ def plan_sheet():
     body = [
         t(50, 52, "Hole 2, Bike wheels: version 3 (16 Dec): whole wheels standing through the deck", 26, INK, "start", "bold"),
         t(50, 82, "Settled by the team member: four 16-inch wheels facing the player, a quarter of each below the grass; the ball always "
-                  "goes round them; medium. Claude's proposal (orange): the size, the 10 cm deck, where each wheel stands. cm.", 14, INK2),
+                  "goes round them; medium. Settled 16 Dec, sizes included (orange: sizes to measure off the real wheels first). cm.", 14, INK2),
         t(50, 104, "A lane one plywood sheet wide, like Kulnari's first hole: players stand off it, but it isn't miniature. "
                    "White dashes: module joints under the grass. Orange: the slot; black: the tyre where the ball meets it; dashed: its full width.", 14, INK2),
     ]
@@ -309,7 +309,7 @@ def cut_sheets():
     price = PRICES["12"]
     b = [t(40, 44, "Hole 2, version 3 (10 cm deck, wheels through slots): plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
          t(40, 70, f"Four 12 mm sheets (122 × 244 cm), S${4*price:.2f} at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. "
-                   "Hatched or white = spare. Not confirmed: the team member is still to OK the size and the 10 cm deck.", 14, INK2),
+                   "Hatched or white = spare. Settled 16 Dec: cut it.", 14, INK2),
          t(40, 92, f"The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half "
                    f"and one half of D into {H2['rib_h']} cm strips. Short trims, slots and the cup hole are done at home.", 14, INK2)]
     k0 = KERF

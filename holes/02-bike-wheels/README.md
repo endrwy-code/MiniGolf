@@ -1,6 +1,6 @@
 # Hole 2: Bike wheels
 
-**Status: version 3 (16 Dec), designed; waiting for the team member's OK on two things** (the size and the 10 cm deck). Don't cut until then.
+**Status: settled (16 Dec).** The team member OK'd version 3 as it stands: cut it. Measure the real wheels before cutting the slots.
 
 The full reasoning, every round and the answers log are in `working-sheet.md`; section 8 is the current design. This page is the short version.
 
@@ -15,7 +15,7 @@ The full reasoning, every round and the answers log are in `working-sheet.md`; s
 - **The New York touch comes later.**
 - **Size:** "big enough to play but not so small it's miniature", like Kulnari's first hole, with players standing off it.
 
-## The design (Claude's proposal: confirm)
+## The design (settled 16 Dec)
 
 - **The lane:**
   - a straight grass lane, 120 wide and 485 long inside;
@@ -54,9 +54,10 @@ Drawing: `plan.png`. Cutting: `for-the-carpenter/hole-02-cutting.png`.
   - When they come, check that a ball can't poke through the spokes at grass level. Zip ties fix it.
 - **Printed fillers:** three small ones (≈ 6 × 4 × 10) between the rail and the tyre of W1, W3 and W4, so a ball can't wedge there. **Not designed yet.**
 
-## Open questions
+## Still to do
 
-1. Keep the size at 122 × 487? It's the longest hole so far, but the same area as hole 1, and it fits the room's budget a hole (working sheet 8.1).
-2. Is the 10 cm deck OK (a quarter of the wheel hidden, one extra plywood sheet)? Or keep 7.2 cm (a sixth hidden, three sheets)?
-3. For the whole course: a coloured ball for each player in a group, and "a ball knocked by another goes back"?
-4. Who orders the wheels on Shopee, and when?
+1. Order the four wheels on Shopee (who, and by when?).
+2. Measure them, then cut the slots (37 × 6 as drawn) and fit the guides.
+3. Design and print the three fillers.
+4. The New York touch (later).
+5. For the whole course, still proposed: a coloured ball for each player in a group, and "a ball knocked by another goes back".
