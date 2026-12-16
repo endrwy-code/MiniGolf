@@ -117,7 +117,7 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 ## Where things are
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
-- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`).
+- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`). `holes/plywood-cut-list.md` (and `.png`, from `tools/make_cut_list.py`) is the plywood order and every cut for all holes so far: keep it in step when a hole changes.
 - `docs/25-printer-h2c.md`: the team's 3D printer (Bambu Lab H2C): specs, and what they mean for printed parts.
 - `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.

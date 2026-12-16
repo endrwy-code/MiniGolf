@@ -330,7 +330,7 @@ Drawing: `holes/hole-01-plan.png`. Cutting diagram: `holes/hole-01-cutting.png`.
 | Spare (A) | Bumper discs | 2 discs, cut to fit inside the PVC pipe (≈ 15) | 2 | One screwed to the island over the block, one on top for the statue |
 
 **At the shop:**
-- **Ask them to make the straight cuts** (the 122 × 122 square, the 8.8, 7.6 and 10 cm strips, the 62.4 cm pieces). It's faster and straighter than doing it ourselves, and the pieces then fit in a car.
+- **Ask them to make the straight cuts** (the 122 × 122 square, the 8.8 and 10 cm strips, the lane base 150 × 62.4, the ramp top 76 × 60, the 75 × 31.2 piece for the walls, and the 3.6 mm band strips; the 7.6 cm strips of round 3 are gone since the ramp fix). It's faster and straighter than doing it ourselves, and the pieces then fit in a car.
 - **The biggest piece is the 122 × 122 square.** Measure the car boot's opening before going, because a stiff board won't go through a gap smaller than itself.
 - **Sight along each sheet's edge before buying.** Cheap light plywood can be warped, and a warped island top makes the ball drift.
 - **Where:**
