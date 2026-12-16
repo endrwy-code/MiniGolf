@@ -11,7 +11,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - **Practical beats perfect.** "It's not a coding project": it must not look low quality, but uniform top quality everywhere isn't the goal.
   - **Buy in person in Singapore.** Speed matters more than the last dollar.
 - **The working plan is the team's deck:** `docs/24-team-deck.md`, transcribed, with slide images in `reference/team-deck-2026-12-15/`. It has ten hole ideas, eight of them placed on a new floor plan. Nothing in it is fixed.
-- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is **settled (16 Dec)**; next is hole 2 (Bike wheels). **Version 2** (section 7, changes explained in section 8) is the team member's Liberty Island design:
+- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is **settled (16 Dec)**. Hole 2 (Bike wheels, `holes/hole-02-bike-wheels.md`) started 16 Dec: Claude's first reading (§2, drawing `holes/hole-02-reading.png` from `tools/make_hole02_sheets.py`) is waiting for the team member's corrections; the questions are in §4. **Version 2** (section 7, changes explained in section 8) is the team member's Liberty Island design:
   - the statue in the middle on a 160 mm PVC pipe bumper, the cup 35 cm straight behind her (no ace), water at floor level round a hollow 10 cm plywood island; the ramp stands on the floor (no step);
   - water: +1 stroke, replay from where you just played;
   - 359 × 164 cm;
