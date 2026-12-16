@@ -2,14 +2,14 @@
 """Draw the new room (The Yard, TLR 1) to scale and the hole 1 sketch (Statue of Liberty island).
 
 Usage:  python3 tools/make_yard_sheets.py
-Writes: floorplan/yard/yard-plan.svg and .png
-        holes/hole-01-plan.svg and .png (version 2: statue in the middle)
-        holes/hole-01-plan-simple.svg and .png (the same top and side views, measurements only)
-        holes/hole-01-cutting.svg and .png (plywood cutting diagram, cm)
+Writes: venue/yard-plan.svg and .png
+        holes/01-statue-of-liberty/plan.svg and .png (version 2: statue in the middle)
+        holes/01-statue-of-liberty/plan-simple.svg and .png (the same top and side views, measurements only)
+        for-the-carpenter/hole-01-cutting.svg and .png (plywood cutting diagram, cm)
 
 Every size lives in the tables below. Measured values come from the team's sketch of 15 Dec
-(floorplan/yard/source-sketch-2026-12-15.png); estimated ones are marked and drawn dashed.
-Change a number here and re-run; the hole 1 numbers must match holes/hole-01-liberty.md.
+(venue/source-sketch-2026-12-15.png); estimated ones are marked and drawn dashed.
+Change a number here and re-run; the hole 1 numbers must match holes/01-statue-of-liberty/working-sheet.md.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import json, math, os, subprocess, tempfile
@@ -50,7 +50,7 @@ H1 = {
     "moat_w": 0.20, "edge_t": 0.02,
     "cup_d": 0.108, "sleeve": 0.064, "cup_at": 0.35,                   # cup centre behind the island centre
     "bump_d": 0.16, "bump_h": 0.10, "fig_h": 0.60,                     # bumper: 10 cm of 160 mm PVC pipe; no pedestal
-    "statue_outline": "holes/hole-01-statue/kracken-60cm/silhouettes.json",   # the chosen print (15 Dec); drawn if present
+    "statue_outline": "holes/01-statue-of-liberty/statue/kracken-60cm/silhouettes.json",   # the chosen print (15 Dec); drawn if present
     "ribs_y": (-0.45, -0.15, 0.15, 0.45),                              # ribs run along the hole
 }
 _r = H1["island_d"] / 2
@@ -561,14 +561,14 @@ def cut_sheets():
 
 
 if __name__ == "__main__":
-    os.makedirs(os.path.join(ROOT, "floorplan", "yard"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "venue"), exist_ok=True)
     svg, w, h = room_plan()
-    render(svg, w, h, os.path.join(ROOT, "floorplan", "yard", "yard-plan"))
+    render(svg, w, h, os.path.join(ROOT, "venue", "yard-plan"))
     svg, w, h = hole1_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-plan"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "01-statue-of-liberty", "plan"))
     svg, w, h = hole1_simple()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-plan-simple"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "01-statue-of-liberty", "plan-simple"))
     svg, w, h = cut_sheets()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-01-cutting"))
+    render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "hole-01-cutting"))
     print(f"hole 1: {H1['length']*100:.0f} x {H1['width']*100:.0f} cm; ribs "
           + ", ".join(f"{rib_len(y)*100:.0f}" for y in H1["ribs_y"]) + f" cm; band {band_len()*100:.0f} cm")

@@ -2,11 +2,11 @@
 """Hole 5, the Arcade Board (idea B, the team member's choice of 16 Dec): the look, the build drawing, the cut list.
 
 Usage:  python3 tools/make_hole05_build.py
-Writes: holes/hole-05-look.svg and .png      how it looks from behind the tee, and how it plays
-        holes/hole-05-plan.svg and .png      from above and from the side, with every size (cm)
-        holes/hole-05-cutting.svg and .png   two 12 mm sheets and one 3.6 mm sheet, and the parts list
+Writes: holes/05-arcade-board/look.svg and .png      how it looks from behind the tee, and how it plays
+        holes/05-arcade-board/plan.svg and .png      from above and from the side, with every size (cm)
+        for-the-carpenter/hole-05-cutting.svg and .png   two 12 mm sheets and one 3.6 mm sheet, and the parts list
 
-Every size lives in H5 below; holes/hole-05-ramp.md section 9 must match. The odds on the look sheet come from
+Every size lives in H5 below; holes/05-arcade-board/working-sheet.md section 9 must match. The odds on the look sheet come from
 tools/hole05_board_sim.py, which reads H5, so the two can't drift apart. PNGs need node and Playwright.
 """
 import math, os, sys
@@ -462,7 +462,7 @@ def look_sheet():
          t(40, 90, "From behind the tee, at eye height. The team member chose idea B on 16 Dec; the look (Coney Island boardwalk "
                    "arcade) and the name are Claude's proposal.", 16, INK2),
          t(40, 114, f"About {g['x_end']:.0f} × {g['outer_w']:.0f} cm, {g['z_top'] + 0:.0f} cm high at the top of the ramp, "
-                    f"{H5['sign_h']} cm to the top of the sign. Sizes and parts: holes/hole-05-plan.png and holes/hole-05-cutting.png.",
+                    f"{H5['sign_h']} cm to the top of the sign. Sizes and parts: holes/05-arcade-board/plan.png and for-the-carpenter/hole-05-cutting.png.",
            16, INK2)]
     b.append(rect(30, 135, 1150, 1090, "#f6f7f9", LINE, 1, 'rx="10"'))
     b += perspective(c)
@@ -863,6 +863,7 @@ if __name__ == "__main__":
     print(f"side boards {g['x_end'] - g['xc0']:.1f} long, {g['side_h0']:.1f} to {g['side_h1']:.1f} high")
     print("ribs", [round(h, 2) for h in g["rib_h"]], "deck", round(g["deck_len"], 1), "skins",
           round(g["xc0"] - H5["t"], 1), round(g["arc_len"] + g["deck_len"], 1), "former h", round(g["former_h"], 2))
-    for fn, base in ((look_sheet, "hole-05-look"), (plan_sheet, "hole-05-plan"), (cutting_sheet, "hole-05-cutting")):
+    for fn, base in ((look_sheet, "holes/05-arcade-board/look"), (plan_sheet, "holes/05-arcade-board/plan"),
+                     (cutting_sheet, "for-the-carpenter/hole-05-cutting")):
         svg, w, h = fn()
-        render(svg, w, h, os.path.join(ROOT, "holes", base))
+        render(svg, w, h, os.path.join(ROOT, *base.split("/")))

@@ -1,0 +1,37 @@
+# Hole 1: Statue of Liberty
+
+**Status: settled (16 Dec, the team member: "okay great hole 1 settled").** The wood can be cut now.
+
+The full reasoning, every round and the answers log are in `working-sheet.md`; sections 7–8 are the final design. This page is the short version.
+
+## The design
+
+- **The shot:** putt along a lane and up a plywood ramp onto a round island. The statue stands in the middle of the island, and the cup is 35 cm straight behind her, so there's no hole-in-one: you play round her.
+- **Water:** blue felt at floor level all round the island. A ball in the water costs **+1 stroke, and you replay from where you just played.**
+- **Players stand outside the hole.**
+
+## Measurements (cm)
+
+| Part | Size |
+|---|---|
+| Overall | 359 long × 164 wide |
+| Lane | 60 wide inside the rails, on a 12 mm base flat on the floor. The tee is 30 from the back rail, then 120 flat to the ramp. Rails 10 high |
+| Ramp | 75 long, standing on the floor; it rises 8.8 to the island (≈ 6.7°). Its walls are 11.2 tall at the foot and 20 at the island |
+| Island | A ⌀ 120 circle with a straight 60 cm edge where the ramp meets it. Top 10 above the floor (a 12 mm top on 8.8 cm ribs), hollow. Band of 3.6 mm plywood round it |
+| Statue | The Kracken's model (CC BY 4.0, credit at the hole), printed 60 cm tall in three pieces on the H2C. It stands on a bumper made from 10 cm of 160 mm PVC pipe; the torch is ≈ 80 above the floor |
+| Cup | ⌀ 10.8, centre 35 behind the statue's centre; a 110 mm uPVC sleeve 6.4 deep |
+| Water | A ring 20 wide at floor level (blue felt), with 10 cm lawn edging round it |
+
+Drawings: `plan.png` (top and side views, with notes) and `plan-simple.png` (measurements only). Cutting: `for-the-carpenter/hole-01-cutting.png`.
+
+## Materials
+
+- **Plywood:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 (cut list in `for-the-carpenter/README.md`).
+- **Also:** grass, lawn edging and blue felt or carpet (`working-sheet.md` §7.4; Garden Group, Kallang Pudding, §4), the PVC bumper, a cup sleeve, two steel mending plates, and screws and glue.
+- **The statue:** the print files and a handoff for whoever prints it are in `statue/` (`statue/HANDOFF-printing-kracken-60cm.md`). That's about 15–25 printer-hours and ≈ 1 kg of filament (estimate).
+
+## Left to do
+
+1. **Phone Sing Mah Hup Kee** (or Chip Seng Timber) about cutting, then buy and cut the plywood.
+2. **Print the statue.** Send back the sliced time and grams, and say which hotend (0.6 or 0.4 mm) was used.
+3. **Buy** the grass, edging, felt and PVC, then **build** (the build steps are in `working-sheet.md` §7.5).

@@ -1,12 +1,12 @@
 # Kulnari footage: what we have, and how to read it
 
-Evidence index for `docs/13-kulnari-benchmark.md`. The team played Kulnari Mystery Golf (Boat Quay) on Tue 24 Nov 2026, about 19:30–21:30, four players, 18 holes. The videos and photos are too big for the repo, so they stay on a team member's computer (a local `MINIGOLF` folder, with the extracted frames and raw agent outputs in `MINIGOLF/_work/`). This folder holds what a cloud session needs instead.
+Evidence index for `archive/docs/13-kulnari-benchmark.md`. The team played Kulnari Mystery Golf (Boat Quay) on Tue 24 Nov 2026, about 19:30–21:30, four players, 18 holes. The videos and photos are too big for the repo, so they stay on a team member's computer (a local `MINIGOLF` folder, with the extracted frames and raw agent outputs in `MINIGOLF/_work/`). This folder holds what a cloud session needs instead.
 
 ## Start here
 
 - **`overview-1-K01-K09.jpg` and `overview-2-K10-K14.jpg`:** all 29 stills on two labelled sheets. Each one fits a single image read at full size, so read these before opening single stills.
 - **`K01-…-1.jpg` to `K14-…-3.jpg`:** the stills, named by library ID (our play-order estimate, not Kulnari's numbering). Faces are left out (HOGC rules: no personal details of members). `K09` is un-mirrored, and `K12-…-3` is turned upright.
-- **Text:** the edited library is `docs/13-kulnari-benchmark.md` section 3. Every field the analyst recorded per hole (room, layout, gimmicks, construction, cup, play notes, key frames, confidence) is in `docs/working-papers/kulnari-hole-library-full.md`.
+- **Text:** the edited library is `archive/docs/13-kulnari-benchmark.md` section 3. Every field the analyst recorded per hole (room, layout, gimmicks, construction, cup, play notes, key frames, confidence) is in `archive/docs/working-papers/kulnari-hole-library-full.md`.
 
 ## The clips
 
@@ -69,7 +69,7 @@ The team said "the pictures are hole 3". But the four 26 Nov photos show two dif
 3. **Interleaving.** Starting at about 19:30 and averaging 6.7 minutes a hole, hole 7 should start at about 20:10, and IMG_2903 is stamped 20:10:48. After that the order follows how the zones connect: house, then brick-and-ivy garden, then planter jungle, then the walk (IMG_2906), then the courtyard, then bamboo.
 4. **Result.** Holes 1, 2 and 4 are certain, hole 7 is fixed by its timestamp, and the rest are ±1–2. This covers 12–14 of the 18 holes. The end of the course (about holes 15–18) isn't in the material.
 
-The full reasoning, the cross-phone checks and what is still unresolved are in `docs/working-papers/kulnari-hole-library-full.md`, sections 2, 3 and 9.
+The full reasoning, the cross-phone checks and what is still unresolved are in `archive/docs/working-papers/kulnari-hole-library-full.md`, sections 2, 3 and 9.
 
 ## What's missing
 

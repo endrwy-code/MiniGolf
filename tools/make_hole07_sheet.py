@@ -2,10 +2,10 @@
 """Draw hole 7 (the bridge), round 1: Claude's reading of the team's slide, for the team to correct.
 
 Usage:  python3 tools/make_hole07_sheet.py
-Writes: holes/hole-07-plan.svg and .png (from above, from the side, and a cross-section looking at a tower)
+Writes: holes/07-bridge/plan.svg and .png (from above, from the side, and a cross-section looking at a tower)
 
 Every size lives in the H7 table below, in metres; the drawing labels them in cm.
-Keep the numbers in step with holes/hole-07-bridge.md. Reuses the drawing helpers in make_yard_sheets.py.
+Keep the numbers in step with holes/07-bridge/working-sheet.md. Reuses the drawing helpers in make_yard_sheets.py.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import math, os, sys
@@ -291,6 +291,6 @@ def sheet():
 
 if __name__ == "__main__":
     svg, w, hh = sheet()
-    render(svg, w, hh, os.path.join(ROOT, "holes", "hole-07-plan"))
+    render(svg, w, hh, os.path.join(ROOT, "holes", "07-bridge", "plan"))
     print(f"hole 7: {h['length']*100:.0f} x {(h['river_w']+2*h['edge_t'])*100:.0f} cm; deck {h['deck_w']*100:.0f} x {h['span']*100:.0f}; "
           f"line tolerance ±{tolerance_deg():.1f}°; tower {h['tw_w']*100:.0f} x {h['tw_d']*100:.0f} x {h['tw_h']*100:.0f}")

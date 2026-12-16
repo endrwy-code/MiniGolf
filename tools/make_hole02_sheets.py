@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw hole 2 (Bike wheels), version 2: the team member's answers of 16 Dec plus Claude's proposed sizes.
 Usage:  python3 tools/make_hole02_sheets.py
-Writes: holes/hole-02-plan.svg and .png, holes/hole-02-cutting.svg and .png (plywood cutting diagram, cm)
-The numbers live in H2 below and must match holes/hole-02-bike-wheels.md section 6. Settled by the team member
+Writes: holes/02-bike-wheels/plan.svg and .png, for-the-carpenter/hole-02-cutting.svg and .png (plywood cutting diagram, cm)
+The numbers live in H2 below and must match holes/02-bike-wheels/working-sheet.md section 6. Settled by the team member
 (16 Dec): four half wheels, facing the player, the ball always goes round them, medium difficulty. Claude's
 proposal, not yet confirmed: the lane size, 16-inch wheels and where each one stands.
 Reuses the drawing helpers in make_yard_sheets.py. PNGs need node and Playwright (pre-installed in cloud sessions).
@@ -208,7 +208,7 @@ def plan_sheet():
                     "W3 and stop in the middle, then a short putt (a 2). B: thread left of W2; W4 then guards the cup (often a 3).", 13, INK2),
         t(50, 1218, "Too hard after the bank and the ball runs on into W4. Par 3, good players 2; no realistic hole-in-one "
                     "(the only line found needs five rail bounces). About 3–4 minutes for a group of four (estimate).", 13, INK2),
-        t(50, 1250, "Details and sourcing: holes/hole-02-bike-wheels.md §6. Change a number in tools/make_hole02_sheets.py and re-run.",
+        t(50, 1250, "Details and sourcing: holes/02-bike-wheels/working-sheet.md §6. Change a number in tools/make_hole02_sheets.py and re-run.",
           13, INK3),
     ]
     return wrap_svg(w, h, "Hole 2 Bike wheels: version 2", body), w, h
@@ -303,8 +303,8 @@ def cut_sheets():
 
 if __name__ == "__main__":
     svg, w, h = plan_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-02-plan"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "02-bike-wheels", "plan"))
     svg, w, h = cut_sheets()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-02-cutting"))
+    render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "hole-02-cutting"))
     spans = ", ".join(f"{n} {wheel_span(p)[0]:.1f}-{wheel_span(p)[1]:.1f}" for n, a, p in H2["wheels"])
     print(f"lane {H2['lane_w']:.1f} x {H2['lane_l']:.1f} inside; half wheel {H2['chord']:.1f} x {H2['height']:.1f}; {spans}")

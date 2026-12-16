@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """One plywood cutting sheet for every hole so far: an order summary on top, then each hole's cutting diagram.
 Usage:  python3 tools/make_cut_list.py
-Writes: holes/plywood-cut-list.svg and .png
+Writes: for-the-carpenter/all-holes.svg and .png
 The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2) and
 tools/make_hole05_build.py (hole 5): change a size
-there, re-run those and then this. The text version is holes/plywood-cut-list.md; keep the two in step.
+there, re-run those and then this. The text version is for-the-carpenter/README.md; keep the two in step.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import os, sys
@@ -20,7 +20,7 @@ from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  
 HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "size not confirmed yet: don't cut until the team member OKs 122 × 487 cm", 3, 0, H2M.cut_sheets, "p2"),
-    ("Hole 5, the Arcade Board", "Claude's design, round 2 questions open (hole sheet §9.10): confirm before cutting", 2, 1,
+    ("Hole 5, the Arcade Board", "designed and reviewed; round 2 questions open (holes/05-arcade-board/README.md): confirm before cutting", 2, 1,
      H5M.cutting_sheet, "p5"),
 ]
 
@@ -62,4 +62,4 @@ def cut_list():
 
 if __name__ == "__main__":
     svg, w, h = cut_list()
-    render(svg, w, h, os.path.join(ROOT, "holes", "plywood-cut-list"))
+    render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "all-holes"))

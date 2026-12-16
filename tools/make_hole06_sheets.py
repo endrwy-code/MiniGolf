@@ -2,9 +2,9 @@
 """Draw hole 6 (Pipes): how Claude reads the team's slide, round 1 (16 Dec), for the team member to correct.
 
 Usage:  python3 tools/make_hole06_sheets.py
-Writes: holes/hole-06-reading.svg and .png (round 1: Claude's reading of the slide)
-        holes/hole-06-twist-box.svg and .png (round 2: a straight twist box; its crossings clash, see the round 3 note)
-        holes/hole-06-L-box.svg and .png (round 3: the L kept, the box after the corner, lucky and unlucky pipes)
+Writes: holes/06-pipes/reading.svg and .png (round 1: Claude's reading of the slide)
+        holes/06-pipes/twist-box.svg and .png (round 2: a straight twist box; its crossings clash, see the round 3 note)
+        holes/06-pipes/L-box.svg and .png (round 3: the L kept, the box after the corner, lucky and unlucky pipes)
 
 Every pipe layout is checked by clearance(): where two pipes' footprints overlap, the upper one's underside
 must be at least 0.5 cm above the lower one's top (an open channel's top edge, or a closed pipe's crown).
@@ -287,7 +287,7 @@ def twist_sheet():
     b = [t(40, 46, "Hole 6, round 2: the twist box. Short pipes that can't hold a ball (a concept for you to change)", 24, INK, weight="bold"),
          t(40, 72, "Straight lane, a ramp up to three mouths, a box where the pipes swap places under a lift-off lid, "
                    "and a green with the cup. All sizes in cm. Claude's proposal, not decided.", 14, INK2),
-         t(40, 96, "Superseded by round 3 (holes/hole-06-L-box.png). Correction: these crossings were checked only along the pipes' centre lines; "
+         t(40, 96, "Superseded by round 3 (holes/06-pipes/L-box.png). Correction: these crossings were checked only along the pipes' centre lines; "
                    "across their full width they clash by up to 2.9 cm.", 14, "#b2222f", weight="bold")]
     # ---------- top view ----------
     S, ox, oy = 2.6, 60, 175
@@ -573,11 +573,11 @@ def l_sheet():
 
 if __name__ == "__main__":
     svg, w, h = reading_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-reading"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "reading"))
     svg, w, h = twist_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-twist-box"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "twist-box"))
     svg, w, h = l_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-06-L-box"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "L-box"))
     for label, routes in (("round 2", [(k, mu, (70, eu), pr) for (_, mu, eu, k, pr) in TB["routes"]]), ("round 3", [r[2:] for r in LB["routes"]])):
         pairs, slopes = clearance(routes)
         print(label, "smallest gaps where footprints overlap (cm):",

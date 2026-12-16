@@ -1,0 +1,111 @@
+# STATUS: the source of truth (updated 16 Dec 2026)
+
+Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't. Update it whenever a hole changes.** Each hole's details are in its folder's `README.md`.
+
+## The holes at a glance
+
+| # | Hole (deck idea) | Stage | Size (cm) | Wood cut list | Can the carpenter have it? |
+|---|---|---|---|---|---|
+| 1 | Statue of Liberty | **Settled** (16 Dec) | 359 × 164 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | **Yes, now** |
+| 2 | Bike wheels | **Designed; waiting for the team's OK** on the size and 16-inch wheels | 122 × 487 | **Yes:** 3 × 12 mm, S$71.22 | After the OK |
+| 3 | Loop | **Not started** | – | – | No |
+| 4 | Broadway | **Not started** | – | – | No |
+| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed;** 8 round 2 questions open (none change the wood much) | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
+| 6 | Pipes | **Ideas, round 3:** a proposal with rough sizes; 5 questions open | ≈ 340 × 300 (L shape) | No ("to work out") | No |
+| 7 | Bridge | **Ideas, round 1:** Claude's reading with proposed sizes; no answers yet (8 questions) | ≈ 360 × 132 | No (rough guess: 2 × 12 mm) | No |
+| 8 | Sand | **Not started** (an 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in the archive) | – | – | No |
+| 9 | Hoops | **Not started** | – | – | No |
+| 10 | Quarter pipe | **Not started** | – | – | No |
+
+- **Wood ready for the cutter:** holes 1, 2 and 5. That's 7 × 12 mm and 2 × 3.6 mm sheets, S$189.68 at Sing Mah Hup Kee's prices. Every cut is in `for-the-carpenter/`.
+- **Only hole 1 is confirmed,** so it's the only one to cut today.
+- **Who did what:**
+  - **Holes 1 and 2:** this project's main sessions.
+  - **Holes 5, 6 and 7:** a second team member's sessions (branches `friendly-maxwell`, `bold-noether` and `funny-feynman`), all merged here on 16 Dec.
+  - Hole 5 went past ideas: it's a full design with a cut list and an adversarial review. Holes 6 and 7 are ideas with proposed sizes, and no cut list yet.
+
+## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
+
+- **The event:**
+  - a one-off countdown party on Thu 31 Dec 2026, one night;
+  - temporary and movable, with no reuse;
+  - mini golf is free, first come first served, alongside a cafe, a DJ, crafts, games and a photo booth (`docs/team-deck.md` §2).
+- **Theme:** New York on countdown night (a Times Square feel).
+  - Holes like the oversized-object and bike-wheel reference photos.
+  - Glow lighting, but light enough to see.
+  - Every hole interesting, robust, and part of one city.
+- **How it's built (15 Dec):**
+  - the factory route is dropped; the budget is about S$3–4k at most;
+  - the team builds it from off-the-shelf and found objects plus plywood, 3D-prints the detailed parts, and uses a contractor only for big or precise cuts;
+  - buy in person in Singapore;
+  - the team's deck (`docs/team-deck.md`) is the plan.
+- **The venue:** The Yard (TLR 1), the main room and the HeartTots Room (`venue/README.md`).
+- **Players stand outside the holes,** never on them.
+- **Holes:** 10 for now, probably cut to 8 (15 Dec).
+- **The printer:** one Bambu Lab H2C. Pieces up to about 30 × 32 × 32 cm; roughly 150–200 printer-hours available before 31 Dec (estimate; `docs/printer-h2c.md`).
+
+## What each started hole is (one line each)
+
+- **1 Statue of Liberty:**
+  - Putt along a lane and up a plywood ramp onto a hollow 10 cm island.
+  - A 60 cm 3D-printed statue stands in the middle on a PVC pipe bumper, with the cup 35 cm behind her.
+  - Water (blue felt) at floor level all round: +1 stroke, replay.
+- **2 Bike wheels:**
+  - A straight grass lane, 120 wide, on a deck 7.2 cm high (four modules).
+  - Four 16-inch half wheels zigzag across it, so there's no straight putt. Par 3.
+- **5 Arcade Board:**
+  - Putt up a 12° varnished-plywood ramp into one of six holes in a 3-2-1 pyramid, with a gutter for overhits.
+  - A Coney Island boardwalk arcade sign ("BOARDWALK ROLL", a placeholder name).
+- **6 Pipes:**
+  - An L lane, 60 wide, on a 14 cm deck.
+  - After the corner, a 70 cm box with three mouths: Express (lucky, near the cup), Local (beside the cup) and Wrong Way (unlucky, into a tray: back to the start).
+- **7 Bridge:**
+  - Putt from a tee platform across a 180 × 25 cm bridge with no rails to a goal platform.
+  - Fall off into the "river" (blue felt): +1, replay.
+  - Printed towers 46 cm tall.
+
+## Not done yet, for the whole course
+
+1. **The room layout.** Nobody has placed all the holes on The Yard's plan yet (`venue/yard-plan.png` shows only hole 1).
+   - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 3.4 × 3.0, hole 7 ≈ 3.6 × 1.3 plus standing room.
+   - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
+2. **Holes 3, 4, 8, 9 and 10:** not started. The team said 10 holes, probably cut to 8: which ones go?
+3. **Course-wide rules:**
+   - scoring (strokes or points);
+   - a stroke cap;
+   - turn order (each player finishes the hole, or shot by shot);
+   - one putter each or shared.
+4. **People and logistics:**
+   - who builds, where and when;
+   - which tools the team owns;
+   - transport (a van or MPV? the biggest modules are about 151 × 82 × 38 and 122 × 122 × 17);
+   - whether the shop cuts to size: phone Sing Mah Hup Kee, or Chip Seng Timber, which is listed as cutting.
+5. **The venue:**
+   - fire rules for foam and turf;
+   - whether the External Meeting Room is in;
+   - whether other activities share the rooms.
+6. **Overlaps between holes:**
+   - Hole 4's marquee and hole 5 are both "aim at holes for a score" in the same room: one needs a different twist.
+   - The deck's plan joins holes 5 and 6 across the HeartTots wall: what does that mean?
+
+## Next steps, in order
+
+1. **Phone the shop** about cutting. Order hole 1's three sheets now, using `for-the-carpenter/`.
+2. **Answer hole 2's two questions** (`holes/02-bike-wheels/README.md`). Then its three sheets can join the order, and someone can start phoning bike shops for 16-inch wheels.
+3. **Answer hole 5's round 2 questions.** Then its three sheets can join the order.
+4. **Answer holes 6 and 7's questions.** Each then gets a cut list.
+5. **Start holes 3 and 4,** and decide which of 8–10 stay.
+6. **Lay out every hole on the room plan.**
+
+## Where everything is
+
+| Folder | What's in it |
+|---|---|
+| `STATUS.md` | This file: the source of truth |
+| `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter |
+| `holes/NN-name/` | One folder per started hole: `README.md` (the current design, short), `working-sheet.md` (the full reasoning, rounds and answers) and drawings |
+| `venue/` | The Yard to scale, and the team's measured sketch |
+| `docs/` | The team's deck (`team-deck.md`), the printer (`printer-h2c.md`), the design rules every hole follows (`design-rules.md`), and the decision log (`project-brief.md`) |
+| `reference/` | Inputs: the deck's slides, photos, the printer's spec sheet, the statue models, Kulnari stills |
+| `tools/` | Scripts that draw every plan and cutting diagram from the numbers at their top |
+| `archive/` | Everything from before the 15 Dec pivot (the factory route, the old auditorium, the old hole numbers). Not current |

@@ -2,12 +2,12 @@
 """Hole 5 (the deck's "wooden ramp"): four ways to play a ramp with several holes in it.
 
 Usage:  python3 tools/make_hole05_sheets.py
-Writes: holes/hole-05-ideas.svg and .png
+Writes: holes/05-arcade-board/ideas.svg and .png
 
 Ideas, not designs: every size is a first guess to show how each one plays, in cm.
 The putt-strength bands come from the simple model below (carpet drag 0.6 m/s^2 from doc 14,
 painted plywood 0.15 m/s^2 from the 3D model notes). Test with a real plank before cutting.
-Must match holes/hole-05-ramp.md. PNGs need node and Playwright (pre-installed in cloud sessions).
+Must match holes/05-arcade-board/working-sheet.md. PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import math, os, sys
 
@@ -466,7 +466,7 @@ def ideas_sheet():
          t(40, 90, "Ideas to choose from, not designs. All four drawn at the same scale, sizes in cm, first guesses. "
                    "The question each answers: what decides which hole the ball ends in?", 16, INK2),
          t(40, 114, "A: how hard you hit.   B: where you aim, and how hard.   C: whether you dodge the traps.   "
-                    "D: mostly luck.   Working sheet: holes/hole-05-ramp.md", 16, INK2)]
+                    "D: mostly luck.   Working sheet: holes/05-arcade-board/working-sheet.md", 16, INK2)]
     b += frames + body_a + body_b + body_c + body_d
     b.append(t(40, H - 26, "Ball model: carpet drag 0.6 m/s² (doc 14), painted plywood 0.15 m/s² (3D model notes); a centred "
                            "ball drops into a 10.8 cm hole only below ≈ 1.3 m/s, a 10 cm gap below ≈ 1.2 m/s. "
@@ -476,7 +476,7 @@ def ideas_sheet():
 
 if __name__ == "__main__":
     svg, w, h = ideas_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "hole-05-ideas"))
+    render(svg, w, h, os.path.join(ROOT, "holes", "05-arcade-board", "ideas"))
     print("Idea A bands (flat-carpet putt length, m):")
     for o, a, c in bands_A():
         print(f"  {o!s:6s} {a:.1f}-{c:.1f}")

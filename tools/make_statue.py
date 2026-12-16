@@ -16,7 +16,7 @@ For each model and size it:
   5. checks every piece is closed and fits the H2C (305 x 320 x 325 mm), finds thin parts,
      estimates grams and print time, and draws preview sheets.
 
-Output: holes/hole-01-statue/<model>-<size>cm/*.3mf (one file per piece, plus the pins),
+Output: holes/01-statue-of-liberty/statue/<model>-<size>cm/*.3mf (one file per piece, plus the pins),
 preview PNGs, a 1:1 drilling template (PDF) for the bumper's top disc, a summary JSON, and the statue's
 outlines from the side and above (silhouettes.json) for the hole 1 drawings. Source models and credits: reference/statue-models/.
 Estimates of grams and time are rough; Bambu Studio's slice replaces them.
@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "reference", "statue-models")
-OUT = os.path.join(ROOT, "holes", "hole-01-statue")
+OUT = os.path.join(ROOT, "holes", "01-statue-of-liberty", "statue")
 
 PRINTER = (305.0, 320.0, 325.0)       # H2C, one nozzle (spec sheet)
 MAX_PIECE_H = 315.0                   # leave 10 mm of headroom
