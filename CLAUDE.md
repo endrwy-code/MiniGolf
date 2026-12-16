@@ -2,7 +2,7 @@
 
 Claude Code loads this file at the start of every session, so keep it short and put the detail in the files it points to. Cloud sessions start from a fresh clone, so anything not committed is lost. After a decision: update "Decided" below, add a dated row to the decision log at the end of `docs/project-brief.md`, then commit and push.
 
-## Where things stand (15 Dec 2026)
+## Where things stand (16 Dec 2026)
 
 - **The pivot (15 Dec, a team member, after the team sat down together):**
   - **The factory route is dropped.** A Taobao seller quoted ≈ S$12k, ≈ S$3k of it shipping from China.
@@ -17,7 +17,14 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos);
   - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
   - round 3 questions in its section 7.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
-- **Hole 5 (`holes/hole-05-ramp.md`) is on round 1 (16 Dec):** the team member asked how a ramp with several holes could play. Four ideas side by side in `holes/hole-05-ideas.png`: A, the Ladder (pace); B, the Arcade Board (aim and pace); C, Manhole Dash (traps); D, Putt and Drop (luck). Claude leans to A as Coney Island's boardwalk; nothing chosen. Questions in its section 6, including what joining holes 5 and 6 across the wall means (a door is there).
+- **Hole 5 (`holes/hole-05-ramp.md`) is on round 2 (16 Dec): the team member chose idea B, the Arcade Board.** Claude's design (section 9, a proposal):
+  - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits;
+  - "putt once more, +1" after a miss;
+  - a Coney Island boardwalk arcade look;
+  - 253.5 × 82.4 cm in two modules;
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23; ≈ S$135–195 in all (estimate);
+  - drawings `holes/hole-05-look.png`, `-plan.png` and `-cutting.png` (from `tools/make_hole05_build.py`); odds from `tools/hole05_board_sim.py`;
+  - questions in section 9.10, including how hole 4 (same room, also aim-at-holes) should differ and what joining holes 5 and 6 means.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
 
@@ -49,6 +56,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 23 Nov: the team's only marketplace account is Taobao (it also signs in to Tmall and 1688).
 - 11 Dec (a team member): pilot hole 8 Hot Dog Cart. **Overtaken by 15 Dec** unless the team says otherwise.
 - 15 Dec (a team member, after a team discussion): factory route dropped; budget about S$3–4k at most; DIY with found objects; the deck is the plan; earlier work goes to the backlog.
+- 16 Dec (a team member): hole 5 is **idea B, the Arcade Board**: a ramp with several scoring holes, played for aim and pace (`holes/hole-05-ramp.md` §9; the size, rules and look are Claude's proposal).
 - 15 Dec (a team member): the venue is The Yard (TLR 1): the main room and the HeartTots Room, with the measurements above. Hole 1 statue: "life-sized" means in proportion to the hole (playable, printable, visible), not person-sized; players play from outside the holes rather than standing on them.
 - Auditorium facts (team, 18–20 Nov) are in `docs/backlog.md` §3; that room is no longer the venue.
 

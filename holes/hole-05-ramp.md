@@ -4,11 +4,14 @@ Started 16 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/08-hole-5-wooden-ramp.jpg`. Deck summary: `docs/24-team-deck.md`.
 
-**Where it stands (16 Dec, round 1):**
-- **The ideas:** section 4, drawn side by side at the same scale in `holes/hole-05-ideas.png` (made by `tools/make_hole05_sheets.py`).
-- **The physics every version has to follow:** section 3.
-- **Claude's lean:** idea A, the Ladder, as Coney Island's boardwalk (section 5). That's a recommendation, not a decision.
-- **Round 1 questions:** section 6.
+**Where it stands (16 Dec, round 2):** the team member chose **idea B, the Arcade Board** ("Ok lets do B"). The design is in **section 9**, and it wins over sections 4 and 5 where they differ.
+- **Drawings:**
+  - `holes/hole-05-look.png`: how it looks from behind the tee, and how it plays.
+  - `holes/hole-05-plan.png`: from above and from the side, every size in cm.
+  - `holes/hole-05-cutting.png`: two 12 mm sheets and one 3.6 mm sheet (S$59.23), and the parts list.
+- **Made by:** `tools/make_hole05_build.py`. The odds come from `tools/hole05_board_sim.py`.
+- **Round 2 questions:** section 9.10.
+- **Round 1 (the four ideas, the physics):** sections 2–6, kept for the reasoning.
 
 ## 1. The idea, as the team described it
 
@@ -207,6 +210,198 @@ Things every idea needs. The full list comes once the idea is chosen.
 | Date | Question | Answer | Decided? |
 |---|---|---|---|
 | 16 Dec | How could hole 5 play? | The team member asked for ideas: "two references basically drilling multiple holes into one golf course". Claude's ideas A–F (section 4) and its lean, A (section 5) | No: round 1 questions in section 6 |
+| 16 Dec | Which idea? | "Ok lets do B": the Arcade Board. Asked how it will look, how it plays and how it's built | **Yes: idea B** (team member). Claude's design in section 9 is a proposal |
+
+## 9. Round 2: the Arcade Board (idea B), designed (16 Dec)
+
+Drawings: `holes/hole-05-look.png` (how it looks and plays), `holes/hole-05-plan.png` (sizes), `holes/hole-05-cutting.png` (cut list). All sizes are in cm and come from `H5` in `tools/make_hole05_build.py`. The odds come from `tools/hole05_board_sim.py`: they're model estimates, not measurements.
+
+### 9.1 Claude's check of the choice: right, with two things to watch
+
+- **Right:**
+  - It's the team's own reference, the Skee Roll photo, turned into a putt.
+  - It asks for two skills, aim and pace, so it plays more like golf than the Ladder would.
+  - It's still a plywood box you can build in about two days.
+  - The arcade look suits it.
+- **Watch 1: hole 4 is next door and plays the same game.** Hole 4's marquee is also "aim at holes for a score", in the same room. One of the two needs a different twist (Q3).
+- **Watch 2: the first-guess layout missed too often.** In the model, round 1's six equal holes left about a third of the lines up the board with no hole on them, and 30–65% of putts missed every hole. Section 9.3 changes the layout:
+  - 79% of lines now have a hole on them.
+  - An average player going for the ace still misses about 4 putts in 10, mostly by hitting too hard into the gutter. That's why rule 3 gives a second try: with it, about 1 player in 5 ends on a 4.
+
+### 9.2 How it plays
+
+**The rules (proposal):**
+1. Each player putts once from the tee, up the ramp.
+2. The hole it drops into is the score: the top hole 1, the middle two 2, the bottom three 3. Lift the ball out of its cup.
+3. If it rolls back to you or goes into the gutter, putt once more, +1. Two misses: write 4 and move on.
+4. Next player. A group of four takes about 2 minutes (estimate).
+
+With points instead of strokes, the holes are worth 100, 50 and 10, and a miss scores 0.
+
+**What players see:** the ball runs up the painted planks, slows on the slope, and either drops into a hole or stops and rolls back, crossing the holes again on the way down. Everyone in the queue can see where it ends.
+- The ace is small and straight up the middle.
+- The bigger 3s on the sides catch the near misses.
+- Going for the ace is always the best plan, which is how an arcade game should feel.
+
+**Odds from the model, going for the ace with one putt:**
+
+| Player | Ace (1) | 2 | 3 | Rolls back | Gutter |
+|---|---|---|---|---|---|
+| Good putter | 53% | 14% | 4% | 12% | 18% |
+| Average | 23% | 27% | 7% | 13% | 31% |
+| Beginner | 12% | 30% | 8% | 13% | 37% |
+
+**With rule 3 (one more putt after a miss):**
+
+| Player | Average score | Ace | Scores 4 | Putts each |
+|---|---|---|---|---|
+| Good putter | 1.75 | 53% | 10% | 1.3 |
+| Average | 2.36 | 24% | 21% | 1.4 |
+| Beginner | 2.72 | 11% | 29% | 1.5 |
+
+**Putt strength:**
+- The ace needs a medium putt, the same hit that would roll about 3.4 m on a carpet green.
+- The 2s need a 2.6 m hit and the 3s a 1.9 m hit.
+- The surface is varnished wood, so hitting too hard is the most common miss (the gutter column).
+
+**Where players stand:** beside the run-up, outside the rail, as on hole 1. Nobody stands on the hole.
+
+**What the model assumes:** a player's direction varies by 1° (good), 1.75° (average) or 3° (beginner), and their strength by 6%, 10% or 15%. That's a guess, so test it (9.9).
+
+### 9.3 What changed from the round 1 sketch, and why
+
+| | Round 1 sketch of B | Now | Why |
+|---|---|---|---|
+| Ramp angle | 15° | **12°** | A gentler putt, so less force is needed |
+| Inside width | 90 | **80** | Less board with no hole on it |
+| Holes | six ⌀10.8 | **3s: ⌀14, ⌀10.8, ⌀14 · 2s: ⌀13, ⌀13 · 1: ⌀10.8** | Bigger holes on the sides catch near misses. The ace stays small. The middle 3 stays small, so it doesn't swallow balls heading for the ace (section 3, rule 2) |
+| Rows, up the slope from the foot | 30, 60, 90 | **45, 75, 105** | The cup boxes need about 7 cm under the bottom row. At 45 the lowest box corner clears the floor by 1.3 cm |
+| Tee to the foot of the ramp | 130 | **98** | Shorter putts stay straighter |
+| Surface | carpet run-up | **varnished plywood everywhere** | The deck says "wooden ramp". Cheaper, no carpet joins, a gentler putt, and slightly better odds in the model |
+| Top of the ramp | gutter | **gutter (kept)** | Too hard must cost something, or the hardest hit wins. Fallback in 9.9 |
+
+**Together**, for an average player going for the ace with one putt, the changes take the model's ace from 19% to 23%, and its misses (rolled back or into the gutter) from 63% to 44%.
+
+### 9.4 How it looks (Claude's proposal)
+
+- **Coney Island boardwalk arcade.** Natural varnished wood with painted planks running up the lane (they double as aiming lines, with a dashed centre line). Red rails, red rings painted round each hole, and the score painted under each hole.
+- **The sign:** an arched board 98 cm tall at the top of the ramp, in red and white stripes like the Skee Roll photo.
+  - A cream panel carries the name and "top 1 · middle 2 · bottom 3".
+  - Marquee bulbs round the arch: a warm-white LED string, for the glow-lighting brief.
+  - The name is a placeholder, **"BOARDWALK ROLL"**. Avoid real brand and ride names ("Skee-Ball", "Wonder Wheel", "Cyclone", any food brand).
+- **Optional:** a bicycle-wheel Ferris wheel on top of the sign (buy it with hole 2's wheels). It must be screwed down, not loose.
+- **Placement:** the sign end goes against a wall of the HeartTots Room, with the tee facing into the room. It needs about 1 m of standing room behind the tee and along one side, clear of the door paths.
+
+### 9.5 How it's built
+
+**Two modules that bolt together on the flat**, so each one fits a car:
+- **Module 1, the run-up** (102.2 × 82.4 × 11.2): a 12 mm base on the floor with rails screwed on its edges, and a 3.6 mm skin glued between them.
+- **Module 2, the ramp box** (151.2 × 82.4 × 37.5, plus the sign):
+  - **Frame:** two side boards, which are both the frame and the rails, with four cross ribs standing on the floor between them.
+  - **Curve:** three curved formers make the joint into the slope (radius 150).
+  - **Deck:** a 12 mm deck on the ribs.
+  - **Skin:** one 3.6 mm sheet glued over the formers and the deck in a single piece. The ball never crosses a joint except the hairline where the modules meet, on the flat.
+
+**Layers:** 12 mm for the structure, plus a 3.6 mm skin over the whole playing surface. The skin is what makes the curve smooth and hides every joint.
+
+**The holes:** cut through skin and deck together after gluing.
+- The two ⌀10.8 holes: hole 1's 111 mm hole saw.
+- The ⌀13 and ⌀14 holes: a jigsaw and a string compass.
+- Sand every edge smooth and very slightly rounded. Tape the line first, so the skin doesn't splinter.
+
+**The cups are plywood boxes, not pipe.**
+- Under each hole hangs a box of 12 mm offcut sides (6 cm), square to the deck, with a 3.6 mm bottom and 1 cm of foam inside.
+- That's 6.6 cm deep to the foam, which meets the 60–68 mm rule. The inside is the hole + 1 cm, so fingers can lift the ball out.
+- Why not pipe: 160 mm drain pipe for the big holes is sold in long lengths at high prices (one listing: NZ$565 for 6 m), and offcut boxes cost nothing.
+
+**The gutter:** 12 wide and 8 deep at the top of the ramp, with felt on its floor. The sign is its back wall. Balls sit there until a player picks them out from the side.
+
+**The sign:** stands on the floor between the side boards, held by four steel angle brackets and the gutter floor. It unscrews for transport.
+
+**The build order** is on the plan sheet: shop cuts, then module 1, the ramp frame, the deck and skin, holes and boxes, gutter and sign, paint and varnish, and a test.
+
+### 9.6 Materials and cost
+
+| Item | Amount | S$ |
+|---|---|---|
+| 12 mm plywood (L.T, E0) | 2 sheets | 47.48 (found: the team member's price list) |
+| 3.6 mm plywood | 1 sheet | 11.75 (found) |
+| Screws 30–40 mm, panel pins, PVA glue, sandpaper | shared | ≈ 20–30 |
+| 4 steel angle brackets, 2 flat connector plates, 4 short bolts | | ≈ 10–20 |
+| Felt (gutter), 1 cm EVA foam (6 box bottoms), rubber or EVA pads | | ≈ 10–20 |
+| Red and white paint, clear water-based varnish (satin, about 1 L) | | ≈ 30–50 |
+| Warm-white LED string (optional) | 1 | ≈ 5–15 |
+| 111 mm hole saw | hole 1's | 0 |
+| **Hole 5 in all** | | **≈ S$135–195** (only the plywood is a found price) |
+
+That's within the hole's share of S$3–4k (about S$300–450). The plywood happens to cost the same as hole 1's, so one shop trip covers both holes: four 12 mm and two 3.6 mm sheets.
+
+### 9.7 Where to buy, walk-in
+
+| Item | Where | Checked? |
+|---|---|---|
+| Plywood, cut to the cutting sheet | Sing Mah Hup Kee, 1078 Eunos Ave 6 (the team member's price list); if they won't cut, Chip Seng Timber, 1049 Eunos Ave 6, is listed as cutting (`holes/hole-01-liberty.md` §7.3) | Prices yes; cutting not confirmed: phone first |
+| Screws, brackets, plates, bolts, glue, paint, varnish, sandpaper | Any neighbourhood hardware shop | Not checked |
+| Felt, EVA foam, LED string | A craft shop or Daiso | Not checked |
+
+**What to ask the shop to cut:** all the rectangles and strips on the cutting sheet:
+- the deck;
+- the base, the rails and the back rail;
+- the gutter floor;
+- the ribs (as rectangles);
+- the 6 cm strip;
+- the front strip;
+- the two skins;
+- the box bottoms (as squares).
+
+**Cut at home:**
+- the side boards' long diagonal, with a jigsaw or circular saw along a straightedge;
+- the formers' curve and the sign's arch, with a jigsaw;
+- the holes.
+
+**Measure the car first:** the built ramp box is about 151 × 82 × 38, and the largest flat piece is the 141 × 80 ramp skin.
+
+### 9.8 Time to build (estimate)
+
+About 1.5–2 days of work for two people, spread over 3 days for glue and varnish to dry:
+
+| Step | Time |
+|---|---|
+| Cuts at home | 2–3 h |
+| Module 1 | 1 h |
+| Ramp frame and deck | 3–4 h |
+| Skin | 1 h, plus overnight |
+| Holes and boxes | 2–3 h |
+| Gutter and sign | 2 h |
+| Paint and two coats of varnish | 2 h, plus drying |
+| Test | 1 h |
+
+**Tools:** a jigsaw with a fine blade, a drill-driver with a countersink bit, the 111 mm hole saw, a sander, clamps, weights for the skin, and a string compass.
+
+### 9.9 Robustness, safety and the test
+
+- **Nowhere for a ball to get lost.** The only openings are the six holes, into closed boxes, and the closed gutter. The skin meets the rails within 3 mm: about 24 mm traps balls, 3 mm doesn't.
+- **Nothing loose:**
+  - Everything is screwed and the modules are bolted.
+  - Pads underneath stop it sliding.
+  - The sign is held by brackets and stands against a wall.
+- **Edges:** rail tops sanded round, for shins and hands.
+- **Trip points:** it's a low, bright-red box. Keep it out of door paths, with 1 m clear round the tee.
+- **Fire:** plywood, paint, a little felt and six small foam pads. No blue foam on this hole.
+- **The test:**
+  1. Before cutting the holes, putt 20 balls up the centre line. Check there's no hop at the curve and that the strength feels right.
+  2. After cutting, have two or three people of different skill take 20 putts at each target, and count the results.
+- **If too many balls go into the gutter:** lay a felt-covered strip in the gutter at deck level (an offcut on two 8 cm spacers). The sign then becomes a padded back wall and every ball comes back down the board. That's quick to do and to undo.
+
+### 9.10 Round 2 questions
+
+1. **Rules:** one putt only (fastest, about 1 minute a group), or "putt once more, +1" (Claude's pick, about 2 minutes)? And strokes or points for the whole course (deck Q4)?
+2. **The look:** Coney Island boardwalk arcade? Is "BOARDWALK ROLL" fine, or what would you call it? Bulbs on the sign: yes or no?
+3. **Hole 4 next door:** its marquee also has players aim at holes for a score. What makes hole 4 different? For example, a target you knock over rather than drop into, or a bank shot off the curtain.
+4. **Transport:** is there a van or an MPV? The ramp box is about 151 × 82 × 38.
+5. **Who builds, where and when?** Which of the tools in 9.8 does the team own?
+6. **The shop:** will you phone Sing Mah Hup Kee (or Chip Seng) to cut both holes' pieces in one trip?
+7. **Still open from round 1:** what does joining holes 5 and 6 across the wall mean, and is there a door at that spot (Q6)?
 
 ## Sources
 
@@ -215,4 +410,5 @@ Things every idea needs. The full list comes once the idea is chosen.
 - Skee-ball: [Wikipedia](https://en.wikipedia.org/wiki/Skee-ball); the brand's own history: [skeeball.com](https://skeeball.com/our-story).
 - Plinko pegs, pipe sizes, plywood bending and lips: `docs/working-papers/kulnari-research.md` (backlog).
 - Carpet drag and the climb formula: doc 14 and CLAUDE.md (lessons). Skate ramp prices and the hole 1 shopping list: `holes/hole-01-liberty.md` §2.3, §4 and §7.
-- The ball model and the drawing: `tools/make_hole05_sheets.py` (Claude's calculation; not measured).
+- The ball models and the drawings: `tools/make_hole05_sheets.py` (round 1), `tools/hole05_board_sim.py` and `tools/make_hole05_build.py` (round 2). Claude's calculation; not measured.
+- The price of 150 mm drain pipe (overseas listing, for scale only): [Mitre 10, Marley DWV 150 mm × 6 m](https://www.mitre10.co.nz/shop/marley-dwv-pipe-150mm-x-6m-grey/p/300420).
