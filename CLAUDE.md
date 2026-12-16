@@ -22,6 +22,11 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - **Hole 2 (Bike wheels, `holes/hole-02-bike-wheels.md`), 16 Dec:** the team member's answers: four half wheels facing the player, the ball always goes round, medium, buy the wheels, the New York touch later. Claude's proposal, waiting for confirmation: 122 × 487 cm, built as four modules on 6 cm ribs (the cup needs depth), 16-inch wheels (§6–7). Cut list: three 12 mm sheets, S$71.22 (§7.3, `holes/hole-02-cutting.png`); drawing `holes/hole-02-plan.png`; both from `tools/make_hole02_sheets.py`. Walk-in wheel sources §6.5.
   - open: the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
 - **Hole 6, Pipes** (`holes/hole-06-pipes.md`), round 3 (16 Dec). The team member wants the L kept, and pipes that twist and surprise, with clear lucky and unlucky ones, short enough that no ball gets stuck. Claude's proposal, not decided (§6, `holes/hole-06-L-box.png`): a 14 cm raised deck under leg 1 and the corner; a 70 cm lidded box just after the corner; three 110 mm pipes, each 70 cm and downhill all the way. Express (lucky) goes to the cup line, Local (middle) beside the cup, and Wrong way (unlucky, the middle mouth) crosses over Local into a tray: back to the tee. Round 2's crossings clashed across the pipes' full width; `tools/make_hole06_sheets.py` now checks that. Open: §6.5.
+- **Hole 7, the bridge (`holes/hole-07-bridge.md`), round 1 (16 Dec):** the team member asked for Claude's reading first, to correct. Drawn in `holes/hole-07-plan.png` (from `tools/make_hole07_sheet.py`). Claude's reading:
+  - a level bridge with no walls, so line is the test; a ball off the edge falls into the river (blue felt at floor level), with hole 1's water rule;
+  - Brooklyn Bridge rather than the slide's "golden state" (Golden Gate, San Francisco);
+  - deck 25 × 180 cm, smooth metal on plywood; 360 × 132 cm overall;
+  - questions in §4; nothing decided.
 - **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Hole 5 (`holes/hole-05-ramp.md`) is on round 2 (16 Dec): the team member chose idea B, the Arcade Board.** Claude's design (section 9, a proposal):
   - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits; adversarially reviewed 16 Dec, nine fixes made (§9.11);
@@ -129,8 +134,9 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
 - `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`). `holes/plywood-cut-list.md` (and `.png`, from `tools/make_cut_list.py`) is the plywood order and every cut for all holes so far: keep it in step when a hole changes.
+- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`, `hole-07-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`).
 - `docs/25-printer-h2c.md`: the team's 3D printer (Bambu Lab H2C): specs, and what they mean for printed parts.
-- `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
+- `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet. `tools/make_hole07_sheet.py` does the same for hole 7.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.
 - `README.md`: an index of every file. `docs/project-brief.md`: the original context and the **decision log**.
 - `reference/team-deck-2026-12-15/`: the deck's slides 1–13 (slide 14, a skate-ramp product page showing a child, isn't saved).
