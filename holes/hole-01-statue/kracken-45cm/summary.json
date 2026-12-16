@@ -1,0 +1,82 @@
+{
+ "model": "kracken",
+ "size_cm": 45,
+ "height_mm": 449.1,
+ "split_mm": 134.7,
+ "flame_from_mm": 419.9,
+ "dowels": [
+  [
+   5.7,
+   -9.5
+  ],
+  [
+   -30.3,
+   -9.5
+  ]
+ ],
+ "dowel": "6 mm x 31 mm, holes 6.4 mm x 16 mm each side",
+ "flame_pin": "3 mm x 11 mm",
+ "screws": "3 pilot holes 3.4 mm x 10 mm deep on a 78 mm circle (4 mm wood screws up through the top disc)",
+ "thin_parts_under_3mm": [],
+ "pieces": {
+  "1-bottom": {
+   "size_mm": [
+    116,
+    115,
+    135
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 741,
+   "est_grams": 228,
+   "est_hours_06": [
+    3.4,
+    5.7
+   ],
+   "triangles": 56210
+  },
+  "2-top": {
+   "size_mm": [
+    146,
+    101,
+    285
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 774,
+   "est_grams": 247,
+   "est_hours_06": [
+    3.7,
+    6.2
+   ],
+   "triangles": 103910
+  },
+  "3-flame": {
+   "size_mm": [
+    17,
+    29,
+    29
+   ],
+   "fits_printer": true,
+   "bodies": 1,
+   "volume_cm3": 4,
+   "est_grams": 3,
+   "est_hours_06": [
+    0.1,
+    0.1
+   ],
+   "triangles": 3212
+  }
+ },
+ "total": {
+  "est_grams": 478,
+  "est_hours_06": [
+   7.2,
+   12.0
+  ]
+ },
+ "base_mm": [
+  115,
+  115
+ ]
+}

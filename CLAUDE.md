@@ -11,12 +11,15 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - **Practical beats perfect.** "It's not a coding project": it must not look low quality, but uniform top quality everywhere isn't the goal.
   - **Buy in person in Singapore.** Speed matters more than the last dollar.
 - **The working plan is the team's deck:** `docs/24-team-deck.md`, transcribed, with slide images in `reference/team-deck-2026-12-15/`. It has ten hole ideas, eight of them placed on a new floor plan. Nothing in it is fixed.
-- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 3. **Version 2** (section 7) is the team member's Liberty Island design:
-  - the statue in the middle, the cup behind her, water at floor level round a hollow 10 cm plywood island;
+- **How we work now:** hole by hole, starting with hole 1, each in a working sheet in `holes/`. Hole 1 (`holes/hole-01-liberty.md`) is on round 4. **Version 2** (section 7, changes explained in section 8) is the team member's Liberty Island design:
+  - the statue in the middle on a 160 mm PVC pipe bumper, the cup 35 cm straight behind her (no ace), water at floor level round a hollow 10 cm plywood island; the ramp stands on the floor (no step);
+  - water: +1 stroke, replay from where you just played;
   - 359 × 164 cm;
-  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos);
-  - drawings `holes/hole-01-plan.png` and `holes/hole-01-cutting.png`, in cm;
-  - round 3 questions in its section 7.6. Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+  - plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee (Eunos); the team member is phoning them;
+  - drawings `holes/hole-01-plan.png`, `holes/hole-01-plan-simple.png` (measurements only) and `holes/hole-01-cutting.png`, in cm;
+  - the statue: **The Kracken's model at 60 cm** (decided 15 Dec, "the cleaner one"; CC BY 4.0, credit at the hole), three pieces on the H2C, ≈ 1 kg and ≈ 15–25 h (estimate). Files and a handoff for whoever prints it (`HANDOFF-printing-kracken-60cm.md`) in `holes/hole-01-statue/`, made by `tools/make_statue.py` (§8.7);
+  - open: the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Hole 5 (`holes/hole-05-ramp.md`) is on round 2 (16 Dec): the team member chose idea B, the Arcade Board.** Claude's design (section 9, a proposal):
   - putt up a 12° varnished-plywood ramp into six holes in a 3-2-1 pyramid (scores 3, 2, 1), with a gutter for overhits;
   - "putt once more, +1" after a miss;
@@ -39,7 +42,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 10 holes for now, probably pruned to 8 (team member, 15 Dec).
 - "10 min/team (4pax)": the team member answered "I think we need 1 per person". One putter each, or about a minute per person per hole (then a group takes 30–40 min for the course)? Ask again.
 - Scoring: explained 15 Dec (strokes, points, or no scorecards); not chosen.
-- Who builds, when, and where; which tools are owned; the 3D printer's model and bed size.
+- Who builds, when, and where; which tools are owned (the team will work it out); the printer's combo and hotends.
 - The venue's fire rules for foam (XPS burns) and turf.
 
 ## The event (team deck, 15 Dec)
@@ -58,6 +61,7 @@ Claude Code loads this file at the start of every session, so keep it short and 
 - 15 Dec (a team member, after a team discussion): factory route dropped; budget about S$3–4k at most; DIY with found objects; the deck is the plan; earlier work goes to the backlog.
 - 16 Dec (a team member): hole 5 is **idea B, the Arcade Board**: a ramp with several scoring holes, played for aim and pace (`holes/hole-05-ramp.md` §9; the size, rules and look are Claude's proposal).
 - 15 Dec (a team member): the venue is The Yard (TLR 1): the main room and the HeartTots Room, with the measurements above. Hole 1 statue: "life-sized" means in proportion to the hole (playable, printable, visible), not person-sized; players play from outside the holes rather than standing on them.
+- 15 Dec (a team member): hole 1's statue is The Kracken's model at 60 cm ("the cleaner one"; Claude's reading, over the bronze scan).
 - Auditorium facts (team, 18–20 Nov) are in `docs/backlog.md` §3; that room is no longer the venue.
 
 ## Lessons from earlier work that still apply
@@ -119,7 +123,8 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 ## Where things are
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
-- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`).
+- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`).
+- `docs/25-printer-h2c.md`: the team's 3D printer (Bambu Lab H2C): specs, and what they mean for printed parts.
 - `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.
 - `README.md`: an index of every file. `docs/project-brief.md`: the original context and the **decision log**.
