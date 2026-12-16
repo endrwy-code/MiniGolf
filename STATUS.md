@@ -10,7 +10,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 2 | Bike wheels | **Version 3 (16 Dec): whole wheels through slots in the deck.** 16-inch, Shopee and the slots are decided; **waiting for the OK** on the size and the 10 cm deck | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | After the OK |
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
-| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six scattered holes, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the scattered layout, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
+| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six equal cups laid out as the team's photo, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the photo layout on the ramp, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
 | 6 | Pipes | **Ideas, round 3:** a proposal with rough sizes; 5 questions open | ≈ 340 × 300 (L shape) | No ("to work out") | No |
 | 7 | Bridge | **Ideas, round 1:** Claude's reading with proposed sizes; no answers yet (8 questions) | ≈ 360 × 132 | No (rough guess: 2 × 12 mm) | No |
 | 8 | Sand | **Not started** (an 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in the archive) | – | – | No |
@@ -54,7 +54,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
   - A straight grass lane, 120 wide, on a deck 10 cm high (four modules).
   - Four whole 16-inch wheels stand on the floor through slots, a quarter hidden. They zigzag across it, so there's no straight putt. Par 3.
 - **5 Arcade Board:**
-  - Putt up a 12° varnished-plywood ramp into one of six scattered holes, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
+  - Putt up a 12° varnished-plywood ramp into one of six cups laid out as the team's reference photo, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
   - A Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
 - **6 Pipes:**
   - An L lane, 60 wide, on a 14 cm deck.

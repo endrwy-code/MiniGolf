@@ -37,19 +37,18 @@ H5 = {
     "angle": 12,          # ramp angle (degrees)
     "R": 150,             # radius of the curved joint between the flat and the ramp
     "top_s": 125,         # ramp length up the slope, from the foot to the gutter's edge
-    # Scattered holes, numbered by how hard they are (team member, 16 Dec: top is 1, harder = lower). The layout is
-    # Claude's, from the ball model: the numbers follow an average player's odds of sinking the hole they aim at.
-    # A short ball rolls straight back down the slope, so no hole sits directly below the 1, 2 or 4 (they'd catch
-    # its near misses. Spread out on 16 Dec (team member: "too close"; the 6 more central). Each box clears the ribs.
+    # The team member's reference photo, copied (16 Dec): six equal cups, 1 at the top, then 2 just below and right,
+    # 3 left, 4 right, 5 far left, 6 low and near the middle. Positions measured off the photo and scaled to this ramp
+    # (across 1:1 to the 80 cm width; along squeezed to fit between the floor and the gutter). All ⌀11.1: one hole saw.
     "rows": [             # (s, [(y, finished hole diameter, score), ...]); y + is left, facing the sign
-        (112, [(0, 11.1, "1")]),     # top, straight up the middle; 111 mm hole saw (hole 1's)
-        (106, [(-28, 11.1, "2")]),   # top right corner; 111 mm hole saw too
-        (80, [(27, 12, "3")]),       # left, halfway up
-        (70, [(-9, 13, "4")]),       # just right of centre
-        (48, [(-29, 13, "5")]),      # low right
-        (46, [(12, 14, "6")]),       # low, a little left of centre
+        (116, [(2, 11.1, "1")]),
+        (101, [(-6.5, 11.1, "2")]),
+        (89, [(16, 11.1, "3")]),
+        (72, [(-22, 11.1, "4")]),
+        (65, [(29.5, 11.1, "5")]),
+        (46, [(5, 11.1, "6")]),
     ],
-    "ribs_s": (20, 60, 90, 124.4),   # cross ribs under the deck (centres, s); the last one closes the deck's top end
+    "ribs_s": (20, 55.5, 80.5, 124.4),   # cross ribs under the deck (centres, s); the last one closes the deck's top end
     "gutter": 12, "gutter_depth": 8,
     "sign_h": 98, "sign_arch": 18,  # the sign stands on the floor between the side boards; arched top
     "box_side": 6.0,      # cup boxes: sides hang 6 below the deck
@@ -444,7 +443,7 @@ def perspective(c):
     tz = g["z0"] + 0.05
     b.append(poly(c.pts([(H5['tee_x'] - 4, -6, tz), (H5['tee_x'] + 4, -6, tz), (H5['tee_x'] + 4, 6, tz), (H5['tee_x'] - 4, 6, tz)]),
                   "none", RED, 2))
-    sa, ya, da, la = 112, 0, 11.1, "1"
+    sa, ya, da, la = 116, 2, 11.1, "1"
     path = [(H5["tee_x"] + 6, 0, surf_z(H5["tee_x"] + 6) + 0.3)] + [(x, 0, z + 0.3) for x, z in prof_s if x > H5["tee_x"] + 6 and x < ramp_pt(sa - 8, 0)[0]]
     b.append(pline(c.pts(path), "#ffffff", 2.4, 'stroke-dasharray="3 6" stroke-linecap="round"'))
     bx, by = c.p((H5["tee_x"], 0, g["z0"] + 2.135))
@@ -480,9 +479,9 @@ def look_sheet():
     b += perspective(c)
     # numbered markers on the drawing, with a key underneath (no long leader lines)
     marks = [
-        (c.p(ramp_pt(112, 0, 0)), (22, -14), "the ace: ⌀11.1, top middle, scores 1 (hardest)"),
-        (c.p(ramp_pt(106, -28, 0)), (24, -6), "holes scattered, numbered by difficulty: 2 top right … 6 low middle"),
-        (c.p(ramp_pt(46, 12, 0)), (-30, 12), "6: biggest (⌀14), low, a little left of centre: the easiest"),
+        (c.p(ramp_pt(116, 2, 0)), (22, -14), "the 1: top middle, the hardest"),
+        (c.p(ramp_pt(101, -6.5, 0)), (24, -6), "six equal ⌀11.1 cups, laid out as the team's photo"),
+        (c.p(ramp_pt(46, 5, 0)), (-30, 12), "6: low, near the middle: the easiest"),
         (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard. Putt once more, +1"),
         (c.p((g["x_g1"], 20, 86)), (-30, -10), "sign: red and white stripes, marquee bulbs (LED string)"),
         (c.p((g["xc1"] - 8, 20, surf_z(g["xc1"] - 8))), (-34, 0), "curved joint: no bump where the ramp starts"),
@@ -525,7 +524,7 @@ def look_sheet():
         "drops into a hole or stops and rolls back, crossing the",
         "holes again on the way down. Wherever it stops, everyone",
         "waiting can see it. The 1 is high up the middle; the 2 sits",
-        "high in a corner; the easy 5 and 6 are low and big, the 6",
+        "just below it; the easy 5 and 6 are lower down, the 6",
         "near the middle.",
     ]
     for i, r_ in enumerate(seen):

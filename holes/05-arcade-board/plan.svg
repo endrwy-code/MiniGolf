@@ -17,33 +17,33 @@
 <line x1="124.1" y1="518.0" x2="936.9" y2="518.0" stroke="#b48a52" stroke-width="0.8" />
 <line x1="124.1" y1="552.0" x2="936.9" y2="552.0" stroke="#b48a52" stroke-width="0.8" />
 <line x1="587.7" y1="314.0" x2="587.7" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
-<line x1="720.7" y1="314.0" x2="720.7" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
-<line x1="820.5" y1="314.0" x2="820.5" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="705.8" y1="314.0" x2="705.8" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="788.9" y1="314.0" x2="788.9" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
 <line x1="934.9" y1="314.0" x2="934.9" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
-<ellipse cx="893.7" cy="450.0" rx="25.8" ry="26.3" fill="#c8323c"/>
-<ellipse cx="893.7" cy="450.0" rx="18.5" ry="18.9" fill="#23262d"/>
-<text x="863.2" y="456.0" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >1</text>
-<text x="893.7" y="486.9" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
-<ellipse cx="873.7" cy="545.2" rx="25.8" ry="26.3" fill="#c8323c"/>
-<ellipse cx="873.7" cy="545.2" rx="18.5" ry="18.9" fill="#23262d"/>
-<text x="843.3" y="551.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
-<text x="873.7" y="582.1" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
-<ellipse cx="787.3" cy="358.2" rx="27.3" ry="27.9" fill="#c8323c"/>
-<ellipse cx="787.3" cy="358.2" rx="20.0" ry="20.4" fill="#23262d"/>
-<text x="755.3" y="364.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
-<text x="787.3" y="396.6" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀12</text>
-<ellipse cx="754.0" cy="480.6" rx="28.9" ry="29.6" fill="#c8323c"/>
-<ellipse cx="754.0" cy="480.6" rx="21.6" ry="22.1" fill="#23262d"/>
-<text x="720.4" y="486.6" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
-<text x="754.0" y="520.7" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀13</text>
-<ellipse cx="680.8" cy="548.6" rx="28.9" ry="29.6" fill="#c8323c"/>
-<ellipse cx="680.8" cy="548.6" rx="21.6" ry="22.1" fill="#23262d"/>
-<text x="647.2" y="554.6" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >5</text>
-<text x="680.8" y="588.7" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀13</text>
-<ellipse cx="674.2" cy="409.2" rx="30.6" ry="31.3" fill="#c8323c"/>
-<ellipse cx="674.2" cy="409.2" rx="23.3" ry="23.8" fill="#23262d"/>
-<text x="638.9" y="415.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >6</text>
-<text x="674.2" y="451.0" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀14</text>
+<ellipse cx="907.0" cy="443.2" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="907.0" cy="443.2" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="876.5" y="449.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >1</text>
+<text x="907.0" y="480.1" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<ellipse cx="857.1" cy="472.1" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="857.1" cy="472.1" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="826.6" y="478.1" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
+<text x="857.1" y="509.0" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<ellipse cx="817.2" cy="395.6" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="817.2" cy="395.6" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="786.7" y="401.6" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="817.2" y="432.5" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<ellipse cx="760.7" cy="524.8" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="760.7" cy="524.8" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="730.2" y="530.8" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
+<text x="760.7" y="561.7" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<ellipse cx="737.4" cy="349.7" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="737.4" cy="349.7" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="706.9" y="355.7" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >5</text>
+<text x="737.4" y="386.6" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<ellipse cx="674.2" cy="433.0" rx="25.8" ry="26.3" fill="#c8323c"/>
+<ellipse cx="674.2" cy="433.0" rx="18.5" ry="18.9" fill="#23262d"/>
+<text x="643.7" y="439.0" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >6</text>
+<text x="674.2" y="469.9" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀11.1</text>
 <circle cx="256.0" cy="450.0" r="7.3" fill="#ffffff" stroke="#1d2433" stroke-width="1.2" />
 <text x="256.0" y="476.0" font-size="13" fill="#4a5263" text-anchor="middle" font-weight="normal" >tee</text>
 <rect x="467.6" y="314.0" width="13.6" height="272.0" fill="none" stroke="#1d2433" stroke-width="1.2" stroke-dasharray="3 3"/>
@@ -92,47 +92,47 @@
 <text x="510.0" y="666.1" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >facing the sign</text>
 <text x="760.0" y="666.1" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >(+1, jigsaw)</text>
 <text x="120.0" y="688.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 1</text>
-<text x="240.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >112</text>
-<text x="350.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >127.7</text>
-<text x="510.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >0</text>
+<text x="240.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >116</text>
+<text x="350.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >131.7</text>
+<text x="510.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+2</text>
 <text x="650.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
 <text x="760.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
 <text x="860.0" y="688.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="120.0" y="708.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 2</text>
-<text x="240.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >106</text>
-<text x="350.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >121.7</text>
-<text x="510.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-28</text>
+<text x="240.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >101</text>
+<text x="350.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >116.7</text>
+<text x="510.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-6.5</text>
 <text x="650.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
 <text x="760.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
 <text x="860.0" y="708.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="120.0" y="728.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 3</text>
-<text x="240.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >80</text>
-<text x="350.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >95.7</text>
-<text x="510.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+27</text>
-<text x="650.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12</text>
-<text x="760.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >13</text>
-<text x="860.0" y="728.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
+<text x="240.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >89</text>
+<text x="350.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >104.7</text>
+<text x="510.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+16</text>
+<text x="650.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
+<text x="760.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
+<text x="860.0" y="728.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="120.0" y="748.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 4</text>
-<text x="240.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >70</text>
-<text x="350.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >85.7</text>
-<text x="510.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-9</text>
-<text x="650.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >13</text>
-<text x="760.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
-<text x="860.0" y="748.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
+<text x="240.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >72</text>
+<text x="350.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >87.7</text>
+<text x="510.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-22</text>
+<text x="650.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
+<text x="760.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
+<text x="860.0" y="748.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="120.0" y="768.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 5</text>
-<text x="240.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >48</text>
-<text x="350.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >63.7</text>
-<text x="510.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-29</text>
-<text x="650.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >13</text>
-<text x="760.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
-<text x="860.0" y="768.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
+<text x="240.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >65</text>
+<text x="350.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >80.7</text>
+<text x="510.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+29.5</text>
+<text x="650.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
+<text x="760.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
+<text x="860.0" y="768.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="120.0" y="788.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 6</text>
 <text x="240.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >46</text>
 <text x="350.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >61.7</text>
-<text x="510.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+12</text>
-<text x="650.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
-<text x="760.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >15</text>
-<text x="860.0" y="788.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
+<text x="510.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+5</text>
+<text x="650.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >11.1</text>
+<text x="760.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >12.1</text>
+<text x="860.0" y="788.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (hole 1's)</text>
 <text x="40.0" y="840.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >From the side (near side board removed)</text>
 <line x1="86.0" y1="1200.0" x2="1117.8" y2="1200.0" stroke="#8a91a0" stroke-width="1" />
 <rect x="120.0" y="1195.9" width="361.2" height="4.1" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
@@ -140,24 +140,18 @@
 <polygon points="467.6,1200.0 981.8,1200.0 981.8,1072.3 936.9,1072.3 467.6,1160.7" fill="#f3d3d6" stroke="#9e2430" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 3"/>
 <text x="732.9" y="1062.3" font-size="12.5" fill="#9e2430" text-anchor="middle" font-weight="normal" >far side board (2A), 10 above the surface</text>
 <rect x="585.7" y="1186.3" width="4.1" height="13.7" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
-<rect x="718.7" y="1158.0" width="4.1" height="42.0" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
-<rect x="818.5" y="1136.8" width="4.1" height="63.2" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
+<rect x="703.7" y="1161.2" width="4.1" height="38.8" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
+<rect x="786.9" y="1143.5" width="4.1" height="56.5" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
 <rect x="932.9" y="1112.5" width="4.1" height="87.5" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" />
 <polygon points="481.2,1195.7 485.8,1195.6 490.4,1195.4 495.1,1195.2 499.7,1194.9 504.3,1194.6 508.9,1194.2 513.5,1193.8 518.2,1193.4 522.8,1192.9 527.4,1192.4 532.0,1191.8 536.7,1191.2 541.3,1190.6 545.9,1189.9 550.5,1189.1 555.1,1188.3 559.8,1187.5 564.4,1186.7 569.0,1185.7 573.6,1184.8 573.6,1200.0 481.2,1200.0" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <polygon points="573.9,1184.7 937.2,1107.5 938.0,1111.5 574.7,1188.7" fill="#c9a46c" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <polyline points="124.1,1194.7 467.6,1194.7 470.2,1194.7 472.9,1194.7 475.5,1194.6 478.2,1194.6 480.9,1194.5 483.5,1194.4 486.2,1194.4 488.8,1194.3 491.5,1194.1 494.1,1194.0 496.8,1193.9 499.4,1193.7 502.1,1193.5 504.7,1193.3 507.4,1193.1 510.0,1192.9 512.7,1192.7 515.3,1192.5 518.0,1192.2 520.6,1191.9 523.3,1191.6 525.9,1191.4 528.6,1191.0 531.2,1190.7 533.9,1190.4 536.5,1190.0 539.2,1189.6 541.8,1189.3 544.5,1188.9 547.1,1188.5 549.8,1188.0 552.4,1187.6 555.1,1187.1 557.7,1186.7 560.4,1186.2 563.0,1185.7 565.7,1185.2 568.3,1184.6 571.0,1184.1 573.6,1183.6 936.9,1106.3" fill="none" stroke="#b48a52" stroke-width="3" stroke-linejoin="round" />
-<polygon points="870.7,1125.8 918.9,1115.6 923.4,1136.7 875.2,1147.0" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
-<line x1="875.2" y1="1119.1" x2="912.1" y2="1111.3" stroke="#23262d" stroke-width="4" />
-<text x="890.9" y="1096.2" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >1</text>
-<polygon points="850.7,1130.1 898.9,1119.8 903.4,1141.0 855.2,1151.2" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
-<line x1="855.2" y1="1123.4" x2="892.1" y2="1115.5" stroke="#23262d" stroke-width="4" />
-<text x="870.9" y="1100.5" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
-<polygon points="727.8,1156.2 782.4,1144.6 786.9,1165.8 732.3,1177.3" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
-<line x1="732.3" y1="1149.5" x2="775.5" y2="1140.3" stroke="#23262d" stroke-width="4" />
-<text x="751.2" y="1125.9" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
-<polygon points="654.7,1171.7 709.2,1160.2 713.7,1181.3 659.2,1192.9" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
-<line x1="659.1" y1="1165.0" x2="702.4" y2="1155.8" stroke="#23262d" stroke-width="4" />
-<text x="678.0" y="1141.5" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >5</text>
+<polygon points="834.1,1133.6 882.3,1123.4 886.8,1144.5 838.6,1154.8" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
+<line x1="838.6" y1="1126.9" x2="875.5" y2="1119.0" stroke="#23262d" stroke-width="4" />
+<text x="854.3" y="1104.0" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
+<polygon points="737.6,1154.1 785.9,1143.9 790.4,1165.0 742.1,1175.3" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
+<line x1="742.1" y1="1147.4" x2="779.0" y2="1139.5" stroke="#23262d" stroke-width="4" />
+<text x="757.8" y="1124.5" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
 <rect x="936.9" y="1133.5" width="40.8" height="4.1" fill="#3b4250" stroke="#1d2433" stroke-width="0.8" />
 <polygon points="977.7,1200.0 981.8,1200.0 981.8,866.8 977.7,866.8" fill="#c8323c" stroke="#9e2430" stroke-width="1" stroke-linejoin="round" />
 <circle cx="256.0" cy="1187.4" r="7.3" fill="#ffffff" stroke="#1d2433" stroke-width="1.2" />
@@ -186,7 +180,7 @@
 <text x="467.6" y="1417.6" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Former top edge, height above the floor at cm along it from the low end:  0 → 1.25  ·  5 → 1.47  ·  10 → 1.85  ·  15 → 2.41  ·  20 → 3.13  ·  25 → 4.03  ·  27.2 → 4.48</text>
 <text x="621.0" y="1302.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" ></text>
 <text x="642.9" y="1113.2" font-size="16" fill="#1d2433" text-anchor="middle" font-weight="bold" >12°</text>
-<text x="613.6" y="1302.0" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >ribs at 20, 60, 90, 124.4 up the slope; heights 4.0, 12.3, 18.6, 25.7</text>
+<text x="613.6" y="1302.0" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >ribs at 20, 55.5, 80.5, 124.4 up the slope; heights 4.0, 11.4, 16.6, 25.7</text>
 <text x="800.9" y="1302.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" ></text>
 <text x="1290.0" y="840.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Cup box under a ⌀14 hole (section, drawn level)</text>
 <rect x="1290.0" y="900.0" width="336.6" height="3.2" fill="#b48a52" stroke="#1d2433" stroke-width="0.6" />
@@ -218,7 +212,7 @@
 <text x="1290.0" y="1090.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >ledge. Sides (3A) screwed down through the deck from</text>
 <text x="1290.0" y="1110.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >above before the skin goes on (pilot holes, 30 mm screws);</text>
 <text x="1290.0" y="1130.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >bottom (3B) glued and pinned last; 1 cm foam inside so the</text>
-<text x="1290.0" y="1150.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >ball can't bounce out. Lowest box corner: 1.5 cm above</text>
+<text x="1290.0" y="1150.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >ball can't bounce out. Lowest box corner: 1.8 cm above</text>
 <text x="1290.0" y="1170.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >the floor, which is why no hole is lower than 46 up the slope.</text>
 <text x="40.0" y="1460.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >Build order (short)</text>
 <text x="40.0" y="1490.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: the rectangles and strips (cutting sheet). At home: the side boards' diagonal, the formers' tops (offsets above), the sign's arch, 1A's notch.</text>

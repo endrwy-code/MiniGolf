@@ -10,8 +10,8 @@
 <text x="528.3" y="307.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >1A run-up base</text>
 <polygon points="688.8,180.0 700.9,180.0 700.9,420.0 688.8,420.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="694.9" y="304.0" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >2B</text>
-<polygon points="702.1,180.0 739.2,180.0 739.2,420.0 702.1,420.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="720.6" y="304.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >2B</text>
+<polygon points="702.1,180.0 736.3,180.0 736.3,420.0 702.1,420.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="719.2" y="304.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >2B</text>
 <polygon points="40.0,428.4 346.7,428.4 346.7,459.5 40.0,459.5" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="193.4" y="447.9" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >1B rail</text>
 <polygon points="40.0,460.7 346.7,460.7 346.7,491.8 40.0,491.8" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
@@ -26,8 +26,8 @@
 <text x="607.1" y="447.1" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >2G</text>
 <polygon points="40.0,497.9 772.0,497.9 772.0,515.9 40.0,515.9" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="406.0" y="510.9" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3A box-side strip</text>
-<polygon points="40.0,517.1 385.6,517.1 385.6,535.1 40.0,535.1" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="212.8" y="530.1" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3A box-side strip</text>
+<polygon points="40.0,517.1 294.4,517.1 294.4,535.1 40.0,535.1" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="167.2" y="530.1" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3A box-side strip</text>
 <text x="40.0" y="586.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 2</text>
 <rect x="40.0" y="598.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <polygon points="40.0,598.0 493.7,598.0 493.7,710.6 454.1,710.6 40.0,632.7" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
@@ -36,8 +36,8 @@
 <text x="139.8" y="718.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2A side board</text>
 <polygon points="40.0,755.2 280.0,755.2 280.0,832.4 40.0,832.4" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="160.0" y="797.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2B rib 25.7</text>
-<polygon points="40.0,833.6 280.0,833.6 280.0,889.4 40.0,889.4" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="160.0" y="865.5" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2B rib 18.6</text>
+<polygon points="40.0,833.6 280.0,833.6 280.0,883.4 40.0,883.4" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="160.0" y="862.5" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2B rib 16.6</text>
 <polygon points="281.2,755.2 362.8,755.2 362.8,768.6 281.2,768.6" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="322.0" y="765.9" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >2D</text>
 <polygon points="364.0,755.2 445.5,755.2 445.5,768.6 364.0,768.6" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
@@ -62,14 +62,14 @@
 <text x="61.8" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
 <polygon points="84.7,1257.2 128.2,1257.2 128.2,1300.7 84.7,1300.7" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="106.4" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
-<polygon points="129.4,1257.2 175.6,1257.2 175.6,1303.4 129.4,1303.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="152.5" y="1284.3" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
-<polygon points="176.8,1257.2 226.0,1257.2 226.0,1306.4 176.8,1306.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="201.4" y="1285.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
-<polygon points="227.2,1257.2 276.4,1257.2 276.4,1306.4 227.2,1306.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="251.8" y="1285.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
-<polygon points="277.6,1257.2 329.8,1257.2 329.8,1309.4 277.6,1309.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="303.7" y="1287.3" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
+<polygon points="129.4,1257.2 172.9,1257.2 172.9,1300.7 129.4,1300.7" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="151.1" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
+<polygon points="174.1,1257.2 217.6,1257.2 217.6,1300.7 174.1,1300.7" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="195.9" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
+<polygon points="218.8,1257.2 262.3,1257.2 262.3,1300.7 218.8,1300.7" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="240.5" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
+<polygon points="263.5,1257.2 307.0,1257.2 307.0,1300.7 263.5,1300.7" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="285.2" y="1283.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >3B</text>
 <text x="822.0" y="170.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Parts</text>
 <text x="822.0" y="200.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >ID</text>
 <text x="862.0" y="200.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Part</text>
@@ -116,7 +116,7 @@
 <text x="1047.0" y="398.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
 <text x="1092.0" y="398.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >80 × (see note)</text>
 <text x="1217.0" y="398.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
-<text x="1257.0" y="398.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >heights 4.0, 12.3, 18.6, 25.7; stand on the</text>
+<text x="1257.0" y="398.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >heights 4.0, 11.4, 16.6, 25.7; stand on the</text>
 <text x="1257.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >floor; square top edge, no bevel</text>
 <text x="822.0" y="435.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2C</text>
 <text x="862.0" y="435.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ramp deck</text>
@@ -164,7 +164,7 @@
 <text x="822.0" y="673.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3A</text>
 <text x="862.0" y="673.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cup box sides</text>
 <text x="1047.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
-<text x="1092.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6 wide, 350 long</text>
+<text x="1092.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6 wide, 319 long</text>
 <text x="1217.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >24</text>
 <text x="1257.0" y="673.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >four per hole, cut from two 6 cm strips</text>
 <text x="822.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3B</text>
@@ -174,12 +174,12 @@
 <text x="1217.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
 <text x="1257.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one per box, plus 1 cm foam inside</text>
 <text x="822.0" y="734.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Box side lengths (3A), cut from the strip</text>
-<text x="822.0" y="756.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 1 ⌀11.1 (s 112, y +0): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="775.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀11.1 (s 106, y -28): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀12 (s 80, y +27): 2 × 13.0 and 2 × 15.4</text>
-<text x="822.0" y="813.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 4 ⌀13 (s 70, y -9): 2 × 14.0 and 2 × 16.4</text>
-<text x="822.0" y="832.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 5 ⌀13 (s 48, y -29): 2 × 14.0 and 2 × 16.4</text>
-<text x="822.0" y="851.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 6 ⌀14 (s 46, y +12): 2 × 15.0 and 2 × 17.4</text>
+<text x="822.0" y="756.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 1 ⌀11.1 (s 116, y +2): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="775.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀11.1 (s 101, y -6.5): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀11.1 (s 89, y +16): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="813.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 4 ⌀11.1 (s 72, y -22): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="832.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 5 ⌀11.1 (s 65, y +29.5): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="851.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 6 ⌀11.1 (s 46, y +5): 2 × 12.1 and 2 × 14.5</text>
 <text x="822.0" y="892.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Hardware (not plywood)</text>
 <text x="822.0" y="914.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wood screws: 30 mm (≈ 100) and 12 mm (≈ 20); panel pins; PVA glue</text>
 <text x="822.0" y="933.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Sign: four 50 mm steel angle brackets, eight M6 × 30 bolts,</text>

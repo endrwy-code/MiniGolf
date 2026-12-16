@@ -217,6 +217,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | 9.10 Q1 again | "Overall our score counts in strokes... make it a 6 point system: top 1, second 2, ... sixth 6. Each hole is worth different points." Claude's check in 9.13 | **Yes: strokes, six holes worth 1–6** (team member). Replaces the points answer above. Which hole gets which number and the miss rule are Claude's proposal |
 | 16 Dec | 9.13, the layout | Sent a reference photo (six numbered cups scattered on a board). "Top 1, then make the holes not as uniform; the harder to score, the lower the number; easier, the higher." Claude's check and layout in 9.14 | **Yes: scattered holes, top 1, numbered by difficulty** (team member). Where each hole goes is Claude's proposal |
 | 16 Dec | 9.14, spacing | "Make it all more spread out a bit, it's too close; the 6 could be more central. That's all." Claude moved the holes (9.14, update) | **Yes** (team member) |
+| 16 Dec | 9.14, layout again | Sent the reference photo again: "How about just replicate this." Claude copied it (9.15) | **Yes: the photo's layout** (team member). Replaces 9.14's layouts |
 | 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
 | 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
@@ -537,6 +538,27 @@ The team member sent a photo of a home-made board with six numbered cups scatter
 - The 6 no longer sits under the 3, so that consolation is gone. Nothing sits directly below another hole.
 - Going for the 1 ties with going for the 2 for an average player (about 4.0 each) and is best for good putters. Going for the 1, the average is about 4.1 strokes; a beginner's is about 4.9.
 - Every box clears the ribs. The lowest, the 6's, clears the floor by 1.5 cm.
+
+### 9.15 The photo, copied (team member, 16 Dec)
+
+"How about just replicate this." **Done; it replaces 9.14's layouts.**
+
+- **How it was copied:** cup centres measured off the photo against the rug's width (about 11.5 px per cm). Across, scaled 1:1 to the 80 cm lane. Along, the photo's 85 cm spread is squeezed to 70 cm (s 46 to 116) to fit between the floor (the lowest box) and the gutter. The photo's cups look equal, so all six are ⌀11.1: one hole saw for everything.
+- **What wasn't copied:** the photo's carpet surface and the books as a backstop. The ramp stays varnished plywood with a gutter (9.3); say if you want either changed.
+- **Ribs moved:** 60 → 55.5 and 90 → 80.5, so every cup box sits between ribs. The longest deck span is now 44 cm (80.5 to 124.4), against 40 before. That's fine for 12 mm ply on two side boards, with the skin on top.
+
+| Scores | Up | Across | Sinks it, aiming at it: good / average / beginner | Average strokes aiming at it (average player) |
+|---|---|---|---|---|
+| 1 | 116 | +2 | 52 / 27 / 12% | 3.4 |
+| 2 | 101 | −6.5 | 58 / 28 / 12% | 3.9 |
+| 3 | 89 | +16 | 48 / 33 / 21% | 4.7 |
+| 4 | 72 | −22 | 47 / 43 / 30% | 5.3 |
+| 5 | 65 | +29.5 | 74 / 57 / 44% | 5.4 |
+| 6 | 46 | +5 | 91 / 63 / 37% | 6.3 |
+
+- **A correction to 9.14:** there, the photo's 6 under the 1 swallowed most failed aces. That test used a big ⌀14 6 right on the centre line. With the photo's equal small cups and the 6 a little off-centre, it doesn't: the order runs hardest to easiest for an average player, and going for the 1 is the best plan at every level.
+- **Watch in the putting test:** good putters find the 3 and the 4 about as hard as the 1, and for beginners the 5 is easier than the 6. Swap painted numbers if the real board disagrees.
+- Going for the 1: good putter about 2.2 strokes, average 3.6, beginner 4.5.
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 

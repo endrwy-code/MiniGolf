@@ -85,19 +85,19 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 | 1C | Back rail (tee end) | 12 | 80 × 10.4 | 1 | Between the run-up rails |
 | 1D | Run-up skin | 3.6 | 101.0 × 80 | 1 | Glued to the base between the rails |
 | 2A | Side boards | 12 | 151.2 × 37.5 | 2 | 11.6 high at the joint, 37.5 at the top: a nested pair on the diagonal, cut at home |
-| 2B | Cross ribs | 12 | 80 wide; 4.0, 12.3, 18.6 and 25.7 high | 4 | Stand on the floor; square top edge |
+| 2B | Cross ribs | 12 | 80 wide; 4.0, 11.4, 16.6 and 25.7 high (ribs at 20, 55.5, 80.5 and 124.4 up the slope) | 4 | Stand on the floor; square top edge |
 | 2C | Ramp deck | 12 | 109.2 × 80 | 1 | On the ribs, between the side boards |
 | 2D | Curve formers | 12 | 27.2 × 4.5 | 6 | Top edge from the offsets on the plan sheet, cut at home; about 15 apart |
 | 2F | Gutter floor | 12 | 80 × 12 | 1 | Felt on top |
 | 2G | Gutter cleats | 12 | 12 × 3 | 2 | Under the gutter floor |
 | 2H | Sign | 12 | 98 × 80 | 1 | Arched top (18 rise), cut at home |
 | 2J | Ramp skin | 3.6 | 141.7 × 80 | 1 | One piece over the formers and the deck; cut 1 long, trim at the gutter |
-| 3A | Cup box sides | 12 | 6 high | 24 | Four per box: 15.0, 15.0, 17.4, 17.4 for the ⌀ 14 hole; 14.0, 14.0, 16.4, 16.4 for each ⌀ 13 (two); 13.0, 13.0, 15.4, 15.4 for the ⌀ 12; 12.1, 12.1, 14.5, 14.5 for each ⌀ 11.1 (two) |
+| 3A | Cup box sides | 12 | 6 high | 24 | Four per box, all six the same: 12.1, 12.1, 14.5, 14.5 (every hole is ⌀ 11.1) |
 | 3B | Cup box bottoms | 3.6 | The box's outside size | 6 | 1 cm foam inside each |
 
 **The holes, at home:**
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
-- **Skin:** cut to the finished sizes: ⌀ 14, ⌀ 13 × 2 and ⌀ 12 (jigsaw), and ⌀ 11.1 × 2 (111 mm hole saw). The holes are scattered (16 Dec): positions in `holes/05-arcade-board/plan.png`.
+- **Skin:** six ⌀ 11.1 holes, all with the 111 mm hole saw. The layout copies the team's reference photo (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
 ## Bought with the wood (same trip if possible)
 
