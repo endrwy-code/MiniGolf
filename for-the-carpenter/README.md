@@ -11,9 +11,9 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | Hole | 12 mm sheets | 3.6 mm sheets | S$ (incl. GST) | Status |
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
-| 2 Bike wheels | 3 | – | 71.22 | **Wait** for the team's OK on the size and 16-inch wheels |
+| 2 Bike wheels | 4 | – | 94.96 | **Wait** for the team's OK on the size and the 10 cm deck |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Wait** for the round 2 answers (`holes/05-arcade-board/README.md`) |
-| **Total** | **7** | **2** | **189.68** | |
+| **Total** | **8** | **2** | **213.42** | |
 
 - **Holes 3, 4, 6, 7, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
@@ -45,23 +45,34 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 
 ## Hole 2, Bike wheels: wait for the OK
 
-Four modules, each a hollow box: a 122 × 121.8 top on four 6 cm ribs, with 10 cm rails on top. The surface is 7.2 above the floor.
+Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the deck, with about a quarter of each wheel below the grass. Four modules, each a hollow box: a 122 × 121.8 top on four 8.8 cm ribs, with 10 cm rails on top. The surface is 10 above the floor, the same as hole 1's island.
 
-**Sheets 2-A and 2-B, 12 mm:** each cut once across the middle, giving 4 module tops of 122 × 121.8. The cup hole goes in the fourth (⌀ 11.1, centre 61 from each long edge and 46 from the far end; at home).
+**Sheets 2-A and 2-B, 12 mm:** each cut once across the middle, giving 4 module tops of 122 × 121.8.
+- At home: four wheel slots, 37 × 6 (jigsaw); positions on `hole-02-cutting.png`. Measure the real wheels first: the slot is the wheel's width where it meets the grass, plus 1, by the tyre's width, plus 0.6.
+- The cup hole goes in the fourth top: ⌀ 11.1, centre 61 from each long edge and 46 from the far end.
 
-**Sheet 2-C, 12 mm:** cut across the middle. Rip the left half into 10 cm strips and the right half into 6 cm strips.
+**Sheet 2-C, 12 mm:** cut across the middle. Rip the left half into 10 cm strips and the right half into 8.8 cm strips.
+
+**Sheet 2-D, 12 mm:** cut across the middle. Rip one half into 8 strips of 8.8 cm; the other half is spare for other holes.
 
 | Part | Size | Qty | Notes |
 |---|---|---|---|
 | Side rails | 121.8 × 10 | 8 | Two per module, on top of the long edges |
 | End rails | 119.6 × 10 | 2 | 10 cm strips trimmed; modules 1 and 4 |
 | Splice plates | 20 × 8 | 6 | From the leftover strip; across each joint, outside the rails |
-| Edge ribs | 121.8 × 6 | 8 | Two per module, under the long edges |
-| Inner ribs | 121.8 × 6 | 4 | Modules 2 and 3; left faces 40 and 80.8 from the left edge |
-| Inner ribs, short | 120.6 × 6 | 4 | Modules 1 and 4, leaving room for the end caps |
-| End caps | 119.6 × 6 | 2 | Close the hollow at the two ends |
+| Edge ribs | 121.8 × 8.8 | 8 | Two per module, under the long edges |
+| Inner ribs | 121.8 × 8.8 | 4 | Modules 2 and 3 |
+| Inner ribs, short | 120.6 × 8.8 | 4 | Modules 1 and 4, leaving room for the end caps |
+| End caps | 119.6 × 8.8 | 2 | Close the hollow at the two ends |
+| Wheel guides | 34 × 8.8 | 8 | Two per wheel, under the top, one on each side of its slot, 6 apart |
 
-**Shop cuts:** 3 cuts across the middle, 10 rips at 10 cm, 18 rips at 6 cm. Ask whether their saw rips strips as narrow as 6 cm. Spare: one 10 cm and one 6 cm strip.
+- **The inner ribs move from module to module, so none crosses a wheel.** Their left faces, measured from the left edge as seen from the tee, are:
+  - module 1: 52 and 88;
+  - module 2: 30 and 91;
+  - module 3: 46 and 76;
+  - module 4: 40 and 80.8.
+
+**Shop cuts:** 4 cuts across the middle, 10 rips at 10 cm, and 21 rips at 8.8 cm. Spare: a half sheet, part of another, and one 10 cm strip.
 
 ## Hole 5, Arcade Board: wait for the round 2 answers
 
@@ -97,10 +108,10 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
   - two flat steel mending plates;
   - grass, lawn edging and blue felt or carpet.
 - **Hole 2:**
-  - 7.2 cm of 110 mm uPVC and a foam pad;
+  - 10 cm of 110 mm uPVC and a 3.6 cm foam pad;
   - 100, 40 and 25 mm screws;
   - ≈ 6 m² of grass and carpet tape;
-  - four 16-inch wheels.
+  - four whole 16-inch wheels (Shopee), and three small printed fillers.
 - **Hole 5:**
   - screws, panel pins and PVA glue;
   - 4 angle brackets, 8 M6 bolts and 2 mending plates;
