@@ -81,13 +81,12 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 | 2G | Gutter cleats | 12 | 12 × 3 | 2 | Under the gutter floor |
 | 2H | Sign | 12 | 98 × 80 | 1 | Arched top (18 rise), cut at home |
 | 2J | Ramp skin | 3.6 | 141.7 × 80 | 1 | One piece over the formers and the deck; cut 1 long, trim at the gutter |
-| 3A | Cup box sides | 12 | 6 high | 24 | Four per box: 15.0, 15.0, 17.4, 17.4 for each ⌀ 14 hole (two boxes); 14.0, 14.0, 16.4, 16.4 for each ⌀ 13 (two); 12.1, 12.1, 14.5, 14.5 for the ⌀ 11.1 ace; 9.9, 9.9, 12.3, 12.3 for the ⌀ 8.9 middle 3 |
+| 3A | Cup box sides | 12 | 6 high | 24 | Four per box: 15.0, 15.0, 17.4, 17.4 for the ⌀ 14 hole; 14.0, 14.0, 16.4, 16.4 for each ⌀ 13 (two); 13.0, 13.0, 15.4, 15.4 for each ⌀ 12 (two); 12.1, 12.1, 14.5, 14.5 for the ⌀ 11.1 ace |
 | 3B | Cup box bottoms | 3.6 | The box's outside size | 6 | 1 cm foam inside each |
 
 **The holes, at home:**
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
-- **Skin:** cut to the finished sizes: ⌀ 14 × 2 and ⌀ 13 × 2 (jigsaw), and ⌀ 11.1 (111 mm hole saw).
-- **The middle 3 (⌀ 8.9, an 89 mm hole saw):** cut only after a putting test (`holes/05-arcade-board/working-sheet.md` §9.5).
+- **Skin:** cut to the finished sizes: ⌀ 14, ⌀ 13 × 2 and ⌀ 12 × 2 (jigsaw), and ⌀ 11.1 (111 mm hole saw). The holes are scattered (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
 ## Bought with the wood (same trip if possible)
 
@@ -106,6 +105,5 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
   - 4 angle brackets, 8 M6 bolts and 2 mending plates;
   - felt and 1 cm EVA foam;
   - non-slip rug underlay;
-  - paint and varnish;
-  - an 89 mm hole saw.
+  - paint and varnish.
 - **Shared:** the 111 mm hole saw (holes 1, 2 and 5).

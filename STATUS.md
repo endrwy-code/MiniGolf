@@ -10,7 +10,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | 2 | Bike wheels | **Designed; waiting for the team's OK** on the size and 16-inch wheels | 122 × 487 | **Yes:** 3 × 12 mm, S$71.22 | After the OK |
 | 3 | Loop | **Not started** | – | – | No |
 | 4 | Broadway | **Not started** | – | – | No |
-| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes, six holes worth 1–6; name BOARDWALK ROLL; space OK. 4 questions left (which hole gets which number, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
+| 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six scattered holes, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the scattered layout, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
 | 6 | Pipes | **Ideas, round 3:** a proposal with rough sizes; 5 questions open | ≈ 340 × 300 (L shape) | No ("to work out") | No |
 | 7 | Bridge | **Ideas, round 1:** Claude's reading with proposed sizes; no answers yet (8 questions) | ≈ 360 × 132 | No (rough guess: 2 × 12 mm) | No |
 | 8 | Sand | **Not started** (an 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in the archive) | – | – | No |
@@ -54,8 +54,8 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
   - A straight grass lane, 120 wide, on a deck 7.2 cm high (four modules).
   - Four 16-inch half wheels zigzag across it, so there's no straight putt. Par 3.
 - **5 Arcade Board:**
-  - Putt up a 12° varnished-plywood ramp into one of six holes in a 3-2-1 pyramid, with a gutter for overhits.
-  - A Coney Island boardwalk arcade sign ("BOARDWALK ROLL", a placeholder name).
+  - Putt up a 12° varnished-plywood ramp into one of six scattered holes, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
+  - A Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
 - **6 Pipes:**
   - An L lane, 60 wide, on a 14 cm deck.
   - After the corner, a 70 cm box with three mouths: Express (lucky, near the cup), Local (beside the cup) and Wrong Way (unlucky, into a tray: back to the start).

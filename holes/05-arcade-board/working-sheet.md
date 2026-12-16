@@ -4,7 +4,7 @@ Started 16 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/08-hole-5-wooden-ramp.jpg`. Deck summary: `docs/team-deck.md`.
 
-**Update (16 Dec, round 2 answers):** strokes like the rest of the course, with six holes worth 1 to 6 (9.13, which replaces 9.12's points); the name BOARDWALK ROLL; transport, space, hole 4 and hole 6 settled or parked. See the answers log (section 8) and Claude's check of the points rule (9.12). Four questions are left (README).
+**Update (16 Dec, round 2 answers):** strokes like the rest of the course, with six holes worth 1 to 6 (9.13, which replaces 9.12's points), scattered and numbered by difficulty (9.14, which replaces the pyramid); the name BOARDWALK ROLL; transport, space, hole 4 and hole 6 settled or parked. See the answers log (section 8) and Claude's check of the points rule (9.12). Four questions are left (README).
 
 **Where it stands (16 Dec, round 2):** the team member chose **idea B, the Arcade Board** ("Ok lets do B"). The design is in **section 9**, and it wins over sections 4 and 5 where they differ.
 - **Drawings:**
@@ -215,6 +215,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | Which idea? | "Ok lets do B": the Arcade Board. Asked how it will look, how it plays and how it's built | **Yes: idea B** (team member). Claude's design in section 9 is a proposal |
 | 16 Dec | 9.10 Q1, rules | "Hole 5 uses a point system instead of strokes, unlike the rest of the course." Claude's check in 9.12: right for an arcade hole, but points can't be added to stroke totals, and "putt once more, +1" no longer fits | **Yes: points** (team member). The values (100/50/10), the 2-ball rule and how it goes on the scorecard are Claude's proposal (9.12) |
 | 16 Dec | 9.10 Q1 again | "Overall our score counts in strokes... make it a 6 point system: top 1, second 2, ... sixth 6. Each hole is worth different points." Claude's check in 9.13 | **Yes: strokes, six holes worth 1–6** (team member). Replaces the points answer above. Which hole gets which number and the miss rule are Claude's proposal |
+| 16 Dec | 9.13, the layout | Sent a reference photo (six numbered cups scattered on a board). "Top 1, then make the holes not as uniform; the harder to score, the lower the number; easier, the higher." Claude's check and layout in 9.14 | **Yes: scattered holes, top 1, numbered by difficulty** (team member). Where each hole goes is Claude's proposal |
 | 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
 | 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
@@ -488,6 +489,35 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
   Aiming at the big 5 (average player) lands it 83% of the time but scores about 5.2 with the retry, so playing safe doesn't pay. Aiming at the 2 scores about 3.3, close to the ace.
 - **Hole 5 becomes about a par 3** for an average player, against about 2.3 before. That matters for the course-wide stroke cap.
 - **Wood:** no change. The painted numbers, the sign ("lowest score wins · 1 to 6") and the plan's hole table are redrawn (`tools/make_hole05_build.py`).
+
+### 9.14 Scattered holes, numbered by difficulty (team member, 16 Dec): Claude's check and layout
+
+The team member sent a photo of a home-made board with six numbered cups scattered over a carpet, books stacked at the top as a backstop, and asked for the same idea: the top hole 1, the rest not uniform, and lower numbers for harder holes. **This replaces the pyramid and 9.13's number order.**
+
+**Verdict: right,** and better than 9.13. Every number now means something, which removes 9.13's left-against-right luck.
+
+**What the photo's layout misses, from the model** (`tools/hole05_board_sim.py`; scratch runs, average player):
+- **A ball that stops short rolls straight back down the slope.** Any hole directly below another catches its near misses. In the photo the 6 sits right below the 1, so most failed aces drop into the 6. In the model the 1 then sank only 6% of putts aimed at it, and aiming at the 1 averaged 5.8 strokes, worse than aiming at the 2 or 3. Nobody would go for the top.
+- **Distance up the slope isn't the only thing that makes a hole hard.** A high corner hole with an easy hole below it played easier than one in the middle. So the numbers come from the model, not from the height alone.
+
+**The layout (H5 in `tools/make_hole05_build.py`)**, in cm up the slope from the foot, across (+ is left, facing the sign), and finished ⌀:
+
+| Scores | Up | Across | ⌀ | Sinks it, aiming at it, one putt: good / average / beginner | Average strokes aiming at it, with the miss rule (average player) |
+|---|---|---|---|---|---|
+| 1 | 108 | 0 | 11.1 | 58 / 28 / 12% | 3.7 |
+| 2 | 100 | −24 | 12 | 41 / 32 / 22% | 4.1 |
+| 3 | 78 | +20 | 12 | 56 / 40 / 26% | 4.7 |
+| 4 | 72 | −8 | 13 | 86 / 56 / 31% | 4.2 |
+| 5 | 50 | −25 | 13 | 91 / 75 / 55% | 5.3 |
+| 6 | 46 | +24 | 14 | 95 / 83 / 64% | 6.1 |
+
+- The order runs hardest to easiest for average players and beginners. Good putters find the straight-up 1 easier than the corner 2; that's fine.
+- **Going for the 1 stays the best plan** for every level, so the top is the prize, not a trap.
+- The 6 sits under the 3 on purpose: a short putt at the 3 can drop into the 6 instead of rolling all the way back. Nothing sits under the 1, 2 or 4.
+- **Build checks:** every box clears the ribs (20, 60, 90, 124.4) and the floor (the 6's box by 1.5 cm, the lowest). The 89 mm hole saw and the "test, then cut the middle 3" step are gone. The wood is the same three sheets; only the box side lengths change (`for-the-carpenter/README.md`).
+- **The cost:** hole 5 gets harder. Average player about 3.7 strokes, beginner about 4.5 (9.13's pyramid: 3.1 and 3.8). With a course stroke cap, keep 7 for two misses or lower it.
+- **Test once built:** putt 20 balls at each hole. If the order is off, swap the painted numbers; the wood doesn't change.
+- **Fixed on the way:** the plan sheet's top view had left and right mirrored against the 3D view. It didn't show while the holes were symmetric.
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 

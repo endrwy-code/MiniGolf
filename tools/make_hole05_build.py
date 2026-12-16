@@ -37,10 +37,17 @@ H5 = {
     "angle": 12,          # ramp angle (degrees)
     "R": 150,             # radius of the curved joint between the flat and the ramp
     "top_s": 125,         # ramp length up the slope, from the foot to the gutter's edge
-    "rows": [             # (s, [(y, finished hole diameter, score), ...])
-        (45, [(-27, 14, "6"), (0, 8.9, "4"), (27, 14, "5")]),   # the middle one is small so ace putts roll over it
-        (75, [(-13, 13, "3"), (13, 13, "2")]),
-        (105, [(0, 11.1, "1")]),                                # 111 mm hole saw (hole 1's)
+    # Scattered holes, numbered by how hard they are (team member, 16 Dec: top is 1, harder = lower). The layout is
+    # Claude's, from the ball model: the numbers follow an average player's odds of sinking the hole they aim at.
+    # A short ball rolls straight back down the slope, so no hole sits directly below the 1, 2 or 4 (they'd catch
+    # its near misses); the 6 sits below the 3 on purpose, as a consolation. Each box clears the ribs.
+    "rows": [             # (s, [(y, finished hole diameter, score), ...]); y + is left, facing the sign
+        (108, [(0, 11.1, "1")]),     # top, straight up the middle; 111 mm hole saw (hole 1's)
+        (100, [(-24, 12, "2")]),     # top right corner
+        (78, [(20, 12, "3")]),       # left, halfway up
+        (72, [(-8, 13, "4")]),       # just right of centre
+        (50, [(-25, 13, "5")]),      # low right
+        (46, [(24, 14, "6")]),       # low left, under the 3
     ],
     "ribs_s": (20, 60, 90, 124.4),   # cross ribs under the deck (centres, s); the last one closes the deck's top end
     "gutter": 12, "gutter_depth": 8,
@@ -437,7 +444,7 @@ def perspective(c):
     tz = g["z0"] + 0.05
     b.append(poly(c.pts([(H5['tee_x'] - 4, -6, tz), (H5['tee_x'] + 4, -6, tz), (H5['tee_x'] + 4, 6, tz), (H5['tee_x'] - 4, 6, tz)]),
                   "none", RED, 2))
-    sa, ya, da, la = 105, 0, 10.8, "1"
+    sa, ya, da, la = 108, 0, 11.1, "1"
     path = [(H5["tee_x"] + 6, 0, surf_z(H5["tee_x"] + 6) + 0.3)] + [(x, 0, z + 0.3) for x, z in prof_s if x > H5["tee_x"] + 6 and x < ramp_pt(sa - 8, 0)[0]]
     b.append(pline(c.pts(path), "#ffffff", 2.4, 'stroke-dasharray="3 6" stroke-linecap="round"'))
     bx, by = c.p((H5["tee_x"], 0, g["z0"] + 2.135))
@@ -473,9 +480,9 @@ def look_sheet():
     b += perspective(c)
     # numbered markers on the drawing, with a key underneath (no long leader lines)
     marks = [
-        (c.p(ramp_pt(105, 0, 0)), (22, -14), "the ace: one ⌀11.1 hole up the middle, scores 1"),
-        (c.p(ramp_pt(75, -13, 0)), (24, -6), "two ⌀13 holes: 2 on the left, 3 on the right"),
-        (c.p(ramp_pt(45, -27, 0)), (28, 2), "bottom row: small ⌀8.9 middle 4; ⌀14 sides, 5 left, 6 right"),
+        (c.p(ramp_pt(108, 0, 0)), (22, -14), "the ace: ⌀11.1, top middle, scores 1 (hardest)"),
+        (c.p(ramp_pt(100, -24, 0)), (24, -6), "holes scattered, numbered by difficulty: 2 top right … 6 low left"),
+        (c.p(ramp_pt(46, 24, 0)), (-30, 12), "6: biggest (⌀14), low, under the 3: catches the 3's short putts"),
         (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard. Putt once more, +1"),
         (c.p((g["x_g1"], 20, 86)), (-30, -10), "sign: red and white stripes, marquee bulbs (LED string)"),
         (c.p((g["xc1"] - 8, 20, surf_z(g["xc1"] - 8))), (-34, 0), "curved joint: no bump where the ramp starts"),
@@ -505,7 +512,7 @@ def look_sheet():
     rules = [
         "1.  Each player putts once from the tee, up the ramp.",
         "2.  Every hole has its own number, 1 to 6: that's your strokes.",
-        "     Top 1; middle row 2 and 3; bottom row 4, 5 and 6.",
+        "     The harder the hole, the lower the number: the top is 1.",
         "3.  Rolled back to you, or in the gutter? Putt once more, +1.",
         f"     Two misses: write {MISS_CAP} and move on.",
         "4.  Next player. A group of four takes about 2 minutes.",
@@ -517,9 +524,9 @@ def look_sheet():
         "The ball runs up the planks, slows on the slope and either",
         "drops into a hole or stops and rolls back, crossing the",
         "holes again on the way down. Wherever it stops, everyone",
-        "waiting can see it. The ace is straight up the middle; the",
-        "big 5 and 6 on the sides catch near misses; the 4 is small,",
-        "so only a weak putt drops into it.",
+        "waiting can see it. The 1 is high up the middle; the 2 sits",
+        "high in a corner; the easy 5 and 6 are low and big. A short",
+        "putt at the 3 may drop into the 6 on its way back.",
     ]
     for i, r_ in enumerate(seen):
         b.append(t(px, 412 + i * 23, r_, 15.5, INK2))
@@ -605,10 +612,10 @@ def plan_sheet():
     for s, y, d, lab in holes():
         xh = H5["foot_x"] + s * math.cos(g["a"])
         rx, ry = d / 2 * math.cos(g["a"]) * S, d / 2 * S
-        b.append(f'<ellipse cx="{X(xh):.1f}" cy="{Yp(y):.1f}" rx="{rx + 2.2 * S * math.cos(g["a"]):.1f}" ry="{ry + 2.2 * S:.1f}" fill="{RED}"/>')
-        b.append(f'<ellipse cx="{X(xh):.1f}" cy="{Yp(y):.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{HOLE_C}"/>')
-        b.append(t(X(xh) - rx - 12, Yp(y) + 6, lab, 17, RED, "middle", "bold"))
-        b.append(t(X(xh), Yp(y) + ry + 18, f"⌀{d:g}", 12.5, INK2, "middle"))
+        b.append(f'<ellipse cx="{X(xh):.1f}" cy="{Yp(-y):.1f}" rx="{rx + 2.2 * S * math.cos(g["a"]):.1f}" ry="{ry + 2.2 * S:.1f}" fill="{RED}"/>')
+        b.append(f'<ellipse cx="{X(xh):.1f}" cy="{Yp(-y):.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{HOLE_C}"/>')
+        b.append(t(X(xh) - rx - 12, Yp(-y) + 6, lab, 17, RED, "middle", "bold"))
+        b.append(t(X(xh), Yp(-y) + ry + 18, f"⌀{d:g}", 12.5, INK2, "middle"))
     b.append(circle(X(H5["tee_x"]), Yp(0), 2.135 * S, "#ffffff", INK, 1.2))
     b.append(t(X(H5["tee_x"]), Yp(0) + 26, "tee", 13, INK2, "middle"))
     b.append(rect(X(g["xc0"]), Yp(-hw), H5["tongue"] * S, w * S, "none", INK, 1.2, 'stroke-dasharray="3 3"'))
@@ -629,17 +636,17 @@ def plan_sheet():
     # hole position table under the plan
     yt = Yp(ow) + 60
     b.append(t(X(0), yt, "Holes (centres)", 15, INK, weight="bold"))
-    cols_ = [(120, "up the slope"), (230, "along the skin from"), (390, "across from the"), (530, "finished hole"),
+    cols_ = [(120, "up the slope"), (230, "along the skin from"), (390, "across: + left,"), (530, "finished hole"),
              (640, "deck hole"), (740, "skin hole cut with")]
     for dx, h_ in cols_:
         b.append(t(X(0) + dx, yt, h_, 13, INK2))
     b.append(t(X(0) + 230, yt + 16, "its front edge", 13, INK2))
-    b.append(t(X(0) + 390, yt + 16, "centre line", 13, INK2))
+    b.append(t(X(0) + 390, yt + 16, "facing the sign", 13, INK2))
     b.append(t(X(0) + 640, yt + 16, "(+1, jigsaw)", 13, INK2))
     yy = yt + 38
     for s, row in H5["rows"]:
         for y, d, lab in row:
-            tool = {11.1: "111 mm hole saw (hole 1's)", 8.9: "89 mm hole saw; cut it last (9.9)"}.get(d, "jigsaw, string compass")
+            tool = {11.1: "111 mm hole saw (hole 1's)"}.get(d, "jigsaw, string compass")
             b.append(t(X(0), yy, f"scores {lab}", 13.5, RED, weight="bold"))
             b.append(t(X(0) + 120, yy, f"{s}", 13.5, INK))
             b.append(t(X(0) + 230, yy, f"{skin_pos(s):.1f}", 13.5, INK))
@@ -742,7 +749,7 @@ def plan_sheet():
              "above before the skin goes on (pilot holes, 30 mm screws);",
              "bottom (3B) glued and pinned last; 1 cm foam inside so the",
              f"ball can't bounce out. Lowest box corner: {low:.1f} cm above",
-             "the floor, which is why the bottom row is 45 up the slope."]
+             "the floor, which is why no hole is lower than 46 up the slope."]
     for i, n_ in enumerate(notes):
         b.append(t(dx0, dy0 + 150 + i * 20, n_, 13.5, INK2))
     # build notes
@@ -753,8 +760,8 @@ def plan_sheet():
         "2. Module 1: glue the rails (1B) and back rail (1C) onto the base (1A) and screw from below every 15 cm; glue the run-up skin (1D) up to the tongue.",
         "3. Module 2: stand the four ribs (2B) and six formers (2D) on the floor between the side boards (2A); screw through the boards into the ribs.",
         "4. Deck (2C), on the bench: cut the six deck holes 1 cm wider than the finished holes; screw each box's sides (3A) down through it from above; fix the deck on the ribs.",
-        "5. Ramp skin (2J), on the bench: cut five finished holes (table; not the middle 3), sand the edges. Glue it over formers and deck, weighted overnight; pin along every former and rib.",
-        "6. Putt 20 balls at the ace: if they roll over the middle 3's taped spot without slowing much, cut it (89 mm saw, centre drilled from below). Glue and pin the box bottoms (3B), foam inside.",
+        "5. Ramp skin (2J), on the bench: cut the six finished holes (table), sand the edges. Glue it over formers and deck, weighted overnight; pin along every former and rib.",
+        "6. Putt 20 balls at each hole and check the numbers still run hardest (1) to easiest (6); swap painted numbers if not. Glue and pin the box bottoms (3B), foam inside.",
         "7. Gutter cleats (2G), gutter floor (2F) with felt; the sign (2H) with four angle brackets and M6 bolts, felt below the side boards' tops. Paint, then two coats of varnish.",
         "8. On site: non-slip underlay under it all; slide module 1's tongue under module 2's skin; two flat plates across the joint on the outside (12 mm screws).",
     ]
