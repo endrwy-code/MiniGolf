@@ -4,7 +4,7 @@ Started 16 Dec. This is a working sheet: the team's idea, the facts that fill it
 
 Picture: `reference/team-deck-2026-12-15/08-hole-5-wooden-ramp.jpg`. Deck summary: `docs/team-deck.md`.
 
-**Update (16 Dec, round 2 answers):** points, not strokes; the name BOARDWALK ROLL; transport, space, hole 4 and hole 6 settled or parked. See the answers log (section 8) and Claude's check of the points rule (9.12). Four questions are left (README).
+**Update (16 Dec, round 2 answers):** strokes like the rest of the course, with six holes worth 1 to 6 (9.13, which replaces 9.12's points); the name BOARDWALK ROLL; transport, space, hole 4 and hole 6 settled or parked. See the answers log (section 8) and Claude's check of the points rule (9.12). Four questions are left (README).
 
 **Where it stands (16 Dec, round 2):** the team member chose **idea B, the Arcade Board** ("Ok lets do B"). The design is in **section 9**, and it wins over sections 4 and 5 where they differ.
 - **Drawings:**
@@ -214,6 +214,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | How could hole 5 play? | The team member asked for ideas: "two references basically drilling multiple holes into one golf course". Claude's ideas A–F (section 4) and its lean, A (section 5) | No: round 1 questions in section 6 |
 | 16 Dec | Which idea? | "Ok lets do B": the Arcade Board. Asked how it will look, how it plays and how it's built | **Yes: idea B** (team member). Claude's design in section 9 is a proposal |
 | 16 Dec | 9.10 Q1, rules | "Hole 5 uses a point system instead of strokes, unlike the rest of the course." Claude's check in 9.12: right for an arcade hole, but points can't be added to stroke totals, and "putt once more, +1" no longer fits | **Yes: points** (team member). The values (100/50/10), the 2-ball rule and how it goes on the scorecard are Claude's proposal (9.12) |
+| 16 Dec | 9.10 Q1 again | "Overall our score counts in strokes... make it a 6 point system: top 1, second 2, ... sixth 6. Each hole is worth different points." Claude's check in 9.13 | **Yes: strokes, six holes worth 1–6** (team member). Replaces the points answer above. Which hole gets which number and the miss rule are Claude's proposal |
 | 16 Dec | 9.10 Q2, the look | "Boardwalk roll is fine" | **Yes: the name BOARDWALK ROLL.** Bulbs not answered |
 | 16 Dec | 9.10 Q3, hole 4 | "Ignore for now" | Parked |
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
@@ -467,7 +468,26 @@ About 1.5–2 days of work for two people, spread over 3 days for glue and varni
 - **Values:** 100/50/10 match the deck's hole 4 marquee. If hole 4 keeps points too, the same scorecard rule covers both (hole 4's overlap is parked).
 - **Wood:** no change. The painted numbers, the sign's key and the look sheet now say 100 · 50 · 10 (`tools/make_hole05_build.py`, `POINTS`).
 
-Sections 9.2 and 9.4 still describe the stroke version where they differ; this section wins.
+**Superseded the same day by 9.13** (strokes, six holes worth 1 to 6).
+
+### 9.13 Six holes worth 1 to 6, counted as strokes (team member, 16 Dec): Claude's check
+
+**Verdict: right. It fixes 9.12's problem,** because hole 5's score now adds straight onto the stroke total. 9.12's points (100/50/10, 2 balls) are dropped.
+
+- **Which hole is which (proposal), facing the sign:** ace (top, ⌀11.1) 1; middle row ⌀13, left 2 and right 3; bottom row, the small middle ⌀8.9 4, the big outer ⌀14 left 5 and right 6. Lower numbers sit higher up the slope (a harder putt) and the smallest hole beats its big neighbours, so the score follows the difficulty, except within a row.
+- **What's easy to miss 1: left against right is luck.** The 2 and the 3 are mirror images (both ⌀13), and so are the 5 and the 6. It's arcade luck, which is fine at a party. To make the 2 earned, cut it at ⌀11.1 with the ace's hole saw (no change to the wood; the model would need re-running).
+- **What's easy to miss 2: the miss.** Under the old rule two misses scored 4; that's now better than half the holes. Proposal: putt once more, +1, and two misses score 7, one worse than the worst hole.
+- **Is going for the ace still best? Yes** (model, best case, `tools/hole05_board_sim.py`, not measured):
+
+| Player | Going for the ace: average | Ace | Scores 7 | Putts each |
+|---|---|---|---|---|
+| Good | 1.9 | 60% | 8% | 1.3 |
+| Average | 3.1 | 28% | 20% | 1.45 |
+| Beginner | 3.8 | 13% | 27% | 1.5 |
+
+  Aiming at the big 5 (average player) lands it 83% of the time but scores about 5.2 with the retry, so playing safe doesn't pay. Aiming at the 2 scores about 3.3, close to the ace.
+- **Hole 5 becomes about a par 3** for an average player, against about 2.3 before. That matters for the course-wide stroke cap.
+- **Wood:** no change. The painted numbers, the sign ("lowest score wins · 1 to 6") and the plan's hole table are redrawn (`tools/make_hole05_build.py`).
 
 ### 9.11 The adversarial review (16 Dec) and what changed
 

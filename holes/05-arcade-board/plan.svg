@@ -22,19 +22,19 @@
 <line x1="934.9" y1="314.0" x2="934.9" y2="586.0" stroke="#8a91a0" stroke-width="1" stroke-dasharray="3 4"/>
 <ellipse cx="670.9" cy="358.2" rx="30.6" ry="31.3" fill="#c8323c"/>
 <ellipse cx="670.9" cy="358.2" rx="23.3" ry="23.8" fill="#23262d"/>
-<text x="635.6" y="364.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="635.6" y="364.2" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >6</text>
 <text x="670.9" y="400.0" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀14</text>
 <ellipse cx="670.9" cy="450.0" rx="22.1" ry="22.6" fill="#c8323c"/>
 <ellipse cx="670.9" cy="450.0" rx="14.8" ry="15.1" fill="#23262d"/>
-<text x="644.1" y="456.0" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="644.1" y="456.0" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
 <text x="670.9" y="483.1" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀8.9</text>
 <ellipse cx="670.9" cy="541.8" rx="30.6" ry="31.3" fill="#c8323c"/>
 <ellipse cx="670.9" cy="541.8" rx="23.3" ry="23.8" fill="#23262d"/>
-<text x="635.6" y="547.8" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="635.6" y="547.8" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >5</text>
 <text x="670.9" y="583.6" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀14</text>
 <ellipse cx="770.6" cy="405.8" rx="28.9" ry="29.6" fill="#c8323c"/>
 <ellipse cx="770.6" cy="405.8" rx="21.6" ry="22.1" fill="#23262d"/>
-<text x="737.0" y="411.8" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
+<text x="737.0" y="411.8" font-size="17" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
 <text x="770.6" y="445.9" font-size="12.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >⌀13</text>
 <ellipse cx="770.6" cy="494.2" rx="28.9" ry="29.6" fill="#c8323c"/>
 <ellipse cx="770.6" cy="494.2" rx="21.6" ry="22.1" fill="#23262d"/>
@@ -91,42 +91,42 @@
 <text x="350.0" y="666.1" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >its front edge</text>
 <text x="510.0" y="666.1" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >centre line</text>
 <text x="760.0" y="666.1" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >(+1, jigsaw)</text>
-<text x="120.0" y="688.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >10 points</text>
+<text x="120.0" y="688.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 6</text>
 <text x="240.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >45</text>
 <text x="350.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >60.7</text>
 <text x="510.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-27</text>
 <text x="650.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
 <text x="760.0" y="688.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >15</text>
 <text x="860.0" y="688.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
-<text x="120.0" y="708.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >10 points</text>
+<text x="120.0" y="708.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 4</text>
 <text x="240.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >45</text>
 <text x="350.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >60.7</text>
 <text x="510.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >0</text>
 <text x="650.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >8.9</text>
 <text x="760.0" y="708.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >9.9</text>
 <text x="860.0" y="708.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >89 mm hole saw; cut it last (9.9)</text>
-<text x="120.0" y="728.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >10 points</text>
+<text x="120.0" y="728.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 5</text>
 <text x="240.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >45</text>
 <text x="350.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >60.7</text>
 <text x="510.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+27</text>
 <text x="650.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
 <text x="760.0" y="728.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >15</text>
 <text x="860.0" y="728.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
-<text x="120.0" y="748.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >50 points</text>
+<text x="120.0" y="748.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 3</text>
 <text x="240.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >75</text>
 <text x="350.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >90.7</text>
 <text x="510.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >-13</text>
 <text x="650.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >13</text>
 <text x="760.0" y="748.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
 <text x="860.0" y="748.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
-<text x="120.0" y="768.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >50 points</text>
+<text x="120.0" y="768.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 2</text>
 <text x="240.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >75</text>
 <text x="350.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >90.7</text>
 <text x="510.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >+13</text>
 <text x="650.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >13</text>
 <text x="760.0" y="768.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >14</text>
 <text x="860.0" y="768.1" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >jigsaw, string compass</text>
-<text x="120.0" y="788.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >100 points</text>
+<text x="120.0" y="788.1" font-size="13.5" fill="#c8323c" text-anchor="start" font-weight="bold" >scores 1</text>
 <text x="240.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >105</text>
 <text x="350.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >120.7</text>
 <text x="510.0" y="788.1" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >0</text>
@@ -148,13 +148,13 @@
 <polyline points="124.1,1194.7 467.6,1194.7 470.2,1194.7 472.9,1194.7 475.5,1194.6 478.2,1194.6 480.9,1194.5 483.5,1194.4 486.2,1194.4 488.8,1194.3 491.5,1194.1 494.1,1194.0 496.8,1193.9 499.4,1193.7 502.1,1193.5 504.7,1193.3 507.4,1193.1 510.0,1192.9 512.7,1192.7 515.3,1192.5 518.0,1192.2 520.6,1191.9 523.3,1191.6 525.9,1191.4 528.6,1191.0 531.2,1190.7 533.9,1190.4 536.5,1190.0 539.2,1189.6 541.8,1189.3 544.5,1188.9 547.1,1188.5 549.8,1188.0 552.4,1187.6 555.1,1187.1 557.7,1186.7 560.4,1186.2 563.0,1185.7 565.7,1185.2 568.3,1184.6 571.0,1184.1 573.6,1183.6 936.9,1106.3" fill="none" stroke="#b48a52" stroke-width="3" stroke-linejoin="round" />
 <polygon points="643.0,1174.2 700.9,1161.9 705.4,1183.1 647.5,1195.4" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <line x1="647.5" y1="1167.5" x2="694.1" y2="1157.6" stroke="#23262d" stroke-width="4" />
-<text x="668.0" y="1143.6" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="668.0" y="1143.6" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >6</text>
 <polygon points="651.5,1172.4 692.4,1163.7 696.9,1184.9 656.0,1193.6" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <line x1="656.0" y1="1165.7" x2="685.6" y2="1159.4" stroke="#23262d" stroke-width="4" />
-<text x="668.0" y="1143.6" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
+<text x="668.0" y="1143.6" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >4</text>
 <polygon points="744.5,1152.7 799.0,1141.1 803.5,1162.2 749.0,1173.8" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <line x1="748.9" y1="1145.9" x2="792.2" y2="1136.8" stroke="#23262d" stroke-width="4" />
-<text x="767.8" y="1122.4" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >2</text>
+<text x="767.8" y="1122.4" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >3</text>
 <polygon points="847.4,1130.8 895.6,1120.5 900.1,1141.7 851.9,1151.9" fill="#7b8494" stroke="#1d2433" stroke-width="0.8" stroke-linejoin="round" />
 <line x1="851.9" y1="1124.1" x2="888.8" y2="1116.2" stroke="#23262d" stroke-width="4" />
 <text x="867.6" y="1101.2" font-size="15" fill="#c8323c" text-anchor="middle" font-weight="bold" >1</text>

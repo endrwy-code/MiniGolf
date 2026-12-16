@@ -19,10 +19,10 @@ WOOD, WOOD_D, WOOD_E = "#e2c393", "#c9a46c", "#b48a52"
 HOLE_C, FELT, GREY = "#23262d", "#3b4250", "#9aa3b2"
 GREEN, BLUE, AMBER = "#3f8f4a", "#2f6fa8", "#d08a1e"
 
-# Hole 5 scores points, not strokes (team member, 16 Dec). The ball model keys its holes "1", "2", "3" (top, middle,
-# bottom row); POINTS is what is painted and scored. 100/50/10 is Claude's proposal, matching the deck's hole 4.
-POINTS = {"1": 100, "2": 50, "3": 10}
-BALLS = 2   # proposed rule: each player putts 2 balls and adds the points (not yet confirmed)
+# Hole 5 counts strokes like the rest of the course, but each of its six holes is worth a different number, 1 to 6
+# (team member, 16 Dec): the hole's label is the strokes it scores. Which hole gets which number is Claude's proposal.
+MISS_CAP = 7   # proposed: a miss means putt once more, +1; two misses score 7
+ROWS = (("1", "ace 1", "#3f8f4a"), ("23", "2–3", "#86c592"), ("456", "4–6", "#bfe0c3"))
 
 # ------------------------------------------------------------------ the design (cm) --------------------------
 # x along the hole from the outside of the tee-end rail; y across from the centre line (+ = left when you face the
@@ -38,8 +38,8 @@ H5 = {
     "R": 150,             # radius of the curved joint between the flat and the ramp
     "top_s": 125,         # ramp length up the slope, from the foot to the gutter's edge
     "rows": [             # (s, [(y, finished hole diameter, score), ...])
-        (45, [(-27, 14, "3"), (0, 8.9, "3"), (27, 14, "3")]),   # the middle 3 is small so ace putts roll over it
-        (75, [(-13, 13, "2"), (13, 13, "2")]),
+        (45, [(-27, 14, "6"), (0, 8.9, "4"), (27, 14, "5")]),   # the middle one is small so ace putts roll over it
+        (75, [(-13, 13, "3"), (13, 13, "2")]),
         (105, [(0, 11.1, "1")]),                                # 111 mm hole saw (hole 1's)
     ],
     "ribs_s": (20, 60, 90, 124.4),   # cross ribs under the deck (centres, s); the last one closes the deck's top end
@@ -411,7 +411,7 @@ def perspective(c):
              f'font-family="Helvetica, Arial, sans-serif">BOARDWALK ROLL</text>')
     m = c.affine((xs - 0.5, 0, 59.5), (0, -1, 0), (0, 0, -1))
     b.append(f'<text transform="{m}" x="0" y="0" font-size="4.2" fill="{INK}" text-anchor="middle" '
-             f'font-family="Helvetica, Arial, sans-serif">top 100 · middle 50 · bottom 10</text>')
+             f'font-family="Helvetica, Arial, sans-serif">lowest score wins · 1 to 6</text>')
     # gutter floor (felt)
     b.append(poly(c.pts([(g["x_top"], -hw, g["z_gf"]), (g["x_g1"], -hw, g["z_gf"]), (g["x_g1"], hw, g["z_gf"]), (g["x_top"], hw, g["z_gf"])]),
                   FELT, INK, 0.8))
@@ -432,7 +432,7 @@ def perspective(c):
         b.append(poly(hole_ring(c, s, y, d / 2), HOLE_C, INK, 0.8))
         m = c.affine(ramp_pt(s - d / 2 - 6.0, y, 0.1), (0, -1, 0), (-math.cos(G5["a"]), 0, -math.sin(G5["a"])))
         b.append(f'<text transform="{m}" x="0" y="0" font-size="5.6" font-weight="bold" fill="{RED}" text-anchor="middle" '
-                 f'font-family="Helvetica, Arial, sans-serif">{POINTS[lab]}</text>')
+                 f'font-family="Helvetica, Arial, sans-serif">{lab}</text>')
     # tee mark and ball, and the ace line
     tz = g["z0"] + 0.05
     b.append(poly(c.pts([(H5['tee_x'] - 4, -6, tz), (H5['tee_x'] + 4, -6, tz), (H5['tee_x'] + 4, 6, tz), (H5['tee_x'] - 4, 6, tz)]),
@@ -464,8 +464,8 @@ def look_sheet():
     c = Cam(eye=(-150, -135, 165), target=(150, 0, 18), f=1250, cx=620, cy=540)
     g = G5
     b = [t(40, 56, "Hole 5, the Arcade Board: how it looks and how it plays", 30, INK, weight="bold"),
-         t(40, 90, "From behind the tee, at eye height. The team member chose idea B, the name BOARDWALK ROLL and points scoring "
-                   "on 16 Dec; the point values, the 2-ball rule and the look are Claude's proposal.", 16, INK2),
+         t(40, 90, "From behind the tee, at eye height. The team member chose idea B, the name BOARDWALK ROLL and six holes worth 1 to 6 "
+                   "strokes (16 Dec); which hole gets which number, the miss rule and the look are Claude's proposal.", 16, INK2),
          t(40, 114, f"About {g['x_end']:.0f} × {g['outer_w']:.0f} cm, {g['z_top'] + 0:.0f} cm high at the top of the ramp, "
                     f"{H5['sign_h']} cm to the top of the sign. Sizes and parts: holes/05-arcade-board/plan.png and for-the-carpenter/hole-05-cutting.png.",
            16, INK2)]
@@ -473,10 +473,10 @@ def look_sheet():
     b += perspective(c)
     # numbered markers on the drawing, with a key underneath (no long leader lines)
     marks = [
-        (c.p(ramp_pt(105, 0, 0)), (22, -14), "the ace: one ⌀11.1 hole up the middle, 100 points"),
-        (c.p(ramp_pt(75, -13, 0)), (24, -6), "two ⌀13 holes, 50 points"),
-        (c.p(ramp_pt(45, -27, 0)), (28, 2), "three holes, 10 points: outer ⌀14; middle ⌀8.9, small so ace putts roll over it"),
-        (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard, 0 points"),
+        (c.p(ramp_pt(105, 0, 0)), (22, -14), "the ace: one ⌀11.1 hole up the middle, scores 1"),
+        (c.p(ramp_pt(75, -13, 0)), (24, -6), "two ⌀13 holes: 2 on the left, 3 on the right"),
+        (c.p(ramp_pt(45, -27, 0)), (28, 2), "bottom row: small ⌀8.9 middle 4; ⌀14 sides, 5 left, 6 right"),
+        (c.p((g["x_top"] + 6, -30, g["z_gf"])), (16, -10), "gutter: too hard. Putt once more, +1"),
         (c.p((g["x_g1"], 20, 86)), (-30, -10), "sign: red and white stripes, marquee bulbs (LED string)"),
         (c.p((g["xc1"] - 8, 20, surf_z(g["xc1"] - 8))), (-34, 0), "curved joint: no bump where the ramp starts"),
         (c.p((70, 22, g["z0"])), (-34, 0), "wooden run-up: varnished plywood, painted planks"),
@@ -496,19 +496,19 @@ def look_sheet():
         b.append(t(kx, ky + row * 26, str(i + 1), 12, "#ffffff", "middle", "bold"))
         b.append(t(kx + 18, ky + row * 26, txt, 14.5, INK))
     # gameplay panel
-    from hole05_board_sim import layout_from_h5, odds, sensitivity, putt_speed, targets
+    from hole05_board_sim import layout_from_h5, retry_rule, odds, sensitivity, putt_speed, targets
     lay = layout_from_h5()
     od = odds(lay)
     sens = sensitivity(lay)
     px = 1215
     b.append(t(px, 170, "How it plays", 24, INK, weight="bold"))
     rules = [
-        "1.  Hole 5 scores points, not strokes. Highest wins.",
-        "2.  Each player putts 2 balls from the tee, up the ramp.",
-        "3.  Points for the hole each ball drops into: top 100,",
-        "     middle 50, bottom 10. Rolled back or in the gutter: 0.",
-        "4.  Add your 2 balls (most 200). Lift balls out of the cups.",
-        "     A group of four takes about 2 minutes.",
+        "1.  Each player putts once from the tee, up the ramp.",
+        "2.  Every hole has its own number, 1 to 6: that's your strokes.",
+        "     Top 1; middle row 2 and 3; bottom row 4, 5 and 6.",
+        "3.  Rolled back to you, or in the gutter? Putt once more, +1.",
+        f"     Two misses: write {MISS_CAP} and move on.",
+        "4.  Next player. A group of four takes about 2 minutes.",
     ]
     for i, r_ in enumerate(rules):
         b.append(t(px, 206 + i * 25, r_, 16, INK2))
@@ -518,15 +518,14 @@ def look_sheet():
         "drops into a hole or stops and rolls back, crossing the",
         "holes again on the way down. Wherever it stops, everyone",
         "waiting can see it. The ace is straight up the middle; the",
-        "big 10s on the sides catch near misses; the middle 10 is small,",
+        "big 5 and 6 on the sides catch near misses; the 4 is small,",
         "so only a weak putt drops into it.",
     ]
     for i, r_ in enumerate(seen):
         b.append(t(px, 412 + i * 23, r_, 15.5, INK2))
     b.append(t(px, 560, "Model odds, going for the ace (one putt): best case", 20, INK, weight="bold"))
     b.append(t(px, 584, "If every player's pace is right on average. Estimates from tools/hole05_board_sim.py; test once built.", 13, INK3))
-    cols = [("1", "#3f8f4a", "ace 100"), ("2", "#86c592", "50"), ("3", "#bfe0c3", "10"), ("back", "#e7e9ee", "back"),
-            ("over", "#f2c9c9", "gutter")]
+    cols = [(k, colr, lab) for k, lab, colr in ROWS] + [("back", "#e7e9ee", "back"), ("over", "#f2c9c9", "gutter")]
     names = {"good": "Good putter", "average": "Average", "beginner": "Beginner"}
     y = 612
     for sk in ("good", "average", "beginner"):
@@ -534,7 +533,7 @@ def look_sheet():
         b.append(t(px, y + 20, names[sk], 15, INK, weight="bold"))
         x = px + 130
         for key, colr, lab in cols:
-            v = d.get(key, 0.0)
+            v = sum(d.get(k, 0.0) for k in key) if key[0].isdigit() else d.get(key, 0.0)
             wd = 600 * v
             if wd > 0.5:
                 b.append(rect(x, y + 3, wd, 26, colr, "#ffffff", 1.2))
@@ -550,25 +549,24 @@ def look_sheet():
     y += 40
     a0, a1, m0, m1 = sens["average"]
     b.append(t(px, y, f"Less ideal (pace 10% off either way, or holes that catch faster balls): an average", 14, INK2))
-    b.append(t(px, y + 20, f"player's ace {a0 * 100:.0f}–{a1 * 100:.0f}%, misses {m0 * 100:.0f}–{m1 * 100:.0f}%. That's why each player gets 2 balls.", 14, INK2))
+    b.append(t(px, y + 20, f"player's ace {a0 * 100:.0f}–{a1 * 100:.0f}%, misses {m0 * 100:.0f}–{m1 * 100:.0f}%. That's why rule 3 gives a second putt.", 14, INK2))
     y += 62
-    b.append(t(px, y, f"Points with {BALLS} balls each, going for the ace, best case", 20, INK, weight="bold"))
+    b.append(t(px, y, "With the 'putt once more' rule (rule 3), best case", 20, INK, weight="bold"))
     y += 30
+    rr = retry_rule(lay, cap=MISS_CAP)
     for sk in ("good", "average", "beginner"):
-        d = od[("1", sk)]
-        per = sum(POINTS[k] * d.get(k, 0.0) for k in POINTS)
-        zero = sum(v for k, v in d.items() if k not in POINTS) ** BALLS
-        b.append(t(px, y, f"{names[sk]}: about {BALLS * per:.0f} points on average; "
-                          f"{zero * 100:.0f}% score 0 with both balls", 15, INK2))
+        avg, putts, dist = rr[sk]
+        b.append(t(px, y, f"{names[sk]}: about {avg:.1f} strokes on average; ace {dist[1] * 100:.0f}%, "
+                          f"a {MISS_CAP} {dist[MISS_CAP] * 100:.0f}%; {putts:.1f} putts each", 15, INK2))
         y += 24
     y += 22
     b.append(t(px, y, "Putt strength", 20, INK, weight="bold"))
     y += 28
     tg = targets(lay)
     v1 = putt_speed(lay, tg["1"][0] + tg["1"][2] / 2 + 0.08, tg["1"][1])
-    v3 = putt_speed(lay, tg["3"][0] + tg["3"][2] / 2 + 0.08, tg["3"][1])
+    v3 = putt_speed(lay, tg["5"][0] + tg["5"][2] / 2 + 0.08, tg["5"][1])
     b += [t(px, y, f"The ace needs a medium putt: on a carpet green the same hit would", 15, INK2),
-          t(px, y + 22, f"roll about {v1 * v1 / 1.2:.1f} m. The big 10s need less, like a {v3 * v3 / 1.2:.1f} m putt on carpet.", 15, INK2),
+          t(px, y + 22, f"roll about {v1 * v1 / 1.2:.1f} m. The big 5 and 6 need less, like a {v3 * v3 / 1.2:.1f} m putt on carpet.", 15, INK2),
           t(px, y + 44, "Players stand beside the run-up, outside the rail, as on hole 1.", 15, INK2)]
     b.append(t(40, H - 18, "Proposal, not decided: the size, rules and look are for the team to change. Ball model assumptions are "
                            "listed at the top of tools/hole05_board_sim.py.", 13, INK3))
@@ -642,7 +640,7 @@ def plan_sheet():
     for s, row in H5["rows"]:
         for y, d, lab in row:
             tool = {11.1: "111 mm hole saw (hole 1's)", 8.9: "89 mm hole saw; cut it last (9.9)"}.get(d, "jigsaw, string compass")
-            b.append(t(X(0), yy, f"{POINTS[lab]} points", 13.5, RED, weight="bold"))
+            b.append(t(X(0), yy, f"scores {lab}", 13.5, RED, weight="bold"))
             b.append(t(X(0) + 120, yy, f"{s}", 13.5, INK))
             b.append(t(X(0) + 230, yy, f"{skin_pos(s):.1f}", 13.5, INK))
             b.append(t(X(0) + 390, yy, f"{y:+g}" if y else "0", 13.5, INK))

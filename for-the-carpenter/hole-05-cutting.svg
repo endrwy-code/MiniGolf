@@ -174,10 +174,10 @@
 <text x="1217.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
 <text x="1257.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one per box, plus 1 cm foam inside</text>
 <text x="822.0" y="734.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Box side lengths (3A), cut from the strip</text>
-<text x="822.0" y="756.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀14 (s 45, y -27): 2 × 15.0 and 2 × 17.4</text>
-<text x="822.0" y="775.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀8.9 (s 45, y +0): 2 × 9.9 and 2 × 12.3</text>
-<text x="822.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀14 (s 45, y +27): 2 × 15.0 and 2 × 17.4</text>
-<text x="822.0" y="813.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀13 (s 75, y -13): 2 × 14.0 and 2 × 16.4</text>
+<text x="822.0" y="756.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 6 ⌀14 (s 45, y -27): 2 × 15.0 and 2 × 17.4</text>
+<text x="822.0" y="775.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 4 ⌀8.9 (s 45, y +0): 2 × 9.9 and 2 × 12.3</text>
+<text x="822.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 5 ⌀14 (s 45, y +27): 2 × 15.0 and 2 × 17.4</text>
+<text x="822.0" y="813.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀13 (s 75, y -13): 2 × 14.0 and 2 × 16.4</text>
 <text x="822.0" y="832.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀13 (s 75, y +13): 2 × 14.0 and 2 × 16.4</text>
 <text x="822.0" y="851.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 1 ⌀11.1 (s 105, y +0): 2 × 12.1 and 2 × 14.5</text>
 <text x="822.0" y="892.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Hardware (not plywood)</text>

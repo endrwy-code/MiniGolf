@@ -132,20 +132,20 @@ def odds(lay, n=2000, seed=11):
     return out
 
 
-def retry_rule(lay, n=2000, seed=5):
-    """Everyone goes for the ace. A miss means one more putt, +1; two misses score 4."""
+def retry_rule(lay, n=2000, seed=5, cap=7):
+    """Everyone goes for the ace. Each hole's label is its score. A miss means one more putt, +1; two misses score cap."""
     rng = random.Random(seed)
     out = {}
     for sk in SKILL:
         tot = putts = 0
-        dist = {1: 0, 2: 0, 3: 0, 4: 0}
+        dist = {k: 0 for k in range(1, cap + 1)}
         for _ in range(n):
             o, p = one_putt(lay, rng, sk, "1"), 1
-            if o in "123":
+            if o.isdigit():
                 s = int(o)
             else:
                 o2, p = one_putt(lay, rng, sk, "1"), 2
-                s = min(4, int(o2) + 1) if o2 in "123" else 4
+                s = min(cap, int(o2) + 1) if o2.isdigit() else cap
             tot += s
             putts += p
             dist[s] += 1
