@@ -77,7 +77,7 @@
 | 4 Broadway | Tower details, marquee letters, target-hole surrounds | Make here (the tower is boxes, setbacks and a spire); the tower itself is too big to print |
 | 5 Wooden ramp | Target rings, number plates | Make here |
 | 6 Pipes | Pipe entry funnels, end caps, joiners | Make here, to the pipe we buy |
-| 7 Bridge | Bridge towers | Make here (arches and boxes) or download. **Check:** the deck says Golden Gate, which is in San Francisco. For New York, the Brooklyn Bridge fits the theme |
+| 7 Bridge | Bridge towers | Make here (arches and boxes) or download. **Check:** the deck says Golden Gate, which is in San Francisco. For New York, the Brooklyn Bridge fits the theme. Round 1 (`holes/hole-07-bridge.md` §3.6): two towers 41 × 12 × 46 cm, about 4 pieces each, ≈ 16–24 h for both (estimate), or plywood faces with printed trim |
 | 8 Sand | Maybe props (cacti in the reference photo) | Download, if used |
 | 9 Hoops | Number badges | Make here; the hoops are bought |
 | 10 Quarter pipe | The hand-shaped "fingers" obstacle | Download (a hand is organic) |

@@ -2,7 +2,7 @@
 
 Claude Code loads this file at the start of every session, so keep it short and put the detail in the files it points to. Cloud sessions start from a fresh clone, so anything not committed is lost. After a decision: update "Decided" below, add a dated row to the decision log at the end of `docs/project-brief.md`, then commit and push.
 
-## Where things stand (15 Dec 2026)
+## Where things stand (16 Dec 2026)
 
 - **The pivot (15 Dec, a team member, after the team sat down together):**
   - **The factory route is dropped.** A Taobao seller quoted ≈ S$12k, ≈ S$3k of it shipping from China.
@@ -19,6 +19,11 @@ Claude Code loads this file at the start of every session, so keep it short and 
   - drawings `holes/hole-01-plan.png`, `holes/hole-01-plan-simple.png` (measurements only) and `holes/hole-01-cutting.png`, in cm;
   - the statue: **The Kracken's model at 60 cm** (decided 15 Dec, "the cleaner one"; CC BY 4.0, credit at the hole), three pieces on the H2C, ≈ 1 kg and ≈ 15–25 h (estimate). Files and a handoff for whoever prints it (`HANDOFF-printing-kracken-60cm.md`) in `holes/hole-01-statue/`, made by `tools/make_statue.py` (§8.7);
   - open: the stroke cap (§8.5). Claude helps the team member refine their own mental model: asks questions, drills, fills gaps with checked facts, finds walk-in sources. Claude doesn't do all the thinking.
+- **Hole 7, the bridge (`holes/hole-07-bridge.md`), round 1 (16 Dec):** the team member asked for Claude's reading first, to correct. Drawn in `holes/hole-07-plan.png` (from `tools/make_hole07_sheet.py`). Claude's reading:
+  - a level bridge with no walls, so line is the test; a ball off the edge falls into the river (blue felt at floor level), with hole 1's water rule;
+  - Brooklyn Bridge rather than the slide's "golden state" (Golden Gate, San Francisco);
+  - deck 25 × 180 cm, smooth metal on plywood; 360 × 132 cm overall;
+  - questions in §4; nothing decided.
 - **Printer:** one Bambu Lab H2C; pieces up to about 30 × 32 × 32 cm (spec sheet in `reference/printer/`); roughly 150–200 printer-hours for the whole course before 31 Dec (estimate). `docs/25-printer-h2c.md`.
 - **Everything before 15 Dec is backlog:** `docs/backlog.md` covers each earlier route, why it was parked, what's reusable, and the full 11 Dec memory, word for word. Old hole numbers (docs 10, 14, 22, 23) don't match the deck's.
 - **Calendar:** event Thu 31 Dec; 16 days from 15 Dec, with Christmas between. It isn't known whether anything was built from the 11 Dec pilot plan (hole 8 Hot Dog Cart, doc 23). Ask.
@@ -114,9 +119,9 @@ Checked in earlier work; sources in `docs/backlog.md` §2.
 ## Where things are
 
 - `docs/24-team-deck.md`: the current plan: the event, the floor plan, the ten holes as the team describes them, and the course-wide questions.
-- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`).
+- `holes/`: one working sheet per hole: idea, facts, questions, answers log, sourcing; plus drawings (`hole-01-plan.png`, `hole-07-plan.png`) and print files (`hole-01-statue/`; source models and credits in `reference/statue-models/`).
 - `docs/25-printer-h2c.md`: the team's 3D printer (Bambu Lab H2C): specs, and what they mean for printed parts.
-- `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet.
+- `floorplan/yard/`: The Yard to scale and the team's measured sketch. `tools/make_yard_sheets.py` draws the room and hole 1 from tables at its top: change a number there and re-run, and keep it in step with the hole sheet. `tools/make_hole07_sheet.py` does the same for hole 7.
 - `docs/backlog.md`: the earlier routes, what's reusable, the auditorium in brief, old open questions, published pages, and the full 11 Dec memory.
 - `README.md`: an index of every file. `docs/project-brief.md`: the original context and the **decision log**.
 - `reference/team-deck-2026-12-15/`: the deck's slides 1–13 (slide 14, a skate-ramp product page showing a child, isn't saved).
