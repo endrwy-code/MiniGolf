@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 twist box, round 2</title><rect width="1600" height="1170" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, round 2: the twist box. Short pipes that can't hold a ball (a concept for you to change)</text>
+<text x="40.0" y="72.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Straight lane, a ramp up to three mouths, a box where the pipes swap places under a lift-off lid, and a green with the cup. All sizes in cm. Claude's proposal, not decided.</text>
+<text x="40.0" y="96.0" font-size="14" fill="#b2222f" text-anchor="start" font-weight="bold" >Superseded by round 3 (holes/hole-06-L-box.png). Correction: these crossings were checked only along the pipes' centre lines; across their full width they clash by up to 2.9 cm.</text>
+<text x="40.0" y="118.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above, lid off</text>
+<rect x="60.0" y="175.0" width="1092.0" height="156.0" fill="#6fb35a" stroke="#a8743f" stroke-width="9.1"/>
+<rect x="320.0" y="175.0" width="260.0" height="156.0" fill="#d9b98c" fill-opacity="0.8"/>
+<line x1="346.0" y1="175.0" x2="346.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="372.0" y1="175.0" x2="372.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="398.0" y1="175.0" x2="398.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="424.0" y1="175.0" x2="424.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="450.0" y1="175.0" x2="450.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="476.0" y1="175.0" x2="476.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="502.0" y1="175.0" x2="502.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="528.0" y1="175.0" x2="528.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<line x1="554.0" y1="175.0" x2="554.0" y2="331.0" stroke="#a8743f" stroke-opacity="0.35"/>
+<text x="450.0" y="258.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >ramp up 14 cm</text>
+<rect x="580.0" y="167.2" width="182.0" height="171.6" fill="#efe3cd" stroke="#a8743f" stroke-width="2.5"/>
+<rect x="576.9" y="167.2" width="6.2" height="171.6" fill="#f4f1ea" stroke="#4a5263" stroke-width="1.2"/>
+<defs><clipPath id="boxclip"><rect x="580.0" y="167.2" width="182.0" height="171.6"/></clipPath></defs><g clip-path="url(#boxclip)">
+<line x1="580.0" y1="206.2" x2="762.0" y2="253.0" stroke="#fff" stroke-width="32.6"/>
+<line x1="580.0" y1="206.2" x2="762.0" y2="253.0" stroke="#e8893a" stroke-width="28.6" stroke-opacity="0.95"/>
+<line x1="580.0" y1="206.2" x2="762.0" y2="253.0" stroke="#7a3d12" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="580.0" y1="253.0" x2="762.0" y2="299.8" stroke="#fff" stroke-width="32.6"/>
+<line x1="580.0" y1="253.0" x2="762.0" y2="299.8" stroke="#e8893a" stroke-width="28.6" stroke-opacity="0.95"/>
+<line x1="580.0" y1="253.0" x2="762.0" y2="299.8" stroke="#7a3d12" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="580.0" y1="299.8" x2="762.0" y2="206.2" stroke="#fff" stroke-width="32.6"/>
+<line x1="580.0" y1="299.8" x2="762.0" y2="206.2" stroke="#c0392b" stroke-width="28.6" stroke-opacity="0.95"/>
+</g>
+<rect x="576.9" y="192.7" width="6.2" height="27.0" fill="#222"/>
+<rect x="576.9" y="239.5" width="6.2" height="27.0" fill="#222"/>
+<rect x="576.9" y="286.3" width="6.2" height="27.0" fill="#222"/>
+<line x1="762.0" y1="253.0" x2="928.9" y2="295.9" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="944.0" cy="299.8" r="14.0" fill="#111" stroke="#fff" stroke-width="2"/>
+<text x="944.0" y="353.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
+<circle cx="138.0" cy="253.0" r="13.0" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+<text x="138.0" y="353.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
+<line x1="156.2" y1="253.0" x2="569.6" y2="206.2" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<text x="671.0" y="137.2" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >the box: 70 long, 27 tall, lift-off lid</text>
+<text x="671.0" y="155.2" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >(players never see inside)</text>
+<text x="569.6" y="360.8" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >3 mouths, 10.4 wide</text>
+<rect x="1174.0" y="169.2" width="26" height="12" fill="#e8893a"/>
+<text x="1208.0" y="180.2" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >open channel: 110 mm uPVC pipe cut in half lengthways</text>
+<rect x="1174.0" y="193.2" width="26" height="12" fill="#c0392b"/>
+<text x="1208.0" y="204.2" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >closed pipe: 110 mm uPVC, rides over the two channels</text>
+<text x="1174.0" y="240.2" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Where each mouth leads:</text>
+<text x="1174.0" y="260.2" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  left in → middle out: its line runs on to</text>
+<text x="1174.0" y="280.2" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >   the cup (the lucky one)</text>
+<text x="1174.0" y="300.2" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  middle in → right out</text>
+<text x="1174.0" y="320.2" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  right in → left out, over the other two</text>
+<text x="1174.0" y="340.2" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >Every pipe is under 80 long and falls</text>
+<text x="1174.0" y="360.2" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >all the way to the green.</text>
+<line x1="60.0" y1="383.0" x2="1152.0" y2="383.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="60.0" y1="378.0" x2="60.0" y2="388.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1152.0" y1="378.0" x2="1152.0" y2="388.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="606.0" y="397.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 606.0 397.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">420 (tee to back rail; lane 60 wide)</text>
+<line x1="60.0" y1="413.0" x2="320.0" y2="413.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="60.0" y1="408.0" x2="60.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="320.0" y1="408.0" x2="320.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="190.0" y="426.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 190.0 426.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">100</text>
+<line x1="320.0" y1="413.0" x2="580.0" y2="413.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="320.0" y1="408.0" x2="320.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="580.0" y1="408.0" x2="580.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="450.0" y="426.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 450.0 426.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">100</text>
+<line x1="580.0" y1="413.0" x2="762.0" y2="413.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="580.0" y1="408.0" x2="580.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="762.0" y1="408.0" x2="762.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="671.0" y="426.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 671.0 426.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">70</text>
+<line x1="762.0" y1="413.0" x2="1152.0" y2="413.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="762.0" y1="408.0" x2="762.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="1152.0" y1="408.0" x2="1152.0" y2="418.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="957.0" y="426.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 957.0 426.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">150</text>
+<text x="40.0" y="470.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >2. From the side (true scale): every route falls all the way, so no ball can stop inside</text>
+<line x1="40.0" y1="640.0" x2="1110.0" y2="640.0" stroke="#1d2433" stroke-width="2"/>
+<polygon points="60.0,640.0 560.0,640.0 560.0,570.0" fill="#d9b98c" stroke="#a8743f" stroke-width="1.5"/>
+<rect x="560.0" y="505.0" width="350.0" height="135.0" fill="#f6efe2" stroke="#a8743f" stroke-width="2"/>
+<line x1="554.0" y1="497.0" x2="916.0" y2="497.0" stroke="#4a5263" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="735.0" y="489.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >lift-off lid</text>
+<rect x="910.0" y="637.0" width="200.0" height="3" fill="#6fb35a"/>
+<line x1="560.0" y1="605.0" x2="910.0" y2="640.0" stroke="#a8743f" stroke-width="2.5" stroke-dasharray="8 4"/>
+<line x1="910.0" y1="639.0" x2="910.0" y2="610.0" stroke="#f6efe2" stroke-width="5"/>
+<text x="580.0" y="619.0" font-size="11" fill="#a8743f" text-anchor="start" font-weight="normal" >box floor</text>
+<polyline points="560.0,570.0 795.0,627.5 910.0,640.0" fill="none" stroke="#e8893a" stroke-width="3.5"/>
+<polyline points="560.0,570.0 675.0,615.0 910.0,640.0" fill="none" stroke="#b5651d" stroke-width="3.5"/>
+<polyline points="560.0,570.0 795.0,594.7 910.0,640.0" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<polyline points="560.0,518.0 795.0,542.7 910.0,588.0" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="675.0" y1="615.0" x2="675.0" y2="582.1" stroke="#1d2433" stroke-width="1.2"/>
+<circle cx="675.0" cy="615.0" r="3" fill="#1d2433"/><circle cx="675.0" cy="582.1" r="3" fill="#1d2433"/>
+<text x="681.0" y="602.5" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >6.6</text>
+<line x1="795.0" y1="627.5" x2="795.0" y2="594.7" stroke="#1d2433" stroke-width="1.2"/>
+<circle cx="795.0" cy="627.5" r="3" fill="#1d2433"/><circle cx="795.0" cy="594.7" r="3" fill="#1d2433"/>
+<text x="801.0" y="615.1" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >6.6</text>
+<text x="735.0" y="662.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >black ticks: where the closed pipe crosses a channel; its bottom is 6.6 cm above the channel's (6 is the least that clears it)</text>
+<text x="310.0" y="662.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >ramp ≈ 8°</text>
+<text x="556.0" y="562.0" font-size="12" fill="#1d2433" text-anchor="end" font-weight="bold" >mouths' sills at 14</text>
+<text x="918.0" y="614.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >all three come out at green level;</text>
+<text x="918.0" y="630.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >the far wall is open at the bottom</text>
+<text x="1140.0" y="505.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >The lines are the inside bottom of each pipe:</text>
+<line x1="1140.0" y1="526.0" x2="1166.0" y2="526.0" stroke="#e8893a" stroke-width="3.5"/>
+<text x="1174.0" y="531.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >left in, middle out: 13° for 47, then 6°</text>
+<line x1="1140.0" y1="550.0" x2="1166.0" y2="550.0" stroke="#b5651d" stroke-width="3.5"/>
+<text x="1174.0" y="555.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >middle in, right out: 21° for 23, then 6°</text>
+<line x1="1140.0" y1="574.0" x2="1166.0" y2="574.0" stroke="#c0392b" stroke-width="3.5"/>
+<text x="1174.0" y="579.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >right in, left out: 5° for 47, then 19° (closed)</text>
+<text x="1140.0" y="617.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Smooth PVC and never under 5°: a ball can't stop.</text>
+<text x="1140.0" y="637.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Steep first (the lead-in), so a slow ball is taken in.</text>
+<text x="1140.0" y="657.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The box floor falls toward the green too, and the far</text>
+<text x="1140.0" y="677.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >wall stops 6 cm short of it: a ball that jumps a</text>
+<text x="1140.0" y="697.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >channel still rolls out. The open channels lie on</text>
+<text x="1140.0" y="717.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >that floor for their lower half.</text>
+<text x="40.0" y="760.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >3. How much twist? Each crossing needs height, and the ramp has to climb it</text>
+<rect x="30" y="774" width="1540" height="30" fill="#eef0f4"/>
+<text x="40.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Twist</text>
+<text x="420.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Inside the box</text>
+<text x="860.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Mouths' sills</text>
+<text x="1060.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Ball speed needed at the ramp foot</text>
+<text x="40.0" y="826.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >None: the routes are hidden but don't cross</text>
+<text x="420.0" y="826.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >three open channels side by side</text>
+<text x="860.0" y="826.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 9 cm</text>
+<text x="1060.0" y="826.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 1.1 m/s (hole 1's ramp, copied)</text>
+<text x="40.0" y="856.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Two swap places</text>
+<text x="420.0" y="856.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >a closed pipe over one channel; one straight</text>
+<text x="860.0" y="856.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 13 cm</text>
+<text x="1060.0" y="856.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 1.35 m/s</text>
+<rect x="30" y="866" width="1540" height="30" fill="#fff4d6"/>
+<text x="40.0" y="886.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >All three change (drawn above)</text>
+<text x="420.0" y="886.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >a closed pipe over two channels</text>
+<text x="860.0" y="886.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 14 cm</text>
+<text x="1060.0" y="886.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 1.4 m/s</text>
+<text x="40.0" y="916.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Keep the L: pipes turn the corner in the box</text>
+<text x="420.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >closed pipes with bends, stacked</text>
+<text x="860.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 20 cm or more (rough)</text>
+<text x="1060.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 1.7 m/s: hard for kids</text>
+<text x="40.0" y="960.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Speeds are the least a rolling ball needs to climb that height, before drag (v ≥ √(10gh/7)); turf on the ramp adds to it. Sills from the 6 cm crossing gap plus 5° or more of fall.</text>
+<text x="40.0" y="1010.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Why long, ribbed, crossing pipes would hold a ball (your worry, checked)</text>
+<text x="50.0" y="1036.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  A crossing makes one pipe go up and over: a soft ball stops at the bottom of the climb, inside.</text>
+<text x="50.0" y="1057.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Flexible duct sags between supports: a ball settles in the low point.</text>
+<text x="50.0" y="1078.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Ribbed duct holds a stopped ball: with ribs 6–8 mm apart it won't roll on until the pipe tilts more than about 8–11° (Claude's geometry, not tested).</text>
+<text x="50.0" y="1099.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >•  Out of reach of an arm or a putter, nobody can get it out.</text>
+</svg>

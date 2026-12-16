@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090" font-family="Helvetica, Arial, sans-serif"><title>Hole 6, round 3: the L box</title><rect width="1600" height="1090" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, round 3: the L, with a lucky pipe and an unlucky one (a concept for you to change)</text>
+<text x="40.0" y="72.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Leg 1 and the corner are a raised deck, 14 cm high. The box sits just after the corner, so its pipes point at the cup. All sizes in cm. Claude's proposal, not decided.</text>
+<text x="40.0" y="118.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above, lid off</text>
+<path d="M110.0,820.0 L110.0,360.0 L170.0,300.0 L770.0,300.0 L770.0,420.0 L230.0,420.0 L230.0,820.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="7.0" stroke-linejoin="round"/>
+<path d="M110.0,820.0 L110.0,360.0 L170.0,300.0 L290.0,300.0 L290.0,420.0 L230.0,420.0 L230.0,820.0 Z" fill="#9fd08a" fill-opacity="0.55" stroke="none"/>
+<text x="244.0" y="600.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >← raised deck,</text>
+<text x="244.0" y="616.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="normal" >   14 cm high (leg 1, the corner</text>
+<text x="244.0" y="632.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="normal" >   and the first 30 cm of leg 2)</text>
+<rect x="290.0" y="294.0" width="140.0" height="132.0" fill="#efe3cd" stroke="#a8743f" stroke-width="2.5"/>
+<defs><clipPath id="lclip"><rect x="290.0" y="294.0" width="140.0" height="132.0"/></clipPath></defs><g clip-path="url(#lclip)">
+<line x1="290.0" y1="324.0" x2="430.0" y2="324.0" stroke="#fff" stroke-width="26.0"/>
+<line x1="290.0" y1="324.0" x2="430.0" y2="324.0" stroke="#e8a33a" stroke-width="22.0"/>
+<line x1="290.0" y1="324.0" x2="430.0" y2="324.0" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="290.0" y1="396.0" x2="430.0" y2="380.0" stroke="#fff" stroke-width="26.0"/>
+<line x1="290.0" y1="396.0" x2="430.0" y2="380.0" stroke="#2f9e44" stroke-width="22.0"/>
+<line x1="290.0" y1="396.0" x2="430.0" y2="380.0" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="290.0" y1="360.0" x2="414.0" y2="294.0" stroke="#fff" stroke-width="26.0"/>
+<line x1="290.0" y1="360.0" x2="414.0" y2="294.0" stroke="#c0392b" stroke-width="22.0"/>
+</g>
+<rect x="287.0" y="313.6" width="6" height="20.8" fill="#222"/>
+<rect x="287.0" y="349.6" width="6" height="20.8" fill="#222"/>
+<rect x="287.0" y="385.6" width="6" height="20.8" fill="#222"/>
+<rect x="384.0" y="228.0" width="60.0" height="60.0" rx="6" fill="#f3d6d1" stroke="#c0392b" stroke-width="2"/>
+<text x="452.0" y="252.0" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray: "wrong way,</text>
+<text x="452.0" y="267.0" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >back to the start"</text>
+<circle cx="170.0" cy="770.0" r="10.0" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+<text x="170.0" y="802.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
+<path d="M170.0,756.0 L170.0,356.0 Q176.0,344.0 282.0,360.0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<line x1="430.0" y1="380.0" x2="558.0" y2="365.4" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="570.0" cy="364.0" r="10.8" fill="#111" stroke="#fff" stroke-width="2"/>
+<text x="570.0" y="442.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
+<text x="440.0" y="328.0" font-size="12" fill="#8a5a00" text-anchor="start" font-weight="bold" >Local</text>
+<text x="440.0" y="392.0" font-size="12" fill="#1f6e30" text-anchor="start" font-weight="bold" >Express</text>
+<text x="360.0" y="444.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >the box: 70 long, 27 tall,</text>
+<text x="360.0" y="460.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >lift-off lid</text>
+<line x1="110.0" y1="866.0" x2="230.0" y2="866.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="110.0" y1="861.0" x2="110.0" y2="871.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="230.0" y1="861.0" x2="230.0" y2="871.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="170.0" y="878.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 170.0 878.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
+<line x1="86.0" y1="300.0" x2="86.0" y2="820.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="91.0" y1="300.0" x2="81.0" y2="300.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="91.0" y1="820.0" x2="81.0" y2="820.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="100.0" y="560.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 100.0 560.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">260</text>
+<line x1="110.0" y1="136.0" x2="770.0" y2="136.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="110.0" y1="131.0" x2="110.0" y2="141.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="770.0" y1="131.0" x2="770.0" y2="141.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="440.0" y="124.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 440.0 124.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">330</text>
+<line x1="110.0" y1="188.0" x2="290.0" y2="188.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="110.0" y1="183.0" x2="110.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="290.0" y1="183.0" x2="290.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="200.0" y="176.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 200.0 176.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">deck 90</text>
+<line x1="290.0" y1="188.0" x2="430.0" y2="188.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="290.0" y1="183.0" x2="290.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="430.0" y1="183.0" x2="430.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="360.0" y="176.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 360.0 176.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">box 70</text>
+<line x1="430.0" y1="188.0" x2="770.0" y2="188.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="430.0" y1="183.0" x2="430.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="770.0" y1="183.0" x2="770.0" y2="193.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="600.0" y="176.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 600.0 176.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">green 170</text>
+<rect x="40" y="899.0" width="26" height="12" fill="#2f9e44"/>
+<text x="74.0" y="910.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express (lucky): open channel, its line runs to the cup</text>
+<rect x="40" y="921.0" width="26" height="12" fill="#e8a33a"/>
+<text x="74.0" y="932.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local (middle): open channel, out beside the cup</text>
+<rect x="40" y="943.0" width="26" height="12" fill="#c0392b"/>
+<text x="74.0" y="954.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wrong way (unlucky): closed pipe over the Local channel, out to the tray</text>
+<text x="800.0" y="118.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >2. The box from the side (true scale)</text>
+<text x="800.0" y="140.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Lines: each pipe's inside bottom. Every one falls all the way.</text>
+<line x1="830.0" y1="400.0" x2="1530.0" y2="400.0" stroke="#1d2433" stroke-width="2"/>
+<rect x="830.0" y="330.0" width="150.0" height="70.0" fill="#9fd08a" fill-opacity="0.55" stroke="#3f7f32"/>
+<text x="905.0" y="369.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >deck</text>
+<rect x="980.0" y="265.0" width="350.0" height="135.0" fill="#f6efe2" stroke="#a8743f" stroke-width="2"/>
+<line x1="980.0" y1="365.0" x2="1330.0" y2="400.0" stroke="#a8743f" stroke-width="2.5" stroke-dasharray="8 4"/>
+<line x1="1330.0" y1="399.0" x2="1330.0" y2="370.0" stroke="#f6efe2" stroke-width="5"/>
+<text x="1000.0" y="379.0" font-size="11" fill="#a8743f" text-anchor="start" font-weight="normal" >box floor</text>
+<rect x="1330.0" y="397.0" width="200.0" height="3" fill="#6fb35a"/>
+<text x="1455.0" y="418.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >green</text>
+<polyline points="980.0,330.0 1046.0,368.0 1330.0,398.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
+<polyline points="980.0,330.0 1290.0,360.7" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<polyline points="980.0,278.0 1290.0,308.7" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1338.0" y="364.7" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal" >out through the side wall,</text>
+<text x="1338.0" y="378.7" font-size="11" fill="#c0392b" text-anchor="start" font-weight="normal" >into the tray</text>
+<polyline points="980.0,330.0 1080.0,355.0 1330.0,398.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
+<line x1="800" y1="431.0" x2="826" y2="431.0" stroke="#e8a33a" stroke-width="3.5"/>
+<text x="834.0" y="436.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, 70 long, falls 30° then 6°</text>
+<line x1="800" y1="453.0" x2="826" y2="453.0" stroke="#c0392b" stroke-width="3.5"/>
+<text x="834.0" y="458.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wrong way: closed, 70 long, falls 5°</text>
+<line x1="800" y1="475.0" x2="826" y2="475.0" stroke="#2f9e44" stroke-width="3.5"/>
+<text x="834.0" y="480.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, 70 long, falls 14° then 10°</text>
+<text x="800.0" y="508.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >Checked across each pipe's full width: where the closed pipe passes over the Local channel, the smallest gap is 0.8 cm (0.5 needed).</text>
+<text x="800.0" y="526.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The Local channel starts with a steep drop so the closed pipe can pass over it. A ball that bounces out lands on the box floor,</text>
+<text x="800.0" y="543.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >which falls to a gap under the far wall: it still comes out on the green, as a Local would.</text>
+<text x="800.0" y="610.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >3. The three pipes</text>
+<rect x="790" y="624" width="780" height="28" fill="#eef0f4"/>
+<text x="800.0" y="643.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Mouth (from the outer rail)</text>
+<text x="1010.0" y="643.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Pipe</text>
+<text x="1150.0" y="643.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Where the ball ends up</text>
+<text x="800.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Inner</text>
+<text x="1010.0" y="674.0" font-size="13" fill="#2f9e44" text-anchor="start" font-weight="bold" >Express</text>
+<text x="1150.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >On the cup's line, 70 short of it: now and then it drops in</text>
+<text x="800.0" y="698.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Outer</text>
+<text x="1010.0" y="698.0" font-size="13" fill="#e8a33a" text-anchor="start" font-weight="bold" >Local</text>
+<text x="1150.0" y="698.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >On the green, about 20 to the side of the cup</text>
+<text x="800.0" y="722.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Middle (the one</text>
+<text x="1010.0" y="722.0" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold" >Wrong way</text>
+<text x="1150.0" y="722.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >In the tray: back to the tee to play again</text>
+<text x="800.0" y="746.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >everyone aims at)</text>
+<text x="1010.0" y="746.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="bold" ></text>
+<text x="1150.0" y="746.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" ></text>
+<text x="800.0" y="790.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Why the box is after the corner: pipes that turn a corner need bends and much more height.</text>
+<text x="800.0" y="810.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >After the corner, short straight pipes can aim at the cup, so the lucky and unlucky outcomes are real.</text>
+<text x="800.0" y="830.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Why a raised deck instead of a ramp: no ball has to climb, so a soft putt just stops on the deck,</text>
+<text x="800.0" y="850.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >in reach, and the next putt is a short one at the mouths. A ball that hits between the mouths bounces back.</text>
+<text x="800.0" y="870.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Pipe: about 1.4 m of 110 mm uPVC. One 70 piece cut in half lengthways makes both open channels;</text>
+<text x="800.0" y="890.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >a 71 piece stays whole for the closed pipe.</text>
+<text x="40.0" y="1060.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Footprint ≈ 3.4 × 3.0 m with the tray (estimate). Tray rim 6 cm or less; the Wrong way pipe lets the ball out at 7.8 cm, so it drops into the tray.</text>
+</svg>
