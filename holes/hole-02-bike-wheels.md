@@ -4,7 +4,7 @@ Started 16 Dec. This is a working sheet: the team's idea, Claude's reading of it
 
 Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summary: `docs/24-team-deck.md`. Drawing of version 2: `holes/hole-02-plan.png` (made by `tools/make_hole02_sheets.py`; change a number there and re-run).
 
-**Where it stands (16 Dec): version 2 (section 6), after the team member's answers to Claude's first reading.**
+**Where it stands (16 Dec): version 2 (section 6), with the raised deck and the cut list (section 7).**
 - **Settled by the team member:**
   - four half wheels, standing across the lane and facing the player;
   - the ball always goes round them, never through;
@@ -15,7 +15,7 @@ Picture: `reference/team-deck-2026-12-15/05-hole-2-bike-wheels.jpg`. Deck summar
   - a lane one plywood sheet wide and two sheets long, 122 × 488 cm outside;
   - 16-inch wheels;
   - the layout in `holes/hole-02-plan.png`.
-- **Next:** confirm the size, find the wheels (6.5), then the cut list and the printed feet.
+- **Next:** confirm the size and the wheels, then buy the plywood (cut list in 7.3) and find the wheels (6.5). After that, the printed feet.
 - Sections 2–4 are Claude's first reading and the questions it answered. Where they differ, section 6 wins.
 
 ## 1. The idea, as the team described it
@@ -192,12 +192,12 @@ Drawing: `holes/hole-02-plan.png`. Sizes in orange on the drawing are Claude's p
 
 | Part | Size |
 |---|---|
-| Overall | 122 × 488 outside, two 12 mm plywood sheets end to end; 120 × 486 inside the rails |
-| Base | Four 122 × 122 squares: the shop cuts each sheet once, so the pieces fit in a car. They lie tight on the floor, and the rails tie them together (6.4) |
+| Overall | ≈ 122 × 487 outside (four modules of 122 × 121.8, two 12 mm sheets end to end); ≈ 120 × 485 inside the rails. Corrected in 7.1: the deck stands 7.2 above the floor |
+| Base | Four modules, each half a sheet: the shop cuts each sheet once, so the pieces fit in a car. Changed in 7.1–7.2: each module is a hollow box on 6 cm ribs, joined at the venue with splice plates |
 | Rails | 12 mm plywood, 10 high, on top of the base, as on hole 1 |
 | Tee | On the centre line, 35 from the back rail |
 | Wheels | Four 16-inch kids' wheels, each cut 3 below the hub: ≈ 40 across at the floor and ≈ 23 tall, facing the player. From the tee, 80 apart: **W1** against the left rail (115 from the back rail), **W2** in the centre (195; 40 clear on each side), **W3** against the right rail (275), **W4** against the left rail (355). Left and right as seen from the tee |
-| Cup | On the centre line, 440 from the back rail (46 from the far rail); a 110 mm uPVC sleeve, as on hole 1 |
+| Cup | On the centre line, 440 from the back rail (45 from the far rail); a 110 mm uPVC sleeve standing on the floor under the raised deck (7.1) |
 | Reach | Nowhere on the lane is more than ≈ 60 from a rail (hole 1: ≈ 70) |
 | Footprint with standing room | ≈ 2.8 × 6.1 m (lane, 80 cm to stand on each side, 1.2 m for the waiting group) ≈ 17 m², within the ≈ 19–21 m² a hole |
 | In the room | As on the deck's plan, straight out from the stage's middle: tee end at the stage, toward the entrance. A rough fit check against The Yard's plan (estimated depth): it fits, with ≈ 4 m to spare before the entrance wall. Placing every hole comes later |
@@ -226,14 +226,14 @@ Checked by tracing straight putt lines from the tee, with rebounds treated as mi
 
 | Item | Quantity | Cost (S$) |
 |---|---|---|
-| 12 mm plywood | **3 sheets:** two for the base (four squares) and one cut into two squares. One square is ripped into 10 cm strips for the rails (11 strips; 10 needed); the other is left over for later holes. Hole 1's leftover strip could save some of the third sheet | 71.22 at Sing Mah Hup Kee's prices (3 × 23.74) |
+| 12 mm plywood | **3 sheets:** two for the module tops; the third gives the rails, the ribs and the splice plates (cut list in 7.3) | 71.22 at Sing Mah Hup Kee's prices (3 × 23.74) |
 | Short grass (8 mm) | ≈ 5.8 m² inside the rails. From a 2 m-wide roll that's one 4.9 m length (the 0.8 m offcut goes to another hole), or three 2 m pieces laid across the lane | Found: S$13.90/m² for the 15 mm at Garden Group; ask for the 8 mm |
 | 16-inch kids' wheels | 4, or 2 if they're cut through the hub (6.5) | 6.5 |
 | Printed feet | 4, each ≈ 42 × 10 × 3. That's longer than the H2C's bed (≈ 30 × 32), so print each in two halves, or as two end clamps plus a hub saddle | Filament; ≈ 5–8 h and 150–200 g each (estimate; slice to check) |
 | Cup sleeve, screws, glue | As hole 1 | Small |
 
-- **How the base holds together:** cut the rails in 122 lengths and stagger their joints 61 from the base joints. Each rail piece then bridges a base joint and ties the squares together, so no battens are needed underneath.
-- **Where the joints fall:** the base joints are at 121, 243 and 365 from the inside of the back rail, so no wheel's foot sits on one (the feet are at 110–120, 190–200, 270–280 and 350–360).
+- **How the modules hold together:** see 7.2. (This first said to stagger the rail joints across the module joints; that only works if the hole is put together where it's played, so it's replaced by splice plates.)
+- **Where the joints fall:** the module joints are at about 121, 243 and 364 from the inside of the back rail. W1's foot (110–120) comes within about 1 cm of the first joint, so screw it to module 1 only; no other foot is near a joint.
 
 ### 6.5 Where to buy the wheels
 
@@ -263,6 +263,63 @@ Online shops (Lazada, Shopee) only if nothing walk-in works: delivery takes days
 3. **Cutting:** at home with a hacksaw, keeping the hub whole (4 wheels), or at a metal shop through the hub (2 wheels)?
 4. **Who phones the bike shops,** and is there a repair shop near anyone on the team?
 5. **For the whole course (still open):** does each player play to the cup before the next starts, or does everyone take turns shot by shot?
+
+## 7. Round 3: the cut list (16 Dec)
+
+The team member asked for every wood cut for hole 2 so far. Cutting diagram: `holes/hole-02-cutting.png`. The drawing (`holes/hole-02-plan.png`) now shows the raised deck. **The size (122 × 487) and the 16-inch wheels are still Claude's proposal (6.6, questions 1–2), so don't cut until they're confirmed.**
+
+### 7.1 A correction: the cup needs a raised deck
+
+- **Version 2 (6.2) put the base flat on the floor, 1.2 cm thick.** A cup has to be 6–7 cm deep with a soft bottom (the cup lesson in `CLAUDE.md`), and the venue's floor can't be cut. Claude missed this; hole 1's cup works because it sits in a 10 cm island.
+- **The fix: the deck stands on 6 cm ribs, like hole 1's island.** The surface is 7.2 above the floor, and the tops of the rails are 17.2.
+- **The cup:** a 7.2 cm piece of 110 mm uPVC stands on the floor under the hole, with a 0.8 cm foam pad inside, so it's 6.4 deep.
+- **It's still three 12 mm sheets.** The ribs come from the half sheet that 6.4 had left spare.
+
+### 7.2 Four modules, joined at the venue
+
+- **Each module is a hollow box:**
+  - a 12 mm top, 122 wide × 121.8 along the lane;
+  - four 6 cm ribs under it, running along the lane;
+  - 10 cm rails on top of the two long edges.
+- **Size and weight:** each module is 122 × 121.8 × 17.2 cm and weighs about 12–14 kg (estimate). It fits a car whose boot takes 122 cm, the same as hole 1's island top, so measure the boot first.
+- **At the venue:** the modules butt together in a row. A splice plate is screwed to the outside of the side rails across each joint, one on each side.
+- **The grass goes in last, at the venue:** one piece, 119.6 × 485, laid inside the rails over all four modules, so no grass seam sits on a module joint. Hold it down with double-sided carpet tape so it comes up after the event.
+- **How a module goes together** (Claude's suggestion; pre-drill everything, because 12 mm plywood splits at its edges):
+  1. Lay the top across two trestles.
+  2. Hold each side rail on top of a long edge with its edge rib underneath. Screw up from below through the rib and the top into the rail: 100 mm screws, about 4 per side.
+  3. Screw the inner ribs on from above through the top, with countersunk 40 mm screws. The grass covers the heads.
+  4. On modules 1 and 4, fit the end rail and the end cap the same way as step 2.
+  5. On module 4, cut the cup hole and stand the sleeve under it.
+
+### 7.3 The cut list (12 mm plywood, cm)
+
+| Part | Size | Qty | Cut from | Where it goes |
+|---|---|---|---|---|
+| Module tops | 122 × 121.8 | 4 | A1, A2, B1, B2: each sheet cut once across the middle | Modules 1–4, in that order from the tee. B2 (module 4) has the cup hole |
+| Side rails | 121.8 × 10 | 8 | Sheet C, left half, ripped into 10 cm strips (R1–R8) | Two per module, on top of the long edges, flush with the outside |
+| End rails | 119.6 × 10 | 2 | R9, R10, trimmed | Modules 1 and 4: on top across the outer end, between the side rails |
+| Edge ribs | 121.8 × 6 | 8 | Sheet C, right half, ripped into 6 cm strips (E1–E8) | Two per module, under the long edges, flush with the outside |
+| Inner ribs | 121.8 × 6 | 4 | I3–I6 | Modules 2 and 3. Their left faces are 40 and 80.8 from the left edge, so they're about 39 apart and clear of the cup |
+| Inner ribs, short | 120.6 × 6 | 4 | I1, I2, I7, I8, trimmed | Modules 1 and 4, in the same places, 1.2 short at the outer end to leave room for the end cap |
+| End caps | 119.6 × 6 | 2 | K1, K2, trimmed | Under the top across the outer ends of modules 1 and 4, between the edge ribs, closing the hollow |
+| Splice plates | 20 × 8 | 6 | P1–P6, from what's left of C's left half | One on each side of each of the 3 joints, on the outside of the side rails: 2 screws (25 mm) into each module's rail |
+| Cup hole | ⌀ 11.1 | 1 | In B2, with a 111 mm hole saw | Centre 61 from each long edge and 46 from the far end |
+
+- **Spare after hole 2:** one 10 cm strip and one 6 cm strip (121.8 long), plus hole 1's leftovers.
+- **Not wood, but needed with it:** 100 mm, 40 mm and 25 mm screws; a 7.2 cm piece of 110 mm uPVC and a foam pad; ≈ 6 m² of grass and carpet tape; the four printed feet; the four wheels.
+
+### 7.4 At the shop
+
+- **The cuts to ask for:**
+  - 3 cuts across the middle, one per sheet;
+  - 10 rips in C's left half at 10 cm, giving 11 strips;
+  - 18 rips in C's right half at 6 cm, giving 19 strips.
+- **Ask what they charge a cut,** and whether their saw rips strips as narrow as 6 cm.
+- **At home:**
+  - trim the end rails, end caps and short ribs (handsaw or jigsaw);
+  - cut the six splice plates from the leftover strip;
+  - drill the cup hole.
+- **Hole 1 and hole 2 together:** five 12 mm sheets and one 3.6 mm sheet, S$130.45 at Sing Mah Hup Kee's prices. Hole 1's leftovers could save part of hole 2's sheet C.
 
 ## Sources
 

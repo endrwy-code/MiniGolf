@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw hole 2 (Bike wheels), version 2: the team member's answers of 16 Dec plus Claude's proposed sizes.
 Usage:  python3 tools/make_hole02_sheets.py
-Writes: holes/hole-02-plan.svg and .png
+Writes: holes/hole-02-plan.svg and .png, holes/hole-02-cutting.svg and .png (plywood cutting diagram, cm)
 The numbers live in H2 below and must match holes/hole-02-bike-wheels.md section 6. Settled by the team member
 (16 Dec): four half wheels, facing the player, the ball always goes round them, medium difficulty. Claude's
 proposal, not yet confirmed: the lane size, 16-inch wheels and where each one stands.
@@ -11,15 +11,19 @@ import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_yard_sheets import (ROOT, INK, INK2, INK3, PAPER, LINE, GRASS, GRASS_D, WOOD, EST,  # noqa: E402
-                              t, dim, render, wrap_svg)
+                              KERF, PRICES, t, dim, render, wrap_svg)
 
 # ---- hole 2, version 2 (cm) ----
 # Along the lane: a = distance from the inside face of the tee-end rail.
 # Across: c = distance from the inside face of the LEFT rail, as a player on the tee sees it.
 SHEET = 122.0                     # a plywood sheet is 122 x 244
+MOD_L = (244 - KERF) / 2          # a sheet cut once across: two module tops, 122 wide x 121.85 along the lane
 H2 = {
     "rail_t": 1.2, "rail_h": 10, "base_t": 1.2,
-    "base_w": SHEET, "base_l": 4 * SHEET,          # four 122 x 122 squares, i.e. two sheets end to end
+    "base_w": SHEET, "base_l": 4 * MOD_L,          # four modules, each a half sheet, i.e. two sheets end to end
+    "rib_h": 6.0,         # the deck stands on 6 cm ribs: surface 7.2 above the floor, deep enough for the cup
+    "inner_ribs": (40.0, 80.8),   # left faces of the two inner ribs, from the left edge (edge ribs are flush)
+    "plate": (20, 8),     # splice plates across each module joint, on the outside of the side rails
     "tee_a": 35, "cup_a": 440, "cup_d": 10.8,
     "wheel_d": 40,        # a 16-inch kids' wheel with its tyre: about 39-41 across
     "wheel_t": 5.0,       # tyre width, about 1.75-2.125 in
@@ -67,7 +71,7 @@ def top_view(x0, y0, s):
     out.append(f'<rect x="{X(0):.1f}" y="{Y(0):.1f}" width="{L*s:.1f}" height="{W*s:.1f}" fill="{GRASS}" stroke="{GRASS_D}"/>')
     # plywood joints under the grass
     for k in (1, 2, 3):
-        a = -rt + k * SHEET
+        a = -rt + k * MOD_L
         out.append(f'<line x1="{X(a):.1f}" y1="{Y(0):.1f}" x2="{X(a):.1f}" y2="{Y(W):.1f}" stroke="#ffffff" stroke-opacity="0.55" stroke-dasharray="3 5"/>')
     # tee and cup
     out.append(f'<rect x="{X(H2["tee_a"])-14:.1f}" y="{Y(W/2)-14:.1f}" width="28" height="28" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>')
@@ -110,7 +114,7 @@ def top_view(x0, y0, s):
         out.append(t(X(a + fw / 2) + 6, Y((c0 + c1) / 2) + 5, name, 13, INK, "start", "bold"))
     # dimensions
     out.append(dim(X(-rt), Y(W + rt) + 62 * s, X(L + rt), Y(W + rt) + 62 * s,
-                   f"{H2['base_l']:.0f} outside: two 12 mm sheets end to end ({L:.0f} inside)", 14, EST))
+                   f"≈ {H2['base_l']:.0f} outside: four modules of 122 × {MOD_L:.1f}, two 12 mm sheets ({L:.0f} inside)", 14, EST))
     out.append(dim(X(L + rt) + 20, Y(-rt), X(L + rt) + 20, Y(W + rt), f"{H2['base_w']:.0f} outside ({W:.0f} inside)", 16, EST, side=-1))
     out.append(dim(X(0), Y(W) - 16, X(H2["tee_a"]), Y(W) - 16, f"{H2['tee_a']}", -11, INK2, size=11))
     out.append(dim(X(H2["cup_a"]), Y(W) - 16, X(L), Y(W) - 16, f"{L-H2['cup_a']:.0f}", -11, INK2, size=11))
@@ -135,12 +139,18 @@ def side_view(x0, ybase, s):
     cb, fh, fw = H2["cut_below"], H2["foot_h"], H2["chord"] + 2
     bt = H2["base_t"]
     out = []
-    top = ybase - bt * s                               # top of the base (the playing surface)
+    rh = H2["rib_h"]
+    top = ybase - (bt + rh) * s                        # the playing surface, on the deck's 6 cm ribs
     cx = x0 + (fw / 2) * s
     hub_y = top - cb * s                               # hub centre: cut_below above the surface
     out.append(f'<rect x="{x0-60:.1f}" y="{top:.1f}" width="{(fw*s)+200:.1f}" height="{bt*s:.1f}" fill="{WOOD}"/>')
+    out.append(f'<rect x="{x0-60:.1f}" y="{top+bt*s:.1f}" width="{(fw*s)+200:.1f}" height="{rh*s:.1f}" fill="#f7f1e6" stroke="{WOOD}" stroke-dasharray="4 3"/>')
+    out.append(f'<line x1="{x0-90:.1f}" y1="{ybase:.1f}" x2="{x0+fw*s+170:.1f}" y2="{ybase:.1f}" stroke="{INK2}" stroke-width="2"/>')
+    out.append(t(x0 + fw * s / 2, top + (bt + rh / 2) * s + 4, "hollow deck on 6 cm ribs", 11, INK3, "middle"))
+    out.append(dim(x0 + fw * s + 160, ybase, x0 + fw * s + 160, top, "7.2", 14, INK2, size=11, side=-1))
     out.append(f'<line x1="{x0-60:.1f}" y1="{top:.1f}" x2="{x0+fw*s+140:.1f}" y2="{top:.1f}" stroke="{GRASS_D}" stroke-width="3"/>')
-    out.append(t(x0 - 62, top + 8, "12 mm base", 11, INK3, "end"))
+    out.append(t(x0 - 62, top + 8, "12 mm top", 11, INK3, "end"))
+    out.append(t(x0 - 96, ybase + 4, "floor", 11, INK3, "end"))
     out.append(f'<clipPath id="above"><rect x="{x0-100:.1f}" y="{top-400:.1f}" width="{fw*s+300:.1f}" height="400"/></clipPath>')
     g = ['<g clip-path="url(#above)">']
     g.append(f'<circle cx="{cx:.1f}" cy="{hub_y:.1f}" r="{(R-1.8)*s:.1f}" fill="none" stroke="{TYRE}" stroke-width="{3.6*s:.1f}"/>')
@@ -165,8 +175,8 @@ def side_view(x0, ybase, s):
     ry = top - H2["rail_h"] * s
     out.append(f'<line x1="{x0-60:.1f}" y1="{ry:.1f}" x2="{fx1+130:.1f}" y2="{ry:.1f}" stroke="{INK3}" stroke-dasharray="4 4"/>')
     out.append(t(x0 - 62, ry + 4, "rail height, 10", 11, INK3, "end"))
-    out.append(dim(fx0 + 6 + (fw - H2["chord"]) / 2 * s - 6, top + 34, fx1 - 6 - (fw - H2["chord"]) / 2 * s + 6, top + 34,
-                   f"≈ {H2['chord']:.0f} across at the floor", 14, INK2))
+    out.append(dim(fx0 + 6 + (fw - H2["chord"]) / 2 * s - 6, ybase + 22, fx1 - 6 - (fw - H2["chord"]) / 2 * s + 6, ybase + 22,
+                   f"≈ {H2['chord']:.0f} across where it stands", 14, INK2))
     out.append(dim(x0 - 30, top, x0 - 30, top - H2["height"] * s, f"≈ {H2['height']:.0f} tall", 14, INK2))
     lx = fx1 + 135
     notes = [
@@ -188,7 +198,7 @@ def plan_sheet():
         t(50, 82, "Settled by the team member: four half wheels, facing the player; the ball always goes round them; medium. "
                   "Claude's proposal (orange): the size, 16-inch wheels, where each wheel stands. cm.", 14, INK2),
         t(50, 104, "A lane one plywood sheet wide, like Kulnari's first hole: players stand off it, but it isn't miniature. "
-                   "Nowhere is more than ≈ 60 from a rail. White dashes: plywood joints under the grass.", 14, INK2),
+                   "Nowhere is more than ≈ 60 from a rail. White dashes: module joints under the grass. The deck is 7.2 high, for the cup.", 14, INK2),
     ]
     body += top_view(330, 330, 2.4)
     body.append(t(50, 850, "One wheel, seen from the tee (2.7× the scale above)", 17, INK, "start", "bold"))
@@ -204,8 +214,97 @@ def plan_sheet():
     return wrap_svg(w, h, "Hole 2 Bike wheels: version 2", body), w, h
 
 
+# =============================== cutting diagram =============================================
+def cut_parts():
+    """Parts per sheet, in cm: (id, x, y, w, h, label). The sheet is 244 wide (x) and 122 tall (y)."""
+    k, M = KERF, MOD_L
+    a = [("A1", 0, 0, M, 122, "module 1 top (tee end)"), ("A2", M + k, 0, M, 122, "module 2 top")]
+    b = [("B1", 0, 0, M, 122, "module 3 top"), ("B2", M + k, 0, M, 122, "module 4 top (cup end)")]
+    c = []
+    for i in range(11):                                   # left half: 10 cm strips for rails
+        lab = ("side rail" if i < 8 else "end rail, trim to 119.6" if i < 10 else "spare")
+        c.append((f"R{i+1}" if i < 10 else "–", 0, i * (10 + k), M, 10, lab))
+    py = 11 * (10 + k)
+    pw, ph = H2["plate"]
+    for i in range(6):                                    # splice plates from what's left
+        c.append((f"P{i+1}", i * (pw + k), py, pw, ph, ""))
+    for i in range(19):                                   # right half: 6 cm strips for ribs and end caps
+        if i < 8:
+            pid, lab = f"E{i+1}", "edge rib"
+        elif i < 16:
+            pid, lab = f"I{i-7}", ("inner rib, trim to 120.6" if i - 7 in (1, 2, 7, 8) else "inner rib")
+        elif i < 18:
+            pid, lab = f"K{i-15}", "end cap, trim to 119.6"
+        else:
+            pid, lab = "–", "spare"
+        c.append((pid, M + k, i * (6 + k), M, 6, lab))
+    return [("A", a), ("B", b), ("C", c)]
+
+
+def cut_sheets():
+    S = 3.4
+    W = int(244 * S + 120 + 400)
+    top0, gap = 150, 122 * S + 95
+    H = int(top0 + 3 * gap + 20)
+    price = PRICES["12"]
+    b = [t(40, 44, "Hole 2, version 2 (raised deck): plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
+         t(40, 70, f"Three 12 mm sheets (122 × 244 cm), S${3*price:.2f} at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. "
+                   "Hatched = spare. Not confirmed: the team member is still to OK the size.", 14, INK2),
+         t(40, 92, "The shop: cut every sheet once across the middle (3 cuts), then rip C's left half into 10 cm strips and "
+                   "its right half into 6 cm strips. Short trims and the cup hole are done at home.", 14, INK2)]
+    for si, (name, parts) in enumerate(cut_parts()):
+        ox, oy = 60, top0 + si * gap
+        X = lambda v: ox + v * S
+        Y = lambda v: oy + v * S
+        b.append(t(ox, oy - 14, f"Sheet {name}: 12 mm plywood, 122 × 244 cm (S${price:.2f} incl. GST)", 16, INK, weight="bold"))
+        b.append(f'<defs><pattern id="h{si}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>')
+        b.append(f'<rect x="{X(0)}" y="{Y(0)}" width="{244*S}" height="{122*S}" fill="url(#h{si})" stroke="{INK}" stroke-width="2"/>')
+        for (pid, x, y, w, hh, label) in parts:
+            spare = label == "spare"
+            fill = "#ffffff" if spare else "#f3e3c6"
+            b.append(f'<rect x="{X(x):.1f}" y="{Y(y):.1f}" width="{w*S:.1f}" height="{hh*S:.1f}" fill="{fill}" stroke="#8b6b3d" stroke-width="1.2"/>')
+            if hh >= 100:
+                ly = Y(y + hh / 2) - (90 if pid == "B2" else 0)
+                b.append(t(X(x + w / 2), ly - 8, pid, 18, INK, "middle", "bold"))
+                b.append(t(X(x + w / 2), ly + 14, label, 13, INK, "middle"))
+                b.append(t(X(x + w / 2), ly + 32, f"122 × {w:.1f}", 12, INK2, "middle"))
+                if pid == "B2":
+                    hx, hy = x + w - 46.2, 61       # cup centre: 46.2 from the far end, centred
+                    b.append(f'<circle cx="{X(hx):.1f}" cy="{Y(hy):.1f}" r="{5.55*S:.1f}" fill="#fff" stroke="#8b6b3d" stroke-dasharray="4 3"/>')
+                    b.append(t(X(hx), Y(hy) + 34, "cup hole ⌀11.1", 11, INK2, "middle"))
+            elif w > 30:
+                txt = f"{pid}  {label}" if pid != "–" else label
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 4, txt, 11 if hh >= 10 else 10, INK2 if spare else INK, "middle"))
+            else:
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 4, pid, 10, INK, "middle"))
+        b.append(dim(X(0), Y(122) + 16, X(244), Y(122) + 16, "244", 12, INK2, size=11))
+        b.append(dim(X(0) - 16, Y(0), X(0) - 16, Y(122), "122", 14, INK2, size=11, side=-1))
+        nx = X(244) + 24
+        if name == "A":
+            lines = ["A1, A2: the tops of modules 1 and 2.", f"One cut across the middle: each is", f"122 wide × {MOD_L:.1f} along the lane.",
+                     "", "Each module is a hollow box:", "a 12 mm top on four 6 cm ribs,", "with 10 cm rails on top. Surface 7.2", "above the floor, rails 17.2.",
+                     "", "Each module fits a car boot that", "takes 122 cm (measure first)."]
+        elif name == "B":
+            lines = ["B1, B2: the tops of modules 3 and 4.", "", "B2 has the cup: a 111 mm hole saw,",
+                     "centre 61 from each long edge and", "46 from the far end. A 7.2 cm piece", "of 110 mm uPVC stands on the floor",
+                     "under it, with a 0.8 cm foam pad", "inside: 6.4 deep."]
+        else:
+            lines = [f"R1–R8: side rails, {MOD_L:.1f} × 10, two per", "module, on top of the long edges.",
+                     "R9, R10: end rails for modules 1 and 4,", "trimmed to 119.6, between the side rails.",
+                     f"P1–P6: splice plates {H2['plate'][0]} × {H2['plate'][1]}, screwed", "across each joint, outside the side rails.",
+                     "", f"E1–E8: edge ribs {MOD_L:.1f} × 6, two per", "module, flush with the long edges.",
+                     "I1–I8: inner ribs, two per module, left", "faces 40 and 80.8 from the left edge.", "Trim the four for modules 1 and 4",
+                     "(I1, I2, I7, I8) to 120.6, to leave", "room for the end caps.",
+                     "K1, K2: end caps, 119.6 × 6, closing", "the deck at the tee end and the far end."]
+        for i, ln in enumerate(lines):
+            b.append(t(nx, Y(0) + 14 + i * 17, ln, 12, INK2))
+    return wrap_svg(W, H, "Hole 2 cutting diagram", b), W, H
+
+
 if __name__ == "__main__":
     svg, w, h = plan_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "hole-02-plan"))
+    svg, w, h = cut_sheets()
+    render(svg, w, h, os.path.join(ROOT, "holes", "hole-02-cutting"))
     spans = ", ".join(f"{n} {wheel_span(p)[0]:.1f}-{wheel_span(p)[1]:.1f}" for n, a, p in H2["wheels"])
     print(f"lane {H2['lane_w']:.1f} x {H2['lane_l']:.1f} inside; half wheel {H2['chord']:.1f} x {H2['height']:.1f}; {spans}")
