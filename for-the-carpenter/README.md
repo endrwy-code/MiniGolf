@@ -19,7 +19,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 
 - **Holes 3, 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
-- **Cutting service:** not confirmed, so phone first. Chip Seng Timber, in the same estate, is listed as cutting.
+- **Cutting:** the team has its own contact to cut the wood (17 Dec). Hand them this folder: every hole's cutting diagram and parts list. Still to confirm with them: do they supply the plywood or do we buy it and bring it, and do they also cut the curves, circles and holes, or only the straight cuts?
 - **The shop makes the straight cuts:** squares, strips and rectangles. Ask the price a cut.
 - **At home:** circles, curves, diagonals, short trims and holes.
 - **Saw allowance:** 0.3 cm between parts (0.4 on hole 5's diagram).

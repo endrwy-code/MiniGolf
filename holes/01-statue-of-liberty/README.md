@@ -32,6 +32,6 @@ Drawings: `plan.png` (top and side views, with notes) and `plan-simple.png` (mea
 
 ## Left to do
 
-1. **Phone Sing Mah Hup Kee** (or Chip Seng Timber) about cutting, then buy and cut the plywood.
+1. **Buy the plywood and hand it to the team's cutting contact** with `for-the-carpenter/`.
 2. **Print the statue.** Send back the sliced time and grams, and say which hotend (0.6 or 0.4 mm) was used.
 3. **Buy** the grass, edging, felt and PVC, then **build** (the build steps are in `working-sheet.md` §7.5).

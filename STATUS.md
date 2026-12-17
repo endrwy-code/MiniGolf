@@ -8,7 +8,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
-| Thu 17 – Fri 18 Dec | Phone the shop; buy and cut holes 1 and 2's wood; order the wheels; start printing the statue; pick the 8 holes |
+| Thu 17 – Fri 18 Dec | Buy holes 1 and 2's wood and hand it to the team's cutting contact; order the wheels; start printing the statue; pick the 8 holes |
 | Sat 19 – Mon 21 Dec | Answer the open questions on holes 3, 5, 6 and 7; design the holes that stay. **Mon 21: design freeze.** A hole without a settled design and cut list by then is simplified or dropped |
 | Tue 22 – Thu 24 Dec | Build holes 1, 2, 5 and 6; buy and cut the second and third wood orders |
 | Fri 25 Dec | Christmas (no work assumed) |
@@ -34,7 +34,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | # | Hole | Design settled | Cut list | Wood bought + cut | Other parts bought | 3D prints | Built | Dressed (paint, glow, sign) | Play-tested | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Phone the shop, buy and cut; start the statue print |
+| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Buy the wood, hand it to the cutting contact; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
 | 3 | Loop | 🟡 round 3 (17 Dec): sizes OK; two plywood taxis across the road proposed ("maybe"); paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint, felt | ⬜ loop 20–30 h (print and test it before cutting wood) | ⬜ | ⬜ | ⬜ | Test the paint; OK the taxi layout; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
@@ -74,7 +74,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | | Task | Who | By |
 |---|---|---|---|
-| ⬜ | Phone Sing Mah Hup Kee (or Chip Seng Timber): do they cut to size, the price a cut, how long it takes | | Thu 17 |
+| 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm) if its tape test is done: S$260.90 | | Fri 18 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |

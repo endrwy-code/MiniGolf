@@ -22,7 +22,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | **Final holes (1, 2, 5, 7)** | **10** | **2** | **260.90** | **Buy now** |
 | **Every hole above** | **17–18** | **4** | **≈ 451–475** | |
 
-12 mm S$23.74 a sheet, 3.6 mm S$11.75 (Sing Mah Hup Kee, 1078 Eunos Ave 6, the team's price list of 15 Dec). Ask whether they cut; Chip Seng Timber nearby is listed as cutting. Cutting diagrams: `for-the-carpenter/`.
+12 mm S$23.74 a sheet, 3.6 mm S$11.75 (Sing Mah Hup Kee, 1078 Eunos Ave 6, the team's price list of 15 Dec). Cutting: the team has its own contact to cut the wood (17 Dec); hand them the cutting diagrams in `for-the-carpenter/`.
 
 ## 2. Everything else, hole by hole
 

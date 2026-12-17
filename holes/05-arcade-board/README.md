@@ -50,6 +50,6 @@ Drawings: `look.png` (how it looks and plays), `plan.png` (every size), `ideas.p
 1. ~~The photo layout~~ **OK'd 17 Dec** as in the table and `plan.png`. It's checked in the model only: once built, putt 20 balls at each hole and swap painted numbers if the order is off.
 2. ~~A miss~~ **Decided 17 Dec:** putt once more, +1; two misses score the course-wide stroke cap (the cap is still open).
 3. ~~Bulbs~~ **Decided 17 Dec: no bulbs.**
-4. **Who builds,** where and when, and with whose tools? And will someone phone the shop to cut holes 1 and 5 in one trip?
+4. **Who builds,** where and when, and with whose tools? (The team's own contact cuts the wood, 17 Dec.)
 
 Parked by the team: hole 4's overlap (ignore for now) and the join with hole 6 (hole 5 first).

@@ -41,7 +41,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
   |---|---|---|---|---|---|---|
   | S$ | 10.79 | 11.75 | 14.99 | 18.58 | 23.74 | 31.17 |
 
-  Their cutting service isn't confirmed. Chip Seng Timber, in the same estate, is listed as cutting.
+  Cutting: the team has its own contact to cut the wood (17 Dec).
 - **Give every size in cm** (the team member asked, 15 Dec).
 - **Phone plywood merchants first** (Sungei Kadut, Defu): they mostly serve the trade, and many close Saturday afternoon and Sunday. They cut straight lines on a panel saw.
 - **Walk-in sources found so far:**
