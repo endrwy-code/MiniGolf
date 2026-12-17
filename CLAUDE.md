@@ -46,7 +46,9 @@ Two team members work in separate Claude sessions on separate accounts. `main` o
 1. Update the hole's `README.md` and `working-sheet.md` (add the answer to its answers log).
 2. If sizes changed: change the numbers in its tool and re-run it.
 3. If wood changed: update `for-the-carpenter/README.md` and re-run `tools/make_cut_list.py`.
-4. Update `STATUS.md`. For a team decision, add a dated row to the decision log in `docs/project-brief.md`.
+4. Update `STATUS.md`: the progress board, the to-do list and the hole's one-line summary. For a team decision, add a dated row to the decision log in `docs/project-brief.md`.
+
+**When someone reports real-world progress** (bought, cut, printed, built, tested, money spent), tick it on `STATUS.md`'s progress board and to-do list, add any spend to its Money table, update the countdown, and push. Real-world steps stay ⬜ until someone reports them.
 5. Commit and push to `main` (see Git, above).
 
 **A new hole:**
