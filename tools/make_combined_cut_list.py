@@ -554,8 +554,8 @@ def batch_svg(batch, holes, when, sheets, lay36):
     rows = math.ceil(n / cols)
     W, H = int(40 + cols * col_w), int(top + rows * row_h + 30)
     n12 = len(sheets)
-    cost = n12 * PRICES["12"] + (PRICES["3.6"] if lay36 else 0)
-    thin = f" and 1 of 3.6 mm (sheet {batch}{n12 + 1})" if lay36 else ""
+    cost = n12 * PRICES["12"] + (2 * PRICES["3.6"] if lay36 else 0)
+    thin = f" and 2 of 3.6 mm (sheet {batch}{n12 + 1} and a spare)" if lay36 else ""
     b = [t(40, 46, f"Combined plywood order, batch {batch}: holes {', '.join(map(str, holes))} (Claude's proposal, 17 Dec). Sizes in cm", 26, INK, weight="bold"),
          t(40, 78, f"{when}. Batch {batch}: {n12} sheets of 12 mm{thin}, 122 × 244, S${cost:.2f} incl. GST at Sing Mah Hup Kee's prices. "
                    "Both batches: 15 × 12 mm + 2 × 3.6 mm (one spare), S$379.60, instead of 18 + 2 (S$450.82) cut hole by hole.", 15, INK),
@@ -648,8 +648,8 @@ def order_md(parts, batches, lay36, thin_name):
         "",
     ]
     for (b, holes, when, shs) in batches:
-        c = len(shs) * PRICES["12"] + (PRICES["3.6"] if b == thin_name[0] else 0)
-        extra = f" + 1 × 3.6 mm ({thin_name})" if b == thin_name[0] else ""
+        c = len(shs) * PRICES["12"] + (2 * PRICES["3.6"] if b == thin_name[0] else 0)
+        extra = f" + 2 × 3.6 mm ({thin_name} and the spare)" if b == thin_name[0] else ""
         L.append(f"- **Batch {b}, holes {', '.join(map(str, holes))}:** {len(shs)} × 12 mm{extra}, S${c:.2f}. {when}.")
     L += [
         "- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. "
@@ -670,14 +670,16 @@ def order_md(parts, batches, lay36, thin_name):
         "## How to cut it",
         "",
         "1. **Measure one sheet first** (length, width, thickness). Plywood sold as 12 mm is often 11–11.5. The plan leaves 0.5 spare along "
-        "every strip and 0.4 across the sheet, so sheets down to 243.5 × 121.6 work; only hole 2's tops and the island take the full 122 width "
-        "(their long edges are the factory edges). Hole 2: trim each module's rails and ribs to its own top at assembly.",
+        "every strip and 0.4 across the sheet, so sheets down to 243.5 × 121.6 work. The exceptions are by design: hole 2's tops, and the "
+        "rails and ribs cut across the full sheet beside them (121.85 long, the sheet's width less the saw cut), and the island's 122 square. "
+        "On a narrower sheet they just come out a few mm shorter: trim each of hole 2's modules' rails and ribs to its own top at assembly.",
         "2. **Grain (the island band):** on most sheets the face grain runs along the 244 length. The band pieces (3.6 mm, C1–C4) are drawn "
         "standing across the sheet, so their grain runs up the band's 10 cm height: that way 3.6 mm plywood is several times more flexible "
         "round the island's 60 radius (APA's minimum radii for 6 mm plywood are about 60 cm across the grain and 150 along it; scaled to "
-        "3.6 mm, about 35 and 85, estimate). **Test-bend the first band piece round a 60 radius before cutting the rest.** If it cracks, or "
-        "the sheet's grain runs the short way, cut the band along the sheet instead, on the spare 3.6 mm sheet: two 10 strips the full 244 "
-        "long (244 + 70 of band).",
+        "3.6 mm, about 35 and 85, estimate; the source's wording of which way is \"across\" wasn't checked). At 0.30% surface strain it "
+        "should bend either way: **the test decides.** Before cutting the rest, bend band piece C1 (122 long) until its ends are about 102 "
+        "apart with its middle 28.5 out from the line between them: that's the island's 60 radius. If it cracks, or the sheet's grain runs "
+        "the short way, cut the band along the sheet instead, on the spare 3.6 mm sheet: two 10 strips the full 244 long (244 + 70 of band).",
         "3. **Label as you cut, and keep every offcut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the "
         "saw, and keep one pile (or bag, for small pieces) per hole; tick each piece off in the table at the end. The hole's own cutting "
         "diagram and README say where each part goes. Ask the shop not to bin any offcut: small parts of several holes sit among them.",
@@ -691,8 +693,10 @@ def order_md(parts, batches, lay36, thin_name):
         "## The cutting list, sheet by sheet",
         "",
         "Strips are ripped along the sheet's 244 length, in order from one long edge. Inside a strip: cross-cut at the widths given, left "
-        "to right, then rip each block into the pieces listed with it (a block's pieces are listed top to bottom). ×3 means three of the same "
-        "piece in a row. **home:** the end of the strip with the small pieces goes home uncut, labelled with what's in it.",
+        "to right, then rip each block into the pieces listed with it (a block's pieces are listed top to bottom). A ×n right after a part "
+        "(4·P×7, 5·3A×4) means one strip holding n of those small pieces end to end with saw cuts between: the shop cuts the strip, home "
+        "cuts it apart. A ×n at the end of an entry means n of the same in a row. **home:** the end of a strip with odd small pieces goes "
+        "home uncut, labelled with what's in it.",
         "",
     ]
     for (b, holes, when, shs) in batches:

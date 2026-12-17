@@ -12,12 +12,12 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 
 | Hole | 12 mm sheets | 3.6 mm sheets | S$ (incl. GST) | Status |
 |---|---|---|---|---|
-| 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
-| 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
+| 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled.** Combined order: batch A |
+| 2 Bike wheels | 4 | – | 94.96 | **Settled.** Batch A (the slots at home, after measuring the wheels) |
 | 3 Loop | 2 | – | 47.48 | **Settled 17 Dec.** Cut after the loop test (combined order: batch B). Module tops 173 and 159 long |
-| 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec: cut now.** Modules 121.2, 120, 121.2 long |
-| 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
-| 6 Pipes | 3 | – | 71.22 | **Build OK'd 17 Dec, with the four play fixes: cut now** (greens 126 long) |
+| 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec.** Batch B. Modules 121.2, 120, 121.2 long |
+| 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec.** Batch A |
+| 6 Pipes | 3 | – | 71.22 | **Build OK'd 17 Dec, with the four play fixes.** Batch A (greens 126 long) |
 | 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec).** Combined order: batch B. Half a sheet spare |
 | **Total** | **18** | **2** | **450.82** | |
 
@@ -28,7 +28,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 - **At home:** circles, curves, diagonals, short trims and holes.
 - **Saw allowance:** 0.3 cm between parts (0.4 on hole 5's diagram).
 
-## Hole 1, Statue of Liberty: settled, cut now
+## Hole 1, Statue of Liberty: settled (batch A)
 
 **Sheet 1-A, 12 mm**
 
@@ -49,7 +49,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 
 **Shop cuts:** the 122 × 122 square; the 8.8 and 10 cm strips; the lane base 150 × 62.4; the ramp top 76 × 60; the 75 × 31.2 piece; the band strips.
 
-## Hole 2, Bike wheels: settled, cut now
+## Hole 2, Bike wheels: settled (batch A)
 
 Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the deck, with about a quarter of each wheel below the grass. Four modules, each a hollow box: a 122 × 121.8 top on four 8.8 cm ribs, with 10 cm rails on top. The surface is 10 above the floor, the same as hole 1's island.
 
@@ -80,7 +80,7 @@ Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the
 
 **Shop cuts:** 4 cuts across the middle, 10 rips at 10 cm, and 21 rips at 8.8 cm. Spare: a half sheet, part of another, and one 10 cm strip.
 
-## Hole 3, Loop: settled, cut now
+## Hole 3, Loop: settled (batch B, after the loop test)
 
 Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at the edges, one down the middle), with 10 cm rails on top. The surface is 10 above the floor. **Module 1 is 173.2 long and module 2 is 159.2,** so the only seam sits under the loop. Measure the car.
 
@@ -103,11 +103,11 @@ Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at th
 
 **Shop cuts:** 1 rip and 2 cross-cuts on A; 9 rips on B, then a cross-cut on each strip. Spare: about a third of A and a 26 cm strip of B.
 
-## Hole 4, Subway Car: settled, cut now
+## Hole 4, Subway Car: settled (batch B)
 
 3 sheets of 12 mm, every part a rectangle. Diagram and part list: `hole-04-cutting.png` (made by `tools/make_hole04_build.py`). Floor decks 120 × 60 (3), side walls 121.2 × 35 (4) and 120 × 35 (2), end walls 60 × 35 (2), ribs 60 × 8.8 (11), seat parts 9 and 8.8 wide in 17.5, 65 and 95 lengths, door boards 25 × 10 (4) and 12.5 × 10 (8), pole feet 8 × 8 (30). At home: the 111 mm cup hole and six 20 mm pole holes.
 
-## Hole 5, Arcade Board: settled, cut now
+## Hole 5, Arcade Board: settled (batch A)
 
 Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each part sits on the three sheets; the curve and hole positions are on `holes/05-arcade-board/plan.png`.
 
