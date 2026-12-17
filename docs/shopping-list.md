@@ -2,12 +2,13 @@
 
 Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price or amount the team has seen (Sing Mah Hup Kee's list, Garden Group, Shopee); everything else is an estimate. Each hole's own folder has the detail; this page is the one list to buy from. Update it when a hole changes.
 
-**How firm each hole is:**
-- **Final** (design settled, cut list drawn): holes 1, 2, 5 and 7. Buy these now. Hole 7's bridge is 20 wide (17 Dec).
-- **Draft:** hole 3 (cut list drafted; the layout, paint test and modules are still open).
-- **Build drawn, waiting for the OK:** hole 6 (round 4).
-- **Estimate only:** hole 10 (round 1; keep or drop still open).
-- **Not started:** hole 4. Holes 8 and 9 are left out.
+**How firm each hole is (updated 17 Dec):**
+- **Final** (design settled, cut list drawn): holes 1, 2, 3, 4, 5, 6 and 7.
+- **The 8th hole:** not chosen yet (hole 8's Ball Drop idea, hole 9 or hole 10).
+
+**Proposal (17 Dec), to OK:** buy the plywood as **one combined order, 15 × 12 mm + 1 × 3.6 mm (S$367.85)** instead of the per-hole 18 + 2 in section 1 (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
+
+**Grass (checked 17 Dec):** Garden Group's 8 mm grass is listed online only as 1 × 2 m pieces (S$13.80 on sale, regular S$24), 2 in stock, though it comes off a 2 m wide roll cut 1–25 m long. Phone and ask for one ≈ 9.5 m cut from the roll: laid out as in the review's §3, it covers holes 1, 2, 6, 7 and an 8th lane with no seam on a line of play. **Lawn edging (checked 17 Dec):** 10 cm × 10 m, S$39.90, 49 in stock; one roll does if hole 7's straight river edges are plywood strips from the spare.
 
 ## 1. Plywood, hole by hole
 

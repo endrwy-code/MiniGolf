@@ -2,8 +2,10 @@
 
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**
 
+**Proposal (17 Dec), waiting for the team's OK: cut holes 1–7 as one combined order,** `combined-order.md` and `combined-cutting.png` (made by `tools/make_combined_cut_list.py`). Every hole's pieces are nested together, so one hole's spare holds another's parts: **15 × 12 mm + 1 × 3.6 mm, S$367.85, instead of the 18 + 2 (S$450.82) below.** It has the same pieces as the per-hole diagrams; the hole 1 band is cut in four pieces instead of three, and hole 6's 3.6 mm false floor and the small offcut parts are now planned on the sheets. Label every piece hole·part (for example 2·E3) as it comes off the saw. The per-hole diagrams below stay the build reference: they show which pieces make each hole.
+
 - `all-holes.png`: the order, then every hole's cutting diagram on one picture.
-- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-03-cutting.png`, `hole-04-cutting.png` (not settled), `hole-05-cutting.png`, `hole-06-cutting.png`, `hole-07-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
+- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-03-cutting.png`, `hole-04-cutting.png`, `hole-05-cutting.png`, `hole-06-cutting.png`, `hole-07-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
 - **Made by** `tools/make_cut_list.py` (the combined picture) and each hole's tool. When a hole's design changes, re-run its tool, update this file, then re-run `make_cut_list.py`.
 
 ## The order
@@ -15,7 +17,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 3 Loop | 2 | – | 47.48 | **Settled 17 Dec: cut now.** Measure the car first: the two module tops are 173 and 159 long |
 | 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec: cut now.** Modules 121.2, 120, 121.2 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
-| 6 Pipes | 3 | – | 71.22 | **Wait** for the team's OK on the round 4 build (`holes/06-pipes/README.md`); measure the car (greens 126 long) |
+| 6 Pipes | 3 | – | 71.22 | **Build OK'd 17 Dec, with the four play fixes: cut now** (greens 126 long) |
 | 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec): cut now.** Half a sheet spare |
 | **Total** | **18** | **2** | **450.82** | |
 

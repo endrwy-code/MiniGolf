@@ -18,6 +18,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 | Thu 31 Dec | Transport, set up, play |
 
 - **Unknown, and it moves the whole schedule:** when can the team get into The Yard to set up (30 Dec, or only on the day)? Ask the venue.
+- **Claude's course check of 17 Dec:** `docs/review-2026-12-17.md` (progress, a verdict on every hole, savings, what's missing, a rough all-in budget, the next three days).
 - **Claude's check of the timeline (estimate, not measured):**
   - no hole is built yet, and two holes (8 and 9) aren't started;
   - hole 5's build estimate is 1.5–2 days for two people, about 3–4 person-days;
@@ -77,11 +78,14 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
-| ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm, bridge 20 wide): S$260.90 | | Fri 18 |
+| ⬜ | **Proposal (17 Dec), to OK: one combined wood order for holes 1–7,** all nested together: **15 × 12 mm + 1 × 3.6 mm, S$367.85** instead of 18 + 2 (S$450.82) cut hole by hole (`for-the-carpenter/combined-order.md`). Delivered to the cutter (≈ 310–380 kg, estimate). With the 8th hole: ≈ 16 + 1 | | Fri 18 |
+| ⬜ | Ask the cutter: price per cut (≈ 490 cuts for everything, ≈ 340 if we do the small rips at home), who supplies the plywood, can they cut 16 sheets this week | | Thu 17 |
+| ⬜ | Phone Garden Group (9383 4500): the 8 mm grass is listed only as 1 × 2 m pieces, 2 in stock (checked 17 Dec). Ask for one ≈ 9.5 m cut from the 2 m roll, laid out as in `docs/review-2026-12-17.md` §3 | | Thu 17 |
+| ⬜ | Book a lorry or long van for 31 Dec (pieces up to 180 long; book early, it's New Year's Eve) | | Fri 18 |
+| ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
 | ⬜ | One 5.8 m length of 110 mm ("4-inch") uPVC drainage pipe: every hole's cup and hole 6's channels (≈ 2.4 m used). About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
-| ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (build OK'd 17 Dec; it can join order 1) | | Mon 21 |
-| ⬜ | Wood order 3: hole 3, hole 4 (3 × 12 mm, S$71.22, settled 17 Dec), hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
+| ⬜ | The 8th hole's wood: ≈ 1 sheet of 12 mm with the spare from the combined order, once it has a cut list (keep its modules ≤ 100 long so offcuts cover the ribs and rails) | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 | ⬜ | Hole 4's vinyl: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
 
@@ -111,7 +115,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Who builds, where (a workshop?), on which days, and with whose tools | | Fri 18 |
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
-| ⬜ | Transport: a van or an MPV? The biggest modules are about 151 × 82 × 38 and 122 × 122 × 17 | | Mon 28 |
+| ⬜ | Transport: a lorry or long van, not cars. The longest pieces are hole 7's bridge (180 × 20 × 11) and hole 3's module 1 (173 × 61 × 20); the bulkiest are hole 5's ramp box (151 × 82 × 38) and hole 2's four 122 × 122 × 20 modules | | Mon 28 |
 
 ## Printer hours (all estimates)
 
@@ -130,16 +134,17 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 | | Planned (S$) | Spent (S$) |
 |---|---|---|
-| Plywood, holes 1, 2, 3, 4, 5, 6 and 7: 18 × 12 mm + 2 × 3.6 mm (Sing Mah Hup Kee's prices) | 450.82 | 0 reported |
+| Plywood, holes 1–7, combined order (proposal, 17 Dec): 15 × 12 mm + 1 × 3.6 mm (Sing Mah Hup Kee's prices). Cut hole by hole it's 18 + 2, S$450.82 | 367.85 | 0 reported |
 | Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
 | Printed vinyl, hole 4 (≈ 8 m²) | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
-| Everything else | not costed yet | 0 reported |
+| Everything else: Claude's rough all-in for 8 holes is ≈ S$2,000–3,700 (mostly estimates; `docs/review-2026-12-17.md` §7) | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |
 
 ## The wood order (details in `for-the-carpenter/`)
 
-- **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** That's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
+- **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm, S$367.85** (S$82.97 less), with about 1.1 sheets left over, mostly a 244 × 48 strip, for the 8th hole and signs. Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; picture `combined-cutting.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
+- **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** Cut hole by hole, that's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
 - **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
 - **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
 - **Hole 6** (round 4): build OK'd 17 Dec, 3 × 12 mm, S$71.22; it can join order 1.
@@ -221,7 +226,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | Folder | What's in it |
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
-| `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter |
+| `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter. `combined-order.md`: the proposed combined order (17 Dec) |
+| `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
 | Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), a floor plan after the cover; each hole followed by a slide of what else it needs and the general build steps; hole 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$450.82 for holes 1–7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |
