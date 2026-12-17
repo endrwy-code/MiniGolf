@@ -5,6 +5,7 @@ Usage:  python3 tools/make_hole06_sheets.py
 Writes: holes/06-pipes/reading.svg and .png (round 1: Claude's reading of the slide)
         holes/06-pipes/twist-box.svg and .png (round 2: a straight twist box; its crossings clash, see the round 3 note)
         holes/06-pipes/L-box.svg and .png (round 3: the L kept, the box after the corner, lucky and unlucky pipes)
+        holes/06-pipes/round4.svg and .png (round 4: the box before the corner, three crossing routes, a wall)
 
 Every pipe layout is checked by clearance(): where two pipes' footprints overlap, the upper one's underside
 must be at least 0.5 cm above the lower one's top (an open channel's top edge, or a closed pipe's crown).
@@ -78,6 +79,32 @@ LB = {
         ("Local", "middle", "open", 12, (70, 12), [(0, 14), (13.2, 6.4), (70, 1.1)]),
         ("Wrong way", "unlucky", "closed", 30, (62, -3), [(0, 14), (62, 14 - 62 * _f3 * math.tan(math.radians(5)))]),
         ("Express", "lucky", "open", 48, (70, 40), [(0, 14), (20, 9), (70, 1.1)]),
+    ],
+}
+
+
+# ---- round 4 (17 Dec): the box BEFORE the corner, as in the team's first sketch (cm) ----
+# Plan: x right, y down, origin at the L's outer corner. Leg 1 runs down (x 0..60), leg 2 runs right (y 0..60).
+# The tee deck (14 above the green) is leg 1 below the box. The box sits in leg 1 with its mouths facing the tee
+# and its far wall at the corner; the corner and leg 2 are the green. In the box, s runs from the mouths toward
+# the corner and u = x (0 = the left rail, as the player sees it).
+# Mapping (team member, 17 Dec): right mouth -> exit 1, far left, behind the wall (worst);
+# left mouth -> exit 2, past the wall, kicked back left (middle); middle mouth -> exit 3, toward the cup (best).
+# The right mouth's ball can't cross over the other two in a 60 box with gentle slopes (17 Dec search), so it
+# drops 7.5 cm through a hole onto a low channel that runs under the two others.
+_fL4 = math.hypot(70, 20) / 70
+_fM4 = math.hypot(70, 22) / 70
+R4 = {
+    "w": 60, "leg1": 250, "leg2": 250, "chamfer": 30, "deck_h": 14,
+    "box_y0": 60, "box_len": 70, "box_h": 27,
+    "tee": (30, 220), "cup": (190, 30),
+    "wall": (28, 0, 28, 26),              # the obstacle: a low wall from the outer rail, 26 long
+    "kicker": (34, 36, 46, 48),           # a 45-degree board that turns exit 2's ball to the left
+    # (exit, outcome, kind, mouth u, (exit s, exit u), inside-bottom profile [(s, h)])
+    "routes": [
+        ("2", "middle", "open", 12, (70, 32), [(0, 14), (54, 14 - 54 * _fL4 * math.tan(math.radians(5))), (70, 1.1)]),
+        ("3", "lucky", "open", 30, (70, 52), [(0, 14), (28, 14 - 28 * _fM4 * math.tan(math.radians(5))), (70, 1.1)]),
+        ("1", "unlucky", "open", 48, (70, 8), [(0, 14), (5, 6.5), (70, 1.1)]),
     ],
 }
 
@@ -572,6 +599,136 @@ def l_sheet():
     return wrap_svg(W, H, "Hole 6, round 3: the L box", b), W, H
 
 
+def r4_sheet():
+    W, H = 1600, 1120
+    T = R4
+    w, c = T["w"], T["chamfer"]
+    cols = {"lucky": "#2f9e44", "middle": "#e8a33a", "unlucky": "#c0392b"}
+    names = {"1": "Exit 1: behind the wall", "2": "Exit 2: past the wall, kicked left", "3": "Exit 3: toward the cup"}
+    mouth = {12: "left", 30: "middle", 48: "right"}
+    b = [t(40, 46, "Hole 6, round 4: the box before the corner, three crossing routes, a wall (a concept to check)", 24, INK, weight="bold"),
+         t(40, 72, "The team member's idea (17 Dec), drawn to scale by Claude. The mapping and the wall are decided; the sizes, the drop and "
+                   "the kicker are Claude's proposal. All sizes in cm.", 14, INK2)]
+    S, ox, oy = 2.4, 110, 240
+    X = lambda v: ox + v * S
+    Y = lambda v: oy + v * S
+    b.append(t(40, 118, "1. From above, lid off (the tee is at the bottom; you look up leg 1)", 17, INK, weight="bold"))
+    L1, L2 = T["leg1"], T["leg2"]
+    lane = [(0, L1), (0, c), (c, 0), (L2, 0), (L2, w), (w, w), (w, L1)]
+    d = "M" + " L".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in lane) + " Z"
+    b.append(f'<path d="{d}" fill="{GRASS}" stroke="{RAIL}" stroke-width="{3.5*S:.1f}" stroke-linejoin="round"/>')
+    y0, bl = T["box_y0"], T["box_len"]
+    yd = y0 + bl
+    b.append(f'<rect x="{X(0):.1f}" y="{Y(yd):.1f}" width="{w*S:.1f}" height="{(L1-yd)*S:.1f}" fill="#9fd08a" fill-opacity="0.55"/>')
+    b.append(t(X(w) + 50, Y(yd + 40), "← tee deck, 14 above the green", 13, INK, weight="bold"))
+    b.append(t(X(w) + 50, Y(yd + 40) + 16, "   (24 off the floor)", 12, INK))
+    b.append(t(X(120), Y(w) + 48, "green: the corner and leg 2, 10 off the floor", 12, INK, "middle"))
+    # box
+    b.append(f'<rect x="{X(-3):.1f}" y="{Y(y0):.1f}" width="{(w+6)*S:.1f}" height="{bl*S:.1f}" fill="#efe3cd" stroke="{RAIL}" stroke-width="2.5"/>')
+    P = lambda s_, u: (X(u), Y(yd - s_))
+    order = sorted(T["routes"], key=lambda r: r[0] != "1")   # the low route first, the two upper channels on top
+    for (ex, out, kind, mu, (se, ue), prof) in order:
+        (x1, y1), (x2, y2) = P(0, mu), P(se, ue)
+        b.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#fff" stroke-width="{11*S + 4:.1f}"/>')
+        b.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{cols[out]}" stroke-width="{11*S:.1f}"/>')
+        b.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>')
+        if ex == "1":
+            hx, hy = P(4, mu - 4 * 40 / 70)
+            b.append(f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{3.2*S:.1f}" fill="#222"/>')
+    for (ex, out, kind, mu, (se, ue), prof) in T["routes"]:
+        b.append(f'<rect x="{X(mu - 5.2):.1f}" y="{Y(yd) - 3:.1f}" width="{10.4*S:.1f}" height="6" fill="#222"/>')
+        b.append(t(X(mu), Y(yd) + 22, mouth[mu], 12, INK, "middle", "bold"))
+        ex_x, ex_y = P(se, ue)
+        b.append(f'<circle cx="{ex_x:.1f}" cy="{ex_y - 14:.1f}" r="10" fill="{cols[out]}"/>')
+        b.append(t(ex_x, ex_y - 9, ex, 13, "#fff", "middle", "bold"))
+    hx, hy = P(4, 48 - 4 * 40 / 70)
+    b.append(t(X(w) + 50, hy + 4, "← the right mouth: the ball drops 7.5 through a hole", 12, cols["unlucky"], weight="bold"))
+    b.append(t(X(w) + 50, hy + 20, "   onto a low channel that runs under the other two", 12, cols["unlucky"]))
+    # wall and kicker
+    wx0, wy0, wx1, wy1 = T["wall"]
+    b.append(f'<line x1="{X(wx0):.1f}" y1="{Y(wy0):.1f}" x2="{X(wx1):.1f}" y2="{Y(wy1):.1f}" stroke="#333" stroke-width="{2.4*S + 2:.1f}" stroke-linecap="square"/>')
+    kx0, ky0, kx1, ky1 = T["kicker"]
+    b.append(f'<line x1="{X(kx0):.1f}" y1="{Y(ky0):.1f}" x2="{X(kx1):.1f}" y2="{Y(ky1):.1f}" stroke="#6b4b2a" stroke-width="{2.4*S + 2:.1f}" stroke-linecap="round"/>')
+    b.append(t(X(wx0) - 40, Y(-12), "the wall ↘", 12, INK, "middle", "bold"))
+    b.append(t(X(kx1) + 40, Y(ky1) + 4, "kicker", 12, "#6b4b2a", weight="bold"))
+    # ball paths on the green (Claude's estimate of where each ends up)
+    paths = {
+        "1": [(8, 60), (0, 46), (21, 9), (26, 6)],
+        "2": [(32, 60), (37.8, 39.8), (6, 49)],
+        "3": [(52, 60), (71, 2), (160, 30)],
+    }
+    oc = {"1": "unlucky", "2": "middle", "3": "lucky"}
+    for k, pts in paths.items():
+        dd = "M" + " L".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts)
+        b.append(f'<path d="{dd}" fill="none" stroke="{cols[oc[k]]}" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>')
+        ex, ey = pts[-1]
+        b.append(f'<circle cx="{X(ex):.1f}" cy="{Y(ey):.1f}" r="{2.1*S + 1:.1f}" fill="#fff" stroke="{cols[oc[k]]}" stroke-width="2.5"/>')
+    tx0, ty0 = T["tee"]
+    cx, cy = T["cup"]
+    b.append(f'<circle cx="{X(tx0):.1f}" cy="{Y(ty0):.1f}" r="{5*S:.1f}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    b.append(t(X(tx0), Y(ty0) + 32, "tee", 13, INK, "middle", "bold"))
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{5.4*S:.1f}" fill="#111" stroke="#fff" stroke-width="2"/>')
+    b.append(t(X(cx), Y(w) + 22, "cup", 13, INK, "middle", "bold"))
+    # dims
+    b.append(dim(X(0), Y(L1) + 46, X(w), Y(L1) + 46, "60", 12, INK2, size=11))
+    b.append(dim(X(0) - 24, Y(0), X(0) - 24, Y(L1), f"{L1}", 14, INK2, size=11, side=-1))
+    b.append(dim(X(0), Y(-28), X(L2), Y(-28), f"{L2}", -12, INK2, size=11))
+    b.append(dim(X(w) + 20, Y(y0), X(w) + 20, Y(yd), "box 70", 14, INK3, size=11))
+    b.append(dim(X(w) + 20, Y(yd), X(w) + 20, Y(L1), f"deck {L1 - yd}", 14, INK3, size=11))
+    # ---------- side view of the box ----------
+    S2, base = 5.0, 420
+    sx = 900
+    X2 = lambda s_: sx + (s_ + 20) * S2
+    Y2 = lambda h: base - h * S2
+    b.append(t(880, 118, "2. The box from the side (true scale): each route's inside bottom", 17, INK, weight="bold"))
+    b.append(t(880, 140, "Mouths on the left (the tee side); the corner on the right. Every route falls all the way.", 13, INK2))
+    b.append(f'<line x1="{X2(-20):.1f}" y1="{Y2(0):.1f}" x2="{X2(110):.1f}" y2="{Y2(0):.1f}" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="{X2(-20):.1f}" y="{Y2(T["deck_h"]):.1f}" width="{20*S2:.1f}" height="{T["deck_h"]*S2:.1f}" fill="#9fd08a" fill-opacity="0.55" stroke="{GRASS_D}"/>')
+    b.append(t(X2(-10), Y2(T["deck_h"] / 2) + 4, "deck", 12, INK, "middle"))
+    b.append(f'<rect x="{X2(0):.1f}" y="{Y2(T["box_h"]):.1f}" width="{bl*S2:.1f}" height="{T["box_h"]*S2:.1f}" fill="#f6efe2" stroke="{RAIL}" stroke-width="2"/>')
+    b.append(f'<rect x="{X2(bl):.1f}" y="{Y2(0) - 3:.1f}" width="{40*S2:.1f}" height="3" fill="{GRASS}"/>')
+    b.append(t(X2(bl + 20), Y2(0) + 18, "green (the corner)", 12, INK2, "middle"))
+    for (ex, out, kind, mu, (se, ue), prof) in T["routes"]:
+        pts = " ".join(f"{X2(a_):.1f},{Y2(h):.1f}" for a_, h in prof)
+        b.append(f'<polyline points="{pts}" fill="none" stroke="{cols[out]}" stroke-width="3.5"/>')
+        rim = " ".join(f"{X2(a_):.1f},{Y2(h + 5.2):.1f}" for a_, h in prof[1:] if True)
+        b.append(f'<polyline points="{rim}" fill="none" stroke="{cols[out]}" stroke-width="1.2" stroke-dasharray="4 4"/>')
+    b.append(t(X2(2), Y2(-3), "↑ the drop", 12, cols["unlucky"], weight="bold"))
+    pairs, slopes = clearance([r[2:] for r in T["routes"]])
+    for i, ((ex, out, kind, mu, ex_, prof), (sl, ln)) in enumerate(zip(T["routes"], slopes)):
+        y = Y2(0) + 40 + i * 22
+        desc = (f"{mouth[mu].capitalize()} mouth → exit {ex}: open channel, {ln:.0f} long, falls "
+                + (f"7.5 through a hole, then {sl[1]:.1f}°" if ex == "1" else " then ".join(f"{v:.0f}°" for v in sl)))
+        b.append(f'<line x1="880" y1="{y - 5}" x2="906" y2="{y - 5}" stroke="{cols[out]}" stroke-width="3.5"/>')
+        b.append(t(914, y, desc, 13, INK2))
+    gaps = [g for (_, _, g, _) in pairs if g is not None]
+    b.append(t(880, Y2(0) + 40 + 3 * 22 + 6,
+               f"Checked across each channel's full width: the smallest gap where they cross is {min(gaps):.1f} (0.5 needed).",
+               12, INK, weight="bold"))
+    # ---------- the three outcomes ----------
+    oy2 = 620
+    b.append(t(880, oy2, "3. What each mouth does", 17, INK, weight="bold"))
+    rows = [("lucky", "Middle mouth → exit 3", "Out at the inside of the corner, heading into leg 2: it rolls on toward the cup. The best."),
+            ("middle", "Left mouth → exit 2", "Past the wall, but the kicker turns it left: it stops by the left rail. Open line, longer putt."),
+            ("unlucky", "Right mouth → exit 1", "Out at the far left, into the pocket behind the wall: you have to play out round the wall."),
+            ]
+    for i, (k, a_, e_) in enumerate(rows):
+        y = oy2 + 34 + i * 44
+        b.append(f'<rect x="880" y="{y - 14}" width="14" height="14" fill="{cols[k]}"/>')
+        b.append(t(902, y - 2, a_, 13, cols[k], weight="bold"))
+        b.append(t(902, y + 16, e_, 12, INK2))
+    notes = ["The wall doesn't add a stroke by rule: it usually costs one, organically (team member, 17 Dec).",
+             "No tray and no \"back to the tee\" (dropped, 17 Dec). The names (Express and so on) come later.",
+             "Why the drop: three crossing routes in a 60-wide box need either a 40° plunge, which throws a hard putt out,",
+             "or one route on a lower level. The drop is hidden under the lid, and a falling ball can't jump out.",
+             "Pipe: about 1.2 m of 110 mm uPVC, cut in half lengthways for the three channels. No closed pipe.",
+             "The dotted ball paths on the green are Claude's estimate: test them with tape and a real ball before building."]
+    for i, n_ in enumerate(notes):
+        b.append(t(880, oy2 + 180 + i * 20, n_, 12, INK2))
+    b.append(t(40, H - 30, "Footprint ≈ 2.5 × 2.5 m, smaller than round 3 (3.3 × 3.0). Wood: about 3–4 sheets of 12 mm (estimate); the cut list follows the team's OK.", 12, INK3))
+    return wrap_svg(W, H, "Hole 6, round 4: the box before the corner", b), W, H
+
+
 if __name__ == "__main__":
     svg, w, h = reading_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "reading"))
@@ -579,7 +736,9 @@ if __name__ == "__main__":
     render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "twist-box"))
     svg, w, h = l_sheet()
     render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "L-box"))
-    for label, routes in (("round 2", [(k, mu, (70, eu), pr) for (_, mu, eu, k, pr) in TB["routes"]]), ("round 3", [r[2:] for r in LB["routes"]])):
+    svg, w, h = r4_sheet()
+    render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "round4"))
+    for label, routes in (("round 2", [(k, mu, (70, eu), pr) for (_, mu, eu, k, pr) in TB["routes"]]), ("round 3", [r[2:] for r in LB["routes"]]), ("round 4", [r[2:] for r in R4["routes"]])):
         pairs, slopes = clearance(routes)
         print(label, "smallest gaps where footprints overlap (cm):",
               ", ".join("never overlap" if g is None else f"{g:.2f} at s={s_:.0f}" for (_, _, g, s_) in pairs))

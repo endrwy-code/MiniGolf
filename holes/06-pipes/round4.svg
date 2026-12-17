@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" font-family="Helvetica, Arial, sans-serif"><title>Hole 6, round 4: the box before the corner</title><rect width="1600" height="1120" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, round 4: the box before the corner, three crossing routes, a wall (a concept to check)</text>
+<text x="40.0" y="72.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The team member's idea (17 Dec), drawn to scale by Claude. The mapping and the wall are decided; the sizes, the drop and the kicker are Claude's proposal. All sizes in cm.</text>
+<text x="40.0" y="118.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above, lid off (the tee is at the bottom; you look up leg 1)</text>
+<path d="M110.0,840.0 L110.0,312.0 L182.0,240.0 L710.0,240.0 L710.0,384.0 L254.0,384.0 L254.0,840.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="8.4" stroke-linejoin="round"/>
+<rect x="110.0" y="552.0" width="144.0" height="288.0" fill="#9fd08a" fill-opacity="0.55"/>
+<text x="304.0" y="648.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >← tee deck, 14 above the green</text>
+<text x="304.0" y="664.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="normal" >   (24 off the floor)</text>
+<text x="398.0" y="432.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >green: the corner and leg 2, 10 off the floor</text>
+<rect x="102.8" y="384.0" width="158.4" height="168.0" fill="#efe3cd" stroke="#a8743f" stroke-width="2.5"/>
+<line x1="225.2" y1="552.0" x2="129.2" y2="384.0" stroke="#fff" stroke-width="30.4"/>
+<line x1="225.2" y1="552.0" x2="129.2" y2="384.0" stroke="#c0392b" stroke-width="26.4"/>
+<line x1="225.2" y1="552.0" x2="129.2" y2="384.0" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="219.7" cy="542.4" r="7.7" fill="#222"/>
+<line x1="138.8" y1="552.0" x2="186.8" y2="384.0" stroke="#fff" stroke-width="30.4"/>
+<line x1="138.8" y1="552.0" x2="186.8" y2="384.0" stroke="#e8a33a" stroke-width="26.4"/>
+<line x1="138.8" y1="552.0" x2="186.8" y2="384.0" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="182.0" y1="552.0" x2="234.8" y2="384.0" stroke="#fff" stroke-width="30.4"/>
+<line x1="182.0" y1="552.0" x2="234.8" y2="384.0" stroke="#2f9e44" stroke-width="26.4"/>
+<line x1="182.0" y1="552.0" x2="234.8" y2="384.0" stroke="#333" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="126.3" y="549.0" width="25.0" height="6" fill="#222"/>
+<text x="138.8" y="574.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >left</text>
+<circle cx="186.8" cy="370.0" r="10" fill="#e8a33a"/>
+<text x="186.8" y="375.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" >2</text>
+<rect x="169.5" y="549.0" width="25.0" height="6" fill="#222"/>
+<text x="182.0" y="574.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >middle</text>
+<circle cx="234.8" cy="370.0" r="10" fill="#2f9e44"/>
+<text x="234.8" y="375.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" >3</text>
+<rect x="212.7" y="549.0" width="25.0" height="6" fill="#222"/>
+<text x="225.2" y="574.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >right</text>
+<circle cx="129.2" cy="370.0" r="10" fill="#c0392b"/>
+<text x="129.2" y="375.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
+<text x="304.0" y="546.4" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >← the right mouth: the ball drops 7.5 through a hole</text>
+<text x="304.0" y="562.4" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >   onto a low channel that runs under the other two</text>
+<line x1="177.2" y1="240.0" x2="177.2" y2="302.4" stroke="#333" stroke-width="7.8" stroke-linecap="square"/>
+<line x1="191.6" y1="326.4" x2="220.4" y2="355.2" stroke="#6b4b2a" stroke-width="7.8" stroke-linecap="round"/>
+<text x="137.2" y="211.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >the wall ↘</text>
+<text x="260.4" y="359.2" font-size="12" fill="#6b4b2a" text-anchor="start" font-weight="bold" >kicker</text>
+<path d="M129.2,384.0 L110.0,350.4 L160.4,261.6 L172.4,254.4" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+<circle cx="172.4" cy="254.4" r="6.0" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M186.8,384.0 L200.7,335.5 L124.4,357.6" fill="none" stroke="#e8a33a" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+<circle cx="124.4" cy="357.6" r="6.0" fill="#fff" stroke="#e8a33a" stroke-width="2.5"/>
+<path d="M234.8,384.0 L280.4,244.8 L494.0,312.0" fill="none" stroke="#2f9e44" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+<circle cx="494.0" cy="312.0" r="6.0" fill="#fff" stroke="#2f9e44" stroke-width="2.5"/>
+<circle cx="182.0" cy="768.0" r="12.0" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+<text x="182.0" y="800.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
+<circle cx="566.0" cy="312.0" r="13.0" fill="#111" stroke="#fff" stroke-width="2"/>
+<text x="566.0" y="406.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
+<line x1="110.0" y1="886.0" x2="254.0" y2="886.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="110.0" y1="881.0" x2="110.0" y2="891.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="254.0" y1="881.0" x2="254.0" y2="891.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="182.0" y="898.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 182.0 898.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
+<line x1="86.0" y1="240.0" x2="86.0" y2="840.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="91.0" y1="240.0" x2="81.0" y2="240.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="91.0" y1="840.0" x2="81.0" y2="840.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="100.0" y="540.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 100.0 540.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250</text>
+<line x1="110.0" y1="172.8" x2="710.0" y2="172.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="110.0" y1="167.8" x2="110.0" y2="177.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="710.0" y1="167.8" x2="710.0" y2="177.8" stroke="#4a5263" stroke-width="1.2"/>
+<text x="410.0" y="160.8" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 410.0 160.8)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250</text>
+<line x1="274.0" y1="384.0" x2="274.0" y2="552.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="279.0" y1="384.0" x2="269.0" y2="384.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="279.0" y1="552.0" x2="269.0" y2="552.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="260.0" y="468.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 260.0 468.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">box 70</text>
+<line x1="274.0" y1="552.0" x2="274.0" y2="840.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="279.0" y1="552.0" x2="269.0" y2="552.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="279.0" y1="840.0" x2="269.0" y2="840.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="260.0" y="696.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 260.0 696.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">deck 120</text>
+<text x="880.0" y="118.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >2. The box from the side (true scale): each route's inside bottom</text>
+<text x="880.0" y="140.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Mouths on the left (the tee side); the corner on the right. Every route falls all the way.</text>
+<line x1="900.0" y1="420.0" x2="1550.0" y2="420.0" stroke="#1d2433" stroke-width="2"/>
+<rect x="900.0" y="350.0" width="100.0" height="70.0" fill="#9fd08a" fill-opacity="0.55" stroke="#3f7f32"/>
+<text x="950.0" y="389.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >deck</text>
+<rect x="1000.0" y="285.0" width="350.0" height="135.0" fill="#f6efe2" stroke="#a8743f" stroke-width="2"/>
+<rect x="1350.0" y="417.0" width="200.0" height="3" fill="#6fb35a"/>
+<text x="1450.0" y="438.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >green (the corner)</text>
+<polyline points="1000.0,350.0 1270.0,374.6 1350.0,414.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
+<polyline points="1270.0,348.6 1350.0,388.5" fill="none" stroke="#e8a33a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polyline points="1000.0,350.0 1140.0,362.8 1350.0,414.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
+<polyline points="1140.0,336.8 1350.0,388.5" fill="none" stroke="#2f9e44" stroke-width="1.2" stroke-dasharray="4 4"/>
+<polyline points="1000.0,350.0 1025.0,387.5 1350.0,414.5" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<polyline points="1025.0,361.5 1350.0,388.5" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="1010.0" y="435.0" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >↑ the drop</text>
+<line x1="880" y1="455.0" x2="906" y2="455.0" stroke="#e8a33a" stroke-width="3.5"/>
+<text x="914.0" y="460.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Left mouth → exit 2: open channel, 73 long, falls 5° then 26°</text>
+<line x1="880" y1="477.0" x2="906" y2="477.0" stroke="#2f9e44" stroke-width="3.5"/>
+<text x="914.0" y="482.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Middle mouth → exit 3: open channel, 73 long, falls 5° then 13°</text>
+<line x1="880" y1="499.0" x2="906" y2="499.0" stroke="#c0392b" stroke-width="3.5"/>
+<text x="914.0" y="504.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Right mouth → exit 1: open channel, 81 long, falls 7.5 through a hole, then 4.1°</text>
+<text x="880.0" y="532.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >Checked across each channel's full width: the smallest gap where they cross is 0.6 (0.5 needed).</text>
+<text x="880.0" y="620.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >3. What each mouth does</text>
+<rect x="880" y="640" width="14" height="14" fill="#2f9e44"/>
+<text x="902.0" y="652.0" font-size="13" fill="#2f9e44" text-anchor="start" font-weight="bold" >Middle mouth → exit 3</text>
+<text x="902.0" y="670.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Out at the inside of the corner, heading into leg 2: it rolls on toward the cup. The best.</text>
+<rect x="880" y="684" width="14" height="14" fill="#e8a33a"/>
+<text x="902.0" y="696.0" font-size="13" fill="#e8a33a" text-anchor="start" font-weight="bold" >Left mouth → exit 2</text>
+<text x="902.0" y="714.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Past the wall, but the kicker turns it left: it stops by the left rail. Open line, longer putt.</text>
+<rect x="880" y="728" width="14" height="14" fill="#c0392b"/>
+<text x="902.0" y="740.0" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold" >Right mouth → exit 1</text>
+<text x="902.0" y="758.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Out at the far left, into the pocket behind the wall: you have to play out round the wall.</text>
+<text x="880.0" y="800.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The wall doesn't add a stroke by rule: it usually costs one, organically (team member, 17 Dec).</text>
+<text x="880.0" y="820.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >No tray and no "back to the tee" (dropped, 17 Dec). The names (Express and so on) come later.</text>
+<text x="880.0" y="840.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Why the drop: three crossing routes in a 60-wide box need either a 40° plunge, which throws a hard putt out,</text>
+<text x="880.0" y="860.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >or one route on a lower level. The drop is hidden under the lid, and a falling ball can't jump out.</text>
+<text x="880.0" y="880.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Pipe: about 1.2 m of 110 mm uPVC, cut in half lengthways for the three channels. No closed pipe.</text>
+<text x="880.0" y="900.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The dotted ball paths on the green are Claude's estimate: test them with tape and a real ball before building.</text>
+<text x="40.0" y="1090.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Footprint ≈ 2.5 × 2.5 m, smaller than round 3 (3.3 × 3.0). Wood: about 3–4 sheets of 12 mm (estimate); the cut list follows the team's OK.</text>
+</svg>
