@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: settled (17 Dec): design and build OK'd by the team member. Bridge narrowed to 20 cm (17 Dec);** the cut list is redrawn to match. Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
+**Status: settled (17 Dec): design and build OK'd by the team member. Bridge narrowed to 20 cm (17 Dec);** the cut list is redrawn to match. Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 20 cm wide (no tape test needed), printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -34,6 +34,6 @@ Drawings: `look.png` (how it looks and how to make it, with a plywood tower), `b
 
 ## Questions (`working-sheet.md` §4)
 
-All eight answered on 17 Dec (`working-sheet.md` §5): also printed towers with the arches above the deck, hole 1's water rule, a ball stopped on the bridge played where it lies, rectangular platforms, placed below hole 1. Do the tape test before cutting the deck.
+All eight answered on 17 Dec (`working-sheet.md` §5): also printed towers with the arches above the deck, hole 1's water rule, a ball stopped on the bridge played where it lies, rectangular platforms, placed below hole 1. The bridge was then narrowed to 20 cm, so no tape test is needed before cutting.
 
 **Kept after the review (17 Dec):** a ball stopped on the bridge is played where it lies. It can be 65 cm from the edge, so players may step onto the taped-down felt to reach it.

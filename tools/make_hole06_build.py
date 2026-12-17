@@ -3,6 +3,7 @@
 
 Usage:  python3 tools/make_hole06_build.py
 Writes: holes/06-pipes/build.svg and .png              top view by module, the box from the side, the heights
+        holes/06-pipes/final.svg and .png              the simple picture: how it plays and the four fixes (17 Dec)
         for-the-carpenter/hole-06-cutting.svg and .png  the parts packed onto 122 x 244 sheets of 12 mm plywood
 
 The lane, the box and the routes come from R4 in make_hole06_sheets.py (round 4). Plan axes as there: origin at the
@@ -38,6 +39,11 @@ H6 = {
     # the box floor, above the green's plywood: low enough that the low channel (exit 1) lies on it (review 17 Dec)
     "floor_front": 6.6, "floor_back": 0.8,
     "stop_s": 8,          # the stop board 8 inside the mouths' wall, its foam face at 7: a ball can't wedge (review)
+    "stop_len": 21.5,     # from the right wall to 38.5 from the left rail: balls off the right wedge come in at ~40° (review of the fixes)
+    # the four play fixes agreed 17 Dec (working-sheet §9.3); the wall's new length (36) is in R4
+    "throat": 8.0,        # open in front of each mouth between the funnel wedges: a round mouth passes a ball within ±2.2 of its centre; 8.0 keeps ±1.9 (review)
+    "wedge_d": 12,        # the wedges reach 12 from the mouths' wall toward the tee
+    "wedge_h": 4.8,       # four layers of 12 mm offcut, glued (or printed); fixed to the box's front wall so they stay lined up with the mouths
 }
 H = H6
 H["deck"] = H["green"] + R4["deck_h"]          # 24: the tee deck's plywood top, level with the mouths' inside bottoms
@@ -50,6 +56,24 @@ W = R4["w"]
 
 def seglen(a, b):
     return round(math.hypot(b[0] - a[0], b[1] - a[1]), 1)
+
+
+def wedges():
+    """The funnel wedges on the tee deck, in front of the mouths' wall: plan triangles [(x, y)], left to right.
+    One against each side rail and one between each pair of mouths, leaving H['throat'] open at each mouth."""
+    yf = R4["box_y0"] + R4["box_len"]          # 130: the mouths' wall, the tee side
+    d, g = H["wedge_d"], H["throat"] / 2
+    e = [0] + [v for mu in sorted(r[3] for r in R4["routes"]) for v in (mu - g, mu + g)] + [W]
+    return ([[(0, yf), (e[1], yf), (0, yf + d)]]
+            + [[(a, yf), (b_, yf), ((a + b_) / 2, yf + d)] for a, b_ in ((e[2], e[3]), (e[4], e[5]))]
+            + [[(e[6], yf), (W, yf), (W, yf + d)]])
+
+
+def way_out():
+    """Exit 1's way out of the corridor: from the wall's end square to the bevel (x + y = chamfer). (end, foot, gap)."""
+    wx, wy = R4["wall"][2] - H["t"] / 2, R4["wall"][3]      # the board's corner on the corridor side
+    k = (wx + wy - R4["chamfer"]) / 2
+    return (wx, wy), (wx - k, wy - k), round(k * math.sqrt(2), 1)
 
 
 def parts():
@@ -70,7 +94,7 @@ def parts():
         ("4D", "box floor", W, round(math.hypot(70 - 2 * T, H["floor_front"] - H["floor_back"]), 1), 1, "between the walls; slopes to the far wall, level with the grass there"),
         ("4E", "box lid", W + 2 * T, 70, 1, "lift-off to test; 4 screws for the night"),
         ("4F", "cleats and cradles", W, 3, 6, "from offcuts (not on the sheets): floor and lid cleats, pipe cradles"),
-        ("4G", "stop board", 18, 12, 1, "8 inside the right mouth, foam face at 7; on a block from the right wall"),
+        ("4G", "stop board", H["stop_len"], 12, 1, "8 inside the right mouth, foam face at 7; from the right wall to 38.5 from the left"),
         ("5A", "green outer side (leg 2)", 125 - c, H["side_g"], 1, "from the corner's bevel to the module joint"),
         ("5B", "green outer side (leg 1)", W - c, H["side_g"], 1, "beside the box's end"),
         ("5C", "green corner bevel (45°)", 45, H["side_g"], 1, "trim to fit at home (≈ 43.6–44.8)"),
@@ -82,10 +106,14 @@ def parts():
         ("6B", "green end rail", W, H["side_g"], 1, "between the sides"),
         ("6C", "green top (leg 2)", 125, W, 1, "⌀11.1 cup hole at home, 190 along, 30 in"),
         ("6D", "green ribs (leg 2)", W, H["green"] - T, 4, "clear of the cup"),
-        ("7A", "the wall", seglen((wx0, wy0), (wx1, wy1)), H["block_h"], 1, "between exits 1 and 2; screwed up from below"),
-        ("7B", "the kicker", seglen((kx0, ky0), (kx1, ky1)), H["block_h"], 1, "45°, turns exit 2 left"),
-        ("7C", "the bank", seglen(bank[0], bank[1]), H["block_h"], 1, "45° in leg 2's outer corner; ends trimmed"),
+        ("7A", "the wall", seglen((wx0, wy0), (wx1, wy1)), H["block_h"], 1, "between exits 1 and 2; stands on the grass; screwed up from below after the test"),
+        ("7B", "the kicker", seglen((kx0, ky0), (kx1, ky1)), H["block_h"], 1, "45°, turns exit 2 left; on the grass; screwed from below after the test"),
+        ("7C", "the bank", seglen(bank[0], bank[1]), H["block_h"], 1, "45° in leg 2's outer corner; ends trimmed; screwed from below after the test"),
         ("7D", "the bank's back", 22, H["block_h"], 1, "from offcuts (not on the sheets): closes the triangle behind the bank"),
+        ("7E", "funnel wedges, between mouths", H["wedge_d"], round(wedges()[1][1][0] - wedges()[1][0][0], 1), 8,
+         "from offcuts (not on the sheets): triangles, 2 wedges × 4 layers glued; screwed to 4B"),
+        ("7F", "funnel wedges, at the rails", H["wedge_d"], round(wedges()[0][1][0], 1), 8,
+         "from offcuts (not on the sheets): right triangles, 2 wedges × 4 layers; screwed to 4B"),
     ]
 
 
@@ -137,8 +165,8 @@ def build_sheet():
     dk, gr, bt = H["deck"], H["green"], H["box_top"]
     c = R4["chamfer"]
     b = [t(40, 50, "Hole 6, Pipes, round 4: how it's built (cm)", 30, INK, weight="bold"),
-         t(40, 82, "Round 4 as the team member OK'd it on 17 Dec: the box before the corner, three crossing routes to three exits, "
-                   "a wall between exits 1 and 2. All 12 mm plywood.", 16, INK2),
+         t(40, 82, "Round 4 and this build, OK'd by the team member on 17 Dec, with the four play fixes agreed the same day "
+                   "(funnel wedges, a 36 wall, blocks fixed after the test, the drop tested). All 12 mm plywood.", 16, INK2),
          t(40, 106, f"Four modules, each small enough for a car. The green is a hollow deck {gr} high so the cup has depth; the tee deck is "
                     f"{R4['deck_h']} above it ({dk} off the floor), level with the pipe mouths; the box top is {bt}.", 16, INK2),
          t(40, 150, "1. From above: the four modules (the tee is at the bottom; you putt up leg 1)", 18, INK, weight="bold")]
@@ -167,6 +195,12 @@ def build_sheet():
         x0, y0, x1, y1 = R4[key]
         b.append(f'<line x1="{X(x0):.1f}" y1="{Y(y0):.1f}" x2="{X(x1):.1f}" y2="{Y(y1):.1f}" stroke="{col}" stroke-width="{1.2 * S + 3:.1f}"/>')
     b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in R4["bank"])}" fill="#6b4b2a"/>')
+    for tri in wedges():
+        b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in tri)}" fill="#6b4b2a"/>')
+    b.append(t(X(64), Y(140), "funnel wedges (7E, 7F)", 11.5, "#6b4b2a", "start", "bold"))
+    (ex_, ey_), (fx_, fy_), gap = way_out()
+    b.append(f'<line x1="{X(ex_):.1f}" y1="{Y(ey_):.1f}" x2="{X(fx_):.1f}" y2="{Y(fy_):.1f}" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="4 3"/>')
+    b.append(t(X(fx_) - 4, Y(fy_) + 2, f"{gap:g}", 11.5, "#1f6fb2", "end", "bold"))
     b.append(t(X(22), Y(14), "wall (7A)", 11.5, INK, "start", "bold"))
     b.append(t(X(48), Y(52), "kicker (7B)", 11.5, "#6b4b2a", "start", "bold"))
     b.append(t(X(84), Y(10), "bank (7C)", 11.5, "#6b4b2a", "start", "bold"))
@@ -241,15 +275,18 @@ def build_sheet():
         "1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 5E, trim the bevel (5C) and the bank (7C), the three mouths and the cup hole",
         "   (111 mm hole saw), and the far wall's three arches (jigsaw).",
         f"2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs ({dk - 1.2:g} and {gr - 1.2:g}) between them;",
-        "   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). Screw the wall, kicker and bank up through G1's and G2's tops before they go on.",
+        "   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). The wall, kicker and bank: taped down first, screwed later (step 8).",
         f"3. Box: walls on the floor, both end walls full height between the sides; the floor between them on cleats, top {gr + H['floor_front']:.1f} at the front, {gr + H['floor_back']:.1f} at the back.",
         "   The low channel (exit 1) lies on the floor all the way; the two upper channels sit on cradles, pinned with cross-battens. Round the left channel's bend;",
         "   mitre each end to the far wall's arch. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.",
-        "4. Stop board: 8 inside the right mouth (foam face at 7), screwed to a block on the right wall; the low channel runs to the front wall, capped there.",
+        f"4. Stop board: 8 inside the right mouth (foam face at 7), {H['stop_len']:g} long from the right wall, on a block; the low channel runs to the front wall, capped there.",
         f"5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a {H['cup_pad']:g} cm foam pad inside (6.4 deep below the grass).",
         "6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Glue the cup sleeve into 6C.",
-        "7. Test with the lid off: putt 20 balls into each mouth, see where each exit stops (tape the floor first); then 4 screws hold the lid. G1 and G2 are 126 long:",
-        "   measure the car boot before cutting.",
+        "7. Build the box and the tee deck first and test the pipes, lid off: 20 balls into each mouth, firm putts off each wedge too. Every ball must come out of its exit,"
+        "   none stuck, none hopping out of the right mouth's pipe where it drops (if they do: raise that pipe's sides there with offcuts of pipe). Then 4 screws hold the lid."
+        f"8. Then the green, with its grass: stand the wall, kicker and bank on the grass, weighted, and see where each exit's ball stops; move them if needed. Mark them,"
+        "   drill 2-3 small pilot holes down through the green on each mark, stand G1 on its edge: one holds the block, one screws up through the holes."
+        f"9. The fixes (17 Dec): funnel wedges (7E, 7F, {H['wedge_h']:g} tall) screwed to 4B, {H['throat']:g} open at each mouth; the wall {seglen(R4['wall'][:2], R4['wall'][2:]):g} long, way out {way_out()[2]:g}. Fall-back: channels that don't cross."
     ]
     for i, n_ in enumerate(notes):
         b.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))
@@ -258,7 +295,8 @@ def build_sheet():
     b.append(t(40, ny + 30 + len(notes) * 22 + 24,
                f"Plywood: {len(sheets)} sheets of 12 mm (S${len(sheets) * PRICES['12']:.2f}); the parts use {nsh:.2f} sheets' worth. "
                "Cutting: for-the-carpenter/hole-06-cutting.png.", 14, INK, weight="bold"))
-    b.append(t(40, Hd - 20, "Claude's build from round 4; for the team to check. Footprint ≈ 252 × 252 outside.", 12, INK3))
+    b.append(t(40, Hd - 20, "Claude's build from round 4, OK'd by the team member 17 Dec, with the four play fixes. The simple picture: holes/06-pipes/final.png. "
+                            "Footprint ≈ 252 × 252 outside.", 12, INK3))
     return wrap_svg(Wd, Hd, "Hole 6: how it's built", b), Wd, Hd
 
 
@@ -306,10 +344,154 @@ def cutting_sheet():
           "111 mm hole saw (shared); a jigsaw for the arches",
           "≈ 2.3 m² of 8 mm grass, carpet tape; foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board",
           "a 4.4 cm foam pad (cup); 30 mm screws, PVA glue; 4 M6 × 50 bolts; 2 mending plates",
+          "weights to hold the wall, kicker and bank for the test; spare pipe offcuts (to raise the drop's sides if balls hop out)",
           "Paint for the box and its lid (the names come later); non-slip underlay under the modules"]
     for i, h_ in enumerate(hw):
         b.append(t(tx, ty + 22 + i * 19, h_, 13, INK2))
     return wrap_svg(Wd, Hd, "Hole 6 cutting", b), Wd, Hd
+
+
+def final_sheet():
+    """One simple picture of the settled hole for the team: what it is, how it plays, the four fixes (17 Dec)."""
+    Wd, Hd = 1800, 1180
+    S, ox, oy = 3.3, 150, 200
+    X = lambda v: ox + v * S
+    Y = lambda v: oy + v * S
+    pts = lambda ps: " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in ps)
+    c, yd = R4["chamfer"], R4["box_y0"] + R4["box_len"]
+    NAVY, BOXC, DECK, PURPLE, BROWN = "#1f3a93", "#efe3cd", "#9fd08a", "#7b3fa0", "#6b4b2a"
+    b = [t(40, 52, "Hole 6, Pipes: the final plan", 30, INK, weight="bold"),
+         t(40, 86, "Putt from the tee into one of three mouths. Inside the box the pipes cross, so each mouth drops the ball out "
+                   "somewhere else round the corner. Sizes in cm.", 17, INK2),
+         t(40, 110, "Settled 17 Dec: round 4, its build and the four fixes. How to build it: build.png and the cutting diagram.", 15, INK3),
+         "<defs>" + "".join(
+             f'<marker id="ah-{k}" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto">'
+             f'<path d="M0,0 L13,6.5 L0,13 z" fill="{col}"/></marker>' for k, col in COLS.items()) + "</defs>"]
+    # ---- the hole from above ----
+    b.append(f'<rect x="{X(0)}" y="{Y(yd)}" width="{60 * S}" height="{120 * S}" fill="{DECK}"/>')
+    b.append(f'<polygon points="{pts([(0, c), (c, 0), (250, 0), (250, 60), (0, 60)])}" fill="{GRASS}"/>')
+    b.append(f'<rect x="{X(0)}" y="{Y(60)}" width="{60 * S}" height="{70 * S}" fill="{BOXC}"/>')
+    P = lambda s_, u: (u, yd - s_)
+    for (ex, out, kind, mu, (se, ue), prof) in sorted(R4["routes"], key=lambda r: r[0] != "1"):
+        (x1, y1), (x2, y2) = P(0, mu), P(se, ue)
+        b.append(f'<line x1="{X(x1):.1f}" y1="{Y(y1):.1f}" x2="{X(x2):.1f}" y2="{Y(y2):.1f}" stroke="{COLS[out]}" '
+                 f'stroke-width="{10.4 * S:.1f}" stroke-opacity="0.55"/>')
+    b.append(f'<rect x="{X(0)}" y="{Y(60)}" width="{60 * S}" height="{70 * S}" fill="none" stroke="{RAIL}" stroke-width="3" stroke-dasharray="9 6"/>')
+    b.append(f'<polygon points="{pts([(0, 250), (0, c), (c, 0), (250, 0), (250, 60), (60, 60), (60, 250)])}" fill="none" '
+             f'stroke="{RAIL}" stroke-width="7" stroke-linejoin="round"/>')
+    for x_ in (125,):
+        b.append(f'<line x1="{X(x_)}" y1="{Y(0)}" x2="{X(x_)}" y2="{Y(60)}" stroke="{RAIL}" stroke-width="1.5" stroke-dasharray="3 4"/>')
+    # the drop in the right mouth, the wedges, the wall, kicker and bank
+    r1 = next(r for r in R4["routes"] if r[0] == "1")
+    fp = P(3, r1[3] + (r1[4][1] - r1[3]) * 3 / r1[4][0])      # where the right mouth's ball lands, just inside
+    b.append(f'<circle cx="{X(fp[0]):.1f}" cy="{Y(fp[1]):.1f}" r="{3.2 * S:.1f}" fill="none" stroke="{NAVY}" stroke-width="2.5"/>')
+    for tri in wedges():
+        b.append(f'<polygon points="{pts(tri)}" fill="{BROWN}"/>')
+    wx0, wy0, wx1, wy1 = R4["wall"]
+    kx0, ky0, kx1, ky1 = R4["kicker"]
+    b.append(f'<line x1="{X(wx0)}" y1="{Y(wy0)}" x2="{X(wx1)}" y2="{Y(wy1)}" stroke="#2b2b2b" stroke-width="{1.2 * S + 3:.1f}"/>')
+    b.append(f'<line x1="{X(kx0)}" y1="{Y(ky0)}" x2="{X(kx1)}" y2="{Y(ky1)}" stroke="{BROWN}" stroke-width="{1.2 * S + 3:.1f}"/>')
+    b.append(f'<polygon points="{pts(R4["bank"])}" fill="{BROWN}"/>')
+    (ex_, ey_), (fx_, fy_), gap = way_out()
+    b.append(f'<line x1="{X(ex_):.1f}" y1="{Y(ey_):.1f}" x2="{X(fx_):.1f}" y2="{Y(fy_):.1f}" stroke="{NAVY}" stroke-width="2.5"/>')
+    # where each ball goes after its exit (expected, from the round 4 review; the 20-ball test confirms it)
+    paths = {"lucky": [(52, 60), (65.7, 14.3), (107, 2.4), (150, 15)],
+             "middle": [(32, 60), (37.8, 39.8), (22.9, 44.1), (29, 48)],
+             "unlucky": [(8, 60), (2.4, 49.7), (7, 41)]}
+    zones = {"lucky": (90, 6, 244, 54), "middle": (22, 39, 41, 57), "unlucky": (2, 29, 18.5, 53)}   # where each exit's ball should stop (review)
+    for out, (x0, y0, x1, y1) in zones.items():
+        b.append(f'<rect x="{X(x0):.1f}" y="{Y(y0):.1f}" width="{(x1 - x0) * S:.1f}" height="{(y1 - y0) * S:.1f}" rx="10" '
+                 f'fill="{COLS[out]}" fill-opacity="0.22" stroke="{COLS[out]}" stroke-width="2" stroke-dasharray="3 3"/>')
+    def short(ps, by=3.4):   # stop the line short of the ball at its end, so the arrowhead shows
+        (xa, ya), (xb, yb) = ps[-2], ps[-1]
+        k = by / math.hypot(xb - xa, yb - ya)
+        return ps[:-1] + [(xb - (xb - xa) * k, yb - (yb - ya) * k)]
+    for out, ps in paths.items():
+        b.append(f'<polyline points="{pts(short(ps))}" fill="none" stroke="{COLS[out]}" stroke-width="3.2" stroke-dasharray="8 5" '
+                 f'marker-end="url(#ah-{out})"/>')
+    b.append(f'<polyline points="{pts([(13, 40), (13, 20.8), (44, 20.8)])}" fill="none" stroke="{COLS["unlucky"]}" stroke-width="2" '
+             f'stroke-dasharray="2 4" marker-end="url(#ah-unlucky)"/>')
+    cx, cy = R4["cup"]
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{5.4 * S:.1f}" fill="#111"/>')
+    b.append(t(X(cx), Y(cy) + 34, "cup", 15, INK, "middle", "bold"))
+    tx0, ty0 = R4["tee"]
+    b.append(f'<circle cx="{X(tx0):.1f}" cy="{Y(ty0):.1f}" r="{4 * S:.1f}" fill="#fff" stroke="{INK}" stroke-width="2"/>')
+    b.append(t(X(tx0), Y(ty0) + 36, "tee", 15, INK, "middle", "bold"))
+    for mu, name in zip((12, 30, 48), ("left", "middle", "right")):
+        b.append(t(X(mu), Y(yd + 19), name, 12.5, INK, "middle", "bold"))
+    b.append(t(X(30), Y(yd + 25) + 4, "mouths", 12, INK2, "middle"))
+    # labels outside the lane
+    lx = X(64)
+    b.append(t(lx, Y(190), "tee deck", 15, INK, weight="bold"))
+    b.append(t(lx, Y(190) + 18, f"{H['deck']} off the floor", 13, INK2))
+    b.append(t(lx, Y(90), "pipe box (lid off here)", 15, INK, weight="bold"))
+    b.append(t(lx, Y(90) + 18, f"{H['box_top']} tall; the right mouth's pipe", 13, INK2))
+    b.append(t(lx, Y(90) + 34, "runs under the other two", 13, INK2))
+    b.append(t(X(190), Y(60) + 26, f"green, {H['green']} off the floor", 14, INK2, "middle"))
+    for name, (lx_, (px_, py_)) in {"wall": (20, (20, 23.5)), "kicker": (47, (41, 41.5)), "bank": (69, (65, 8))}.items():
+        b.append(f'<line x1="{X(lx_)}" y1="{Y(-3.5)}" x2="{X(px_)}" y2="{Y(py_)}" stroke="{INK3}" stroke-width="1.2"/>')
+        b.append(t(X(lx_), Y(-5), name, 14, INK if name == "wall" else BROWN, "middle", "bold"))
+    b.append(dim(X(0), Y(-16), X(250), Y(-16), "250 along the outside", -12, INK2, size=12))
+    b.append(dim(X(-18), Y(0), X(-18), Y(250), "250 along the outside", 14, INK2, size=12, side=-1))
+    b.append(dim(X(0), Y(258), X(60), Y(258), "60 wide", 12, INK2, size=12))
+    # numbered fixes
+    def badge(n_, x, y, tox=None, toy=None):
+        if tox is not None:
+            b.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{tox:.1f}" y2="{toy:.1f}" stroke="{NAVY}" stroke-width="1.8"/>')
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="15" fill="{NAVY}"/>')
+        b.append(t(x, y + 5.5, str(n_), 16, "#fff", "middle", "bold"))
+    badge(1, X(76), Y(140), X(57), Y(133))
+    badge(2, X(3), Y(4), X((ex_ + fx_) / 2) - 2, Y((ey_ + fy_) / 2) - 2)
+    badge(3, X(86), Y(-8.6))
+    badge(4, X(76), Y(116), X(fp[0]) + 3.2 * S, Y(fp[1]))
+    # ---- right column: how it plays, the fixes, sizes, heights ----
+    rx = 1050
+    y = 175
+    b.append(t(rx, y, "How it plays", 21, INK, weight="bold"))
+    rows = [("lucky", "Middle mouth → exit 3: the best", ["The bank turns it down leg 2 toward the cup."]),
+            ("middle", "Left mouth → exit 2: in between", ["The kicker turns it back against the wall, and often", "blocks the cup: about one extra stroke."]),
+            ("unlucky", "Right mouth → exit 1: the worst", ["It drops into the corner behind the wall, with no line to", "the cup. Putt straight up off the angled rail to get out,", "then round the bank: about two extra strokes."]),
+            (None, "Miss all three", ["The ball bounces back to you: play it from there."])]
+    y += 34
+    for out, head, lines in rows:
+        col = COLS[out] if out else INK3
+        b.append(f'<rect x="{rx}" y="{y - 14}" width="22" height="16" rx="3" fill="{col}"/>')
+        b.append(t(rx + 34, y, head, 16, col if out else INK, weight="bold"))
+        for i, ln in enumerate(lines):
+            b.append(t(rx + 34, y + 21 + i * 19, ln, 14.5, INK2))
+        y += 21 + len(lines) * 19 + 16
+    b.append(t(rx, y, "Shaded areas: where each exit's ball should stop. Worked out", 13.5, INK3))
+    b.append(t(rx, y + 18, "on paper (exit 3 depends on how hard you putt); the test confirms it.", 13.5, INK3))
+    y += 60
+    b.append(t(rx, y, "The four fixes (agreed 17 Dec)", 21, INK, weight="bold"))
+    fixes = [("Wedges in front of the mouths", ["A funnel: a putt a little off line still goes in. Hit", "a wedge's point and it bounces back: putt again."]),
+             (f"A shorter wall: {seglen(R4['wall'][:2], R4['wall'][2:]):g}, not 40", [f"The way out of the corner is {gap:g} wide, more than", "twice the ball (4.3)."]),
+             ("Wall, kicker and bank fixed after the test", ["Stand them on the grass, weighted; putt balls from each", "exit; move them if needed; then screw them from underneath."]),
+             ("Check the drop in the right mouth", ["The ball drops about 7 cm onto the pipe. If balls hop out", "in the pipe test, raise the pipe's sides there with offcuts."])]
+    y += 34
+    for i, (head, lines) in enumerate(fixes):
+        b.append(f'<circle cx="{rx + 11}" cy="{y - 6}" r="13" fill="{NAVY}"/>')
+        b.append(t(rx + 11, y - 0.5, str(i + 1), 14, "#fff", "middle", "bold"))
+        b.append(t(rx + 34, y, head, 16, INK, weight="bold"))
+        for j, ln in enumerate(lines):
+            b.append(t(rx + 34, y + 21 + j * 19, ln, 14.5, INK2))
+        y += 21 + len(lines) * 19 + 14
+    y += 22
+    b.append(t(rx, y, "Sizes and parts", 21, INK, weight="bold"))
+    sizes = ["An L, 60 wide, 250 × 250 along the outside, in four pieces that fit a car:",
+             "the tee deck, the pipe box and the green in two (measure the boot: 126 long).",
+             f"Off the floor: tee deck {H['deck']}, box {H['box_top']}, green {H['green']}; rails 10 above the grass.",
+             f"3 sheets of 12 mm plywood (S${len(pack()) * PRICES['12']:.2f}), about 1.8 m of 110 mm uPVC pipe,",
+             "about 2.3 m² of grass."]
+    for i, ln in enumerate(sizes):
+        b.append(t(rx, y + 28 + i * 20, ln, 14.5, INK2))
+    # build order, under the plan
+    by = Y(258) + 62
+    b.append(t(40, by, "Build order: the pipe box and the tee deck first, then test the pipes; then the green with its grass, and test where balls stop.", 15.5, INK, weight="bold"))
+    b.append(t(40, by + 22, "If the crossing pipes won't behave, the fall-back is three pipes that don't cross: still a choice of mouths, without the surprise.", 14.5, INK2))
+    b.append(t(40, Hd - 18, "Drawn by Claude from round 4 and its build, OK'd by the team member 17 Dec, with the four fixes. "
+                            "Numbers from tools/make_hole06_build.py.", 12, INK3))
+    return wrap_svg(Wd, Hd, "Hole 6: the final plan", b), Wd, Hd
 
 
 cut_sheets = cutting_sheet   # the name make_cut_list.py calls
@@ -325,3 +507,7 @@ if __name__ == "__main__":
     render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "build"))
     svg, w, h = cutting_sheet()
     render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "hole-06-cutting"))
+    svg, w, h = final_sheet()
+    render(svg, w, h, os.path.join(ROOT, "holes", "06-pipes", "final"))
+    print(f"wall {seglen(R4['wall'][:2], R4['wall'][2:]):g} long; way out {way_out()[2]:g}; wedges: "
+          + "; ".join(", ".join(f"({x:g}, {y:g})" for x, y in w_) for w_ in wedges()))

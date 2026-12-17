@@ -1,0 +1,75 @@
+# Hole 4: working sheet
+
+## Answers log
+
+| Date | Who | What |
+|---|---|---|
+| 17 Dec | Team member | Replace the deck's Broadway hole (a marquee with three target holes worth 10/100/50) with an NYC subway car, seen from above: no roof, seats along both sides, grab poles down the middle, played from outside by reaching in "like a Sylvanian Families dollhouse". The sketch is `sketch-team-member.jpg`. They asked whether to print the colour work and paste it on the plywood instead of painting it. |
+| 17 Dec | Team member | Round 1 answers: 3D-print the seats and poles? Would a high-fidelity interior make it more exciting? Both walls low. Can the floor be printed? Hole 6 sharing the subway theme is fine. Cup far at the end; "Mind the gap" dropped (not easy to build). Print, don't paint, detail: yes, course-wide. Claude's check: `README.md` round 2. |
+| 17 Dec | Team member | The touching rule: "nah" (declined; Claude's why: a ball against a wall or pole leaves no room for a backswing). Seat covers printed: agreed. Artwork: Claude gives the prompts; the team may send the ChatGPT images for Claude to lay out. "Then this hole should be OK." |
+| 17 Dec | Team member | Round 3 answers: plan "sure" (settled); the touching rule: "why?"; seat covers 3D-printed "so it has some texture"; artwork via ChatGPT (Claude writes the prompts, `print-artwork.md`), print shops near Paya Lebar; what is floor vinyl printing? |
+| 17 Dec | Team member | Round 2 answers: floor printed; poles "okay but go for it" (Claude chooses); size: "is it proportionate?" → Claude drew 60 × 360 (6 : 1) in round 3. |
+
+## Round 1 (17 Dec): Claude's reading and check
+
+Claude's first reading of the deck's Broadway hole, before the team member replaced it:
+- a printed tower and marquee;
+- three target holes worth 10/100/50;
+- a red-carpet lane.
+
+It clashed with:
+- hole 5, also "aim at holes for a score";
+- the course's stroke scoring.
+
+The subway car fixes both. The check is in `README.md`.
+
+### Reach over a wall
+
+- A putter shaft leans at about 70° to the ground, so at a horizontal distance d from the ball it is about 2.75·d high.
+- To clear a wall of height h, the ball must be at least h ÷ 2.75 inside it:
+
+| Wall height | Ball at least this far in |
+|---|---|
+| 20 | 7 cm |
+| 30 | 11 cm |
+| 45 | 16 cm |
+| 60 | 22 cm |
+
+- The seats (about 10 deep) already keep the aisle about 10 cm off the wall, so walls up to about 30 suit the side you stand on.
+- The design rules' 60 cm reach limit means a car up to about 70 wide is playable from one side.
+- Check this with a real putter and a box before cutting.
+
+### Scale
+
+- A real car is about 3.05 m wide and about 15–18 m long (estimate from general knowledge, not measured).
+- At 70 wide (about 1:4.4) a true-length car would be over 3.4 m, so shorten it to 250–300.
+- Show one or two door sections.
+
+## Round 2 (17 Dec): printer-hours for the seats
+
+- Six benches ≈ 60 × 10 × 8 each, printed as 30 cm halves (12 pieces). A half with 2.4 mm walls and 10% infill is ≈ 500 cm³ ≈ 600 g; at a real 15–25 mm³/s on the 0.6 mm hotend, ≈ 6–9 h each, so ≈ 70–110 h in all. Too much: only ≈ 70–150 h are left for the course (`STATUS.md`).
+- Thin seat covers (≈ 30 × 10 × 1, ≈ 60 g) are ≈ 1 h each, ≈ 12 h for twelve. All estimates; slicing gives the real numbers.
+
+## Round 3 (17 Dec): the drawing
+
+- Tool: `tools/make_hole04_build.py` (sizes in B4 at its top). Output: `plan.png`, `for-the-carpenter/hole-04-cutting.png`.
+- Proportion: R160 18.35 × 2.98 m (6.2 : 1); R142 15.65 × 2.68 m (5.8 : 1) (Wikipedia via web search, 17 Dec). 60 × 360 = 6 : 1.
+- Door positions are spaced for play and the module joints, not copied from a real car (a real B-division car has four door pairs a side).
+- Gaps, after the review (20 mm poles, door boards): 75 and 290: 20 / 20; 110, 165, 200, 250: 11 / 29. The ball is 4.3.
+- Bank line: a mirror bounce from the tee (22, 0) to the cup (330, 0) hits the seat front at x = (22 + 330) / 2 = 176. With the pole at 110 moved to the right (−9), the left bank clears every pole by up to 3.0 cm for 11 of 17 aim points across the cup (±4); the right bank never clears. A real rail rebounds steeper than a mirror (design rules): find the spot in the play test.
+- Ribs are placed clear of the pole feet (8 × 8) and the cup pipe.
+- Printing: no Singapore per-m² price found online (17 Dec); get quotes.
+
+### Adversarial review (17 Dec) and what changed
+
+- **Blocker: door pockets** (25 × 9, eight of them, two beside the cup) left a ball playable only sideways. Fixed: door boards 10 tall in line with the seat fronts; the 16 seat end caps are dropped.
+- **Blocker: the bank claim was wrong** (138–150 and 212–232 aren't mirror bounces; the real point is 176 and the pole at 110 blocked it). Fixed: pole 110 moved to −9; one left bank ace at about 176.
+- **Fixes made:** poles 20 mm aluminium with a 5-layer foot (7.2 grip, was 4.8); the cup sleeve glued flush in the deck with a ply disc, not standing on the floor; a foam strip on the cab wall; wall tops clipped at the joints, seat backs screwed to the walls every 15; flanges 3 mm or less.
+- **Kept:** seat back boards (simpler than cleats for volunteers); 3 sheets still.
+- **Checked correct by the review:** packing, rib clearances, dimensions, deck stiffness (≈ 2 mm under 300 N on the 59.4 span), reach and gap numbers.
+
+### "Is it proportionate?" clarified (17 Dec): to the room, the 3D prints and the play
+
+- **Room:** 362.4 × 62.4, with about 1 m to stand on each long side and 0.5 at each end: ≈ 4.4 × 2.6 ≈ 11.5 m², inside the ≈ 19–21 m² a hole (`venue/`). As long as hole 7 (362); thin, so it can run along a wall. Wall tops at 35, below knee height.
+- **3D prints at 1:5:** a real seat is ≈ 45 wide a person, so 9 here: seat covers of 3 seats (27 long) fit the 30 × 32 bed. A real pole is ≈ 4 thick (8 mm at scale); ours are 20 mm, 2.5× too thick, on purpose, for play and strength. A 1:5 standing passenger would be ≈ 34 tall, taller than the walls, as in a real car. Each hole keeps its own scale (design rules: "life-sized" means in proportion to the hole).
+- **Play:** the golf ball (4.3) is ≈ 21 cm at 1:5, a beach ball in the car: unavoidable, and toy-like rather than wrong. Aisle 42 is narrower than most lanes (hole 6: 60) but wider than hole 7's bridge (20): a precision hole. 360 long, par 3, ≈ 3 min a group of four (estimate).

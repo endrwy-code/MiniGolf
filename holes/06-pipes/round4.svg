@@ -32,11 +32,11 @@
 <text x="129.2" y="375.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
 <text x="304.0" y="546.4" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >← the right mouth: the ball drops 7.5 through a hole</text>
 <text x="304.0" y="562.4" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >   onto a low channel that runs under the other two</text>
-<line x1="158.0" y1="384.0" x2="158.0" y2="288.0" stroke="#333" stroke-width="7.8" stroke-linecap="square"/>
+<line x1="158.0" y1="384.0" x2="158.0" y2="297.6" stroke="#333" stroke-width="7.8" stroke-linecap="square"/>
 <line x1="191.6" y1="326.4" x2="220.4" y2="355.2" stroke="#6b4b2a" stroke-width="7.8" stroke-linecap="round"/>
 <polygon points="249.2,292.8 302.0,240.0 249.2,240.0" fill="#6b4b2a"/>
 <text x="282.8" y="216.0" font-size="12" fill="#6b4b2a" text-anchor="middle" font-weight="bold" >bank ↓</text>
-<text x="154.0" y="280.0" font-size="12" fill="#1d2433" text-anchor="end" font-weight="bold" >the wall</text>
+<text x="154.0" y="289.6" font-size="12" fill="#1d2433" text-anchor="end" font-weight="bold" >the wall</text>
 <line x1="206.0" y1="537.6" x2="244.4" y2="537.6" stroke="#1f6fb2" stroke-width="5"/>
 <text x="260.4" y="359.2" font-size="12" fill="#6b4b2a" text-anchor="start" font-weight="bold" >kicker</text>
 <path d="M129.2,384.0 L114.8,360.0 L131.6,321.6" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>

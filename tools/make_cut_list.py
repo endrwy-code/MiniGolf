@@ -2,7 +2,7 @@
 """One plywood cutting sheet for every hole so far: an order summary on top, then each hole's cutting diagram.
 Usage:  python3 tools/make_cut_list.py
 Writes: for-the-carpenter/all-holes.svg and .png
-The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2) and
+The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2), tools/make_hole04_build.py (hole 4),
 tools/make_hole05_build.py (hole 5), tools/make_hole06_build.py (hole 6) and tools/make_hole07_build.py (hole 7): change a size
 there, re-run those and then this. The text version is for-the-carpenter/README.md; keep the two in step.
 PNGs need node and Playwright (pre-installed in cloud sessions).
@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_yard_sheets as Y          # noqa: E402
 import make_hole02_sheets as H2M      # noqa: E402
 import make_hole03_sheet as H3M       # noqa: E402
+import make_hole04_build as H4M       # noqa: E402
 import make_hole05_build as H5M       # noqa: E402
 import make_hole06_build as H6M       # noqa: E402
 import make_hole07_build as H7M       # noqa: E402
@@ -24,9 +25,11 @@ HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "settled 16 Dec: cut it (measure the wheels before cutting the slots)", 4, 0, H2M.cut_sheets, "p2"),
     ("Hole 3, Loop", "settled 17 Dec: cut it (measure the car: tops 173 and 159 long)", 2, 0, H3M.cut_sheets, "p3"),
+    ("Hole 4, the Subway Car", "settled 17 Dec: cut it", len(H4M.pack()), 0,
+     H4M.cutting_sheet, "p4"),
     ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),
-    ("Hole 6, Pipes", "round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md)", len(H6M.pack()), 0,
+    ("Hole 6, Pipes", "build OK'd 17 Dec, with the four play fixes: cut it", len(H6M.pack()), 0,
      H6M.cutting_sheet, "p6"),
     ("Hole 7, the Bridge", "build OK'd 17 Dec, bridge 20 wide: cut it", len(H7M.pack()), 0,
      H7M.cutting_sheet, "p7"),

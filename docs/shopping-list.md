@@ -76,7 +76,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
-### Hole 6, Pipes (round 4 build drawn; waiting for the OK)
+### Hole 6, Pipes (settled 17 Dec: round 4 build and the four play fixes)
 
 | Item | Amount | S$ |
 |---|---|---|
@@ -117,7 +117,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 8 mm artificial grass | **≈ 13 m²** for holes 1, 2 and 7 (≈ 21 m² with 6 and 10) | Garden Group, Kallang Pudding (stock was low on 15 Dec: phone first) |
 | Lawn edging, 10 cm × 10 m | **2 rolls** | Garden Group (found S$39.90) |
 | Blue felt | ≈ 3 × 1.8 m pieces (holes 1 and 7) | fabric or craft shop |
-| 110 mm uPVC drainage pipe | **one standard length** covers every cup and hole 6's channels (≈ 2.2 m needed) | hardware or plumbing shop |
+| 110 mm ("4-inch") uPVC drainage pipe, about 3.2 mm wall | **one 5.8 m length** covers every cup and hole 6's channels (≈ 2.4 m needed). Found online at about S$48 (Hardware Online, "call for latest price") | Pipe suppliers, phone first (walk-in and cutting not confirmed): Hardware Online, 6858 8668 (listed at 240 Macpherson Rd and 27 Playfair Rd); Unitra Jaya, 6748 2388 (Bedok/Eunos, near Sing Mah Hup Kee; says it serves walk-ins); Aik Hock, 11 Third Lok Yang Rd, 6268 0330. A 5.8 m pipe won't fit in a car: ask them to cut it, or bring a hacksaw |
 | 160 mm PVC pipe | a 10 cm offcut (hole 1) | plumbing shop: ask for an offcut |
 | 111 mm hole saw | **1**, shared by every hole | hardware shop |
 | Wood screws 30 mm (and 12, 25, 40, 100 mm for holes 2 and 5) | ≈ 1 box of 30 mm (500) plus small boxes | hardware shop |

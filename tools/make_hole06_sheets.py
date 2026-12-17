@@ -98,7 +98,7 @@ R4 = {
     "w": 60, "leg1": 250, "leg2": 250, "chamfer": 30, "deck_h": 14,
     "box_y0": 60, "box_len": 70, "box_h": 27,
     "tee": (30, 220), "cup": (190, 30),
-    "wall": (20, 60, 20, 20),             # the obstacle, between exits 1 and 2 (review 17 Dec): from the box face up leg 1, 40 long
+    "wall": (20, 60, 20, 24),             # the obstacle, between exits 1 and 2: from the box face up leg 1, 36 long (17 Dec fix: the way out past its end is 10 square to the bevel, not 7)
     "bank": [(58, 22), (80, 0), (58, 0)], # a 45-degree block that turns exit 3 down leg 2 (review 17 Dec)
     "stop_s": 6,                          # a foam-faced stop board 6 inside the right mouth, over the drop (review 17 Dec)
     "kicker": (34, 36, 46, 48),           # a 45-degree board that turns exit 2's ball to the left

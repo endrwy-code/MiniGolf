@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500" font-family="Helvetica, Arial, sans-serif"><title>Hole 6: how it's built</title><rect width="1900" height="1500" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes, round 4: how it's built (cm)</text>
-<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Round 4 as the team member OK'd it on 17 Dec: the box before the corner, three crossing routes to three exits, a wall between exits 1 and 2. All 12 mm plywood.</text>
+<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Round 4 and this build, OK'd by the team member on 17 Dec, with the four play fixes agreed the same day (funnel wedges, a 36 wall, blocks fixed after the test, the drop tested). All 12 mm plywood.</text>
 <text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Four modules, each small enough for a car. The green is a hollow deck 10 high so the cup has depth; the tee deck is 14 above it (24 off the floor), level with the pipe mouths; the box top is 37.</text>
 <text x="40.0" y="150.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above: the four modules (the tee is at the bottom; you putt up leg 1)</text>
 <path d="M120.0,565.0 L270.0,565.0 L270.0,865.0 L120.0,865.0 Z" fill="#9fd08a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
@@ -25,9 +25,16 @@
 <text x="200.0" y="384.0" font-size="11.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >exit 2</text>
 <line x1="195.0" y1="565.0" x2="250.0" y2="390.0" stroke="#2f9e44" stroke-width="27.5" stroke-opacity="0.75"/>
 <text x="250.0" y="384.0" font-size="11.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >exit 3</text>
-<line x1="170.0" y1="390.0" x2="170.0" y2="290.0" stroke="#333" stroke-width="6.0"/>
+<line x1="170.0" y1="390.0" x2="170.0" y2="300.0" stroke="#333" stroke-width="6.0"/>
 <line x1="205.0" y1="330.0" x2="235.0" y2="360.0" stroke="#6b4b2a" stroke-width="6.0"/>
 <polygon points="265.0,295.0 320.0,240.0 265.0,240.0" fill="#6b4b2a"/>
+<polygon points="120.0,565.0 140.0,565.0 120.0,595.0" fill="#6b4b2a"/>
+<polygon points="160.0,565.0 185.0,565.0 172.5,595.0" fill="#6b4b2a"/>
+<polygon points="205.0,565.0 230.0,565.0 217.5,595.0" fill="#6b4b2a"/>
+<polygon points="250.0,565.0 270.0,565.0 270.0,595.0" fill="#6b4b2a"/>
+<text x="280.0" y="590.0" font-size="11.5" fill="#6b4b2a" text-anchor="start" font-weight="bold" >funnel wedges (7E, 7F)</text>
+<line x1="168.5" y1="300.0" x2="151.8" y2="283.2" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="147.8" y="285.2" font-size="11.5" fill="#1f6fb2" text-anchor="end" font-weight="bold" >9.5</text>
 <text x="175.0" y="275.0" font-size="11.5" fill="#1d2433" text-anchor="start" font-weight="bold" >wall (7A)</text>
 <text x="240.0" y="370.0" font-size="11.5" fill="#6b4b2a" text-anchor="start" font-weight="bold" >kicker (7B)</text>
 <text x="330.0" y="265.0" font-size="11.5" fill="#6b4b2a" text-anchor="start" font-weight="bold" >bank (7C)</text>
@@ -115,15 +122,14 @@
 <text x="40.0" y="1030.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 5E, trim the bevel (5C) and the bank (7C), the three mouths and the cup hole</text>
 <text x="40.0" y="1052.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   (111 mm hole saw), and the far wall's three arches (jigsaw).</text>
 <text x="40.0" y="1074.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs (22.8 and 8.8) between them;</text>
-<text x="40.0" y="1096.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). Screw the wall, kicker and bank up through G1's and G2's tops before they go on.</text>
+<text x="40.0" y="1096.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). The wall, kicker and bank: taped down first, screwed later (step 8).</text>
 <text x="40.0" y="1118.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box: walls on the floor, both end walls full height between the sides; the floor between them on cleats, top 16.6 at the front, 10.8 at the back.</text>
 <text x="40.0" y="1140.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   The low channel (exit 1) lies on the floor all the way; the two upper channels sit on cradles, pinned with cross-battens. Round the left channel's bend;</text>
 <text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   mitre each end to the far wall's arch. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.</text>
-<text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: 8 inside the right mouth (foam face at 7), screwed to a block on the right wall; the low channel runs to the front wall, capped there.</text>
+<text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: 8 inside the right mouth (foam face at 7), 21.5 long from the right wall, on a block; the low channel runs to the front wall, capped there.</text>
 <text x="40.0" y="1206.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
 <text x="40.0" y="1228.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Glue the cup sleeve into 6C.</text>
-<text x="40.0" y="1250.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Test with the lid off: putt 20 balls into each mouth, see where each exit stops (tape the floor first); then 4 screws hold the lid. G1 and G2 are 126 long:</text>
-<text x="40.0" y="1272.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   measure the car boot before cutting.</text>
-<text x="40.0" y="1318.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.47 sheets' worth. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
-<text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from round 4; for the team to check. Footprint ≈ 252 × 252 outside.</text>
+<text x="40.0" y="1250.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Build the box and the tee deck first and test the pipes, lid off: 20 balls into each mouth, firm putts off each wedge too. Every ball must come out of its exit,   none stuck, none hopping out of the right mouth's pipe where it drops (if they do: raise that pipe's sides there with offcuts of pipe). Then 4 screws hold the lid.8. Then the green, with its grass: stand the wall, kicker and bank on the grass, weighted, and see where each exit's ball stops; move them if needed. Mark them,   drill 2-3 small pilot holes down through the green on each mark, stand G1 on its edge: one holds the block, one screws up through the holes.9. The fixes (17 Dec): funnel wedges (7E, 7F, 4.8 tall) screwed to 4B, 8 open at each mouth; the wall 36 long, way out 9.5. Fall-back: channels that don't cross.</text>
+<text x="40.0" y="1296.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.53 sheets' worth. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
+<text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from round 4, OK'd by the team member 17 Dec, with the four play fixes. The simple picture: holes/06-pipes/final.png. Footprint ≈ 252 × 252 outside.</text>
 </svg>
