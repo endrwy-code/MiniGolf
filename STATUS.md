@@ -38,8 +38,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
 | 3 | Loop | 🟡 round 2 answered (17 Dec): sizes OK (loop ≈ 42, lane 61 × 332); taxis, paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint | ⬜ loop 20–30 h (print and test it before cutting wood); taxis undecided | ⬜ | ⬜ | ⬜ | Test the paint; decide taxis; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
-| 5 | Arcade Board | 🟡 4 questions left (none change the wood) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 4 questions, OK the size, then order its wood |
-| 6 | Pipes | 🟡 build drawn, waiting for the team's OK | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
+| 5 | Arcade Board | 🟡 2 questions left: OK the size and layout; who builds (miss rule and no bulbs decided 17 Dec) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | OK the size and layout (`plan.png`), then order its wood |
+| 6 | Pipes | 🟡 build drawn; "I think so" (17 Dec), OK after seeing the drawings | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
 | 7 | Bridge | 🟡 round 1, 8 questions | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Answer questions 1–4 first |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -61,7 +61,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Pick the 8 holes: which two of 4, 8, 9 and 10 go? | | Fri 18 |
 | ⬜ | OK hole 6's build (`holes/06-pipes/build.png`) | | Fri 18 |
-| ⬜ | Answer hole 5's 4 questions and OK its size (`holes/05-arcade-board/README.md`) | | Fri 18 |
+| ⬜ | Hole 5: OK the size and cup layout (miss rule and no bulbs decided 17 Dec) (`holes/05-arcade-board/README.md`) | | Fri 18 |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Answer hole 3's round 2 questions (`holes/03-loop/working-sheet.md` §6.7) | | Sat 19 |
 | ⬜ | Answer hole 7's 8 questions, 1–4 first (`holes/07-bridge/README.md`) | | Sat 19 |

@@ -224,6 +224,9 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 16 Dec | 9.10 Q4, transport | "Don't worry about transportation" | **Yes:** the team handles it |
 | 16 Dec | 9.10 Q7, space | "Yes, enough space" | **Yes:** both sides open, about 1 m, sign end to a wall |
 | 16 Dec | 9.10 Q8, holes 5 and 6 | "Do hole 5 first" | Parked until hole 6 |
+| 17 Dec | The miss rule | "Ya makes sense": the score after two misses takes the course-wide stroke cap, so there's one rule | **Yes** (team member). The cap itself is still open (course-wide) |
+| 17 Dec | Bulbs on the sign | "No" | **Yes: no bulbs.** The glow strip under the deck still applies |
+| 17 Dec | Layout OK, and who builds | Asked what these meant; Claude explained and sent the drawings | Open |
 
 ## 9. Round 2: the Arcade Board (idea B), designed (16 Dec)
 
