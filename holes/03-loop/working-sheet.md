@@ -151,6 +151,12 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | 6. Difficulty | "Medium" | Yes. Par 3 (6.3) |
 | 17 Dec | 7. New York touch | "Taxi maybe?" | Yes: the taxis are it; road paint (crosswalk, yellow centre line) adds to it |
 | 17 Dec | 8. Length | "Using the earlier reasoning find out what is reasonable" | Claude's answer: 61 × 332 (6.1); not confirmed |
+| 17 Dec | R2-1. Sizes (loop ≈ 42, lane 61 × 332) | "Sure" | **Yes** |
+| 17 Dec | R2-2. Three taxis as drawn | Not committing to taxis yet (print time). The layout doesn't make sense: why are they stuck to the kerbs, and what does T2 add? The idea was taxis **perpendicular** to the player, blocking the path to the cup like hole 2's wheels | **Open.** Claude's answer and options in 6.8 |
+| 17 Dec | R2-3. Paint | The team member will test it and report back | Open: waiting for the test |
+| 17 Dec | R2-4. Two long modules | "What do you mean?" | Explained in 6.8; open |
+| 17 Dec | R2-5. Loop colour and PETG | "Sure, I think we have that" | Yes: PETG in a colour the team already has |
+| 17 Dec | R2-6. Printed or foam taxis | Not committing yet; foam or wood blocks are "too low effort" | Open (6.8) |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
@@ -305,3 +311,28 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 4. **Two long modules** (173 and 159) with the joint hidden under the loop? Can someone measure the car first?
 5. **The loop's colour,** and is PETG OK?
 6. **Taxis:** print them (≈ 20–27 h), or foam or wood bodies painted yellow?
+
+### 6.8 Round 2 answers: the taxis are open again
+
+- **Why 6.3 put the taxis at the kerbs:**
+  - they had to keep the loop's exit line clear;
+  - every gap had to be closed or at least 11;
+  - T2 was there to hide the cup.
+- **The team member is right that they don't make an obstacle you play against:** only T2 matters, and only for the second putt.
+- **Perpendicular taxis, blocking the path like hole 2's wheels: partly right.**
+  - **Good:**
+    - a real obstacle on the first putt;
+    - from the tee you see each taxi's whole side, which is the most recognisable view of a car.
+  - **What it misses:**
+    - **It repeats hole 2,** blockers to steer round, on the very next hole.
+    - **A taxi across the exit line sends the fast ball back.** The ball leaves the loop at about 2.5–3 m/s, and on a painted road it would roll back into the loop's exit. Its face needs a soft bumper (a felt or foam strip), and how far balls roll back depends on the paint test (6.2).
+- **The side view gives a cheaper taxi than printing that isn't low effort:**
+  - a 2D taxi side profile cut from 12 mm plywood with a jigsaw (or two layers glued, 24 mm);
+  - painted properly: chequer stripe, windows, wheels, roof light;
+  - standing across the road, it looks like a full taxi from the tee;
+  - no printer time, and about 1–2 hours each to cut and paint (estimate).
+- **Modules (question 4), explained:**
+  - the hole is 332 long, too long for a car in one piece, so it's built in pieces (modules) and joined at the venue;
+  - where two pieces meet there's a seam, and on painted wood the ball feels it;
+  - **the proposal:** two pieces (173 and 159), so the one seam sits under the loop, where no ball rolls over it. Each piece then needs a car that takes ≈ 175 cm;
+  - **the alternative:** three pieces of ≈ 111, with one seam filled, sanded and painted over.

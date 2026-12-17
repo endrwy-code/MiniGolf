@@ -36,7 +36,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Phone the shop, buy and cut; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
-| 3 | Loop | 🟡 round 2 (17 Dec): idea settled, sizes wait for the OK (6 questions) | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint | ⬜ loop 20–30 h; 3 taxis 18–27 h (print and test the loop before cutting wood) | ⬜ | ⬜ | ⬜ | Answer round 2's 6 questions; print and test the loop |
+| 3 | Loop | 🟡 round 2 answered (17 Dec): sizes OK (loop ≈ 42, lane 61 × 332); taxis, paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint | ⬜ loop 20–30 h (print and test it before cutting wood); taxis undecided | ⬜ | ⬜ | ⬜ | Test the paint; decide taxis; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | 🟡 4 questions left (none change the wood) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 4 questions, OK the size, then order its wood |
 | 6 | Pipes | 🟡 build drawn, waiting for the team's OK | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |

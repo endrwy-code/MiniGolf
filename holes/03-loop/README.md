@@ -1,6 +1,6 @@
 # Hole 3: Loop
 
-**Status: round 2 (17 Dec).** The team member settled the idea; the sizes and layout are Claude's proposal, waiting for the OK (6 questions in `working-sheet.md` §6.7).
+**Status: round 2 answered (17 Dec).** Sizes confirmed: the loop ≈ 42 across (PETG, a colour the team has) and the lane 61 × 332. **Open:** taxis or not (and how), the paint test, and the modules (`working-sheet.md` §6.8).
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
@@ -29,7 +29,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Tee | Centre line, 30 from the back rail |
 | Funnel | 105–150, narrowing to the loop's 11 cm mouth |
 | Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
-| Taxis | Three, each ≈ 30 × 12 × 10, printed yellow, screwed down. T1 at the left kerb (205–235), T3 at the right kerb (215–245), T2 pulling out at 20° (272–304) |
+| Taxis | **Open.** The drawing's kerb layout was turned down (17 Dec). Options are in `working-sheet.md` §6.8: none; perpendicular blockers; or a plywood side profile |
 | Cup | 255 from the back rail, 20 left of centre: at the kerb between T1 and T2 |
 | End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
 
