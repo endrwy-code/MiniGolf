@@ -143,7 +143,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 ## The wood order (details in `for-the-carpenter/`)
 
-- **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm**; buy a second 3.6 mm as a spare: **S$379.60** (S$71.22 less), with about 1.1 sheets of 12 mm left over, including a clean 244 × 39 strip, for the 8th hole and signs. Cut in two batches at no extra cost: **A, holes 1, 2, 5 and 6 (9 × 12 mm + the 3.6 mm sheets), first; B, holes 3, 4 and 7 (6 × 12 mm), after hole 3's loop test**; the 8th hole joins B. Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; pictures `combined-cutting-A.png` and `-B.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
+- **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm**; buy a second 3.6 mm as a spare: **S$379.60** (S$71.22 less), with about 1.1 sheets of 12 mm left over, including a clean 244 × 39 strip, for the 8th hole and signs. Cut in two batches at no extra cost: **A, holes 1, 2, 5 and 6 (9 × 12 mm + the 3.6 mm sheets), first; B, holes 3, 4 and 7 (6 × 12 mm), after hole 3's loop test**; the 8th hole joins B. **Shop drawings for the cutter, in mm, one A4 page a sheet: `for-the-carpenter/cutter-sheets/cutter-sheets.pdf` (17 Dec).** Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; pictures `combined-cutting-A.png` and `-B.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
 - **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** Cut hole by hole, that's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
 - **All seven holes are settled (17 Dec), so the whole order can be bought at once.** Batch A (holes 1, 2, 5, 6) can be cut straight away; batch B (holes 3, 4, 7) waits for hole 3's loop test (by Mon 21). If the test slips, cutting holes 4 and 7 with batch A costs one more sheet (S$23.74); if hole 3 is dropped, batch B is 5 sheets (re-run the tool).
 - If the team prefers to cut hole by hole instead, the per-hole diagrams and the 18 + 2 order are in `for-the-carpenter/README.md`.
@@ -224,7 +224,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | Folder | What's in it |
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
-| `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter. `combined-order.md`: the proposed combined order (17 Dec) |
+| `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter. `combined-order.md`: the proposed combined order (17 Dec); `cutter-sheets/cutter-sheets.pdf`: its shop drawings, to print |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
