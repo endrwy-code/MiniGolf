@@ -68,7 +68,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the hole that stays from 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
-| ⬜ | Room layout: place every hole on `venue/yard-plan.png`; tape the room's depth | | Mon 21 |
+| 🟡 | Room layout: Claude's proposal drawn 17 Dec (`venue/floor-plan.png`, follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
 
 ### Buying
@@ -197,7 +197,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 ## Open questions for the whole course (the to-do list tracks the actions)
 
-1. **The room layout.** Nobody has placed all the holes on The Yard's plan yet: `venue/yard-plan.png` shows only hole 1.
+1. **The room layout.** Claude's proposal (17 Dec, not decided): `venue/floor-plan.png` (made by `tools/make_floorplan.py`). Holes 4 and 5 in the HeartTots Room, the rest in the main room, a 3 × 2.5 m space kept for hole 8, about 1 m round each hole, doors clear.
    - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 2.5 × 2.5 (round 4), hole 7 ≈ 3.6 × 1.3 plus standing room.
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
 2. **Course rules still open:**
@@ -222,7 +222,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
-| Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), each followed by a slide of what else it needs and the general build steps; hole 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$450.82 for holes 1–7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |
+| Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), a floor plan after the cover; each hole followed by a slide of what else it needs and the general build steps; hole 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$450.82 for holes 1–7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |
 | Slide deck (17 Dec, earlier) | Every hole: drawing and materials, then its cutting diagram; last, plywood and cost by hole and the combined buy list. A Claude artifact, private to the account that made it until shared: https://claude.ai/artifact/5orCL6VFX368LeAx7gLYVC |
 | `holes/NN-name/` | One folder per started hole: `README.md` (the current design, short), `working-sheet.md` (the full reasoning, rounds and answers) and drawings |
 | `venue/` | The Yard to scale, and the team's measured sketch |
