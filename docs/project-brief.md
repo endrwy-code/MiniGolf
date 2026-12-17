@@ -136,6 +136,7 @@ Add a dated row whenever something is decided, and update the "Decided" section 
 
 | Date | Decision | Decided by |
 |---|---|---|
+| 2026-12-17 | Hole 6's round 4 build OK'd (team member): "Let's go ahead with our plan, this is what I generally want". 3 × 12 mm, S$71.22 (`holes/06-pipes/build.png`). Claude's three play tweaks (arch-shaped mouths, wall 36, obstacles movable until the test) still to confirm | Team member |
 | 2026-11-16 | Course is for a one-off event | Team |
 | 2026-11-16 | Event is the countdown party on 31 Dec 2026 | Team |
 | 2026-11-16 | 10 holes | Team |

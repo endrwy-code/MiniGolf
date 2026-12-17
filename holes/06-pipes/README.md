@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-**Status: round 4 OK'd (17 Dec); build and cut list drawn and reviewed, waiting for the team's OK on the build.** The box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2 (`round4.png`). Build: `build.png`; cutting: `for-the-carpenter/hole-06-cutting.png` (3 × 12 mm, S$71.22). Round 3's material below is superseded.
+**Status: settled. Round 4 OK'd (17 Dec); build OK'd by the team member (17 Dec: "Let's go ahead with our plan, this is what I generally want"). Claude's three play tweaks (§9.3) are still to confirm.** The box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2 (`round4.png`). Build: `build.png`; cutting: `for-the-carpenter/hole-06-cutting.png` (3 × 12 mm, S$71.22). Round 3's material below is superseded.
 
 ## Round 4 in short
 
@@ -9,7 +9,7 @@
 - **Right mouth → exit 1:** behind the wall, no line to the cup (worst; costs about a stroke).
 - L 60 wide, legs 250; tee deck 24 off the floor; box 70 × 60 × 27; green 10 off the floor. Footprint ≈ 2.5 × 2.5 m.
 - **Build (`working-sheet.md` §9):** four modules: the tee deck (60 × 120, plywood top 24), the pipe box (60 × 70, 37 tall), the green in two (125 × 60 each, top 10). Rails 10 above the grass.
-- **Wood:** 3 sheets of 12 mm, S$71.22 (2.47 sheets of parts). **Also:** about 1.8 m of 110 mm uPVC, ≈ 2.3 m² of grass, foam, bolts, screws, glue, paint.
+- **Wood:** 3 sheets of 12 mm, S$71.22 (2.47 sheets of parts). **Also:** about 1.8 m of 110 mm uPVC ("4-inch" drainage pipe, sold in 5.8 m lengths: `docs/shopping-list.md`), ≈ 2.3 m² of grass, foam, bolts, screws, glue, paint.
 - **Reviewed:** 3 blockers (the low channel ran into the box floor; the stop board could wedge a ball; too little pipe) and 4 fixes, all made.
 
 ## Superseded: round 3 (kept for reference)
@@ -41,8 +41,8 @@ The raised deck with the box after the corner; three pipes (Express, Local, Wron
 
 ## Still open
 
-1. **OK the round 4 build** (`build.png`): tee deck 24 off the floor, box 37, green 10, rails 34.8 on the deck and 20.8 on the green. Then its 3 sheets join the order.
+1. ~~OK the round 4 build~~ **OK'd 17 Dec.** Its 3 sheets can join a wood order.
 2. **The names** (round 4 left them for later), who builds, and the lid's sign.
 3. **Measure the car:** the green modules are 126 long.
 4. **Test once built:** tape the floor, putt 20 balls into each mouth with the lid off, and see where each exit stops.
-5. **Claude's three proposed tweaks (17 Dec, not decided; `working-sheet.md` §9.3):** cut the mouths as arches, not round holes (a round 11.1 hole catches a ball only within about ±2 cm); shorten the wall from 40 to 36 so exit 1's way out is 10 cm, not 7; keep the wall, kicker and bank movable until the 20-ball test.
+5. **Claude's three proposed tweaks (17 Dec, still to confirm; `working-sheet.md` §9.3):** cut the mouths as arches, not round holes (a round 11.1 hole catches a ball only within about ±2 cm); shorten the wall from 40 to 36 so exit 1's way out is 10 cm, not 7; keep the wall, kicker and bank movable until the 20-ball test.
