@@ -78,8 +78,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
-| ⬜ | **Proposal (17 Dec), to OK: one combined wood order for holes 1–7,** all nested together: **15 × 12 mm + 1 × 3.6 mm, S$367.85** instead of 18 + 2 (S$450.82) cut hole by hole (`for-the-carpenter/combined-order.md`). Cut in two batches at no extra cost: **A, holes 1, 2, 5, 6: 9 × 12 mm + the 3.6 mm sheet, cut first; B, holes 3, 4, 7: 6 × 12 mm, cut after hole 3's loop test**. Delivered to the cutter (≈ 310–380 kg, estimate). With the 8th hole (it joins batch B): ≈ 16 + 1 | | Fri 18 |
-| ⬜ | Ask the cutter: price per cut (≈ 490 cuts for everything, ≈ 340 if we do the small rips at home), who supplies the plywood, can they cut 16 sheets this week | | Thu 17 |
+| ⬜ | **Proposal (17 Dec), to OK: one combined wood order for holes 1–7,** all nested together: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60** instead of 18 + 2 (S$450.82) cut hole by hole (`for-the-carpenter/combined-order.md`). Cut in two batches at no extra cost: **A, holes 1, 2, 5, 6: 9 × 12 mm + the 3.6 mm sheets, cut first; B, holes 3, 4, 7: 6 × 12 mm, cut after hole 3's loop test**. Delivered to the cutter (≈ 310–380 kg, estimate). With the 8th hole (it joins batch B): ≈ 16 + 2 | | Fri 18 |
+| ⬜ | Ask the cutter: price per cut (≈ 470 cuts: ≈ 330 at the shop, and the small pieces, ≈ 140 cuts, at home), who supplies the plywood, can they cut 16 sheets this week | | Thu 17 |
 | ⬜ | Phone Garden Group (9383 4500): the 8 mm grass is listed only as 1 × 2 m pieces, 2 in stock (checked 17 Dec). Ask for one ≈ 9.5 m cut from the 2 m roll, laid out as in `docs/review-2026-12-17.md` §3 | | Thu 17 |
 | ⬜ | Book a lorry or long van for 31 Dec (pieces up to 180 long; book early, it's New Year's Eve) | | Fri 18 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
@@ -134,16 +134,16 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 | | Planned (S$) | Spent (S$) |
 |---|---|---|
-| Plywood, holes 1–7, combined order (proposal, 17 Dec): 15 × 12 mm + 1 × 3.6 mm (Sing Mah Hup Kee's prices). Cut hole by hole it's 18 + 2, S$450.82 | 367.85 | 0 reported |
+| Plywood, holes 1–7, combined order (proposal, 17 Dec): 15 × 12 mm + 2 × 3.6 mm, one a spare (Sing Mah Hup Kee's prices). Cut hole by hole it's 18 + 2, S$450.82 | 379.60 | 0 reported |
 | Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
 | Printed vinyl, hole 4 (≈ 8 m²) | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
-| Everything else: Claude's rough all-in for 8 holes is ≈ S$2,050–3,950 (mostly estimates; `docs/review-2026-12-17.md` §7) | not costed yet | 0 reported |
+| Everything else: Claude's rough all-in for 8 holes is ≈ S$2,060–3,960 (mostly estimates; `docs/review-2026-12-17.md` §7) | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |
 
 ## The wood order (details in `for-the-carpenter/`)
 
-- **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm, S$367.85** (S$82.97 less), with about 1.1 sheets left over, mostly a 244 × 48 strip, for the 8th hole and signs. Cut in two batches at no extra cost: **A, holes 1, 2, 5 and 6 (9 × 12 mm + the 3.6 mm sheet), first; B, holes 3, 4 and 7 (6 × 12 mm), after hole 3's loop test**; the 8th hole joins B. Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; pictures `combined-cutting-A.png` and `-B.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
+- **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm**; buy a second 3.6 mm as a spare: **S$379.60** (S$71.22 less), with about 1.1 sheets of 12 mm left over, including a clean 244 × 39 strip, for the 8th hole and signs. Cut in two batches at no extra cost: **A, holes 1, 2, 5 and 6 (9 × 12 mm + the 3.6 mm sheets), first; B, holes 3, 4 and 7 (6 × 12 mm), after hole 3's loop test**; the 8th hole joins B. Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; pictures `combined-cutting-A.png` and `-B.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
 - **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** Cut hole by hole, that's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
 - **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
 - **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.

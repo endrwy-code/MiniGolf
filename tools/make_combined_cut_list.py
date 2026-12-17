@@ -31,6 +31,9 @@ import make_hole07_build as H7M       # noqa: E402
 from make_yard_sheets import ROOT, INK, INK2, INK3, PAPER, EST, PRICES, t, render, wrap_svg  # noqa: E402
 
 SX, SY, K = 244.0, 122.0, 0.4          # sheet (cm) and saw allowance
+FIT_X, FIT_Y = 243.5, 121.6            # what the packer fills, so a sheet a few mm short still works; only a piece
+                                       # designed as a full sheet width (hole 2's tops, the island) may take all 122
+HOME = 25.0                            # a block whose pieces are all under this (cm) is cut at home, not at the shop
 SEED, RUNS = 7, 2500                    # the search is seeded: the same inputs always give the same layout
 HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
 # Two cutting batches, each nested on its own (the total is still 15 sheets, 17 Dec): the holes built first, then the rest.
@@ -299,19 +302,19 @@ class Sheet:
 def _options(sheets, orients):
     opts = []
     for (l, h) in orients:
-        if l > SX + 1e-9 or h > SY + 1e-9:
+        if l > FIT_X + 1e-9 or h > SY + 1e-9:
             continue
         for si, sh in enumerate(sheets):
             for ti, st in enumerate(sh.strips):
                 if h > st["h"] + 1e-9:
                     continue
                 for ki, sk in enumerate(st["stacks"]):
-                    if l <= sk["w"] + 1e-9 and sk["h_used"] + K + h <= st["h"] + 1e-9:
+                    if l <= sk["w"] + 1e-9 and sk["h_used"] + K + h <= min(st["h"], FIT_Y) + 1e-9:
                         opts.append(((sk["w"] - l) * h, "stack", si, ti, ki, l, h))
                 xn = st["x_used"] + (K if st["stacks"] else 0.0)
-                if xn + l <= SX + 1e-9:
+                if xn + l <= FIT_X + 1e-9:
                     opts.append(((st["h"] - h) * l * 0.55 + 0.01, "newstack", si, ti, None, l, h))
-            if sh.y_next() + h <= SY + 1e-9:
+            if sh.y_next() + h <= FIT_Y + 1e-9:
                 opts.append((h * 3.0 + 50.0, "newstrip", si, None, None, l, h))
     return opts
 
@@ -331,7 +334,7 @@ def _pack(pieces, rng, noise, rot_bias):
         if not opts:
             sh = Sheet()
             sheets.append(sh)
-            l, h = next(o for o in orients if o[0] <= SX and o[1] <= SY)
+            l, h = next(o for o in orients if o[0] <= FIT_X and o[1] <= SY)
             sh.strips.append(dict(y=0.0, h=h, x_used=l, stacks=[dict(x=0.0, w=l, h_used=h, items=[(pc, 0.0, 0.0, l, h)])]))
             sh.y_used = h
             continue
@@ -390,34 +393,60 @@ def pack_12(pieces):
     for _ in range(RUNS):
         sh = _pack(pieces, rng, rng.choice((0.0, 0.05, 0.15, 0.3, 0.6)), rng.choice((0.6, 0.75, 0.9, 1.0)))
         big = max((w * h for s in sh for (_, _, w, h) in spares(s)), default=0)
-        score = (len(sh), round(used(sh[-1])), -round(big), sum(len(holes_on(s)) for s in sh))
+        score = (len(sh), -round(big / 200), round(used(sh[-1])), sum(len(holes_on(s)) for s in sh))
         if bs is None or score < bs:
             best, bs = sh, score
-    # put the fullest sheets first and the one with the big spare last
+    # put the fullest sheets first and the one with the big spare last; in each strip the shop's blocks first, home's last
     best.sort(key=lambda s: -used(s))
+    for sh in best:
+        shop_first(sh)
     return best
 
 
-def cuts(sheets):
-    n = 0
+def is_home(sk):
+    """A block of small pieces only: the shop hands it over uncut, it's cut at home."""
+    return all(max(l, h) < HOME for (_, _, _, l, h) in sk["items"])
+
+
+def shop_first(sh):
+    """Reorder each strip's blocks so the shop's are first (left) and the small ones form one remainder at the end."""
+    for st in sh.strips:
+        order = [sk for sk in st["stacks"] if not is_home(sk)] + [sk for sk in st["stacks"] if is_home(sk)]
+        x = 0.0
+        for sk in order:
+            dx = x - sk["x"]
+            sk["x"] = x
+            sk["items"] = [(pc, ix + dx, iy, l, h) for (pc, ix, iy, l, h) in sk["items"]]
+            x += sk["w"] + K
+        st["stacks"] = order
+
+
+def _inside(sk, st):
+    """Cuts inside one block: rips between its pieces, one off the waste above, one trim per short piece."""
+    return (len(sk["items"]) - 1 + (1 if min(st["h"], FIT_Y) - sk["h_used"] > 0.5 and st["h"] - sk["h_used"] > 0.5 else 0)
+            + sum(1 for (_, _, _, l, h) in sk["items"] if sk["w"] - l > 0.5))
+
+
+def cut_counts(sheets):
+    """(shop, home): the shop rips the strips, cross-cuts its blocks and cuts their pieces; small blocks go home uncut."""
+    shop = home = 0
     for sh in sheets:
-        n += len(sh.strips) - (0 if SY - sh.y_used > 0.5 else 1)
+        shop += len(sh.strips) - (0 if SY - sh.y_used > 0.5 else 1)
         for st in sh.strips:
-            n += len(st["stacks"]) - (0 if SX - st["x_used"] > 0.5 else 1)
-            for sk in st["stacks"]:
-                n += len(sk["items"]) - 1 + (1 if st["h"] - sk["h_used"] > 0.5 else 0)
-                n += sum(1 for (_, _, _, l, h) in sk["items"] if sk["w"] - l > 0.5)
-    return n
+            sb = [sk for sk in st["stacks"] if not is_home(sk)]
+            hb = [sk for sk in st["stacks"] if is_home(sk)]
+            end_spare = SX - st["x_used"] > 0.5
+            shop += len(sb) - (0 if (hb or end_spare) else 1) + sum(_inside(sk, st) for sk in sb)
+            home += (len(hb) - (0 if end_spare else 1) if hb else 0) + sum(_inside(sk, st) for sk in hb)
+    return shop, home
+
+
+def cuts(sheets):
+    return sum(cut_counts(sheets))
 
 
 def shop_cuts(sheets):
-    """Cuts if the shop only rips the strips and cross-cuts the blocks; the rips inside blocks and trims done at home."""
-    n = 0
-    for sh in sheets:
-        n += len(sh.strips) - (0 if SY - sh.y_used > 0.5 else 1)
-        for st in sh.strips:
-            n += len(st["stacks"]) - (0 if SX - st["x_used"] > 0.5 else 1)
-    return n
+    return cut_counts(sheets)[0]
 
 
 # ------------------------------------------------------------------ drawing --------------------------------------
@@ -427,8 +456,11 @@ def fmt(v):
 
 def first_cuts(sh):
     """The first cuts on a sheet, in words: rips into strips, or (one full-height strip) cross-cuts into blocks."""
-    if len(sh.strips) == 1 and sh.strips[0]["h"] >= SY - 1.0:
-        return "No rip: cross-cut the sheet into blocks " + " | ".join(fmt(sk["w"]) for sk in sh.strips[0]["stacks"]) + ", left to right"
+    if len(sh.strips) == 1 and sh.strips[0]["h"] >= FIT_Y:
+        st = sh.strips[0]
+        sb = [fmt(sk["w"]) for sk in st["stacks"] if not is_home(sk)]
+        return ("No rip: cross-cut the sheet into blocks " + " | ".join(sb) + ", left to right"
+                + (" (the rest goes home)" if len(sb) < len(st["stacks"]) else ""))
     return "Rip into strips " + " | ".join(fmt(st["h"]) for st in sh.strips) + ", from the top edge"
 
 
@@ -496,7 +528,7 @@ def batch_svg(batch, holes, when, sheets, lay36):
     thin = f" and 1 of 3.6 mm (sheet {batch}{n12 + 1})" if lay36 else ""
     b = [t(40, 46, f"Combined plywood order, batch {batch}: holes {', '.join(map(str, holes))} (Claude's proposal, 17 Dec). Sizes in cm", 26, INK, weight="bold"),
          t(40, 78, f"{when}. Batch {batch}: {n12} sheets of 12 mm{thin}, 122 × 244, S${cost:.2f} incl. GST at Sing Mah Hup Kee's prices. "
-                   "Both batches: 15 × 12 mm + 1 × 3.6 mm, S$367.85, instead of 18 + 2 (S$450.82) cut hole by hole.", 15, INK),
+                   "Both batches: 15 × 12 mm + 2 × 3.6 mm (one spare), S$379.60, instead of 18 + 2 (S$450.82) cut hole by hole.", 15, INK),
          t(40, 102, "Every layout is cut with edge-to-edge cuts only: (1) rip the sheet into strips along its length, (2) cross-cut each strip "
                     "into blocks, (3) rip each block into pieces, (4) trim a short piece. Saw allowance 0.4.", 14, INK2),
          t(40, 124, "Label every piece with its hole·part (e.g. 2·E3) in pencil as it comes off the saw, then sort into one pile per hole. "
@@ -531,13 +563,22 @@ def batch_svg(batch, holes, when, sheets, lay36):
 def sheet_md(sh):
     L = [f"### Sheet {sh.name} · 12 mm · holes {', '.join(str(h) for h in holes_on(sh))} · {used(sh)/(SX*SY)*100:.0f}% used", "",
          f"- {first_cuts(sh)}."]
+
+    def block(sk):
+        its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
+        return its[0] if len(its) == 1 else f"({fmt(sk['w'])} block → " + "; ".join(squash(its)) + ")"
+    full = len(sh.strips) == 1 and sh.strips[0]["h"] >= FIT_Y
     for j, st in enumerate(sh.strips):
-        blocks = []
-        for sk in st["stacks"]:
-            its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
-            blocks.append(its[0] if len(its) == 1 else f"[a block {fmt(sk['w'])} wide, ripped into " + "; ".join(squash(its)) + "]")
-        head = "Blocks" if (len(sh.strips) == 1 and st["h"] >= SY - 1.0) else f"Strip {j+1}, **{fmt(st['h'])} wide**"
-        L.append(f"- {head}: " + " · ".join(squash(blocks)))
+        sb = [sk for sk in st["stacks"] if not is_home(sk)]
+        hb = [sk for sk in st["stacks"] if is_home(sk)]
+        head = "The sheet" if full else f"Strip {j+1}, **{fmt(st['h'])} wide**"
+        txt = []
+        if sb:
+            txt.append(("" if full else "cross-cut " + " | ".join(fmt(sk["w"]) for sk in sb) + " → ") + " · ".join(squash([block(sk) for sk in sb])))
+        if hb:
+            small = squash([f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for sk in hb for (pc, x, y, l, h) in sk["items"]])
+            txt.append(f"**home:** the rest of the strip from {fmt(hb[0]['x'])} on, uncut, labelled: " + ", ".join(small))
+        L.append(f"- {head}: " + "; ".join(txt))
     big = [f"{fmt(w)} × {fmt(h)}" for (_, _, w, h) in sorted(spares(sh), key=lambda r: -r[2] * r[3]) if w * h >= 300][:4]
     if big:
         L.append(f"- Spare: {', '.join(big)}")
@@ -569,8 +610,9 @@ def order_md(parts, batches, lay36, thin_name):
         "| | Cut each hole on its own sheets (the per-hole diagrams) | Combined (this plan) |",
         "|---|---|---|",
         f"| 12 mm sheets | 18 | **{n12}** ({' + '.join(f'{len(shs)} in batch {b}' for (b, _, _, shs) in batches)}) |",
-        f"| 3.6 mm sheets | 2 | **1** (sheet {thin_name}) |",
-        f"| Cost at Sing Mah Hup Kee's prices (incl. GST) | S$450.82 | **S${cost:.2f}** (S${450.82 - cost:.2f} less) |",
+        f"| 3.6 mm sheets | 2 | **2**: every 3.6 mm part is on sheet {thin_name}; the second is a spare (see below) |",
+        f"| Cost at Sing Mah Hup Kee's prices (incl. GST) | S$450.82 | **S${cost + PRICES['3.6']:.2f}** (S${450.82 - cost - PRICES['3.6']:.2f} less); "
+        f"S${cost:.2f} without the spare 3.6 mm sheet |",
         f"| Weight to carry (≈ 20–25 kg a 12 mm sheet, estimate) | ≈ 370–460 kg | ≈ {n12*20 + 6:.0f}–{n12*25 + 8:.0f} kg |",
         "",
     ]
@@ -590,26 +632,35 @@ def order_md(parts, batches, lay36, thin_name):
         f"- **What's left over:** the dashed rectangles on the pictures, about {spare:.1f} sheets in all, most of it on each batch's last "
         "sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.",
         "- **3.6 mm:** one sheet carries hole 5's two skins and six box bottoms, hole 1's band and hole 6's false floor. The band is cut in four "
-        "pieces (122, 122, 41.6, 41.6; it needs 314) instead of three, so it fits; every band piece runs across the grain (see below).",
+        "pieces (122, 122, 41.6, 41.6; it needs 314) instead of three, so it fits. **Buy a second 3.6 mm sheet anyway (S$11.75):** that one sheet "
+        "holds two holes' one-piece skins, so a mis-cut or a band that won't bend would otherwise mean another trip to Eunos; unused, it "
+        "makes the hole signs.",
         "",
         "## How to cut it",
         "",
-        "1. **Measure one sheet first** (length, width, thickness). Plywood sold as 12 mm is often 11–11.5. Tell Claude if it is under "
-        "243.5 × 121.5: the tops of hole 2 and the island use the full width.",
-        "2. **Grain:** on most sheets the face grain runs along the 244 length. The island band (3.6 mm, C1–C4) must have its grain running "
-        "up its 10 cm height, so it bends round the 60 cm radius: that's how it's drawn (pieces standing across the sheet). If your sheet's "
-        "grain runs the short way, turn those four pieces.",
+        "1. **Measure one sheet first** (length, width, thickness). Plywood sold as 12 mm is often 11–11.5. The plan leaves 0.5 spare along "
+        "every strip and 0.4 across the sheet, so sheets down to 243.5 × 121.6 work; only hole 2's tops and the island take the full 122 width "
+        "(their long edges are the factory edges). Hole 2: trim each module's rails and ribs to its own top at assembly.",
+        "2. **Grain (the island band):** on most sheets the face grain runs along the 244 length. The band pieces (3.6 mm, C1–C4) are drawn "
+        "standing across the sheet, so their grain runs up the band's 10 cm height: that way 3.6 mm plywood is several times more flexible "
+        "round the island's 60 radius (APA's minimum radii for 6 mm plywood are about 60 cm across the grain and 150 along it; scaled to "
+        "3.6 mm, about 35 and 85, estimate). **Test-bend the first band piece round a 60 radius before cutting the rest.** If it cracks, or "
+        "the sheet's grain runs the short way, cut the band along the sheet instead, on the spare 3.6 mm sheet: two 10 strips the full 244 "
+        "long (244 + 70 of band).",
         "3. **Label as you cut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the saw, and keep one pile "
         "(or bag, for small pieces) per hole. The hole's own cutting diagram and README say where each part goes.",
-        f"4. **Shop or home:** cutting every piece takes about {cuts(all12)} saw cuts. If the cutter charges by the cut, ask them for the "
-        f"rips and the cross-cuts only (about {shop_cuts(all12)} cuts), and rip the short blocks into pieces at home.",
+        f"4. **Shop or home:** about {cuts(all12)} saw cuts in all. The shop makes about {shop_cuts(all12)}: the rips, and every piece 25 cm "
+        f"or longer. The small pieces (pole feet, cup-box sides, wedges, splice plates, cleats, discs) are grouped at the end of their strip, "
+        f"which the shop hands over uncut and labelled; they're about {cut_counts(all12)[1]} cuts at home with a hand or mitre saw. Many "
+        "panel-saw shops won't cut pieces under about 15 cm anyway. Ask the price per cut.",
         "5. **At home, as before:** circles (island, discs), diagonals (ramp walls and ribs, hole 5's side boards), arches (hole 5's sign, "
         "hole 6's far wall), curves (hole 5's formers), slots (hole 2's wheels, after measuring them), notches and every cup hole.",
         "",
         "## The cutting list, sheet by sheet",
         "",
-        "Strips are ripped along the sheet's 244 length, in order from one long edge. Inside a strip: cross-cut the blocks in order, then "
-        "rip each block into the pieces listed with it. ×3 means three of the same piece in a row.",
+        "Strips are ripped along the sheet's 244 length, in order from one long edge. Inside a strip: cross-cut at the widths given, left "
+        "to right, then rip each block into the pieces listed with it (a block's pieces are listed top to bottom). ×3 means three of the same "
+        "piece in a row. **home:** the end of the strip with the small pieces goes home uncut, labelled with what's in it.",
         "",
     ]
     for (b, holes, when, shs) in batches:
@@ -637,7 +688,7 @@ def order_md(parts, batches, lay36, thin_name):
         h, k, name, Lc, Wc, kind, th = key
         if h != cur:
             cur = h
-            L += ["", f"### Hole {h}, {HOLE_NAME[h]}", "", "| Part | Size | Qty | mm | What it does, where it goes | Sheet |", "|---|---|---|---|---|---|"]
+            L += ["", f"### Hole {h}, {HOLE_NAME[h]}", "", "| ✓ | Part | Size | Qty | mm | What it does, where it goes | Sheet |", "|---|---|---|---|---|---|---|"]
         ids = [p["id"] for p in ps]
         idtxt = ids[0] if len(set(ids)) == 1 else f"{ids[0]}–{ids[-1]}"
         shs = sorted({s_ for p in ps for s_ in sheet_of.get((h, p["id"]), [])}, key=order)
@@ -646,7 +697,7 @@ def order_md(parts, batches, lay36, thin_name):
             note = note + " (a blank: shaped at home)" if note else "A blank: shaped at home"
         if kind == "offcut":
             note += " (small: from any offcut)"
-        L.append(f"| {h}·{idtxt} {name} | {fmt(max(Lc, Wc))} × {fmt(min(Lc, Wc))} | {sum(p['q'] for p in ps)} | {th} | {note} | "
+        L.append(f"| ☐ | {h}·{idtxt} {name} | {fmt(max(Lc, Wc))} × {fmt(min(Lc, Wc))} | {sum(p['q'] for p in ps)} | {th} | {note} | "
                  f"{', '.join(shs) if shs else 'offcut'} |")
     L.append("")
     return "\n".join(L)
@@ -671,7 +722,7 @@ def main():
     all12 = [sh for (_, _, _, shs) in batches for sh in shs]
     pieces = expand(p12)
     print(f"12 mm: {len(pieces)} pieces, {sum(p['L']*p['W'] for p in pieces)/(SX*SY):.2f} sheets of area -> {len(all12)} sheets; "
-          f"cuts {cuts(all12)} (shop rips and cross-cuts only: {shop_cuts(all12)}); 3.6 mm: sheet {thin_name}")
+          f"cuts {cuts(all12)}: shop {shop_cuts(all12)}, home {cut_counts(all12)[1]}; 3.6 mm: sheet {thin_name}")
     for sh in all12:
         sp = max(spares(sh), key=lambda r: r[2] * r[3], default=None)
         print(f"  sheet {sh.name}: {used(sh)/(SX*SY)*100:5.1f}% used, holes {holes_on(sh)}"
