@@ -1,6 +1,20 @@
-# Hole 4: Subway Car (replaces Broadway; round 1)
+# Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: round 2 (17 Dec): round 1 answered.** Decided by the team member: subway car replaces Broadway; both walls low (about 30); cup at the far end; no "Mind the gap" doors (too fiddly to build); sharing the subway theme with hole 6 is fine; print, don't paint, detail (course-wide). Still open: below.
+**Status: round 3 (17 Dec): drawn, for the team to check.** `plan.png` (plan, side, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22). Not settled: don't cut yet.
+
+## Round 3: the drawing (Claude's proposal from the round 2 answers)
+
+- **Size, proportionate (the team member asked):** a real car is about 6 : 1 (R160 18.35 × 2.98 m, R142 15.65 × 2.68 m, Wikipedia, checked 17 Dec). So **60 wide × 360 long inside, 6 : 1, about 1:5.** Round 2's 70 × 250–300 was squashed (4 : 1).
+- **Three modules of 120** (121.2, 120, 121.2 with the end walls) × 62.4 × 35 tall. The module joints fall in doorways, so no seat crosses one.
+- **Heights:** car floor 10 (room for the cup), seats 10 above it (the rails), walls 25 above it (35 from the room floor). The hidden 10 under the floor is printed as wheels and running gear.
+- **Doors:** four each side at 30, 120, 240 and 330 (25 wide): gaps in the seat rows, printed on the unbroken wall. Seats: runs of 17.5, 65, 95, 65, 17.5 each side, aisle 42.
+- **Tee** on the centre line 22 from the tee wall; **cup** on the centre line by the cab, 30 from the cab wall (team).
+- **The slalom (Claude's choice; the team member: "go for it"):** six poles. At 75 and 290 on the centre line, so the straight putt is blocked; at 110, 165, 200 and 250 zigzag 9 off the centre. Gaps 11–38, all well over a ball. A one-bank shot exists (bank off the left seat front at about 138–150, mirror bounce) but it's narrow: most players thread a gap, then putt again. Par 3 (estimate).
+- **Reach:** with 25 walls, a ball must be 9.1 in to swing over; a ball at a seat front is 11 in. In a doorway a ball can lie against the wall: play from the other side (≈ 58, inside the 60 reach). **Proposed rule:** a ball touching a wall or pole may be moved one putter-head (10) away, no penalty.
+- **Poles:** 12 mm aluminium rod or hardwood dowel painted silver, 35 long, standing on the room floor through the deck and a 3-layer foot block; push-fit for transport. Printed base flanges and caps.
+- **Seats:** 12 mm plywood boxes (the rails), with 3D-printed seat covers glued on top (≈ 15–20 h, estimate).
+- **Floor:** printed floor-graphic vinyl with anti-slip laminate (team, 17 Dec). Plays fast: test the pace on an offcut.
+- **Print in all:** ≈ 8 m² (floor, outer walls, inner walls, ends). Price not found: a web search found no published Singapore per-m² rate (17 Dec), so ask print shops for quotes.
 
 ## The idea (the team member, 17 Dec)
 
@@ -75,8 +89,15 @@
 5. **Twist:** poles as a slalom, plus "Mind the gap" doors as hazards? Where does the cup go: at the far end, by the driver's cab?
 6. **Print for the whole course:** should "print, don't paint, for anything with detail" become a course-wide rule?
 
-## Open questions (round 2)
+## Round 2 questions (answered 17 Dec: printed floor; poles: "go for it"; size: is it proportionate? → 60 × 360)
 
 1. Floor: grey carpet (Claude's suggestion) or printed floor vinyl?
 2. Poles: about how many, and should the slalom be gentle (one clear gap) or tight (pick a gap, maybe bank off a seat)?
 3. Size: about 70 wide × 250–300 long as proposed? Then Claude draws the plan and the poles.
+
+## Open questions (round 3)
+
+1. OK `plan.png`: 60 × 360, three modules, the six-pole slalom?
+2. The touching-a-wall rule (move one putter-head away): this hole only, or course-wide?
+3. Seat covers printed (≈ 15–20 h) or vinyl seat graphics (0 printer-hours)?
+4. Who designs the print artwork (car sides, floor, cab, made-up ads), and which print shop? Claude can draft the artwork layout to size.

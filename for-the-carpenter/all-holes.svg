@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="9591" viewBox="0 0 1920 9591" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="9591" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="11149" viewBox="0 0 1920 11149" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="11149" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="28" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood cut list: every hole so far (16 Dec). All sizes in cm</text>
-<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 15 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$379.60 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
+<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 18 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$450.82 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
 <text x="40.0" y="108.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop makes the straight cuts (squares, strips, pieces across the sheet). At home: the island circle, the diagonals, arcs, short trims and the cup holes. Saw cuts allow 0.3–0.4 cm.</text>
 <text x="40.0" y="140.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 1, Statue of Liberty: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 16 Dec: cut it.</text>
 <text x="40.0" y="164.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 2, Bike wheels: 4 × 12 mm (S$94.96); settled 16 Dec: cut it (measure the wheels before cutting the slots).</text>
 <text x="40.0" y="188.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 3, Loop: 2 × 12 mm (S$47.48); settled 17 Dec: cut it (measure the car: tops 173 and 159 long).</text>
-<text x="40.0" y="212.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 5, the Arcade Board: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 17 Dec: cut it.</text>
-<text x="40.0" y="236.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 3 × 12 mm (S$71.22); round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md).</text>
-<text x="40.0" y="260.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build OK'd 17 Dec, bridge 20 wide: cut it.</text>
-<line x1="30" y1="308" x2="1329" y2="308" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="314" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
+<text x="40.0" y="212.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 4, the Subway Car: 3 × 12 mm (S$71.22); round 3 drawn 17 Dec: wait for the team's OK (holes/04-subway-car/README.md).</text>
+<text x="40.0" y="236.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 5, the Arcade Board: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 17 Dec: cut it.</text>
+<text x="40.0" y="260.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 3 × 12 mm (S$71.22); round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md).</text>
+<text x="40.0" y="284.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build OK'd 17 Dec, bridge 20 wide: cut it.</text>
+<line x1="30" y1="332" x2="1329" y2="332" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="338" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1, version 2 with the ramp fix: plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Three 4 × 8 ft sheets (122 × 244 cm). Saw cuts allow 0.3 cm. Hatched = spare for the next holes. Ask the shop to make the long straight cuts; curves are cut at home with a jigsaw.</text>
 <text x="60.0" y="116.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1 · sheet A: 12 mm plywood, 122 × 244 cm (S$23.74 incl. GST)</text>
@@ -124,8 +125,8 @@
 <text x="913.6" y="1282.6" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >other holes.</text>
 </svg>
 
-<line x1="30" y1="2037" x2="1369" y2="2037" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="2043" xmlns="http://www.w3.org/2000/svg" width="1349" height="2209" viewBox="0 0 1349 2209" font-family="Helvetica, Arial, sans-serif"><title>Hole 2 cutting diagram</title><rect width="1349" height="2209" fill="#ffffff"/>
+<line x1="30" y1="2061" x2="1369" y2="2061" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="2067" xmlns="http://www.w3.org/2000/svg" width="1349" height="2209" viewBox="0 0 1349 2209" font-family="Helvetica, Arial, sans-serif"><title>Hole 2 cutting diagram</title><rect width="1349" height="2209" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 2, version 3 (10 cm deck, wheels through slots): plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Four 12 mm sheets (122 × 244 cm), S$94.96 at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. Hatched or white = spare. Settled 16 Dec: cut it.</text>
 <text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half and one half of D into 8.8 cm strips. Short trims, slots and the cup hole are done at home.</text>
@@ -341,8 +342,8 @@
 <text x="913.6" y="1846.4" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >drops between them onto the floor.</text>
 </svg>
 
-<line x1="30" y1="4276" x2="1399" y2="4276" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="4282" xmlns="http://www.w3.org/2000/svg" width="1379" height="1189" viewBox="0 0 1379 1189" font-family="Helvetica, Arial, sans-serif"><title>Hole 3 cutting diagram</title><rect width="1379" height="1189" fill="#ffffff"/>
+<line x1="30" y1="4300" x2="1399" y2="4300" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="4306" xmlns="http://www.w3.org/2000/svg" width="1379" height="1189" viewBox="0 0 1379 1189" font-family="Helvetica, Arial, sans-serif"><title>Hole 3 cutting diagram</title><rect width="1379" height="1189" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 3, Loop: plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Two 12 mm sheets (122 × 244 cm), S$47.48 at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. Hatched or white = spare. Settled 17 Dec: cut it.</text>
 <text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: rip sheet A down the middle and cross-cut the two tops; rip sheet B into six 8.8 strips and four 10 strips, then cut each strip at the module length. The notch, cup hole, taxis and trims are done at home.</text>
@@ -468,8 +469,271 @@
 <text x="913.6" y="945.8" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >the spare strip.</text>
 </svg>
 
-<line x1="30" y1="5495" x2="1920" y2="5495" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="5501" xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420" font-family="Helvetica, Arial, sans-serif"><title>Hole 5 cutting</title><rect width="1900" height="1420" fill="#ffffff"/>
+<line x1="30" y1="5519" x2="1612" y2="5519" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="5525" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 4 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
+<text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 4, the Subway Car: cutting diagram and parts (cm)</text>
+<text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood, 122 × 244 (S$71.22 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
+<text x="40.0" y="114.0" font-size="16" fill="#b0552e" text-anchor="start" font-weight="normal" >Round 3 proposal, not settled: don't cut yet. Every part is a rectangle. At home: the cup hole and the 6 pole holes.</text>
+<text x="40.0" y="158.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 4 · 12 mm sheet 1</text>
+<rect x="40.0" y="170.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
+<rect x="40.0" y="170.0" width="360.0" height="180.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="264.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >F 120 × 60</text>
+<rect x="401.2" y="170.0" width="360.0" height="180.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="581.2" y="264.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >F 120 × 60</text>
+<rect x="40.0" y="351.2" width="360.0" height="180.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="445.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >F 120 × 60</text>
+<rect x="401.2" y="351.2" width="363.6" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="583.0" y="407.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W1 121.2 × 35</text>
+<text x="40.0" y="576.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 4 · 12 mm sheet 2</text>
+<rect x="40.0" y="588.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
+<rect x="40.0" y="588.0" width="363.6" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="221.8" y="644.5" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W1 121.2 × 35</text>
+<rect x="404.8" y="588.0" width="363.6" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="586.6" y="644.5" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W1 121.2 × 35</text>
+<rect x="40.0" y="694.2" width="363.6" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="221.8" y="750.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W1 121.2 × 35</text>
+<rect x="404.8" y="694.2" width="360.0" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="584.8" y="750.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W2 120 × 35</text>
+<rect x="40.0" y="800.4" width="360.0" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="856.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W2 120 × 35</text>
+<rect x="401.2" y="800.4" width="180.0" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="491.2" y="856.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >E 60 × 35</text>
+<rect x="582.4" y="800.4" width="180.0" height="105.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="672.4" y="856.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >E 60 × 35</text>
+<rect x="40.0" y="906.6" width="285.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="182.5" y="924.1" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3 95 × 9</text>
+<rect x="326.2" y="906.6" width="285.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="468.7" y="924.1" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3 95 × 9</text>
+<rect x="612.4" y="906.6" width="52.5" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="638.7" y="924.1" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1</text>
+<rect x="666.1" y="906.6" width="52.5" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="692.4" y="924.1" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1</text>
+<rect x="719.8" y="906.6" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="731.8" y="922.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="745.0" y="906.6" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="757.0" y="922.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<text x="40.0" y="994.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 4 · 12 mm sheet 3</text>
+<rect x="40.0" y="1006.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
+<rect x="40.0" y="1006.0" width="195.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="137.5" y="1023.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2 65 × 9</text>
+<rect x="236.2" y="1006.0" width="195.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="333.7" y="1023.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2 65 × 9</text>
+<rect x="432.4" y="1006.0" width="195.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="529.9" y="1023.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2 65 × 9</text>
+<rect x="40.0" y="1034.2" width="195.0" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="137.5" y="1051.7" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2 65 × 9</text>
+<rect x="628.6" y="1006.0" width="52.5" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="654.9" y="1023.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1</text>
+<rect x="682.3" y="1006.0" width="52.5" height="27.0" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="708.6" y="1023.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1</text>
+<rect x="236.2" y="1034.2" width="285.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="378.7" y="1051.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3f 95 × 8.8</text>
+<rect x="40.0" y="1062.4" width="285.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="182.5" y="1079.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3f 95 × 8.8</text>
+<rect x="326.2" y="1062.4" width="285.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="468.7" y="1079.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3f 95 × 8.8</text>
+<rect x="40.0" y="1090.0" width="285.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="182.5" y="1107.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3f 95 × 8.8</text>
+<rect x="522.4" y="1034.2" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="619.9" y="1051.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="326.2" y="1090.0" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="423.7" y="1107.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="522.4" y="1090.0" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="619.9" y="1107.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="40.0" y="1117.6" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="137.5" y="1134.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="236.2" y="1117.6" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="333.7" y="1134.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="432.4" y="1117.6" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="529.9" y="1134.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="40.0" y="1145.2" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="137.5" y="1162.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="236.2" y="1145.2" width="195.0" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="333.7" y="1162.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2f 65 × 8.8</text>
+<rect x="432.4" y="1145.2" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="522.4" y="1162.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="40.0" y="1172.8" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1190.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="221.2" y="1172.8" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1190.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="402.4" y="1172.8" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="492.4" y="1190.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="583.6" y="1172.8" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="673.6" y="1190.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="40.0" y="1200.4" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1217.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="221.2" y="1200.4" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1217.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="402.4" y="1200.4" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="492.4" y="1217.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="583.6" y="1200.4" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="673.6" y="1217.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="40.0" y="1228.0" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1245.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="221.2" y="1228.0" width="180.0" height="26.4" fill="#efe3cd" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1245.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R 60 × 8.8</text>
+<rect x="718.6" y="1034.2" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="744.9" y="1051.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="612.4" y="1062.4" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="638.7" y="1079.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="666.1" y="1062.4" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="692.4" y="1079.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="718.6" y="1090.0" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="744.9" y="1107.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="628.6" y="1117.6" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="654.9" y="1134.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="682.3" y="1117.6" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="708.6" y="1134.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="613.6" y="1145.2" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="639.9" y="1162.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="667.3" y="1145.2" width="52.5" height="26.4" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="693.6" y="1162.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >S1f</text>
+<rect x="736.0" y="1006.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="748.0" y="1022.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="719.8" y="1062.4" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="731.8" y="1078.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="745.0" y="1062.4" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="757.0" y="1078.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="736.0" y="1117.6" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="748.0" y="1133.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="721.0" y="1145.2" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="733.0" y="1161.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="746.2" y="1145.2" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="758.2" y="1161.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="402.4" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="414.4" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="427.6" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="439.6" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="452.8" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="464.8" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="478.0" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="490.0" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="503.2" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="515.2" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="528.4" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="540.4" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="553.6" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="565.6" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="578.8" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="590.8" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="604.0" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="616.0" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="629.2" y="1228.0" width="24.0" height="24.0" fill="#f2e6d9" stroke="#1d2433" stroke-width="0.9" />
+<text x="641.2" y="1244.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >P</text>
+<rect x="654.4" y="1228.0" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="667.6" y="1241.9" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="682.0" y="1228.0" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="695.2" y="1241.9" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="709.6" y="1228.0" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="722.8" y="1241.9" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="737.2" y="1228.0" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="750.4" y="1241.9" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="40.0" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="53.2" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="67.6" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="80.8" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="95.2" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="108.4" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="122.8" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="136.0" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="150.4" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="163.6" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="178.0" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="191.2" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="205.6" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="218.8" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="233.2" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="246.4" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="260.8" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="274.0" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="288.4" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="301.6" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="316.0" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="329.2" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<rect x="343.6" y="1255.6" width="26.4" height="19.8" fill="#dbe5f5" stroke="#1d2433" stroke-width="0.9" />
+<text x="356.8" y="1269.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >Sc</text>
+<text x="822.0" y="160.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Parts (all 12 mm)</text>
+<text x="822.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >ID</text>
+<text x="862.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Part</text>
+<text x="1072.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Size</text>
+<text x="1182.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Qty</text>
+<text x="1222.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Note</text>
+<text x="822.0" y="214.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >F</text>
+<text x="862.0" y="214.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >floor decks</text>
+<text x="1072.0" y="214.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >120 × 60</text>
+<text x="1182.0" y="214.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
+<text x="1222.0" y="214.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one per module; printed floor vinyl on top; cup hole in module 3</text>
+<text x="822.0" y="234.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >W1</text>
+<text x="862.0" y="234.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >side walls, end modules</text>
+<text x="1072.0" y="234.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >121.2 × 35</text>
+<text x="1182.0" y="234.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1222.0" y="234.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stand on the room floor; overlap the end wall</text>
+<text x="822.0" y="254.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >W2</text>
+<text x="862.0" y="254.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >side walls, middle module</text>
+<text x="1072.0" y="254.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >120 × 35</text>
+<text x="1182.0" y="254.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1222.0" y="254.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stand on the room floor</text>
+<text x="822.0" y="274.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >E</text>
+<text x="862.0" y="274.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >end walls (tee end, cab end)</text>
+<text x="1072.0" y="274.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 35</text>
+<text x="1182.0" y="274.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1222.0" y="274.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the side walls</text>
+<text x="822.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >R</text>
+<text x="862.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ribs</text>
+<text x="1072.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 8.8</text>
+<text x="1182.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >11</text>
+<text x="1222.0" y="294.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >across, under each deck</text>
+<text x="822.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S1</text>
+<text x="862.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat block, 17.5 long</text>
+<text x="1072.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.5 × 9</text>
+<text x="1182.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1222.0" y="314.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top; front and back boards below</text>
+<text x="822.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S1f</text>
+<text x="862.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat front + back, 17.5 long</text>
+<text x="1072.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.5 × 8.8</text>
+<text x="1182.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >8</text>
+<text x="1222.0" y="334.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >the front is the rail</text>
+<text x="822.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S2</text>
+<text x="862.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat block, 65 long</text>
+<text x="1072.0" y="354.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >65 × 9</text>
+<text x="1182.0" y="354.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1222.0" y="354.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top; front and back boards below</text>
+<text x="822.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S2f</text>
+<text x="862.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat front + back, 65 long</text>
+<text x="1072.0" y="374.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >65 × 8.8</text>
+<text x="1182.0" y="374.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >8</text>
+<text x="1222.0" y="374.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >the front is the rail</text>
+<text x="822.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S3</text>
+<text x="862.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat block, 95 long</text>
+<text x="1072.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >95 × 9</text>
+<text x="1182.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1222.0" y="394.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top; front and back boards below</text>
+<text x="822.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S3f</text>
+<text x="862.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat front + back, 95 long</text>
+<text x="1072.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >95 × 8.8</text>
+<text x="1182.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1222.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >the front is the rail</text>
+<text x="822.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Sc</text>
+<text x="862.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >seat end caps</text>
+<text x="1072.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6.6 × 8.8</text>
+<text x="1182.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >16</text>
+<text x="1222.0" y="434.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >close each seat end by a door</text>
+<text x="822.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >P</text>
+<text x="862.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >pole feet (3 layers each)</text>
+<text x="1072.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >8 × 8</text>
+<text x="1182.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >18</text>
+<text x="1222.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >under the deck: 12 mm hole through</text>
+<text x="822.0" y="494.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
+<text x="822.0" y="516.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >10 cm of 110 mm uPVC (cup sleeve), a 3.5 cm foam pad; 111 mm hole saw (shared)</text>
+<text x="822.0" y="535.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6 × 12 mm aluminium rod or hardwood dowel, 35 long; 12 mm drill bit</text>
+<text x="822.0" y="554.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Printed vinyl, matte laminate, ≈ 8 m² (floor with anti-slip laminate): price not checked</text>
+<text x="822.0" y="573.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3D prints: seat covers ≈ 15–20 h, pole flanges and caps ≈ 2 h (estimates)</text>
+<text x="822.0" y="592.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4 × M8 bolts with washers and wing nuts (module joints); 30 mm screws, PVA glue</text>
+<text x="822.0" y="611.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Non-slip underlay under the modules</text>
+</svg>
+
+<line x1="30" y1="7053" x2="1920" y2="7053" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="7059" xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420" font-family="Helvetica, Arial, sans-serif"><title>Hole 5 cutting</title><rect width="1900" height="1420" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 5, the Arcade Board: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Three sheets of 122 × 244: two of 12 mm and one of 3.6 mm (S$59.23 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); cut the diagonal, the curves, 1A's notch and the holes at home. Measure the car: the longest pieces are 151 cm.</text>
@@ -663,8 +927,8 @@
 <text x="822.0" y="1066.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Optional: warm-white LED string; suction-cup ball pick-ups</text>
 </svg>
 
-<line x1="30" y1="6945" x2="1612" y2="6945" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="6951" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
+<line x1="30" y1="8503" x2="1612" y2="8503" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="8509" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes (round 4): cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood, 122 × 244 (S$71.22 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle. At home: the corner off 5E, the bevel (5C) and bank (7C) trimmed to fit, the mouths (4B), the arches (4C) and the cup hole (6C).</text>
@@ -889,8 +1153,8 @@
 <text x="822.0" y="871.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the box and its lid (the names come later); non-slip underlay under the modules</text>
 </svg>
 
-<line x1="30" y1="8479" x2="1572" y2="8479" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="8485" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
+<line x1="30" y1="10037" x2="1572" y2="10037" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="10043" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >2 sheets of 12 mm plywood, 122 × 244 (S$47.48 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). The bridge parts are 180 long: keep them whole.</text>

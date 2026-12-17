@@ -6,6 +6,7 @@
 |---|---|---|
 | 17 Dec | Team member | Replace the deck's Broadway hole (a marquee with three target holes worth 10/100/50) with an NYC subway car, seen from above: no roof, seats along both sides, grab poles down the middle, played from outside by reaching in "like a Sylvanian Families dollhouse". The sketch is `sketch-team-member.jpg`. They asked whether to print the colour work and paste it on the plywood instead of painting it. |
 | 17 Dec | Team member | Round 1 answers: 3D-print the seats and poles? Would a high-fidelity interior make it more exciting? Both walls low. Can the floor be printed? Hole 6 sharing the subway theme is fine. Cup far at the end; "Mind the gap" dropped (not easy to build). Print, don't paint, detail: yes, course-wide. Claude's check: `README.md` round 2. |
+| 17 Dec | Team member | Round 2 answers: floor printed; poles "okay but go for it" (Claude chooses); size: "is it proportionate?" → Claude drew 60 × 360 (6 : 1) in round 3. |
 
 ## Round 1 (17 Dec): Claude's reading and check
 
@@ -46,3 +47,13 @@ The subway car fixes both. The check is in `README.md`.
 
 - Six benches ≈ 60 × 10 × 8 each, printed as 30 cm halves (12 pieces). A half with 2.4 mm walls and 10% infill is ≈ 500 cm³ ≈ 600 g; at a real 15–25 mm³/s on the 0.6 mm hotend, ≈ 6–9 h each, so ≈ 70–110 h in all. Too much: only ≈ 70–150 h are left for the course (`STATUS.md`).
 - Thin seat covers (≈ 30 × 10 × 1, ≈ 60 g) are ≈ 1 h each, ≈ 12 h for twelve. All estimates; slicing gives the real numbers.
+
+## Round 3 (17 Dec): the drawing
+
+- Tool: `tools/make_hole04_build.py` (sizes in B4 at its top). Output: `plan.png`, `for-the-carpenter/hole-04-cutting.png`.
+- Proportion: R160 18.35 × 2.98 m (6.2 : 1); R142 15.65 × 2.68 m (5.8 : 1) (Wikipedia via web search, 17 Dec). 60 × 360 = 6 : 1.
+- Door positions are spaced for play and the module joints, not copied from a real car (a real B-division car has four door pairs a side).
+- Gaps (pole to seat front, or to the wall in a doorway): 75: 20.4 / 20.4; 110: 20.4 / 38.4; 165: 11.4 / 29.4; 200: 11.4 / 29.4; 250: 20.4 / 38.4; 290: 20.4 / 20.4. The ball is 4.3.
+- One-bank lines that clear every pole by a mirror bounce: off the left seat front at x ≈ 138–150, or the right at ≈ 212–232; clearance only 1–2 cm beyond touching. A real rail rebounds steeper than a mirror (design rules), so the real window shifts: find it in the play test.
+- Ribs are placed clear of the pole feet (8 × 8) and the cup pipe.
+- Printing: no Singapore per-m² price found online (17 Dec); get quotes.

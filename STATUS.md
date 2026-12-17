@@ -120,7 +120,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | 3 | Loop ≈ 42, 4 quarters + 2 base halves (23 × 27 × 1.2) in PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ settled; ready to model and print |
 | 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
-| **Planned so far** | | **≈ 51–79** (hole 3's taxis are plywood now, not printed) | Leaves ≈ 70–150 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
+| 4 | Seat covers (≈ 18 pieces) + 6 pole flanges and caps | 17–22 | ⬜ round 3, not settled |
+| **Planned so far** | | **≈ 68–101** (hole 3's taxis are plywood now, not printed) | Leaves ≈ 50–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
 ## Money
 
@@ -163,7 +164,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - fall off into the "river" (blue felt): +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
-- **4 Subway Car (round 1, 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls (≈ 30), cup at the far end, sharing hole 6's subway theme is fine. Open: floor, the pole slalom, size.
+- **4 Subway Car (round 1, 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Round 3 drawn: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm. Waiting for the OK.
 - **8 Sand and 9 Hoops:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
