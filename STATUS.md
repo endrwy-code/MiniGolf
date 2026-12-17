@@ -45,7 +45,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
-**In numbers:** 2 of 10 designs settled, 4 cut lists ready, 0 holes built.
+**In numbers:** 6 of 10 designs settled (hole 6's build still waits for the OK), 6 cut lists ready, 0 holes built, S$0 spent.
 
 **Which two to drop is the team's call.** Claude's suggestion: drop two of the four unstarted holes.
 - Holes 4 and 9 both repeat hole 5's "aim at a target for a score".
@@ -63,7 +63,6 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | OK hole 6's build (`holes/06-pipes/build.png`) | | Fri 18 |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
-| ✅ | Answer hole 3's questions: settled 17 Dec | | |
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
@@ -121,7 +120,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | 3 | Loop ≈ 42, 4 quarters + 2 base halves (23 × 27 × 1.2) in PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ settled; ready to model and print |
 | 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
-| **Planned so far** | | **≈ 69–106** | Leaves ≈ 45–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
+| **Planned so far** | | **≈ 51–79** (hole 3's taxis are plywood now, not printed) | Leaves ≈ 70–150 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
 ## Money
 
