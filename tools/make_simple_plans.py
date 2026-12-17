@@ -301,9 +301,65 @@ def hole7():
     f.b.append(dim(xo, f.Z(0), xo, f.Z(56.8), "56.8", 16, INK, size=15, side=-1))
     return f.svg("Hole 7, measurements only")
 
+# ---------------------------------------------------------------- hole 6, pipes (round 4 build, OK'd 17 Dec)
+def hole6():
+    S = 2.1
+    f = Frame("Hole 6  ·  cm", 440, 252, S, 40)
+    f.b[2] = t(30, f.SIDEY - 40 * S - 30, "SIDE, UNFOLDED FROM THE TEE", 12, INK3, weight="bold")
+    P = lambda x, y: f"{f.X(x):.1f},{f.Y(y - 126):.1f}"
+    lane = [(30, 0), (250, 0), (250, 60), (60, 60), (60, 250), (0, 250), (0, 30)]
+    f.b.append(f'<polygon points="{" ".join(P(*q) for q in lane)}" fill="{GRASS}"/>')
+    f.rect(0, 130 - 126, 60, 250 - 126, "#9ad08a")
+    f.rect(0, 60 - 126, 60, 130 - 126, LIGHT_WOOD)
+    for (u0, u1, col) in ((12, 32, "#e8a33a"), (30, 52, "#2f9e44"), (48, 8, "#c0392b")):
+        f.b.append(f'<line x1="{f.X(u0):.1f}" y1="{f.Y(4):.1f}" x2="{f.X(u1):.1f}" y2="{f.Y(-66):.1f}" stroke="{col}" '
+                   f'stroke-opacity="0.45" stroke-width="{10*S:.1f}"/>')
+    f.b.append(f'<polygon points="{" ".join(P(*q) for q in lane)}" fill="none" stroke="#a8743f" stroke-width="{2.4*S:.1f}"/>')
+    f.b.append(f'<line x1="{f.X(0)}" y1="{f.Y(4)}" x2="{f.X(60)}" y2="{f.Y(4)}" stroke="#a8743f" stroke-width="2"/>')
+    f.b.append(f'<line x1="{f.X(0)}" y1="{f.Y(-66)}" x2="{f.X(60)}" y2="{f.Y(-66)}" stroke="#a8743f" stroke-width="2"/>')
+    for u in (12, 30, 48):
+        f.circle(u, 4, 11.1, "#222")
+    f.b.append(f'<line x1="{f.X(20)}" y1="{f.Y(-66)}" x2="{f.X(20)}" y2="{f.Y(-106)}" stroke="#2b2f36" stroke-width="{1.6*S:.1f}"/>')
+    f.b.append(f'<line x1="{f.X(34)}" y1="{f.Y(-90)}" x2="{f.X(46)}" y2="{f.Y(-78)}" stroke="#7a4a24" stroke-width="{1.6*S:.1f}"/>')
+    f.b.append(f'<polygon points="{P(58, 22)} {P(80, 0)} {P(58, 0)}" fill="#7a4a24"/>')
+    f.tee(30, 220 - 126)
+    f.cup(190, 30 - 126)
+    yd = f.Y(-126) - 30
+    f.b.append(dim(f.X(-1.2), yd, f.X(251.2), yd, "252", -13, INK, size=15))
+    xl = f.X(-1.2) - 64
+    f.b.append(dim(xl, f.Y(-127.2), xl, f.Y(125.2), "252", 16, INK, size=15, side=-1))
+    xc = f.X(-1.2) - 14
+    for a, b_ in ((250, 130), (130, 60), (60, 0)):
+        f.b.append(dim(xc, f.Y(a - 126), xc, f.Y(b_ - 126), n(a - b_), 13, INK2, size=13, side=1))
+    f.b.append(dim(f.X(0), f.Y(124) + 22, f.X(60), f.Y(124) + 22, "60", 13, INK2, size=14))
+    xr = f.X(251.2) + 18
+    f.b.append(dim(xr, f.Y(-126), xr, f.Y(-66), "60", -14, INK2, size=14))
+    f.b.append(t(f.X(70), f.Y(-4), "pipe box, lid on", 13, INK2))
+    f.b.append(t(f.X(70), f.Y(14), "3 mouths ⌀ 11.1", 13, INK2))
+    # side, unfolded along the centre line: tee deck 120, box 70, then the green 250
+    f.floor()
+    f.srect(0, 0, 120, 24, PALE_WOOD, "#a88b5c")
+    f.srect(0, 24, 120, 24.8, "#9ad08a")
+    f.srect(120, 0, 190, 37, LIGHT_WOOD, "#a88b5c")
+    f.srect(190, 0, 440, 10, PALE_WOOD, "#a88b5c")
+    f.srect(190, 10, 440, 10.8, GRASS)
+    for a, b_, z in ((0, 120, 34.8), (190, 440, 20.8)):
+        f.b.append(f'<line x1="{f.X(a)}" y1="{f.Z(z)}" x2="{f.X(b_)}" y2="{f.Z(z)}" stroke="#a8743f" stroke-width="2" stroke-dasharray="6 4"/>')
+    for x, z, lab in ((60, 24.8, "tee deck"), (155, 37, "box"), (315, 10.8, "green")):
+        f.b.append(t(f.X(x), f.Z(z) - 8, lab, 12, INK2, "middle"))
+    xv = f.X(0) - 26
+    f.b.append(dim(xv, f.Z(0), xv, f.Z(24.8), "24.8", 13, INK2, size=13, side=-1))
+    f.b.append(dim(xv, f.Z(24.8), xv, f.Z(34.8), "10", 13, INK2, size=13, side=-1))
+    xb = f.X(190) + 16
+    f.b.append(dim(xb, f.Z(0), xb, f.Z(37), "37", -14, INK2, size=13))
+    xo = f.X(440) + 30
+    f.b.append(dim(xo, f.Z(0), xo, f.Z(10.8), "10.8", 16, INK2, size=13, side=-1))
+    f.b.append(dim(f.X(120), f.Z(0) + 26, f.X(190), f.Z(0) + 26, "70", 13, INK2, size=13))
+    return f.svg("Hole 6, measurements only")
+
 
 if __name__ == "__main__":
     for fn, folder in ((hole2, "02-bike-wheels"), (hole3, "03-loop"), (hole4, "04-subway-car"),
-                       (hole5, "05-arcade-board"), (hole7, "07-bridge")):
+                       (hole5, "05-arcade-board"), (hole6, "06-pipes"), (hole7, "07-bridge")):
         svg, w, h = fn()
         render(svg, w, h, os.path.join(ROOT, "holes", folder, "plan-simple"))
