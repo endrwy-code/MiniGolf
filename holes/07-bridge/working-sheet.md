@@ -177,11 +177,12 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 | 17 Dec | Q6, rules | Hole 1's water rule (+1 stroke, replay from where you played); a ball that stops on the bridge is played where it lies | **Yes** |
 | 17 Dec | Q7, the greens | Rectangles, not the photo's T shapes | **Yes** |
 | 17 Dec | 6.2, the stopped ball | After the review's warning (65 cm reach, the cable strings): "Keep where it lies" | **Yes: played where it lies** (team member). So players may step onto the taped-down felt to reach it |
+| 17 Dec | The build (§6) | "OK hole 7 build" | **Yes: build OK'd** (team member). Cut after the tape test |
 | 17 Dec | Q8, the place | Below hole 1, the same way round, as on the deck's plan (to check on the room layout) | **Yes.** All round 1 answered: next, the build and cut list |
 
 ## 6. The build (17 Dec, after the round 1 answers)
 
-Drawings: `holes/07-bridge/build.png` and `for-the-carpenter/hole-07-cutting.png`, from `tools/make_hole07_build.py` (sizes in `B7`; the layout comes from `H7` in `make_hole07_sheet.py`). Claude's proposal, checked by an adversarial review (6.2); the team hasn't OK'd it yet.
+Drawings: `holes/07-bridge/build.png` and `for-the-carpenter/hole-07-cutting.png`, from `tools/make_hole07_build.py` (sizes in `B7`; the layout comes from `H7` in `make_hole07_sheet.py`). Checked by an adversarial review (6.2) and OK'd by the team member on 17 Dec.
 
 ### 6.1 How it's built
 

@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: round 1 answered, the build drawn and reviewed (17 Dec); waiting for the team's OK and the tape test.** Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready (2 sheets of 12 mm, S$47.48), but don't cut until the team OKs the build and the tape test sets the width.
+**Status: settled (17 Dec): design and build OK'd by the team member. Cut after the tape test,** which sets the bridge's width (at 25 the cut list stands; otherwise re-run the tool). Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 

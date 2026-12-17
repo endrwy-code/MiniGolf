@@ -14,7 +14,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
 | 6 Pipes | 4 | – | 94.96 | **Do not cut:** round 3, superseded by round 4 (17 Dec), which needs a new cut list (`holes/06-pipes/README.md`) |
-| 7 Bridge | 2 | – | 47.48 | **Wait** for the team's OK on the build and the tape test (`holes/07-bridge/README.md`). Half a sheet spare |
+| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec: cut after the tape test** (5 minutes; it sets the bridge's width, which changes D1, D3, T5 and G5). Half a sheet spare |
 | **Total** | **14** | **2** | **355.86** | |
 
 - **Holes 3, 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
@@ -109,7 +109,9 @@ Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, 
 - **The parts** (cm): side boards 1A 101.2 × 34 (2), 2A 100 × 34 (2), 3A 60 × 34, 3B 30 × 34, 3C bank 45 × 34 (trim to fit), 3D 28.8 × 34, 5A 85 × 20 (2), 6A 86.2 × 20 (2); end rails 1B 60 × 34, 6B 60 × 20; tops 1C, 2C 60 × 100, 3E 90 × 60, 5C, 6C 60 × 85; ribs 60 × 22.8 (9: 1D, 2D, 3F) and 60 × 8.8 (6: 5D, 6D); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 21, 4D floor 60 × 69.2 (bevel both ends), 4E lid 62.4 × 70, 4F cleats 60 × 3 (4); tray 7A 32.4 × 32.4, 7B 32.4 × 8 (2), 7C 30 × 8, 7D back board 30 × 20.
 - **At home:** the 30 × 30 corner off 3E, the bevels on 3C, three 111 mm mouths in 4B, the 111 mm cup hole in 5C, and the Wrong Way slot in the outer 4A (mark it round the pipe, about 19 × 11, then open its downstream edge 2–3 cm).
 
-## Hole 7, Bridge: wait for the team's OK and the tape test
+## Hole 7, Bridge: OK'd 17 Dec; cut after the tape test
+
+The tape test (`holes/07-bridge/working-sheet.md` §3.2) sets the bridge's width. At 25 the sizes below stand; at another width, re-run `tools/make_hole07_build.py` first (D1, D3, T5 and G5 change).
 
 Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm, every part a rectangle.**
 

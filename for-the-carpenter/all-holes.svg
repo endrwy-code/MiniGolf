@@ -6,7 +6,7 @@
 <text x="40.0" y="164.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 2, Bike wheels: 4 × 12 mm (S$94.96); settled 16 Dec: cut it (measure the wheels before cutting the slots).</text>
 <text x="40.0" y="188.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 5, the Arcade Board: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 17 Dec: cut it.</text>
 <text x="40.0" y="212.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 4 × 12 mm (S$94.96); wait: the build still needs work (holes/06-pipes/README.md).</text>
-<text x="40.0" y="236.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build drawn and reviewed 17 Dec; wait for the team's OK and the tape test (holes/07-bridge/README.md).</text>
+<text x="40.0" y="236.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build OK'd 17 Dec: cut after the tape test (it sets the bridge width).</text>
 <line x1="30" y1="284" x2="1329" y2="284" stroke="#4a5263" stroke-width="3"/>
 <svg x="0" y="290" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1, version 2 with the ramp fix: plywood cutting diagram (all sizes in cm)</text>
