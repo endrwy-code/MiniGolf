@@ -45,3 +45,4 @@ The raised deck with the box after the corner; three pipes (Express, Local, Wron
 2. **The names** (round 4 left them for later), who builds, and the lid's sign.
 3. **Measure the car:** the green modules are 126 long.
 4. **Test once built:** tape the floor, putt 20 balls into each mouth with the lid off, and see where each exit stops.
+5. **Claude's three proposed tweaks (17 Dec, not decided; `working-sheet.md` §9.3):** cut the mouths as arches, not round holes (a round 11.1 hole catches a ball only within about ±2 cm); shorten the wall from 40 to 36 so exit 1's way out is 10 cm, not 7; keep the wall, kicker and bank movable until the 20-ball test.

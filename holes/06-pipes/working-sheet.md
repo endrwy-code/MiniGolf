@@ -278,6 +278,13 @@ Notes: `/tmp` scratch, summarised here. Three blockers, all fixed:
 
 Fixes made: the far wall is full height (60 × 37) with the arches 14 × 10 from 10.8 up, so balls from the green can't roll into the box and the floor's back cleat has something to fix to (the floor, 4D, is 67.8 between the walls); the bank gets a back board (22, offcut) so its triangle is closed; the foam fill gets a hard 3.6 mm top sloping 5° or more toward an exit, so a stray ball still rolls out; 4 screws hold the lid for the night; one corner rib is 58.8 so it doesn't clash; the cup sleeve is glued into G2's top so it travels with it. **To check:** G1 and G2 are 126.2 × 62.4, over the 122 car rule, so measure the boot first. The gap between the wall's end and the bevel is about 7 (not 10): a ball fits.
 
+### 9.3 Claude's play check of the build (17 Dec): three proposed tweaks, not decided
+
+The review checked that the build works; this checks how it plays. Estimates, not measured.
+1. **The mouths are small targets.** They are round ⌀11.1 holes with their bottoms at the plywood (24), and the grass sits 0.8 higher, so a ball goes in cleanly only within about ±2.2 cm of a mouth's centre: 4.4 cm of each 18 cm. About a quarter of the wall catches a ball; the rest bounces back and costs a stroke before the pipes come into play. **Proposed:** cut the mouths as arches 11.1 wide (a half-circle bottom with straight sides, like the far wall's exits), not circles: the window becomes about ±3.4 cm, as the half-pipe centres the ball. Test first: three 11 cm holes 18 cm apart in a cardboard box, 20 putts from 90 cm. If fewer than about half go in, also add small wedge dividers on the deck between the mouths (offcuts) so a ball between two mouths is steered into one.
+2. **Exit 1's way out is 7 cm, not the 10 the round 4 review asked for.** The review's 10 was measured straight up from the wall's end (20, 20) to the bevel (x + y = 30); square to the bevel it is 7.1. A 4.27 ball through a 7 cm diagonal gap is a hard shot, and a ball rolled straight up the corridor hits the bevel and is turned into the wall. Exit 1 could cost 2–3 strokes, not about 1. **Proposed:** shorten the wall from 40 to 36 (it ends 24 from the outer rail), which makes the gap 9.9. From anywhere in the corridor there is still no line to the cup.
+3. **Keep the wall, kicker and bank movable until the 20-ball test.** Where each exit stops is calculated with an assumed grass drag (1.0 m/s²). The build screws them up through G1's top before it goes on; instead clamp or tape them for the test, then screw them down from above.
+
 ## Sources
 
 - Team deck, slides 1 and 9 (15 Dec): `reference/team-deck-2026-12-15/01-floor-plan.jpg`, `09-hole-6-pipes.jpg`.
