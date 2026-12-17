@@ -213,6 +213,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
 | `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter |
+| `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
 | `holes/NN-name/` | One folder per started hole: `README.md` (the current design, short), `working-sheet.md` (the full reasoning, rounds and answers) and drawings |
 | `venue/` | The Yard to scale, and the team's measured sketch |
 | `docs/` | The team's deck (`team-deck.md`), the printer (`printer-h2c.md`), the design rules every hole follows (`design-rules.md`), and the decision log (`project-brief.md`) |
