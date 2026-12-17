@@ -15,12 +15,16 @@ from PIL import Image  # noqa: E402
 
 # (hole, drawing title, path from the repo root, status note)
 DRAWINGS = [
+    ("Course", "Floor plan (Claude's proposal)", "venue/floor-plan.png", "Proposal 17 Dec, not decided"),
     ("1 Statue of Liberty", "The plan (simple)", "holes/01-statue-of-liberty/plan-simple.png", "Settled 16 Dec"),
     ("1 Statue of Liberty", "The plan (full)", "holes/01-statue-of-liberty/plan.png", "Settled 16 Dec"),
     ("1 Statue of Liberty", "Cutting diagram", "for-the-carpenter/hole-01-cutting.png", "Cut now"),
     ("2 Bike wheels", "The plan", "holes/02-bike-wheels/plan.png", "Settled 16 Dec"),
     ("2 Bike wheels", "Cutting diagram", "for-the-carpenter/hole-02-cutting.png", "Cut now (slots after measuring the wheels)"),
-    ("3 Loop", "The plan", "holes/03-loop/plan.png", "Round 3: paint test and taxi layout open; cut list a draft"),
+    ("3 Loop", "The plan", "holes/03-loop/plan.png", "Settled 17 Dec; test the loop and the paint first"),
+    ("3 Loop", "Cutting diagram", "for-the-carpenter/hole-03-cutting.png", "Settled 17 Dec"),
+    ("4 Subway Car", "The plan", "holes/04-subway-car/plan.png", "Settled 17 Dec"),
+    ("4 Subway Car", "Cutting diagram", "for-the-carpenter/hole-04-cutting.png", "Settled 17 Dec"),
     ("5 Arcade Board", "How it looks and plays", "holes/05-arcade-board/look.png", "Settled 17 Dec"),
     ("5 Arcade Board", "The plan, every size", "holes/05-arcade-board/plan.png", "Settled 17 Dec"),
     ("5 Arcade Board", "Cutting diagram", "for-the-carpenter/hole-05-cutting.png", "Cut now"),
@@ -32,15 +36,19 @@ DRAWINGS = [
     ("7 Bridge", "How it's built", "holes/07-bridge/build.png", "Settled; build OK'd 17 Dec"),
     ("7 Bridge", "Round 1 plan (deck now painted plywood, 20 wide)", "holes/07-bridge/plan.png", "Settled 17 Dec"),
     ("7 Bridge", "Cutting diagram", "for-the-carpenter/hole-07-cutting.png", "Cut now (bridge 20 wide)"),
+    ("8 The Ball Drop", "The idea", "holes/08-ball-drop/look.png", "An idea, 17 Dec: not chosen"),
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
-NOT_STARTED = "Hole 4 (Broadway) has no drawings yet; holes 8 and 9 are left out."
+COMBINED = ("for-the-carpenter/combined-cutting-A.png", "for-the-carpenter/combined-cutting-B.png")   # tall: split by combined_pages()
+NOT_STARTED = "The 8th hole isn't chosen yet (hole 8's Ball Drop is an idea; hole 9 isn't started)."
 OUT = os.path.join(ROOT, "docs", "all-drawings.pdf")
 
 
-def img_data(path, max_w=2600):
+def img_data(path, max_w=2600, crop=None):
     im = Image.open(os.path.join(ROOT, path)).convert("RGB")
+    if crop:                                   # (top, bottom) as fractions of the height: a tall drawing over several pages
+        im = im.crop((0, round(crop[0] * im.height), im.width, round(crop[1] * im.height)))
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
@@ -48,16 +56,41 @@ def img_data(path, max_w=2600):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def combined_pages():
+    """The combined cutting plan, one picture per batch, as page entries: the header and 2 rows of sheets, then 3 rows a page.
+    Layout constants as in tools/make_combined_cut_list.py (rendered at 2 px per unit)."""
+    top, row_h, tail, title = 290, 122 * 3.7 + 92, 30, 45
+    out = []
+    for path in COMBINED:
+        batch = path.rsplit("-", 1)[1][0]
+        h = Image.open(os.path.join(ROOT, path)).height / 2
+        rows = round((h - top - tail) / row_h)
+        cuts, r = [0.0], 2
+        while r < rows:
+            cuts.append((top + r * row_h - title) / h)
+            r += 3
+        cuts.append(1.0)
+        n = len(cuts) - 1
+        out += [("Holes 1–7", f"Combined plywood order (proposal), batch {batch}, part {i + 1} of {n}", path, "Proposal 17 Dec, to OK",
+                 (cuts[i], cuts[i + 1])) for i in range(n)]
+    return out
+
+
 def main():
+    global DRAWINGS
+    DRAWINGS = DRAWINGS + combined_pages()
     today = datetime.date.today().strftime("%-d %b %Y")
-    rows = "".join(f"<tr><td>{i + 2}</td><td>{h}</td><td>{d}</td><td>{s}</td></tr>" for i, (h, d, _, s) in enumerate(DRAWINGS))
+    rows = "".join(f"<tr><td>{i + 2}</td><td>{e[0]}</td><td>{e[1]}</td><td>{e[3]}</td></tr>" for i, e in enumerate(DRAWINGS))
     pages = [f"""<section class="cover"><h1>Countdown party mini golf: every drawing</h1>
-<p class="sub">Compiled {today} from <code>main</code>. Holes 1, 2, 3, 5, 6, 7 and 10. {NOT_STARTED}
+<p class="sub">Compiled {today} from <code>main</code>. Holes 1–7, ideas for 8 and 10, the floor plan and the combined wood order. {NOT_STARTED}
 Sizes in cm. Check each hole's status before cutting: only "cut now" holes are ready.</p>
 <table><tr><th>Page</th><th>Hole</th><th>Drawing</th><th>Status</th></tr>{rows}</table></section>"""]
-    for i, (h, d, p, s) in enumerate(DRAWINGS):
-        pages.append(f"""<section><div class="head"><b>Hole {h}</b> · {d} <span>{s} · page {i + 2} · {p}</span></div>
-<div class="img"><img src="{img_data(p)}"></div></section>""")
+    for i, e in enumerate(DRAWINGS):
+        h, d, p, s = e[:4]
+        crop = e[4] if len(e) > 4 else None
+        who = h if h[0] in "CH" else f"Hole {h}"
+        pages.append(f"""<section><div class="head"><b>{who}</b> · {d} <span>{s} · page {i + 2} · {p}</span></div>
+<div class="img"><img src="{img_data(p, crop=crop)}"></div></section>""")
     css = """@page{size:A3 landscape;margin:10mm}html,body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#1d2330}
 section{height:276mm;page-break-after:always;display:flex;flex-direction:column}section:last-child{page-break-after:auto}
 .head{font-size:13pt;padding:0 0 3mm;border-bottom:1px solid #ccd;margin-bottom:3mm}.head span{float:right;color:#667;font-size:10pt}

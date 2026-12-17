@@ -3,13 +3,13 @@
 hole's sheets is used by the others (Claude's proposal, 17 Dec; the per-hole diagrams stay as the build reference).
 
 Usage:  python3 tools/make_combined_cut_list.py
-Writes: for-the-carpenter/combined-cutting.svg and .png  (every sheet, every piece labelled hole·part)
+Writes: for-the-carpenter/combined-cutting-A.svg/.png and -B.svg/.png (every sheet of each batch, every piece labelled hole·part)
         for-the-carpenter/combined-order.md              (the order, the strip-by-strip cutting list for the shop,
                                                            and what every piece does and where it goes)
 
 The pieces come straight from each hole's tool (make_yard_sheets.py for hole 1, make_hole02_sheets.py,
 make_hole03_sheet.py, make_hole04_build.py ... make_hole07_build.py), so change a size there, re-run that tool,
-then re-run this one. Holes 8-10 have no cut list yet: add them to HOLES_IN and collect() when they do.
+then re-run this one. Holes 8-10 have no cut list yet: add them to HOLES_IN, BATCHES and collect() when they do.
 
 How the 12 mm sheets are nested: a seeded random search over "3-stage guillotine" layouts. Every layout can be
 cut on a panel saw with edge-to-edge cuts only: (1) rip the sheet into strips along its 244 length, (2) cross-cut
@@ -33,6 +33,9 @@ from make_yard_sheets import ROOT, INK, INK2, INK3, PAPER, EST, PRICES, t, rende
 SX, SY, K = 244.0, 122.0, 0.4          # sheet (cm) and saw allowance
 SEED, RUNS = 7, 2500                    # the search is seeded: the same inputs always give the same layout
 HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
+# Two cutting batches, each nested on its own (the total is still 15 sheets, 17 Dec): the holes built first, then the rest.
+BATCHES = (("A", (1, 2, 5, 6), "Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec)"),
+           ("B", (3, 4, 7), "Cut second, once hole 3's loop has passed its test; the 8th hole joins this batch when it has a cut list"))
 HOLE_NAME = {1: "Statue of Liberty", 2: "Bike wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board",
              6: "Pipes", 7: "Bridge"}
 HOLE_FILL = {1: "#f3d9b1", 2: "#cfe8c4", 3: "#d9dce2", 4: "#cddbf2", 5: "#f4cdc8", 6: "#f6e5a6", 7: "#ddd1ef"}
@@ -429,6 +432,17 @@ def first_cuts(sh):
     return "Rip into strips " + " | ".join(fmt(st["h"]) for st in sh.strips) + ", from the top edge"
 
 
+def squash(items):
+    """Collapse runs of the same piece: ['4·P 8 × 8', '4·P 8 × 8'] -> ['4·P 8 × 8 ×2']."""
+    out = []
+    for it in items:
+        if out and out[-1][0] == it:
+            out[-1][1] += 1
+        else:
+            out.append([it, 1])
+    return [f"{it} ×{n}" if n > 1 else it for it, n in out]
+
+
 def label_of(pc):
     return f"{pc['hole']}·{pc['id']}"
 
@@ -469,84 +483,112 @@ def draw_sheet(b, ox, oy, S, title, sub, items, spare_rects, hatch_id):
     return b
 
 
-def combined_svg(sheets12, lay36):
+def batch_svg(batch, holes, when, sheets, lay36):
+    """One batch's picture: its 12 mm sheets (and, for batch A, the 3.6 mm sheet), two to a row."""
     S = 3.7
     col_w, row_h = SX * S + 70, SY * S + 92
-    cols = 2
-    n = len(sheets12) + 1
+    cols, top = 2, 290
+    n = len(sheets) + (1 if lay36 else 0)
     rows = math.ceil(n / cols)
-    W = int(40 + cols * col_w)
-    top = 290
-    H = int(top + rows * row_h + 30)
-    n12 = len(sheets12)
-    cost = n12 * PRICES["12"] + PRICES["3.6"]
-    b = [t(40, 46, "Combined plywood order: every hole nested together (Claude's proposal, 17 Dec). All sizes in cm", 26, INK, weight="bold"),
-         t(40, 78, f"Buy {n12} sheets of 12 mm and 1 of 3.6 mm (122 × 244), S${cost:.2f} incl. GST at Sing Mah Hup Kee's prices, "
-                   f"instead of 18 + 2 (S$450.82) when each hole is cut on its own sheets. Holes {', '.join(map(str, HOLES_IN))}.", 15, INK),
+    W, H = int(40 + cols * col_w), int(top + rows * row_h + 30)
+    n12 = len(sheets)
+    cost = n12 * PRICES["12"] + (PRICES["3.6"] if lay36 else 0)
+    thin = f" and 1 of 3.6 mm (sheet {batch}{n12 + 1})" if lay36 else ""
+    b = [t(40, 46, f"Combined plywood order, batch {batch}: holes {', '.join(map(str, holes))} (Claude's proposal, 17 Dec). Sizes in cm", 26, INK, weight="bold"),
+         t(40, 78, f"{when}. Batch {batch}: {n12} sheets of 12 mm{thin}, 122 × 244, S${cost:.2f} incl. GST at Sing Mah Hup Kee's prices. "
+                   "Both batches: 15 × 12 mm + 1 × 3.6 mm, S$367.85, instead of 18 + 2 (S$450.82) cut hole by hole.", 15, INK),
          t(40, 102, "Every layout is cut with edge-to-edge cuts only: (1) rip the sheet into strips along its length, (2) cross-cut each strip "
                     "into blocks, (3) rip each block into pieces, (4) trim a short piece. Saw allowance 0.4.", 14, INK2),
          t(40, 124, "Label every piece with its hole·part (e.g. 2·E3) in pencil as it comes off the saw, then sort into one pile per hole. "
                     "Part ids are the ones on each hole's own cutting diagram. Hatched / dashed = spare, keep it.", 14, INK2),
-         t(40, 146, "Rotated pieces and pieces under 8 cm are fine; circles, diagonals, arches, slots and holes are cut at home from the blanks shown.",
-           14, INK2)]
+         t(40, 146, "Circles, diagonals, arches, curves, slots, notches and cup holes are cut at home from the blanks shown. "
+                    "The strip-by-strip list: for-the-carpenter/combined-order.md.", 14, INK2)]
     lx = 40
-    for h in HOLES_IN:
+    for h in holes:
         b.append(f'<rect x="{lx}" y="168" width="22" height="16" fill="{HOLE_FILL[h]}" stroke="{HOLE_EDGE[h]}"/>')
         b.append(t(lx + 28, 181, f"Hole {h} {HOLE_NAME[h]}", 13.5, INK))
         lx += 52 + 8.2 * len(f"Hole {h} {HOLE_NAME[h]}")
-    b.append(t(40, 212, "Sheets 1–" + f"{n12}: 12 mm.  Sheet {n12 + 1}: 3.6 mm (the island band stays across the grain so it bends round the island).",
-               14, INK2))
-    for i, sh in enumerate(sheets12):
+    if lay36:
+        b.append(t(40, 212, f"Sheets {batch}1–{batch}{n12}: 12 mm.  Sheet {batch}{n12 + 1}: 3.6 mm (the island band stays across the grain "
+                            "so it bends round the island).", 14, INK2))
+    for i, sh in enumerate(sheets):
         r, c = divmod(i, cols)
         ox, oy = 40 + c * col_w, top + r * row_h
         items = [(pc["hole"], label_of(pc), x, y, l, h) for st in sh.strips for sk in st["stacks"] for (pc, x, y, l, h) in sk["items"]]
         hs = ", ".join(str(h) for h in holes_on(sh))
-        draw_sheet(b, ox, oy, S, f"Sheet {i+1} · 12 mm · holes {hs} · {used(sh)/(SX*SY)*100:.0f}% used",
-                   first_cuts(sh), items, spares(sh), f"hz{i}")
-    r, c = divmod(n12, cols)
-    ox, oy = 40 + c * col_w, top + r * row_h
-    items = [(h, f"{h}·{pid}", x, y, w, hh) for (h, pid, name, x, y, w, hh) in lay36]
-    draw_sheet(b, ox, oy, S, f"Sheet {n12+1} · 3.6 mm · holes 1, 5, 6 · all of it used",
-               "Cut 1 across at 222.1 | 232.5, then as drawn; band pieces C1–C4 run across the grain", items, [], "hz36")
-    return wrap_svg(W, H, "Combined plywood cutting plan", b), W, H
+        draw_sheet(b, ox, oy, S, f"Sheet {sh.name} · 12 mm · holes {hs} · {used(sh)/(SX*SY)*100:.0f}% used",
+                   first_cuts(sh), items, spares(sh), f"hz{batch}{i}")
+    if lay36:
+        r, c = divmod(n12, cols)
+        ox, oy = 40 + c * col_w, top + r * row_h
+        items = [(h, f"{h}·{pid}", x, y, w, hh) for (h, pid, name, x, y, w, hh) in lay36]
+        draw_sheet(b, ox, oy, S, f"Sheet {batch}{n12 + 1} · 3.6 mm · holes 1, 5, 6 · all of it used",
+                   "Cross-cut at 222.1 | 232.5, then as drawn; band pieces C1–C4 run across the grain", items, [], f"hz{batch}36")
+    return wrap_svg(W, H, f"Combined plywood cutting plan, batch {batch}", b), W, H
 
 
 # ------------------------------------------------------------------ the markdown order --------------------------
-def order_md(parts, sheets12, lay36):
-    n12 = len(sheets12)
+def sheet_md(sh):
+    L = [f"### Sheet {sh.name} · 12 mm · holes {', '.join(str(h) for h in holes_on(sh))} · {used(sh)/(SX*SY)*100:.0f}% used", "",
+         f"- {first_cuts(sh)}."]
+    for j, st in enumerate(sh.strips):
+        blocks = []
+        for sk in st["stacks"]:
+            its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
+            blocks.append(its[0] if len(its) == 1 else f"[a block {fmt(sk['w'])} wide, ripped into " + "; ".join(squash(its)) + "]")
+        head = "Blocks" if (len(sh.strips) == 1 and st["h"] >= SY - 1.0) else f"Strip {j+1}, **{fmt(st['h'])} wide**"
+        L.append(f"- {head}: " + " · ".join(squash(blocks)))
+    big = [f"{fmt(w)} × {fmt(h)}" for (_, _, w, h) in sorted(spares(sh), key=lambda r: -r[2] * r[3]) if w * h >= 300][:4]
+    if big:
+        L.append(f"- Spare: {', '.join(big)}")
+    return L + [""]
+
+
+def order_md(parts, batches, lay36, thin_name):
+    all12 = [sh for (_, _, _, shs) in batches for sh in shs]
+    n12 = len(all12)
     cost = n12 * PRICES["12"] + PRICES["3.6"]
     sheet_of = {}
-    for i, sh in enumerate(sheets12):
+    for sh in all12:
         for st in sh.strips:
             for sk in st["stacks"]:
                 for (pc, *_r) in sk["items"]:
-                    sheet_of.setdefault((pc["hole"], pc["id"]), []).append(i + 1)
+                    sheet_of.setdefault((pc["hole"], pc["id"]), []).append(sh.name)
     for (h, pid, *_r) in lay36:
-        sheet_of.setdefault((h, pid), []).append(n12 + 1)
-    pieces = expand(parts)
-    area12 = sum(p["L"] * p["W"] for p in pieces) / (SX * SY)
+        sheet_of.setdefault((h, pid), []).append(thin_name)
+    area12 = sum(p["L"] * p["W"] for p in expand(parts)) / (SX * SY)
+    spare = sum(SX * SY - used(s) for s in all12) / (SX * SY)
     L = [
         "# The combined plywood order (Claude's proposal, 17 Dec; not yet OK'd by the team)",
         "",
-        f"Made by `tools/make_combined_cut_list.py` from each hole's own tool. Picture: `combined-cutting.png`. All sizes in cm.",
+        "Made by `tools/make_combined_cut_list.py` from each hole's own tool. Pictures: `combined-cutting-A.png` (batch A) and "
+        "`combined-cutting-B.png` (batch B). All sizes in cm.",
         "",
         "## The order",
         "",
         "| | Cut each hole on its own sheets (the per-hole diagrams) | Combined (this plan) |",
         "|---|---|---|",
-        f"| 12 mm sheets | 18 | **{n12}** |",
-        "| 3.6 mm sheets | 2 | **1** |",
+        f"| 12 mm sheets | 18 | **{n12}** ({' + '.join(f'{len(shs)} in batch {b}' for (b, _, _, shs) in batches)}) |",
+        f"| 3.6 mm sheets | 2 | **1** (sheet {thin_name}) |",
         f"| Cost at Sing Mah Hup Kee's prices (incl. GST) | S$450.82 | **S${cost:.2f}** (S${450.82 - cost:.2f} less) |",
         f"| Weight to carry (≈ 20–25 kg a 12 mm sheet, estimate) | ≈ 370–460 kg | ≈ {n12*20 + 6:.0f}–{n12*25 + 8:.0f} kg |",
-        f"| Holes | {', '.join(map(str, HOLES_IN))} | {', '.join(map(str, HOLES_IN))} |",
         "",
+    ]
+    for (b, holes, when, shs) in batches:
+        c = len(shs) * PRICES["12"] + (PRICES["3.6"] if b == thin_name[0] else 0)
+        extra = f" + 1 × 3.6 mm ({thin_name})" if b == thin_name[0] else ""
+        L.append(f"- **Batch {b}, holes {', '.join(map(str, holes))}:** {len(shs)} × 12 mm{extra}, S${c:.2f}. {when}.")
+    L += [
+        "- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. "
+        "Packed in two groups it still takes 15 sheets, so the holes built first come first, and hole 3's wood can wait for its loop "
+        "test. The 8th hole joins batch B once it has a cut list (about one more sheet with batch B's spare, estimate).",
         f"- **Why {n12} and not fewer:** the pieces add up to {area12:.1f} sheets of 12 mm by area, so {math.ceil(area12)} is the floor; saw cuts and "
         "the big pieces (the 122 × 122 island, hole 2's four half-sheet tops, hole 3's 173 and 159 long tops, hole 7's 180 long bridge) "
-        "make the last sheet unavoidable.",
+        "use the rest.",
         "- **Why each hole wasted wood on its own:** every hole's parts end part-way into its last sheet (hole 1's second sheet is 55% spare, "
         "hole 2's fourth half spare, holes 3 and 7 a third to a half). Nested together, those gaps take other holes' pieces.",
-        f"- **What's left over:** the dashed rectangles on the picture, about {sum(SX*SY - used(s) for s in sheets12)/(SX*SY):.1f} "
-        "sheets in all, the biggest on the last 12 mm sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.",
+        f"- **What's left over:** the dashed rectangles on the pictures, about {spare:.1f} sheets in all, most of it on each batch's last "
+        "sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.",
         "- **3.6 mm:** one sheet carries hole 5's two skins and six box bottoms, hole 1's band and hole 6's false floor. The band is cut in four "
         "pieces (122, 122, 41.6, 41.6; it needs 314) instead of three, so it fits; every band piece runs across the grain (see below).",
         "",
@@ -559,56 +601,37 @@ def order_md(parts, sheets12, lay36):
         "grain runs the short way, turn those four pieces.",
         "3. **Label as you cut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the saw, and keep one pile "
         "(or bag, for small pieces) per hole. The hole's own cutting diagram and README say where each part goes.",
-        f"4. **Shop or home:** cutting every piece takes about {cuts(sheets12)} saw cuts. If the cutter charges by the cut, ask them for the "
-        f"rips and the cross-cuts only (about {shop_cuts(sheets12)} cuts), and rip the short blocks into pieces at home.",
+        f"4. **Shop or home:** cutting every piece takes about {cuts(all12)} saw cuts. If the cutter charges by the cut, ask them for the "
+        f"rips and the cross-cuts only (about {shop_cuts(all12)} cuts), and rip the short blocks into pieces at home.",
         "5. **At home, as before:** circles (island, discs), diagonals (ramp walls and ribs, hole 5's side boards), arches (hole 5's sign, "
         "hole 6's far wall), curves (hole 5's formers), slots (hole 2's wheels, after measuring them), notches and every cup hole.",
         "",
         "## The cutting list, sheet by sheet",
         "",
         "Strips are ripped along the sheet's 244 length, in order from one long edge. Inside a strip: cross-cut the blocks in order, then "
-        "rip each block into the pieces listed with it.",
+        "rip each block into the pieces listed with it. ×3 means three of the same piece in a row.",
         "",
     ]
-    for i, sh in enumerate(sheets12):
-        hs = ", ".join(str(h) for h in holes_on(sh))
-        L.append(f"### Sheet {i+1} · 12 mm · holes {hs} · {used(sh)/(SX*SY)*100:.0f}% used")
-        L.append("")
-        L.append(f"- {first_cuts(sh)}.")
-        for j, st in enumerate(sh.strips):
-            blocks = []
-            for sk in st["stacks"]:
-                its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
-                if len(its) == 1:
-                    blocks.append(its[0])
-                else:
-                    blocks.append(f"[{fmt(sk['w'])} block → " + "; ".join(its) + "]")
-            head = "Blocks" if (len(sh.strips) == 1 and st["h"] >= SY - 1.0) else f"Strip {j+1}, **{fmt(st['h'])} wide**"
-            L.append(f"- {head}: " + " · ".join(blocks))
-        sp = sorted(spares(sh), key=lambda r: -r[2] * r[3])
-        big = [f"{fmt(w)} × {fmt(h)}" for (_, _, w, h) in sp if w * h >= 300][:4]
-        if big:
-            L.append(f"- Spare: {', '.join(big)}")
-        L.append("")
-    L.append(f"### Sheet {n12+1} · 3.6 mm · holes 1, 5, 6")
-    L.append("")
-    L.append("- Cross-cut at 222.1: the right part (21.9 wide) rips into band pieces 1·C1 and 1·C2 (10 × 122 each, across the grain).")
-    L.append("- Left part: cross-cut at 141.7. Its left block: rip off 5·2J ramp skin 141.7 × 80; from the 41.6 left over, cut band pieces "
-             "1·C3 and 1·C4 (10 × 41.6, across the grain), then six 5·3B box bottoms 14.5 × 14.5, and 6·FT (false floor) from the rest.")
-    L.append("- The middle block (80 wide): 5·1D run-up skin 80 × 101 (turned), and 6·FT's second piece 80 × 20.6.")
-    L.append("")
-    # the parts table
+    for (b, holes, when, shs) in batches:
+        L += [f"## Batch {b}: holes {', '.join(map(str, holes))}", "", f"{when}.", ""]
+        for sh in shs:
+            L += sheet_md(sh)
+        if b == thin_name[0]:
+            L += [f"### Sheet {thin_name} · 3.6 mm · holes 1, 5, 6", "",
+                  "- Cross-cut at 222.1: the right part (21.9 wide) rips into band pieces 1·C1 and 1·C2 (10 × 122 each, across the grain).",
+                  "- Left part: cross-cut at 141.7. Its left block: rip off 5·2J ramp skin 141.7 × 80; from the 41.6 left over, cut band pieces "
+                  "1·C3 and 1·C4 (10 × 41.6, across the grain), then six 5·3B box bottoms 14.5 × 14.5, and 6·FT (false floor) from the rest.",
+                  "- The middle block (80 wide): 5·1D run-up skin 80 × 101 (turned), and 6·FT's second piece 80 × 20.6.", ""]
     L += ["## Every piece: what it does and where it goes", "",
-          "Grouped by hole. Qty is pieces to cut; Sheet is where they are in this combined plan.", ""]
+          "Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A = batch A, B = batch B).", ""]
     rows = OrderedDict()
     for p in parts:
-        key = (p["hole"], p["key"], p["name"], p["L"], p["W"], p["kind"], "12")
-        rows.setdefault(key, []).append(p)
+        rows.setdefault((p["hole"], p["key"], p["name"], p["L"], p["W"], p["kind"], "12"), []).append(p)
     for (h, pid, name, x, y, w, hh) in lay36:
-        base = pid.rstrip("0123456789")
-        key = (h, base, name.split(" (")[0], round(max(w, hh), 1), round(min(w, hh), 1), "rect", "3.6")
+        key = (h, pid.rstrip("0123456789"), name.split(" (")[0], round(max(w, hh), 1), round(min(w, hh), 1), "rect", "3.6")
         rows.setdefault(key, []).append(dict(hole=h, id=pid, q=1))
     cur = None
+    order = lambda nm: (nm[0], int(nm[1:]))                                   # noqa: E731
     for key in sorted(rows, key=lambda k: (k[0], k[6] != "12")):
         ps = rows[key]
         h, k, name, Lc, Wc, kind, th = key
@@ -616,16 +639,15 @@ def order_md(parts, sheets12, lay36):
             cur = h
             L += ["", f"### Hole {h}, {HOLE_NAME[h]}", "", "| Part | Size | Qty | mm | What it does, where it goes | Sheet |", "|---|---|---|---|---|---|"]
         ids = [p["id"] for p in ps]
-        q = sum(p["q"] for p in ps)
         idtxt = ids[0] if len(set(ids)) == 1 else f"{ids[0]}–{ids[-1]}"
-        shs = sorted({s_ for p in ps for s_ in sheet_of.get((h, p["id"]), [])})
-        size = f"{fmt(max(Lc, Wc))} × {fmt(min(Lc, Wc))}"
+        shs = sorted({s_ for p in ps for s_ in sheet_of.get((h, p["id"]), [])}, key=order)
         note = does(h, ps[0]["id"]) or does(h, k)
         if kind == "blank":
             note = note + " (a blank: shaped at home)" if note else "A blank: shaped at home"
         if kind == "offcut":
             note += " (small: from any offcut)"
-        L.append(f"| {h}·{idtxt} {name} | {size} | {q} | {th} | {note} | {', '.join(map(str, shs)) if shs else 'offcut'} |")
+        L.append(f"| {h}·{idtxt} {name} | {fmt(max(Lc, Wc))} × {fmt(min(Lc, Wc))} | {sum(p['q'] for p in ps)} | {th} | {note} | "
+                 f"{', '.join(shs) if shs else 'offcut'} |")
     L.append("")
     return "\n".join(L)
 
@@ -633,19 +655,26 @@ def order_md(parts, sheets12, lay36):
 def main():
     parts = collect()
     p12 = [p for p in parts if p["th"] == "12"]
-    sheets12 = pack_12(expand(p12))
     lay36 = layout_36()
-    svg, w, h = combined_svg(sheets12, lay36)
-    out = os.path.join(ROOT, "for-the-carpenter", "combined-cutting")
-    render(svg, w, h, out)
-    md = order_md(p12, sheets12, lay36)
-    open(os.path.join(ROOT, "for-the-carpenter", "combined-order.md"), "w").write(md)
+    batches = []
+    for (b, holes, when) in BATCHES:
+        shs = pack_12(expand([p for p in p12 if p["hole"] in holes]))
+        for i, sh in enumerate(shs):
+            sh.name = f"{b}{i + 1}"
+        batches.append((b, holes, when, shs))
+    thin_b = next(b for (b, holes, _, _) in batches if {1, 5, 6} <= set(holes))
+    thin_name = f"{thin_b}{len(next(shs for (b, _, _, shs) in batches if b == thin_b)) + 1}"
+    for (b, holes, when, shs) in batches:
+        svg, w, h = batch_svg(b, holes, when, shs, lay36 if b == thin_b else None)
+        render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", f"combined-cutting-{b}"))
+    open(os.path.join(ROOT, "for-the-carpenter", "combined-order.md"), "w").write(order_md(p12, batches, lay36, thin_name))
+    all12 = [sh for (_, _, _, shs) in batches for sh in shs]
     pieces = expand(p12)
-    print(f"12 mm: {len(pieces)} pieces, {sum(p['L']*p['W'] for p in pieces)/(SX*SY):.2f} sheets of area -> {len(sheets12)} sheets; "
-          f"cuts {cuts(sheets12)} (shop rips and cross-cuts only: {shop_cuts(sheets12)})")
-    for i, sh in enumerate(sheets12):
+    print(f"12 mm: {len(pieces)} pieces, {sum(p['L']*p['W'] for p in pieces)/(SX*SY):.2f} sheets of area -> {len(all12)} sheets; "
+          f"cuts {cuts(all12)} (shop rips and cross-cuts only: {shop_cuts(all12)}); 3.6 mm: sheet {thin_name}")
+    for sh in all12:
         sp = max(spares(sh), key=lambda r: r[2] * r[3], default=None)
-        print(f"  sheet {i+1}: {used(sh)/(SX*SY)*100:5.1f}% used, holes {holes_on(sh)}"
+        print(f"  sheet {sh.name}: {used(sh)/(SX*SY)*100:5.1f}% used, holes {holes_on(sh)}"
               + (f", biggest spare {sp[2]:.0f} × {sp[3]:.0f}" if sp else ""))
     print("wrote for-the-carpenter/combined-order.md")
 
