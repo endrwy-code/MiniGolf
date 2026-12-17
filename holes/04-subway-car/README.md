@@ -1,6 +1,6 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: settled (17 Dec, the team member: "sure").** `plan.png` (plan, side, end-on with a player, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22): cut it. Seat covers 3D-printed (team: "so it has some texture"). Artwork: the team makes it with ChatGPT and Canva from `print-artwork.md` (prompts, panel sizes, print shops near Paya Lebar). Open: the touching rule, course-wide or not.
+**Status: settled (17 Dec, the team member: "sure").** `plan.png` (plan, side, end-on with a player, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22): cut it. Seat covers 3D-printed (team: "so it has some texture"). Artwork: the team makes it with ChatGPT and Canva from `print-artwork.md` (prompts, panel sizes, print shops near Paya Lebar). No touching rule (team: "nah"). Next: the artwork panels (the team sends ChatGPT images; Claude lays out print-ready panels).
 
 ## Round 3: the drawing (Claude's proposal from the round 2 answers)
 
@@ -10,7 +10,7 @@
 - **Doors:** four each side at 30, 120, 240 and 330 (25 wide), printed on the unbroken wall. A **door board** (10 tall) runs the rail across each door in line with the seat fronts, so the aisle is 42 everywhere and there are no pockets (review blocker: a ball in a 25 × 9 door pocket could only be played sideways). Seats: runs of 17.5, 65, 95, 65, 17.5 each side.
 - **Tee** on the centre line 22 from the tee wall; **cup** on the centre line by the cab, 30 from the cab wall (team).
 - **The slalom (Claude's choice; the team member: "go for it"):** six 20 mm poles. At 75 and 290 on the centre line, so the straight putt is blocked; 110, 165 and 250 sit 9 to the right, 200 9 to the left. Gaps 11 and 29 (20 either side of the centre poles), all well over a ball. **One bank ace:** off the left seat front at about 176 (a mirror bounce clears every pole by up to 3 cm; a real rail kicks steeper, so find the spot in the play test). Most players thread a gap, then putt again. Par 3 (estimate). (Round 3's first draft claimed a bank at 138–150: wrong, the review caught it.)
-- **Reach:** with 25 walls, a ball must be 9.1 in to swing over; a ball at a seat front or door board is 11 in. **Proposed rule:** a ball touching a pole or an end wall may be moved one putter-head (10) away, no penalty.
+- **Reach:** with 25 walls, a ball must be 9.1 in to swing over; a ball at a seat front or door board is 11 in. No touching rule (team, 17 Dec: "nah"): a ball against a pole or end wall is played as it lies.
 - **Poles:** 20 mm aluminium tube, 35 long, standing on the room floor through the deck and a 5-layer foot block (7.2 of grip); push-fit for transport. Printed base flanges (3 mm or less) and caps. (Review: 12 mm dowel snaps and 4.8 of grip is too little; 12 mm poles read as random, not as gates.)
 - **Cup:** 9 cm of 110 mm uPVC glued in the hole flush with the deck, a ply disc and 1.3 foam in the bottom: 6.5 deep; it travels with module 3. A foam strip along the cab wall stops overhits bouncing back.
 - **Joints:** bolted at the ribs and clipped at the wall tops; seat backs screwed to the walls every 15 (they brace the low walls).
@@ -106,5 +106,6 @@
 
 ## Still open
 
-1. **The touching rule:** a ball touching a pole or an end wall may be moved one putter-head (10) away, no penalty. The team member asked why; Claude's answer (17 Dec): a putter needs room behind the ball for a backswing, so a ball resting against the cab wall, the tee wall or a pole can only be poked or scooped. That's slow, damages the print and causes arguments. Most mini golf courses use this rule. Claude suggests making it course-wide (holes 1, 2, 6 and 7 have rails too); it goes with the course rules (`STATUS.md`).
-2. **Print:** phone the shops in `print-artwork.md`, get an A4 floor-laminate sample, send the artwork by Mon 21 or Tue 22 Dec.
+1. ~~The touching rule~~ **Declined 17 Dec ("nah"):** a ball against a pole or end wall is played as it lies. Claude's reasoning for it is in the working sheet.
+2. **Artwork:** the team runs the prompts in `print-artwork.md` in ChatGPT and sends the images; Claude lays out the 13 panels at full size with bleed, as print-ready PDFs.
+3. **Print:** phone the shops in `print-artwork.md`, get an A4 floor-laminate sample, send the artwork by Mon 21 or Tue 22 Dec.

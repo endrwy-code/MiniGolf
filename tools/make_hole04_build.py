@@ -259,7 +259,7 @@ def plan_sheet():
         f"Play: tee on the centre line {b['tee_x']:g} from the tee wall; cup on the centre line by the cab. Poles on the centre line at 75 and 290 block the straight putt;",
         "   the four between sit 9 off the centre (110, 165 and 250 right, 200 left): thread the gaps, or try the bank ace off the left seats. Stand along either long side.",
         f"Reach: a 70° putter shaft clears a {b['wall']:g} wall when the ball is {b['shaft_min']:.1f} or more inside it. A ball against a seat front or door board is 11 in: fine.",
-        "   Proposed rule: a ball touching a pole or an end wall may be moved one putter-head (10) straight away from it, no penalty.",
+        "   No touching rule (team, 17 Dec): a ball against a pole or an end wall is played as it lies.",
         "Gaps (all well over a ball): " + "; ".join(ck[:3]) + ";",
         "   " + "; ".join(ck[3:6]) + ". " + ck[6] + ".",
         f"Modules: three boxes, {b['mods'][0] + T:g}, {b['mods'][1]:g} and {b['mods'][2] + T:g} long × {b['W'] + 2 * T:g} wide × {b['wall_h']:g} tall. Joints fall in doorways, so no seat crosses one.",

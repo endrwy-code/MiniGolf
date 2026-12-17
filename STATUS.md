@@ -66,7 +66,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
-| ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back; a ball touching a wall or pole moves one putter-head away (Claude's suggestion, from hole 4) | | Mon 21 |
+| ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
 | ⬜ | Room layout: place every hole on `venue/yard-plan.png`; tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
 
@@ -81,7 +81,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (round 4 cut list drawn 17 Dec), after the OK on its build | | Mon 21 |
 | ⬜ | Wood order 3: hole 3, hole 4 (3 × 12 mm, S$71.22, settled 17 Dec), hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
-| ⬜ | Hole 4's vinyl: make the artwork (`holes/04-subway-car/print-artwork.md`), phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
+| ⬜ | Hole 4's vinyl: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
 
 ### Printing (Bambu Lab H2C)
 
