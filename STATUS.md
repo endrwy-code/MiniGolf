@@ -40,7 +40,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | 🟡 round 4 (17 Dec): box moves before the corner, 3 crossing pipes to 3 exits round the corner, an obstacle; reading to confirm | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
-| 7 | Bridge | 🟡 round 1, 8 questions | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Answer questions 1–4 first |
+| 7 | Bridge | 🟡 round 1 (17 Dec): level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test); Q5–8 open | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Answer Q5–8; do the tape test |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -64,7 +64,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Answer hole 3's round 2 questions (`holes/03-loop/working-sheet.md` §6.7) | | Sat 19 |
-| ⬜ | Answer hole 7's 8 questions, 1–4 first (`holes/07-bridge/README.md`) | | Sat 19 |
+| 🟡 | Answer hole 7's questions: 1–4 done 17 Dec, 5–8 open (`holes/07-bridge/README.md`) | | Sat 19 |
 | ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
 | ⬜ | Room layout: place every hole on `venue/yard-plan.png`; tape the room's depth | | Mon 21 |

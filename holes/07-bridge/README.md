@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: ideas, round 1 (16 Dec).** This is Claude's reading of the slide, drawn to scale. The team member hasn't answered yet, so nothing is decided. **There's no cut list yet,** so it isn't ready for the carpenter.
+**Status: round 1, questions 1–4 answered (17 Dec).** Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test. Questions 5–8 are open. **There's no cut list yet,** so it isn't ready for the carpenter.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -30,10 +30,7 @@ Drawing: `plan.png`.
 
 ## Open questions (`working-sheet.md` §4). Questions 1–4 decide most of the rest
 
-1. **The shot:** a level bridge with no walls, where falling off is the miss? Or something else (walls, a hump, under the bridge)?
-2. **Which bridge:** Brooklyn (New York) or Golden Gate (as the slide says)?
-3. **"Metal plank":** a particular one in mind? Would smooth sheet on plywood, or painted plywood, do?
-4. **How hard:** a deck 20, 25, 30 or 40 cm wide? Or do the five-minute tape test.
+1–4. **Answered 17 Dec** (above; `working-sheet.md` §5). Do the tape test before cutting the deck.
 5. **The towers:** printed, or plywood with printed trim? Which arches?
 6. **Rules:** hole 1's water rule? Play a ball that stops on the bridge where it lies?
 7. **The greens:** do the photo's T shapes matter, or are rectangles fine?
