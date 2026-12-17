@@ -34,6 +34,8 @@ SX, SY, K = 244.0, 122.0, 0.4          # sheet (cm) and saw allowance
 FIT_X, FIT_Y = 243.5, 121.6            # what the packer fills, so a sheet a few mm short still works; only a piece
                                        # designed as a full sheet width (hole 2's tops, the island) may take all 122
 HOME = 25.0                            # a block whose pieces are all under this (cm) is cut at home, not at the shop
+GROUP_MAX = 60.0                       # small pieces of one kind are joined into strips up to this long (cut apart at home);
+                                       # longer strips cost batch A a sheet (they fill gaps worse), 17 Dec
 SEED, RUNS = 7, 2500                    # the search is seeded: the same inputs always give the same layout
 HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
 # Two cutting batches, each nested on its own (the total is still 15 sheets, 17 Dec): the holes built first, then the rest.
@@ -282,12 +284,39 @@ def layout_36():
 
 
 # ------------------------------------------------------------------ the 12 mm nesting ---------------------------
-def expand(parts):
-    out = []
+def expand(parts, group=True):
+    """One dict per piece to cut. Small pieces of the same kind (all under HOME cm) are joined into strips of up to
+    GROUP_MAX long: the shop cuts the strip, and it's cut into its pieces at home (e.g. 7 pole feet = one 8 × 58.4 strip)."""
+    out, small = [], OrderedDict()
     for p in parts:
+        L, W = max(p["L"], p["W"]), min(p["L"], p["W"])
         for i in range(p["q"]):
-            L, W = max(p["L"], p["W"]), min(p["L"], p["W"])
-            out.append(dict(p, L=L, W=W, rot=L <= SY + 1e-9, n=i + 1))
+            pc = dict(p, L=L, W=W, rot=L <= SY + 1e-9, n=i + 1, members=[p["id"]], n_in=1)
+            if group and L < HOME:
+                small.setdefault((p["hole"], p["key"], W), []).append(pc)
+            else:
+                out.append(pc)
+    for (hole, key, W), pcs in small.items():
+        if len(pcs) == 1:
+            out += pcs
+            continue
+        pcs.sort(key=lambda q: -q["L"])
+        chunk = []
+        for pc in pcs + [None]:
+            if pc is not None and (not chunk or sum(q["L"] + K for q in chunk) + pc["L"] <= GROUP_MAX):
+                chunk.append(pc)
+                continue
+            if len(chunk) == 1:
+                out.append(chunk[0])
+            else:
+                lens = Counter(fmt(q["L"]) for q in chunk)
+                first = chunk[0]
+                ids = [q["id"] for q in chunk]
+                gid = f"{ids[0]}×{len(chunk)}" if len(set(ids)) == 1 else f"{ids[0]}–{ids[-1]}"
+                out.append(dict(first, id=gid, L=round(sum(q["L"] for q in chunk) + K * (len(chunk) - 1), 1),
+                                W=W, rot=True, kind="strip", members=[q["id"] for q in chunk], n_in=len(chunk),
+                                name=f"{first['name']}: a strip of {len(chunk)} (" + ", ".join(f"{n_} × {l_}" for l_, n_ in lens.items()) + ")"))
+            chunk = [pc] if pc is not None else []
     return out
 
 
@@ -438,6 +467,7 @@ def cut_counts(sheets):
             end_spare = SX - st["x_used"] > 0.5
             shop += len(sb) - (0 if (hb or end_spare) else 1) + sum(_inside(sk, st) for sk in sb)
             home += (len(hb) - (0 if end_spare else 1) if hb else 0) + sum(_inside(sk, st) for sk in hb)
+            home += sum(pc.get("n_in", 1) - 1 for sk in st["stacks"] for (pc, *_r) in sk["items"])
     return shop, home
 
 
@@ -594,7 +624,8 @@ def order_md(parts, batches, lay36, thin_name):
         for st in sh.strips:
             for sk in st["stacks"]:
                 for (pc, *_r) in sk["items"]:
-                    sheet_of.setdefault((pc["hole"], pc["id"]), []).append(sh.name)
+                    for mid in pc.get("members", [pc["id"]]):
+                        sheet_of.setdefault((pc["hole"], mid), []).append(sh.name)
     for (h, pid, *_r) in lay36:
         sheet_of.setdefault((h, pid), []).append(thin_name)
     area12 = sum(p["L"] * p["W"] for p in expand(parts)) / (SX * SY)
@@ -624,9 +655,9 @@ def order_md(parts, batches, lay36, thin_name):
         "- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. "
         "Packed in two groups it still takes 15 sheets, so the holes built first come first, and hole 3's wood can wait for its loop "
         "test. The 8th hole joins batch B once it has a cut list (about one more sheet with batch B's spare, estimate).",
-        f"- **Why {n12} and not fewer:** the pieces add up to {area12:.1f} sheets of 12 mm by area, so {math.ceil(area12)} is the floor; saw cuts and "
-        "the big pieces (the 122 × 122 island, hole 2's four half-sheet tops, hole 3's 173 and 159 long tops, hole 7's 180 long bridge) "
-        "use the rest.",
+        f"- **Why {n12} and not fewer:** the pieces add up to {area12:.1f} sheets of 12 mm by area, and the saw cuts between them take about "
+        "another quarter of a sheet (each cut is 0.4 wide), so 14 sheets can't hold them: 15 is the minimum (checked by an independent "
+        "review, 17 Dec).",
         "- **Why each hole wasted wood on its own:** every hole's parts end part-way into its last sheet (hole 1's second sheet is 55% spare, "
         "hole 2's fourth half spare, holes 3 and 7 a third to a half). Nested together, those gaps take other holes' pieces.",
         f"- **What's left over:** the dashed rectangles on the pictures, about {spare:.1f} sheets in all, most of it on each batch's last "
@@ -647,12 +678,13 @@ def order_md(parts, batches, lay36, thin_name):
         "3.6 mm, about 35 and 85, estimate). **Test-bend the first band piece round a 60 radius before cutting the rest.** If it cracks, or "
         "the sheet's grain runs the short way, cut the band along the sheet instead, on the spare 3.6 mm sheet: two 10 strips the full 244 "
         "long (244 + 70 of band).",
-        "3. **Label as you cut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the saw, and keep one pile "
-        "(or bag, for small pieces) per hole. The hole's own cutting diagram and README say where each part goes.",
+        "3. **Label as you cut, and keep every offcut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the "
+        "saw, and keep one pile (or bag, for small pieces) per hole; tick each piece off in the table at the end. The hole's own cutting "
+        "diagram and README say where each part goes. Ask the shop not to bin any offcut: small parts of several holes sit among them.",
         f"4. **Shop or home:** about {cuts(all12)} saw cuts in all. The shop makes about {shop_cuts(all12)}: the rips, and every piece 25 cm "
-        f"or longer. The small pieces (pole feet, cup-box sides, wedges, splice plates, cleats, discs) are grouped at the end of their strip, "
-        f"which the shop hands over uncut and labelled; they're about {cut_counts(all12)[1]} cuts at home with a hand or mitre saw. Many "
-        "panel-saw shops won't cut pieces under about 15 cm anyway. Ask the price per cut.",
+        f"or longer. Small pieces of one kind come off as one labelled strip (4·P×7 = a strip of 7 pole feet, 8 × 58.4; 5·3A×4 = 4 cup-box "
+        f"sides), and the odd small piece left at a strip's end goes home with it; cutting them apart is about {cut_counts(all12)[1]} cuts at "
+        "home with a hand or mitre saw. Many panel-saw shops won't cut pieces under about 15 cm anyway. Ask the price per cut.",
         "5. **At home, as before:** circles (island, discs), diagonals (ramp walls and ribs, hole 5's side boards), arches (hole 5's sign, "
         "hole 6's far wall), curves (hole 5's formers), slots (hole 2's wheels, after measuring them), notches and every cup hole.",
         "",

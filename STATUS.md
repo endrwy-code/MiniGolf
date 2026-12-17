@@ -8,9 +8,9 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
-| Thu 17 – Fri 18 Dec | Buy holes 1 and 2's wood and hand it to the team's cutting contact; order the wheels; start printing the statue; pick the 8 holes |
+| Thu 17 – Fri 18 Dec | OK and buy the combined wood order (15 × 12 mm + 2 × 3.6 mm, delivered to the cutter) and have batch A cut (holes 1, 2, 5, 6); order the wheels; start printing the statue; pick the 8th hole |
 | Sat 19 – Mon 21 Dec | Answer the open questions on holes 3, 5, 6 and 7; design the holes that stay. **Mon 21: design freeze.** A hole without a settled design and cut list by then is simplified or dropped |
-| Tue 22 – Thu 24 Dec | Build holes 1, 2, 5 and 6; buy and cut the second and third wood orders |
+| Tue 22 – Thu 24 Dec | Build holes 1, 2, 5 and 6; cut batch B (holes 3, 4, 7 and the 8th hole) once hole 3's loop has passed its test |
 | Fri 25 Dec | Christmas (no work assumed) |
 | Sat 26 – Mon 28 Dec | Build the rest; paint, glow strips, signs |
 | Tue 29 Dec | Play-test the whole course: every hole, 20 balls at each tricky part |
@@ -35,13 +35,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | # | Hole | Design settled | Cut list | Wood bought + cut | Other parts bought | 3D prints | Built | Dressed (paint, glow, sign) | Play-tested | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Buy the wood, hand it to the cutting contact; start the statue print |
-| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
-| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
-| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops; add its wood to an order |
-| 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
-| 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; add its wood to an order; build and test the pipe box first; measure the car (greens 126 long) |
-| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
+| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Wood in batch A of the combined order; start the statue print |
+| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; wood in batch A |
+| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop (by Mon 21: batch B, holes 3, 4 and 7, waits for it) |
+| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B |
+| 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood in batch A |
+| 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; wood in batch A; build and test the pipe box first |
+| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`) |
 | 8 | Sand → idea: The Ball Drop | 🟡 idea (17 Dec): a swinging New Year's ball to time your putt past (`holes/08-ball-drop/`) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Take the idea or not? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
@@ -79,9 +79,9 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | **Proposal (17 Dec), to OK: one combined wood order for holes 1–7,** all nested together: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60** instead of 18 + 2 (S$450.82) cut hole by hole (`for-the-carpenter/combined-order.md`). Cut in two batches at no extra cost: **A, holes 1, 2, 5, 6: 9 × 12 mm + the 3.6 mm sheets, cut first; B, holes 3, 4, 7: 6 × 12 mm, cut after hole 3's loop test**. Delivered to the cutter (≈ 310–380 kg, estimate). With the 8th hole (it joins batch B): ≈ 16 + 2 | | Fri 18 |
-| ⬜ | Ask the cutter: price per cut (≈ 470 cuts: ≈ 330 at the shop, and the small pieces, ≈ 140 cuts, at home), who supplies the plywood, can they cut 16 sheets this week | | Thu 17 |
+| ⬜ | Ask the cutter: price per cut (≈ 425 cuts: ≈ 340 at the shop; the small pieces come as labelled strips, ≈ 85 cuts at home); ask them to keep every offcut; who supplies the plywood; can they cut the 17 sheets this week (batch A first) | | Thu 17 |
 | ⬜ | Phone Garden Group (9383 4500): the 8 mm grass is listed only as 1 × 2 m pieces, 2 in stock (checked 17 Dec). Ask for one ≈ 9.5 m cut from the 2 m roll, laid out as in `docs/review-2026-12-17.md` §3 | | Thu 17 |
-| ⬜ | Book a lorry or long van for 31 Dec (pieces up to 180 long; book early, it's New Year's Eve) | | Fri 18 |
+| ⬜ | Book a van or small lorry for 31 Dec (several m³ of modules, some 122 × 122; book early, it's New Year's Eve) | | Fri 18 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
 | ⬜ | One 5.8 m length of 110 mm ("4-inch") uPVC drainage pipe: every hole's cup and hole 6's channels (≈ 2.4 m used). About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
@@ -115,7 +115,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Who builds, where (a workshop?), on which days, and with whose tools | | Fri 18 |
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
-| ⬜ | Transport: a lorry or long van, not cars. The longest pieces are hole 7's bridge (180 × 20 × 11) and hole 3's module 1 (173 × 61 × 20); the bulkiest are hole 5's ramp box (151 × 82 × 38) and hole 2's four 122 × 122 × 20 modules | | Mon 28 |
+| ⬜ | Transport: a van or small lorry for the volume (several m³: hole 2's four 122 × 122 × 20 modules, the 122 × 122 island, hole 5's 151 × 82 × 38 ramp box, hole 4's three car modules); the longest pieces are hole 7's bridge (180 × 20 × 11) and hole 3's module 1 (173 × 61 × 20). Check The Yard's doors and lift for the 122 × 122 modules. The plywood itself is the merchant's delivery | | Mon 28 |
 
 ## Printer hours (all estimates)
 
@@ -145,10 +145,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 - **Proposal (17 Dec), waiting for the team's OK: one combined order.** All of holes 1–7's pieces nested together fit on **15 × 12 mm + 1 × 3.6 mm**; buy a second 3.6 mm as a spare: **S$379.60** (S$71.22 less), with about 1.1 sheets of 12 mm left over, including a clean 244 × 39 strip, for the 8th hole and signs. Cut in two batches at no extra cost: **A, holes 1, 2, 5 and 6 (9 × 12 mm + the 3.6 mm sheets), first; B, holes 3, 4 and 7 (6 × 12 mm), after hole 3's loop test**; the 8th hole joins B. Strip-by-strip cutting list and what every piece does: `for-the-carpenter/combined-order.md`; pictures `combined-cutting-A.png` and `-B.png`; made by `tools/make_combined_cut_list.py`. Label every piece hole·part as it's cut.
 - **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** Cut hole by hole, that's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
-- **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
-- **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
-- **Hole 6** (round 4): build OK'd 17 Dec, 3 × 12 mm, S$71.22; it can join order 1.
-- **Hole 4** (settled 17 Dec): 3 × 12 mm, S$71.22; in order 3 for now (to-do list).
+- **All seven holes are settled (17 Dec), so the whole order can be bought at once.** Batch A (holes 1, 2, 5, 6) can be cut straight away; batch B (holes 3, 4, 7) waits for hole 3's loop test (by Mon 21). If the test slips, cutting holes 4 and 7 with batch A costs one more sheet (S$23.74); if hole 3 is dropped, batch B is 5 sheets (re-run the tool).
+- If the team prefers to cut hole by hole instead, the per-hole diagrams and the 18 + 2 order are in `for-the-carpenter/README.md`.
 
 ## What each started hole is (one line each)
 

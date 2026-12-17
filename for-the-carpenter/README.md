@@ -1,24 +1,24 @@
-# For the carpenter: the plywood order and every cut (16 Dec)
+# For the carpenter: the plywood order and every cut (16–17 Dec)
 
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**
 
-**Proposal (17 Dec), waiting for the team's OK: cut holes 1–7 as one combined order,** `combined-order.md`, `combined-cutting-A.png` and `combined-cutting-B.png` (made by `tools/make_combined_cut_list.py`). Every hole's pieces are nested together, so one hole's spare holds another's parts: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60, instead of the 18 + 2 (S$450.82) below,** in two batches: A (holes 1, 2, 5 and 6: 9 × 12 mm + the 3.6 mm sheets) first, B (holes 3, 4 and 7: 6 × 12 mm) after hole 3's loop test. It has the same pieces as the per-hole diagrams; the hole 1 band is cut in four pieces instead of three, and hole 6's 3.6 mm false floor and the small offcut parts are now planned on the sheets. Label every piece hole·part (for example 2·E3) as it comes off the saw. The per-hole diagrams below stay the build reference: they show which pieces make each hole.
+**Proposal (17 Dec), waiting for the team's OK: cut holes 1–7 as one combined order,** `combined-order.md`, `combined-cutting-A.png` and `combined-cutting-B.png` (made by `tools/make_combined_cut_list.py`). Every hole's pieces are nested together, so one hole's spare holds another's parts: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60, instead of the 18 + 2 (S$450.82) below,** in two batches: A (holes 1, 2, 5 and 6: 9 × 12 mm + the 3.6 mm sheets) first, B (holes 3, 4 and 7: 6 × 12 mm) after hole 3's loop test. It has the same pieces as the per-hole diagrams; the hole 1 band is cut in four pieces instead of three, and hole 6's 3.6 mm false floor and the small offcut parts are now planned on the sheets. Label every piece hole·part (for example 2·E3) as it comes off the saw, and keep every offcut. The shop cuts the strips and every piece 25 cm or longer; the small pieces come as labelled strips, cut at home. The per-hole diagrams below stay the build reference: they show which pieces make each hole.
 
 - `all-holes.png`: the order, then every hole's cutting diagram on one picture.
 - `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-03-cutting.png`, `hole-04-cutting.png`, `hole-05-cutting.png`, `hole-06-cutting.png`, `hole-07-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
 - **Made by** `tools/make_cut_list.py` (the combined picture) and each hole's tool. When a hole's design changes, re-run its tool, update this file, then re-run `make_cut_list.py`.
 
-## The order
+## The order, hole by hole (if the combined order isn't used)
 
 | Hole | 12 mm sheets | 3.6 mm sheets | S$ (incl. GST) | Status |
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
-| 3 Loop | 2 | – | 47.48 | **Settled 17 Dec: cut now.** Measure the car first: the two module tops are 173 and 159 long |
+| 3 Loop | 2 | – | 47.48 | **Settled 17 Dec.** Cut after the loop test (combined order: batch B). Module tops 173 and 159 long |
 | 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec: cut now.** Modules 121.2, 120, 121.2 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
 | 6 Pipes | 3 | – | 71.22 | **Build OK'd 17 Dec, with the four play fixes: cut now** (greens 126 long) |
-| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec): cut now.** Half a sheet spare |
+| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec).** Combined order: batch B. Half a sheet spare |
 | **Total** | **18** | **2** | **450.82** | |
 
 - **Holes 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
@@ -184,6 +184,6 @@ Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm,
 - **Hole 7:**
   - 10 cm of 110 mm uPVC and a 4.4 cm foam pad (the cup);
   - one 1 × 2 m piece of 8 mm grass (the goal needs the roll's full 1 m width: check it);
-  - blue felt 180 × 130 and floor tape; about 4.4 m of 10 cm lawn edging. With hole 1's 5.2 m that's 9.6 m of a 10 m roll: buy a second roll;
+  - blue felt 180 × 130 and floor tape; about 4.4 m of 10 cm lawn edging. Hole 1's ring takes ≈ 4.5 m once its ramp opening is left out, so one 10 m roll probably does both: lay hole 1 first and measure (if short, edge the river's straight sides with 12 mm strips from the spare);
   - 4 L-brackets for the bridge ends, metallic grey and stone grey paint, cord, two battery LED strings.
 - **Shared:** the 111 mm hole saw (holes 1, 2, 5, 6 and 7).
