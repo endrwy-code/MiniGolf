@@ -12,8 +12,8 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
-| 5 Arcade Board | 2 | 1 | 59.23 | **Wait** for the round 2 answers (`holes/05-arcade-board/README.md`) |
-| 6 Pipes | 4 | – | 94.96 | **Wait** for the team's OK on the build (`holes/06-pipes/README.md`). About half of sheet 4 is spare |
+| 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
+| 6 Pipes | 4 | – | 94.96 | **Wait:** the team says the build "still needs some work" (17 Dec) (`holes/06-pipes/README.md`). About half of sheet 4 is spare |
 | **Total** | **12** | **2** | **308.38** | |
 
 - **Holes 3, 4, 7, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
@@ -75,7 +75,7 @@ Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the
 
 **Shop cuts:** 4 cuts across the middle, 10 rips at 10 cm, and 21 rips at 8.8 cm. Spare: a half sheet, part of another, and one 10 cm strip.
 
-## Hole 5, Arcade Board: wait for the round 2 answers
+## Hole 5, Arcade Board: settled, cut now
 
 Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each part sits on the three sheets; the curve and hole positions are on `holes/05-arcade-board/plan.png`.
 

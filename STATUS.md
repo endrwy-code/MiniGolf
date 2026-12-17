@@ -38,8 +38,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
 | 3 | Loop | 🟡 round 3 (17 Dec): sizes OK; two plywood taxis across the road proposed ("maybe"); paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint, felt | ⬜ loop 20–30 h (print and test it before cutting wood) | ⬜ | ⬜ | ⬜ | Test the paint; OK the taxi layout; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
-| 5 | Arcade Board | 🟡 2 questions left: OK the size and layout; who builds (miss rule and no bulbs decided 17 Dec) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | OK the size and layout (`plan.png`), then order its wood |
-| 6 | Pipes | 🟡 build drawn; "I think so" (17 Dec), OK after seeing the drawings | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
+| 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
+| 6 | Pipes | 🟡 build drawn; "still needs some work" (17 Dec): what to change? | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
 | 7 | Bridge | 🟡 round 1, 8 questions | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Answer questions 1–4 first |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -61,7 +61,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Pick the 8 holes: which two of 4, 8, 9 and 10 go? | | Fri 18 |
 | ⬜ | OK hole 6's build (`holes/06-pipes/build.png`) | | Fri 18 |
-| ⬜ | Hole 5: OK the size and cup layout (miss rule and no bulbs decided 17 Dec) (`holes/05-arcade-board/README.md`) | | Fri 18 |
+| ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Answer hole 3's round 2 questions (`holes/03-loop/working-sheet.md` §6.7) | | Sat 19 |
 | ⬜ | Answer hole 7's 8 questions, 1–4 first (`holes/07-bridge/README.md`) | | Sat 19 |
@@ -76,9 +76,9 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Phone Sing Mah Hup Kee (or Chip Seng Timber): do they cut to size, the price a cut, how long it takes | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
-| ⬜ | Wood order 1, holes 1 and 2: 6 × 12 mm + 1 × 3.6 mm, S$154.19, cut by the shop (`for-the-carpenter/`) | | Fri 18 |
+| ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`) | | Fri 18 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |
-| ⬜ | Wood order 2, holes 5 and 6: 6 × 12 mm + 1 × 3.6 mm, S$154.19, after their OKs | | Mon 21 |
+| ⬜ | Wood order 2, hole 6: 4 × 12 mm, S$94.96, after its changes are OK'd | | Mon 21 |
 | ⬜ | Wood order 3: holes 3, 7 and the rest, once they have cut lists | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 
@@ -134,8 +134,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 ## The wood order (details in `for-the-carpenter/`)
 
 - **Ready for the cutter: holes 1, 2, 5 and 6.** That's 12 × 12 mm and 2 × 3.6 mm sheets, S$308.38.
-- **Holes 1 and 2 are confirmed, so cut those first:** 6 × 12 mm and 1 × 3.6 mm, S$154.19.
-- **Holes 5 and 6** wait for the team's OKs.
+- **Holes 1, 2 and 5 are confirmed, so cut those now:** 8 × 12 mm and 2 × 3.6 mm, S$213.42.
+- **Hole 6** waits: its build "still needs some work" (17 Dec).
 - **Holes 3 and 7** have rough guesses only (about 2 × 12 mm each), and no cut list.
 
 ## What each started hole is (one line each)

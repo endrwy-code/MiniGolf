@@ -1,6 +1,8 @@
 # Hole 5: the Arcade Board (the deck's "wooden ramp")
 
-**Status: designed and reviewed; round 2 mostly answered (16 Dec).** The team member chose idea B, the Arcade Board, then decided: **hole 5 counts strokes like the rest of the course; its six holes copy the team's reference photo, the top one scores 1, and the harder a hole, the lower its number, up to 6** (this replaces the morning's "points, not strokes"); the name **BOARDWALK ROLL** stays; transport isn't a worry; there's room for both sides open; hole 4's overlap and the join with hole 6 wait. The size is Claude's proposal, and so are the scaling of the photo onto the ramp and the miss rule. An adversarial review found no blockers, and its nine fixes are in. **Two questions are left** (below); the miss rule and the bulbs were decided on 17 Dec.
+**Status: settled (17 Dec, the team member: "I think hole 5 is ok").** The wood can be cut now. Only who builds it is open.
+
+**History: designed and reviewed; round 2 answered (16–17 Dec).** The team member chose idea B, the Arcade Board, then decided: **hole 5 counts strokes like the rest of the course; its six holes copy the team's reference photo, the top one scores 1, and the harder a hole, the lower its number, up to 6** (this replaces the morning's "points, not strokes"); the name **BOARDWALK ROLL** stays; transport isn't a worry; there's room for both sides open; hole 4's overlap and the join with hole 6 wait. The size is Claude's proposal, and so are the scaling of the photo onto the ramp and the miss rule. An adversarial review found no blockers, and its nine fixes are in. **Two questions are left** (below); the miss rule and the bulbs were decided on 17 Dec.
 
 The full reasoning (four ideas, the physics, the review) is in `working-sheet.md`; section 9 is the current design. This page is the short version.
 
@@ -45,7 +47,7 @@ Drawings: `look.png` (how it looks and plays), `plan.png` (every size), `ideas.p
 
 ## Open questions (`working-sheet.md` §9.10, answers in §8)
 
-1. **The photo layout on the ramp:** OK as in the table and `plan.png`? It's checked in the model only: once built, putt 20 balls at each hole and swap painted numbers if the order is off.
+1. ~~The photo layout~~ **OK'd 17 Dec** as in the table and `plan.png`. It's checked in the model only: once built, putt 20 balls at each hole and swap painted numbers if the order is off.
 2. ~~A miss~~ **Decided 17 Dec:** putt once more, +1; two misses score the course-wide stroke cap (the cap is still open).
 3. ~~Bulbs~~ **Decided 17 Dec: no bulbs.**
 4. **Who builds,** where and when, and with whose tools? And will someone phone the shop to cut holes 1 and 5 in one trip?

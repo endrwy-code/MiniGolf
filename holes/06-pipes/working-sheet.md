@@ -70,6 +70,7 @@ Drawing: `holes/06-pipes/reading.png` (made by `tools/make_hole06_sheets.py`). T
 | 16 Dec | 6.5 Q4 | The Express can now and then give a hole-in-one | **Decided:** keep it aimed on the cup's line |
 | 16 Dec | 6.5 Q5 | The New York subway theme: Express, Local and Wrong Way, made-up names, no real line symbols | **Decided.** Next: the cut list (section 7) |
 | 17 Dec | 7, the build | "I think so? I'd have to see it first"; asked for the drawings. Test after building: "Sure" | Build OK pending the drawings (`build.png`, `L-box.png`); the test is agreed |
+| 17 Dec | 7, the build, after seeing the drawings | "Hole 6 still needs some work" | Not OK'd. Asked what to change |
 
 ## 5. Round 2: the twist box (16 Dec)
 
