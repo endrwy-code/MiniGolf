@@ -6,6 +6,7 @@
 |---|---|---|
 | 17 Dec | Team member | Replace the deck's Broadway hole (a marquee with three target holes worth 10/100/50) with an NYC subway car, seen from above: no roof, seats along both sides, grab poles down the middle, played from outside by reaching in "like a Sylvanian Families dollhouse". The sketch is `sketch-team-member.jpg`. They asked whether to print the colour work and paste it on the plywood instead of painting it. |
 | 17 Dec | Team member | Round 1 answers: 3D-print the seats and poles? Would a high-fidelity interior make it more exciting? Both walls low. Can the floor be printed? Hole 6 sharing the subway theme is fine. Cup far at the end; "Mind the gap" dropped (not easy to build). Print, don't paint, detail: yes, course-wide. Claude's check: `README.md` round 2. |
+| 17 Dec | Team member | Round 3 answers: plan "sure" (settled); the touching rule: "why?"; seat covers 3D-printed "so it has some texture"; artwork via ChatGPT (Claude writes the prompts, `print-artwork.md`), print shops near Paya Lebar; what is floor vinyl printing? |
 | 17 Dec | Team member | Round 2 answers: floor printed; poles "okay but go for it" (Claude chooses); size: "is it proportionate?" → Claude drew 60 × 360 (6 : 1) in round 3. |
 
 ## Round 1 (17 Dec): Claude's reading and check

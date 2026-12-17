@@ -25,7 +25,7 @@ HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "settled 16 Dec: cut it (measure the wheels before cutting the slots)", 4, 0, H2M.cut_sheets, "p2"),
     ("Hole 3, Loop", "settled 17 Dec: cut it (measure the car: tops 173 and 159 long)", 2, 0, H3M.cut_sheets, "p3"),
-    ("Hole 4, the Subway Car", "round 3 drawn 17 Dec: wait for the team's OK (holes/04-subway-car/README.md)", len(H4M.pack()), 0,
+    ("Hole 4, the Subway Car", "settled 17 Dec: cut it", len(H4M.pack()), 0,
      H4M.cutting_sheet, "p4"),
     ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),

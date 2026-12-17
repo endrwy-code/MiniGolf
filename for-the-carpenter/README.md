@@ -13,11 +13,11 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 3 Loop | 2 | – | 47.48 | **Settled 17 Dec: cut now.** Measure the car first: the two module tops are 173 and 159 long |
-| 4 Subway Car | 3 | – | 71.22 | **Wait:** round 3 drawn 17 Dec, not OK'd (`holes/04-subway-car/README.md`); modules 121.2, 120, 121.2 long |
+| 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec: cut now.** Modules 121.2, 120, 121.2 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
 | 6 Pipes | 3 | – | 71.22 | **Wait** for the team's OK on the round 4 build (`holes/06-pipes/README.md`); measure the car (greens 126 long) |
 | 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec): cut now.** Half a sheet spare |
-| **Total** | **15** | **2** | **379.60** | Without hole 4 (waiting): with it, 18 × 12 mm, S$450.82 |
+| **Total** | **18** | **2** | **450.82** | |
 
 - **Holes 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
@@ -101,7 +101,7 @@ Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at th
 
 **Shop cuts:** 1 rip and 2 cross-cuts on A; 9 rips on B, then a cross-cut on each strip. Spare: about a third of A and a 26 cm strip of B.
 
-## Hole 4, Subway Car: round 3, wait
+## Hole 4, Subway Car: settled, cut now
 
 3 sheets of 12 mm, every part a rectangle. Diagram and part list: `hole-04-cutting.png` (made by `tools/make_hole04_build.py`). Floor decks 120 × 60 (3), side walls 121.2 × 35 (4) and 120 × 35 (2), end walls 60 × 35 (2), ribs 60 × 8.8 (11), seat parts 9 and 8.8 wide in 17.5, 65 and 95 lengths, door boards 25 × 10 (4) and 12.5 × 10 (8), pole feet 8 × 8 (30). At home: the 111 mm cup hole and six 20 mm pole holes.
 

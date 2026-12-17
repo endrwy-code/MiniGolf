@@ -37,7 +37,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Buy the wood, hand it to the cutting contact; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
-| 4 | Subway Car (replaces Broadway) | 🟡 round 2 (17 Dec): replaces Broadway; low walls, cup at the far end; 3 questions left | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Answer floor, poles, size (`holes/04-subway-car/README.md`) |
+| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops; add its wood to an order |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`; measure the car (greens 126 long) |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
@@ -45,7 +45,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
-**In numbers:** 6 of 10 designs settled (hole 6's build still waits for the OK), 6 cut lists ready, 0 holes built, S$0 spent.
+**In numbers:** 7 of 10 designs settled (hole 6's build still waits for the OK), 7 cut lists ready, 0 holes built, S$0 spent.
 
 **Which two to drop is the team's call.** Claude's suggestion: drop two of the four unstarted holes.
 - Holes 4 and 9 both repeat hole 5's "aim at a target for a score".
@@ -66,7 +66,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
-| ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
+| ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back; a ball touching a wall or pole moves one putter-head away (Claude's suggestion, from hole 4) | | Mon 21 |
 | ⬜ | Room layout: place every hole on `venue/yard-plan.png`; tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
 
@@ -79,8 +79,9 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm, bridge 20 wide): S$260.90 | | Fri 18 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |
 | ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (round 4 cut list drawn 17 Dec), after the OK on its build | | Mon 21 |
-| ⬜ | Wood order 3: hole 3, hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
+| ⬜ | Wood order 3: hole 3, hole 4 (3 × 12 mm, S$71.22, settled 17 Dec), hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
+| ⬜ | Hole 4's vinyl: make the artwork (`holes/04-subway-car/print-artwork.md`), phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
 
 ### Printing (Bambu Lab H2C)
 
@@ -120,15 +121,16 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | 3 | Loop ≈ 42, 4 quarters + 2 base halves (23 × 27 × 1.2) in PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ settled; ready to model and print |
 | 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
-| 4 | Seat covers (≈ 18 pieces) + 6 pole flanges and caps | 17–22 | ⬜ round 3, not settled |
+| 4 | Seat covers (≈ 18 pieces) + 6 pole flanges and caps | 17–22 | ⬜ settled 17 Dec; model them |
 | **Planned so far** | | **≈ 68–101** (hole 3's taxis are plywood now, not printed) | Leaves ≈ 50–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
 ## Money
 
 | | Planned (S$) | Spent (S$) |
 |---|---|---|
-| Plywood, holes 1, 2, 3, 5, 6 and 7: 15 × 12 mm + 2 × 3.6 mm (Sing Mah Hup Kee's prices) | 379.60 | 0 reported |
+| Plywood, holes 1, 2, 3, 4, 5, 6 and 7: 18 × 12 mm + 2 × 3.6 mm (Sing Mah Hup Kee's prices) | 450.82 | 0 reported |
 | Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
+| Printed vinyl, hole 4 (≈ 8 m²) | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
 | Everything else | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |
@@ -164,7 +166,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - fall off into the "river" (blue felt): +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
-- **4 Subway Car (round 1, 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Round 3 drawn: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm. Waiting for the OK.
+- **4 Subway Car (settled 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Settled 17 Dec: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm; seat covers 3D-printed; printed vinyl from the team's ChatGPT artwork.
 - **8 Sand and 9 Hoops:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)

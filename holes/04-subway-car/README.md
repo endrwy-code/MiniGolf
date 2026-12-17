@@ -1,6 +1,6 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: round 3 (17 Dec): drawn and reviewed (adversarial review: 2 blockers, 4 fixes, all made), for the team to check.** `plan.png` (plan, side, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22). Not settled: don't cut yet.
+**Status: settled (17 Dec, the team member: "sure").** `plan.png` (plan, side, end-on with a player, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22): cut it. Seat covers 3D-printed (team: "so it has some texture"). Artwork: the team makes it with ChatGPT and Canva from `print-artwork.md` (prompts, panel sizes, print shops near Paya Lebar). Open: the touching rule, course-wide or not.
 
 ## Round 3: the drawing (Claude's proposal from the round 2 answers)
 
@@ -97,9 +97,14 @@
 2. Poles: about how many, and should the slalom be gentle (one clear gap) or tight (pick a gap, maybe bank off a seat)?
 3. Size: about 70 wide × 250–300 long as proposed? Then Claude draws the plan and the poles.
 
-## Open questions (round 3)
+## Round 3 questions (answered 17 Dec: 1 OK; 3 printed seat covers; 4 ChatGPT artwork, Claude writes the prompts, shops near Paya Lebar)
 
 1. OK `plan.png`: 60 × 360, three modules, the six-pole slalom?
 2. The touching rule (a ball against a pole or an end wall moves one putter-head away): this hole only, or course-wide?
 3. Seat covers printed (≈ 15–20 h) or vinyl seat graphics (0 printer-hours)?
 4. Who designs the print artwork (car sides, floor, cab, made-up ads), and which print shop? Claude can draft the artwork layout to size.
+
+## Still open
+
+1. **The touching rule:** a ball touching a pole or an end wall may be moved one putter-head (10) away, no penalty. The team member asked why; Claude's answer (17 Dec): a putter needs room behind the ball for a backswing, so a ball resting against the cab wall, the tee wall or a pole can only be poked or scooped. That's slow, damages the print and causes arguments. Most mini golf courses use this rule. Claude suggests making it course-wide (holes 1, 2, 6 and 7 have rails too); it goes with the course rules (`STATUS.md`).
+2. **Print:** phone the shops in `print-artwork.md`, get an A4 floor-laminate sample, send the artwork by Mon 21 or Tue 22 Dec.

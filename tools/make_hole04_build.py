@@ -167,8 +167,8 @@ def plan_sheet():
     out = [t(40, 50, "Hole 4, the Subway Car: plan and build (cm)", 30, INK, weight="bold"),
            t(40, 82, "The team member's idea (17 Dec): an open-top NYC subway car seen from above, played from outside. Both walls low; "
                      "cup at the far end by the cab; printed floor; print, don't paint, the detail.", 16, INK2),
-           t(40, 106, f"Claude's round 3 drawing, for the team to check: {b['W']:g} × {L:g} inside (6 : 1, like a real car, about 1:5), "
-                      f"three modules of 120, a slalom of {len(b['poles'])} poles. Sizes are proposals, not decisions.", 16, EST),
+           t(40, 106, f"Claude's round 3 drawing, settled: {b['W']:g} × {L:g} inside (6 : 1, like a real car, about 1:5), "
+                      f"three modules of 120, a slalom of {len(b['poles'])} poles. OK'd by the team member, 17 Dec.", 16, EST),
            t(40, 140, "1. From above", 18, INK, weight="bold")]
     # body (walls)
     out.append(rect(X(-T), Y(hw + T), (L + 2 * T) * S, (b["W"] + 2 * T) * S, BODY_C, INK, 1.4))
@@ -313,7 +313,7 @@ def plan_sheet():
     out.append(t(XS(-hw - 100), ZS(80) + 4, "hands ≈ 80", 11, INK3))
     out.append(t(XS(bx) - 20, gy + 20, "ball against the seat: 11 in from the wall", 11, INK2))
     out.append(t(XS(9), ZS(b["wall_h"]) - 6, "pole", 11, INK2, "middle"))
-    out.append(t(40, Hd - 20, "Claude's drawing from the round 2 answers; for the team to check. Heights above the room floor.", 12, INK3))
+    out.append(t(40, Hd - 20, "Claude's drawing from the round 2 answers, reviewed, OK'd 17 Dec. Heights above the room floor.", 12, INK3))
     return wrap_svg(Wd, Hd, "Hole 4: plan and build", out), Wd, Hd
 
 
@@ -326,7 +326,7 @@ def cutting_sheet():
     b = [t(40, 56, "Hole 4, the Subway Car: cutting diagram and parts (cm)", 30, INK, weight="bold"),
          t(40, 90, f"{n} sheets of 12 mm plywood, 122 × 244 (S${n * PRICES['12']:.2f} at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {B['kerf']} between parts.", 16, INK2),
-         t(40, 114, "Round 3 proposal, not settled: don't cut yet. Every part is a rectangle. At home: the cup hole and the 6 pole holes (20 mm).", 16, EST)]
+         t(40, 114, "Settled 17 Dec: cut it. Every part is a rectangle. At home: the cup hole and the 6 pole holes (20 mm).", 16, EST)]
     cols = {"F": "#e4e7ea", "W": "#d9e6f2", "E": "#d9e6f2", "R": "#efe3cd", "S": "#dbe5f5", "P": "#f2e6d9", "D": "#f6e3a8"}
     y0 = 140
     for i, items in enumerate(sheets):
