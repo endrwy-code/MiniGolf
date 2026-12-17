@@ -30,7 +30,7 @@ Drawing: `plan.png`.
 - **Plywood:** 2 sheets of 12 mm, S$47.48. **Also:** a 1 × 2 m piece of grass, blue felt 180 × 130, a second roll of lawn edging, the cup sleeve and pad, paint, cord and LED strings.
 - **Reviewed:** no blockers; five fixes in the build notes. The big one: **level the bridge across its width at set-up**, since a 0.5° tilt drifts a ball about 10 cm, nearly off the deck.
 
-Drawings: `build.png` (how it's built), `plan.png` (round 1, the look). Cutting: `for-the-carpenter/hole-07-cutting.png`.
+Drawings: `look.png` (how it looks and how to make it, with a plywood tower), `build.png` (how it's built), `plan.png` (round 1). Cutting: `for-the-carpenter/hole-07-cutting.png`.
 
 ## Questions (`working-sheet.md` §4)
 
