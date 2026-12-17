@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""The course floor plan: every hole's footprint placed in The Yard, to scale.
+
+Usage:  python3 tools/make_floorplan.py
+Writes: venue/floor-plan.svg and .png
+
+Claude's proposal (17 Dec), not decided: it follows where the team's deck (slide 1) put each hole, moved so
+that every hole has about 1 m to stand round it and every door keeps a clear path. The room comes from
+tools/make_yard_sheets.py (main room 15 m and HeartTots 4.5 m measured; depth ≈ 14 m estimated).
+Footprints are the settled outside sizes from each hole's README. Hole 8 is a space kept, not a design.
+Change a position below and re-run. PNGs need node and Playwright.
+"""
+import os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_yard_sheets import (ROOM, STAGE, DOORS, EXT_ROOM, t, dim, render, wrap_svg, ROOT, INK, INK2, INK3,
+                              GRASS, GRASS_D, WATER, WATER_D, EST, PAPER)
+
+S, PAD = 58, 70                         # px per metre
+OX, OY = PAD + 4.5 * S + 40, 120        # origin: top of the wall between the HeartTots Room and the main room
+X = lambda m: OX + m * S
+Y = lambda m: OY + m * S
+D = ROOM["depth"]
+HALO = 0.8                               # standing room drawn round each hole (m)
+
+# (number, name, x0, y0, x1, y1) in metres; shapes are drawn per hole below
+HOLES = {
+    1: (10.0, 3.8),     # lane along x, island at the right
+    2: (6.4, 4.0),      # along y, tee at the top
+    3: (3.2, 4.0),      # along y, tee at the top
+    4: (-3.0, 1.0),     # along y, HeartTots Room
+    5: (-2.65, 11.46),  # along y, sign end against the HeartTots end wall
+    6: (1.5, 9.1),      # the L: leg 1 down the left, leg 2 across the top
+    7: (10.0, 7.3),     # along x
+    8: (5.0, 10.0),     # space kept, 3 x 2.5
+}
+
+
+def box(x0, y0, w, h, fill, stroke="none", extra=""):
+    return (f'<rect x="{X(x0):.1f}" y="{Y(y0):.1f}" width="{w*S:.1f}" height="{h*S:.1f}" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.5" {extra}/>')
+
+
+def halo(x0, y0, w, h):
+    return (f'<rect x="{X(x0-HALO):.1f}" y="{Y(y0-HALO):.1f}" width="{(w+2*HALO)*S:.1f}" height="{(h+2*HALO)*S:.1f}" '
+            f'rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>')
+
+
+def badge(x, y, n, label, below=True):
+    out = [f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="15" fill="{INK}"/>',
+           t(X(x), Y(y) + 5.5, str(n), 15, "#fff", "middle", "bold")]
+    if label:
+        out.append(t(X(x), Y(y) + (34 if below else -24), label, 13, INK, "middle", "bold"))
+    return out
+
+
+def plan():
+    W, H = int(X(ROOM["main_w"] + 3.4) + 30), int(Y(D) + 200)
+    b = [t(40, 46, "Floor plan  ·  The Yard (TLR 1)", 24, INK, weight="bold"),
+         t(40, 74, "1 m grid. Green halo = about 80 cm to stand round each hole. Orange dashed = estimated or not measured.", 14, INK2)]
+    for i in range(-4, int(ROOM["main_w"]) + 1):
+        b.append(f'<line x1="{X(i)}" y1="{Y(0)}" x2="{X(i)}" y2="{Y(D)}" stroke="#eef0f4"/>')
+    for j in range(0, int(D) + 1):
+        b.append(f'<line x1="{X(-ROOM["ht_w"])}" y1="{Y(j)}" x2="{X(ROOM["main_w"])}" y2="{Y(j)}" stroke="#eef0f4"/>')
+    b.append(box(-ROOM["ht_w"], 0, ROOM["ht_w"], D, "none", INK, 'stroke-width="2"'))
+    b.append(box(0, 0, ROOM["main_w"], D, "none", INK, 'stroke-width="2.5"'))
+    for (x0, y0, x1, y1) in STAGE:
+        b.append(box(x0, y0, x1 - x0, y1 - y0, "#dcdfe5", EST, 'stroke-dasharray="6 4"'))
+    b.append(t(X(6.95), Y(1.6), "Stage", 15, INK, "middle", "bold"))
+    mx0 = ROOM["main_w"] - ROOM["mca_w"]
+    b.append(box(mx0, D - ROOM["mca_d"], ROOM["mca_w"], ROOM["mca_d"], "#5f6672"))
+    b.append(t(X(mx0 + ROOM["mca_w"] / 2), Y(D - 1.5) + 5, "Media Control Area", 15, "#fff", "middle", "bold"))
+    ex0, ey0, ex1, ey1 = EXT_ROOM
+    b.append(box(ex0, ey0, ex1 - ex0, ey1 - ey0, "#f3f5f8", EST, 'stroke-dasharray="6 4"'))
+    b.append(t(X((ex0 + ex1) / 2), Y(ey0) + 24, "External", 13, INK, "middle", "bold"))
+    b.append(t(X((ex0 + ex1) / 2), Y(ey0) + 40, "Meeting Room", 13, INK, "middle", "bold"))
+    b.append(t(X((ex0 + ex1) / 2), Y(ey0) + 58, "in or out?", 12, EST, "middle"))
+    for (x, y, o, kind) in DOORS:
+        half = (0.8 if kind == "double" else 0.45) * S
+        if o == "v":
+            b.append(f'<line x1="{X(x)}" y1="{Y(y)-half}" x2="{X(x)}" y2="{Y(y)+half}" stroke="{PAPER}" stroke-width="7"/>')
+        else:
+            b.append(f'<line x1="{X(x)-half}" y1="{Y(y)}" x2="{X(x)+half}" y2="{Y(y)}" stroke="{PAPER}" stroke-width="7"/>')
+    b.append(t(X(3.2), Y(D) + 26, "entrance", 13, INK2, "middle"))
+    b.append(t(X(-2.25), Y(0) - 12, "HeartTots Room", 14, INK, "middle", "bold"))
+    b.append(t(X(10.6), Y(D) + 26, "Main room", 14, INK, "middle", "bold"))
+
+    # halos first, so the holes sit on top
+    x, y = HOLES[1]; b.append(halo(x, y - 0.16, 3.59, 1.64))
+    x, y = HOLES[2]; b.append(halo(x, y, 1.22, 4.87))
+    x, y = HOLES[3]; b.append(halo(x, y, 0.61, 3.32))
+    x, y = HOLES[4]; b.append(halo(x, y, 0.62, 3.62))
+    x, y = HOLES[5]; b.append(halo(x, y, 0.82, 2.54 - HALO))
+    x, y = HOLES[6]; b.append(halo(x, y, 2.52, 2.52))
+    x, y = HOLES[7]; b.append(halo(x, y, 3.62, 1.30))
+
+    # 1 Statue of Liberty: 0.62 lane, then the ⌀ 1.64 island with its water
+    x, y = HOLES[1]
+    b.append(box(x, y + 0.51, 2.25, 0.62, GRASS, GRASS_D))
+    cx, cy = x + 3.59 - 0.82, y + 0.82
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{0.82*S:.1f}" fill="{WATER}" stroke="{WATER_D}"/>')
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{0.6*S:.1f}" fill="{GRASS}" stroke="{GRASS_D}"/>')
+    b += badge(x + 1.0, y + 0.82, 1, "Statue of Liberty", below=False)
+    # 2 Bike wheels
+    x, y = HOLES[2]
+    b.append(box(x, y, 1.22, 4.87, GRASS, GRASS_D))
+    for wy, wx in ((1.12, 0.18), (1.95, 0.61), (2.75, 1.04), (3.55, 0.18)):
+        b.append(box(x + wx - 0.17, y + wy - 0.03, 0.35, 0.06, "#2b2f36"))
+    b += badge(x + 0.61, y + 0.5, 2, "") + [t(X(x + 0.61), Y(y + 4.87) + 22, "Bike Wheels", 13, INK, "middle", "bold")]
+    # 3 Loop
+    x, y = HOLES[3]
+    b.append(box(x, y, 0.61, 3.32, "#5a5f69", "#3a3f4a"))
+    b += badge(x + 0.305, y + 0.5, 3, "") + [t(X(x + 0.305), Y(y + 3.32) + 22, "Loop", 13, INK, "middle", "bold")]
+    # 4 Subway car
+    x, y = HOLES[4]
+    b.append(box(x, y, 0.62, 3.62, "#a3a8b0", "#5f6672"))
+    b += badge(x + 0.31, y + 0.5, 4, "") + [t(X(x + 0.31), Y(y + 3.62) + 22, "Subway Car", 13, INK, "middle", "bold")]
+    # 5 Arcade board: sign end against the end wall
+    x, y = HOLES[5]
+    b.append(box(x, y, 0.82, 2.54, "#e3c592", "#c8323c"))
+    b.append(box(x, y + 2.42, 0.82, 0.12, "#c8323c"))
+    b += badge(x + 0.41, y + 0.45, 5, "") + [t(X(x + 0.41) + 48, Y(y + 1.4), "Arcade", 13, INK, "start", "bold"),
+                                              t(X(x + 0.41) + 48, Y(y + 1.4) + 17, "Board", 13, INK, "start", "bold")]
+    # 6 Pipes: the L
+    x, y = HOLES[6]
+    pts = [(0.3, 0), (2.52, 0), (2.52, 0.62), (0.62, 0.62), (0.62, 2.52), (0, 2.52), (0, 0.3)]
+    b.append(f'<polygon points="{" ".join(f"{X(x+a):.1f},{Y(y+c):.1f}" for a, c in pts)}" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="1.5"/>')
+    b.append(box(x, y + 0.62, 0.62, 0.70, "#efe2cc", "#a88b5c"))
+    b += badge(x + 0.31, y + 2.0, 6, "") + [t(X(x + 0.62) + 14, Y(y + 1.5), "Pipes", 13, INK, "start", "bold")]
+    # 7 Bridge
+    x, y = HOLES[7]
+    b.append(box(x + 0.71, y, 1.80, 1.30, WATER, WATER_D))
+    b.append(box(x, y + 0.24, 0.71, 0.82, GRASS, GRASS_D))
+    b.append(box(x + 2.51, y + 0.14, 1.11, 1.02, GRASS, GRASS_D))
+    b.append(box(x + 0.71, y + 0.55, 1.80, 0.20, "#9aa0ab", "#4a5263"))
+    b += badge(x + 0.35, y + 0.65, 7, "") + [t(X(x + 1.81), Y(y + 1.30) + 22, "Bridge", 13, INK, "middle", "bold")]
+    # 8 to come
+    x, y = HOLES[8]
+    b.append(box(x, y, 3.0, 2.5, "none", "#8a8f9c", 'stroke-dasharray="8 6" stroke-width="2"'))
+    b += badge(x + 1.5, y + 1.0, 8, "Hole 8: space kept")
+    # dimensions
+    b.append(dim(X(0), Y(0) - 32, X(ROOM["main_w"]), Y(0) - 32, "15 m", -12, INK, size=14))
+    b.append(dim(X(-ROOM["ht_w"]), Y(D) + 50, X(0), Y(D) + 50, "4.5 m", 13, INK, size=13))
+    b.append(dim(X(-ROOM["ht_w"]) - 30, Y(0), X(-ROOM["ht_w"]) - 30, Y(D), f"≈ {D:.0f} m (estimated)", 14, EST, True, 13, side=-1))
+    ly = Y(D) + 100
+    notes = ["Claude’s proposal, not decided: it follows the team’s 15 Dec plan, with about 1 m round each hole and every door kept clear.",
+             "Measured: 15 m and 4.5 m across. Estimated: the rooms’ depth (≈ 14 m) and the stage. Tape the depth before setting up."]
+    for i, s in enumerate(notes):
+        b.append(t(40, ly + i * 22, s, 14, INK2))
+    return wrap_svg(W, H, "Course floor plan", b), W, H
+
+
+if __name__ == "__main__":
+    svg, w, h = plan()
+    render(svg, w, h, os.path.join(ROOT, "venue", "floor-plan"))
