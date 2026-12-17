@@ -98,7 +98,9 @@ R4 = {
     "w": 60, "leg1": 250, "leg2": 250, "chamfer": 30, "deck_h": 14,
     "box_y0": 60, "box_len": 70, "box_h": 27,
     "tee": (30, 220), "cup": (190, 30),
-    "wall": (28, 0, 28, 26),              # the obstacle: a low wall from the outer rail, 26 long
+    "wall": (20, 60, 20, 20),             # the obstacle, between exits 1 and 2 (review 17 Dec): from the box face up leg 1, 40 long
+    "bank": [(58, 22), (80, 0), (58, 0)], # a 45-degree block that turns exit 3 down leg 2 (review 17 Dec)
+    "stop_s": 6,                          # a foam-faced stop board 6 inside the right mouth, over the drop (review 17 Dec)
     "kicker": (34, 36, 46, 48),           # a 45-degree board that turns exit 2's ball to the left
     # (exit, outcome, kind, mouth u, (exit s, exit u), inside-bottom profile [(s, h)])
     "routes": [
@@ -600,7 +602,7 @@ def l_sheet():
 
 
 def r4_sheet():
-    W, H = 1600, 1120
+    W, H = 1600, 1160
     T = R4
     w, c = T["w"], T["chamfer"]
     cols = {"lucky": "#2f9e44", "middle": "#e8a33a", "unlucky": "#c0392b"}
@@ -649,13 +651,17 @@ def r4_sheet():
     b.append(f'<line x1="{X(wx0):.1f}" y1="{Y(wy0):.1f}" x2="{X(wx1):.1f}" y2="{Y(wy1):.1f}" stroke="#333" stroke-width="{2.4*S + 2:.1f}" stroke-linecap="square"/>')
     kx0, ky0, kx1, ky1 = T["kicker"]
     b.append(f'<line x1="{X(kx0):.1f}" y1="{Y(ky0):.1f}" x2="{X(kx1):.1f}" y2="{Y(ky1):.1f}" stroke="#6b4b2a" stroke-width="{2.4*S + 2:.1f}" stroke-linecap="round"/>')
-    b.append(t(X(wx0) - 40, Y(-12), "the wall ↘", 12, INK, "middle", "bold"))
+    b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in T["bank"])}" fill="#6b4b2a"/>')
+    b.append(t(X(72), Y(-10), "bank ↓", 12, "#6b4b2a", "middle", "bold"))
+    b.append(t(X(wx1) - 4, Y(wy1) - 8, "the wall", 12, INK, "end", "bold"))
+    ss = T["stop_s"]
+    b.append(f'<line x1="{X(40):.1f}" y1="{Y(yd - ss):.1f}" x2="{X(56):.1f}" y2="{Y(yd - ss):.1f}" stroke="#1f6fb2" stroke-width="5"/>')
     b.append(t(X(kx1) + 40, Y(ky1) + 4, "kicker", 12, "#6b4b2a", weight="bold"))
     # ball paths on the green (Claude's estimate of where each ends up)
     paths = {
-        "1": [(8, 60), (0, 46), (21, 9), (26, 6)],
-        "2": [(32, 60), (37.8, 39.8), (6, 49)],
-        "3": [(52, 60), (71, 2), (160, 30)],
+        "1": [(8, 60), (2, 50), (9, 34)],
+        "2": [(32, 60), (37.8, 39.8), (24, 44)],
+        "3": [(52, 60), (66.4, 13.6), (108, 2), (165, 20)],
     }
     oc = {"1": "unlucky", "2": "middle", "3": "lucky"}
     for k, pts in paths.items():
@@ -694,6 +700,10 @@ def r4_sheet():
         rim = " ".join(f"{X2(a_):.1f},{Y2(h + 5.2):.1f}" for a_, h in prof[1:] if True)
         b.append(f'<polyline points="{rim}" fill="none" stroke="{cols[out]}" stroke-width="1.2" stroke-dasharray="4 4"/>')
     b.append(t(X2(2), Y2(-3), "↑ the drop", 12, cols["unlucky"], weight="bold"))
+    b.append(f'<rect x="{X2(T["stop_s"]):.1f}" y="{Y2(T["box_h"]):.1f}" width="6" height="{(T["box_h"] - 8)*S2:.1f}" fill="#1f6fb2"/>')
+    b.append(t(X2(T["stop_s"]) + 10, Y2(T["box_h"]) + 16, "foam stop board: a hard putt can't fly over the drop", 11, "#1f6fb2"))
+    b.append(f'<line x1="{X2(0):.1f}" y1="{Y2(6.6):.1f}" x2="{X2(bl):.1f}" y2="{Y2(1.1):.1f}" stroke="{INK3}" stroke-width="1.5" stroke-dasharray="2 3"/>')
+    b.append(t(X2(bl) - 4, Y2(4.5), "false floor", 11, INK3, "end"))
     pairs, slopes = clearance([r[2:] for r in T["routes"]])
     for i, ((ex, out, kind, mu, ex_, prof), (sl, ln)) in enumerate(zip(T["routes"], slopes)):
         y = Y2(0) + 40 + i * 22
@@ -709,8 +719,8 @@ def r4_sheet():
     oy2 = 620
     b.append(t(880, oy2, "3. What each mouth does", 17, INK, weight="bold"))
     rows = [("lucky", "Middle mouth → exit 3", "Out at the inside of the corner, heading into leg 2: it rolls on toward the cup. The best."),
-            ("middle", "Left mouth → exit 2", "Past the wall, but the kicker turns it left: it stops by the left rail. Open line, longer putt."),
-            ("unlucky", "Right mouth → exit 1", "Out at the far left, into the pocket behind the wall: you have to play out round the wall."),
+            ("middle", "Left mouth → exit 2", "Past the wall, but the kicker turns it left: it stops against the wall. Open line, longer putt."),
+            ("unlucky", "Right mouth → exit 1", "Out at the far left, in the corridor behind the wall: no line to the cup. Play out first."),
             ]
     for i, (k, a_, e_) in enumerate(rows):
         y = oy2 + 34 + i * 44
@@ -722,7 +732,9 @@ def r4_sheet():
              "Why the drop: three crossing routes in a 60-wide box need either a 40° plunge, which throws a hard putt out,",
              "or one route on a lower level. The drop is hidden under the lid, and a falling ball can't jump out.",
              "Pipe: about 1.2 m of 110 mm uPVC, cut in half lengthways for the three channels. No closed pipe.",
-             "The dotted ball paths on the green are Claude's estimate: test them with tape and a real ball before building."]
+             "Inside the box: a false floor sloping to the exits, so a ball that jumps a channel still comes out; cross-battens",
+             "hold the channels (the crossings clear by 0.6). Exits get arches about 14 × 10 in the far wall.",
+             "Reviewed 17 Dec (4 blockers fixed). The dotted ball paths are estimates: test with tape and a real ball first."]
     for i, n_ in enumerate(notes):
         b.append(t(880, oy2 + 180 + i * 20, n_, 12, INK2))
     b.append(t(40, H - 30, "Footprint ≈ 2.5 × 2.5 m, smaller than round 3 (3.3 × 3.0). Wood: about 3–4 sheets of 12 mm (estimate); the cut list follows the team's OK.", 12, INK3))

@@ -1,8 +1,18 @@
 # Hole 6: Pipes
 
-**Status: round 3 answered and the build drawn and reviewed (16 Dec); waiting for the team's OK to cut.** The team member chose all five: the raised deck with the box after the corner, three pipes, Wrong Way sends you back to the tee with the shot counted, the Express can give a hole-in-one, and the New York subway theme. The cut list is ready (4 sheets of 12 mm, S$94.96), but don't cut until the team OKs the build.
+**Status: round 4 (17 Dec).** The team member redirected the hole: the box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2. Drawn and reviewed: `round4.png`, `working-sheet.md` §8. **Waiting for the team's OK; then a new build and cut list.** Round 3's build and cut list below are superseded.
 
-The full reasoning and every round are in `working-sheet.md`; section 6 is the current proposal. This page is the short version.
+## Round 4 in short
+
+- **Middle mouth → exit 3:** into leg 2, toward the cup (best).
+- **Left mouth → exit 2:** past the wall, kicked left against it (middle).
+- **Right mouth → exit 1:** behind the wall, no line to the cup (worst; costs about a stroke).
+- L 60 wide, legs 250; tee deck 24 off the floor; box 70 × 60 × 27; green 10 off the floor. Footprint ≈ 2.5 × 2.5 m.
+- About 1.2 m of 110 mm uPVC; wood about 3–4 sheets of 12 mm (estimate, no cut list yet).
+
+## Superseded: round 3 (kept for reference)
+
+The full reasoning and every round are in `working-sheet.md`; section 8 (round 4) is current.
 
 ## What the team member said
 

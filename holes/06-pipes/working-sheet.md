@@ -234,6 +234,25 @@ Fixes made:
 
 Checked and fine: rib heights (22.8 and 8.8), the module joints, the 6 cm gap under the far wall (clears a ball by 1.7 above the grass), the pipe clearances, every module 101.2 or less (fits a car), reach about 30 everywhere, 4 sheets for 3.1 sheets of parts with straight-through (guillotine) cuts. Not fixed (unlikely, and hidden under the lid): a ball could in theory lodge between the Wrong Way pipe and the outer wall inside the box.
 
+## 8. Round 4: the box before the corner (17 Dec)
+
+Drawing: `holes/06-pipes/round4.png` (from `tools/make_hole06_sheets.py`, table `R4`). **Decided by the team member:** the box sits in leg 1 before the corner, as in the first sketch; right mouth → exit 1 (far left, behind a wall, worst); left mouth → exit 2 (past the wall, rolling left); middle mouth → exit 3 (toward the cup, best); the wall costs a stroke organically, not by rule; no tray, no back-to-the-tee; players learning the best mouth is fine; names later. **Claude's proposal (sizes, the drop, the kicker, the bank):**
+
+- **The lane:** an L, 60 wide, both legs 250 along the outside. Tee deck 120 long, 14 above the green (24 off the floor); box 70 long, 27 tall, lift-off lid; the green (corner and leg 2) 10 off the floor, cup at 190 along leg 2. Footprint ≈ 2.5 × 2.5 m, smaller than round 3.
+- **Three open half-pipe channels** (110 mm uPVC cut lengthways, about 1.2 m of pipe, no closed pipe). Left → exit 2 and middle → exit 3 run on top at 5°, then steeper to the green.
+- **The drop:** three crossing routes in a 60 box need either a 40° plunge (a hard putt flies out) or one route on a lower level. So the right mouth's ball hits a foam-faced stop board 6 inside the mouth and drops 7.5 through a hole onto a low channel running under the other two (4.1°, supported every 25 cm). Crossings clear by 0.58 and 0.82 (0.5 needed).
+- **On the green:** a wall 40 long runs from the box face up leg 1 at 20 from the left rail, between exits 1 and 2. Exit 1's ball sits in the corridor behind it with no line to the cup, and plays out through the 10 cm gap by the chamfer. A 45° kicker turns exit 2's ball left against the wall. A 45° bank block in leg 2's outer corner turns exit 3 down leg 2.
+
+### 8.1 The adversarial review (17 Dec) and what changed
+
+Notes: `holes/06-pipes/review-round4-notes.md`. Four blockers, all fixed in the drawing:
+1. A firm putt flew over the drop → the foam stop board.
+2. Exit 1 didn't reach the pocket behind a wall from the outer rail → the wall moved between the exits.
+3. The kicker sent exit 2 next to exit 1 → fixed by the same wall.
+4. A ball that jumps a channel was lost in the box → a false floor sloping to the exits.
+
+Fixes to carry into the build: the bank for exit 3; cross-battens pinning the channels (split uPVC springs); arches about 14 × 10 over each exit in the far wall, and the left channel's 5°→26° bend rounded; angled channel ends (16°, 17°, 30°). Still to test with tape and a real ball: where each exit's ball stops.
+
 ## Sources
 
 - Team deck, slides 1 and 9 (15 Dec): `reference/team-deck-2026-12-15/01-floor-plan.jpg`, `09-hole-6-pipes.jpg`.

@@ -13,7 +13,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
-| 6 Pipes | 4 | – | 94.96 | **Wait:** the team says the build "still needs some work" (17 Dec) (`holes/06-pipes/README.md`). About half of sheet 4 is spare |
+| 6 Pipes | 4 | – | 94.96 | **Do not cut:** round 3, superseded by round 4 (17 Dec), which needs a new cut list (`holes/06-pipes/README.md`) |
 | 7 Bridge | 2 | – | 47.48 | **Wait** for the team's OK on the build and the tape test (`holes/07-bridge/README.md`). Half a sheet spare |
 | **Total** | **14** | **2** | **355.86** | |
 
