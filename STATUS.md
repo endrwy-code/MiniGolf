@@ -43,7 +43,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Tape test, then buy and cut with the first order; model the towers |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
-| 10 | Quarter pipe | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
+| 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
 **In numbers:** 2 of 10 designs settled, 4 cut lists ready, 0 holes built.
 
@@ -162,7 +162,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - putt from a tee platform across a level Brooklyn Bridge, 180 × 25 cm, painted plywood, no rails, to a goal platform;
   - fall off into the "river" (blue felt): +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
-- **4 Broadway, 8 Sand, 9 Hoops and 10 Quarter pipe:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
+- **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
+- **4 Broadway, 8 Sand and 9 Hoops:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
 
