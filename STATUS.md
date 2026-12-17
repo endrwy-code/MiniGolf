@@ -8,7 +8,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 |---|---|---|---|---|---|
 | 1 | Statue of Liberty | **Settled** (16 Dec) | 359 × 164 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | **Yes, now** |
 | 2 | Bike wheels | **Settled** (16 Dec): whole 16-inch wheels through slots in a 10 cm deck. Still to do: order the wheels, design 3 printed fillers | 122 × 487 | **Yes:** 4 × 12 mm, S$94.96 | **Yes, now** |
-| 3 | Loop | **Ideas, round 1** (16 Dec): Claude's reading with proposed sizes; 8 questions open | ≈ 61 × 332 | No (rough guess: 2 × 12 mm) | No |
+| 3 | Loop | **Ideas, round 2** (17 Dec): street, painted road, printed loop, taxis, medium are decided; Claude's sizes and layout wait for the OK (6 questions) | ≈ 61 × 332 | Draft: 2 × 12 mm, S$47.48 (no diagram yet) | No |
 | 4 | Broadway | **Not started** | – | – | No |
 | 5 | Wooden ramp → "Arcade Board" | **Designed and reviewed; round 2 mostly answered:** strokes; six equal cups laid out as the team's photo, top 1, harder = lower, up to 6; name BOARDWALK ROLL; space OK. 4 questions left (the photo layout on the ramp, the miss rule, bulbs, who builds); none change the wood | 253.5 × 82.4 | **Yes:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 | After the round 2 answers |
 | 6 | Pipes | **Round 3 answered; build drawn and reviewed (16 Dec):** raised deck, 3 pipes, Wrong Way back to the tee, subway theme. Waiting for the team's OK on the build | 332.4 × 262.4 (L), ≈ 332 × 298 with the tray | **Yes:** 4 × 12 mm, S$94.96 | After the team's OK |
@@ -55,8 +55,9 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
   - A straight grass lane, 120 wide, on a deck 10 cm high (four modules).
   - Four whole 16-inch wheels stand on the floor through slots, a quarter hidden. They zigzag across it, so there's no straight putt. Par 3.
 - **3 Loop:**
-  - A straight grey-carpet "road" with a funnel into a 3D-printed loop ≈ 42 across.
-  - Putt hard through it; a foam bumper stops the ball; then a short putt. Par 2–3.
+  - A painted New York street, 61 × 332, on a 10 cm deck. Putt hard through a funnel and a 3D-printed loop ≈ 42 across.
+  - The ball runs past three printed taxis into a foam stop; then putt round the angled taxi to the cup at the kerb. Par 3, medium.
+  - ≈ 40–55 printer-hours (loop and taxis).
 - **5 Arcade Board:**
   - Putt up a 12° varnished-plywood ramp into one of six cups laid out as the team's reference photo, with a gutter for overhits. Each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number.
   - A Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
@@ -73,7 +74,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 1. **The room layout.** Nobody has placed all the holes on The Yard's plan yet (`venue/yard-plan.png` shows only hole 1).
    - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 3.4 × 3.0, hole 7 ≈ 3.6 × 1.3 plus standing room.
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
-2. **Holes 4, 8, 9 and 10:** not started (hole 3 is at round 1). The team said 10 holes, probably cut to 8: which ones go?
+2. **Holes 4, 8, 9 and 10:** not started (hole 3 is at round 2). The team said 10 holes, probably cut to 8: which ones go?
 3. **Course-wide rules:**
    - scoring: strokes on every hole (16 Dec); on hole 5 each hole is worth 1 to 6 strokes;
    - a stroke cap;
@@ -98,7 +99,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 2. **Hole 2 is settled:** order its four sheets with hole 1's, **order the four 16-inch wheels on Shopee now** (ask for front wheels, tube included, delivery by 18–20 Dec), measure them before cutting the slots, then design the three printed fillers.
 3. **Answer hole 5's last 4 questions** (`holes/05-arcade-board/README.md`). None changes the wood, so its three sheets can join the order once the team OKs the size.
 4. **OK hole 6's build** (`holes/06-pipes/build.png`), then its 4 sheets join the order. **Answer hole 7's questions;** it then gets a cut list.
-5. **Answer hole 3's round 1 questions, start hole 4,** and decide which of 8–10 stay.
+5. **Answer hole 3's round 2 questions (and print and test its loop first), start hole 4,** and decide which of 8–10 stay.
 6. **Lay out every hole on the room plan.**
 
 ## Where everything is

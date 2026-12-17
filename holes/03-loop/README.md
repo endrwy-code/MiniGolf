@@ -1,47 +1,59 @@
 # Hole 3: Loop
 
-**Status: round 1 (16 Dec).** This is Claude's reading of slide 6 with proposed sizes. Nothing is decided yet; the 8 questions are in `working-sheet.md` §4.
+**Status: round 2 (17 Dec).** The team member settled the idea; the sizes and layout are Claude's proposal, waiting for the OK (6 questions in `working-sheet.md` §6.7).
 
-The full reasoning is in `working-sheet.md`. Drawing: `plan.png`.
+The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
-## The proposal (all Claude's; confirm or correct)
+## Decided by the team member (17 Dec)
+
+- **A New York street:** the road is painted wood, not carpet.
+- **A 3D-printed loop** in one solid colour.
+- **Two or three taxis after the loop,** as the New York touch.
+- **Medium difficulty.**
+- **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
+
+## The design (Claude's proposal: confirm)
 
 - **The shot:**
-  - putt firmly and straight down a "road", through a funnel and round a 3D-printed loop about 42 cm across;
-  - a foam bumper stops the ball near the end;
-  - then a short putt to the cup. Par 2–3.
-- **Too soft:** the ball drops back out of the loop and rolls back to you. Play again from where it stops.
-- **Why it's different:** it's the one hole where you hit hard. The loop needs ≈ 3.2 m/s going in, a putt that would roll ≈ 8 m on carpet.
+  1. Putt firmly and straight through a funnel and round the loop.
+  2. The ball runs past the taxis into a foam stop at the end.
+  3. Putt round the angled taxi (T2) to the cup, parked at the kerb behind it.
+- **Par 3.**
+- **Too soft at the loop:** the ball rolls back to you. Play it again.
 
 | Part | Size (cm) |
 |---|---|
-| Overall | ≈ 61 × 332 outside; 58.6 × 330 inside |
-| Deck | 10 high (like holes 1 and 2); rails 10 |
-| Surface | Grey carpet as road, with a painted dashed centre line and a crosswalk |
+| Overall | ≈ 61 × 332 outside; 58.6 × 330 inside. With standing room ≈ 4.3 × 2.2 m |
+| Deck | 10 high (as holes 1 and 2); rails 10. Two modules, 173 and 159 long, joined under the loop |
+| Road | Painted plywood: textured grey, a yellow dashed centre line, a white crosswalk at the tee, clear matt varnish |
 | Tee | Centre line, 30 from the back rail |
-| Funnel | 105–150 from the back rail, narrowing to the loop's 11 cm mouth |
-| Loop | ≈ 42 across, 11 wide track with 2 cm lips; from 150 to 194; comes out 13 to the side. Printed in PETG in about 6 pieces |
-| Cup | 290 from the back rail, 18 left of the centre (off the exit line, so a rebound doesn't drop in too often) |
-| End | Foam bumper on the end rail |
+| Funnel | 105–150, narrowing to the loop's 11 cm mouth |
+| Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
+| Taxis | Three, each ≈ 30 × 12 × 10, printed yellow, screwed down. T1 at the left kerb (205–235), T3 at the right kerb (215–245), T2 pulling out at 20° (272–304) |
+| Cup | 255 from the back rail, 20 left of centre: at the kerb between T1 and T2 |
+| End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
 
-## Materials (rough)
+## Materials (estimates)
 
-- **Plywood:** ≈ 2 × 12 mm, about S$47. No cut list yet.
-- **The loop:** ≈ 20–30 printer-hours and 0.6–1 kg of PETG (estimate). **Print and test it first,** before cutting wood.
-- **Also:**
-  - grey needle-punch carpet (≈ 2 m²);
-  - road paint or tape;
-  - a pool noodle for the bumper;
-  - a cup sleeve as on holes 1 and 2.
+- **Plywood:** 2 × 12 mm, S$47.48 (cut list in `working-sheet.md` §6.5; no diagram until the OK).
+- **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
+- **Printing:** ≈ 40–55 printer-hours.
+  - The loop is ≈ 20–30 h in PETG.
+  - The taxis are ≈ 6–9 h each in yellow PLA.
+- **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
+
+## Before cutting wood
+
+1. Print the loop and test it with a real ball: does it get round, how fast does it come out, does it hop at the entry?
+2. Test the paint on an offcut against carpet.
+3. Measure the car for the 173 cm module.
 
 ## Open questions
 
-See `working-sheet.md` §4:
-1. the slide's numbers;
-2. the loop's size;
-3. what comes after the loop;
-4. the road;
-5. the loop's material;
-6. difficulty;
-7. the New York touch;
-8. the length.
+See `working-sheet.md` §6.7:
+1. the sizes;
+2. the taxis' layout;
+3. the paint;
+4. the two long modules;
+5. the loop's colour;
+6. printed or foam taxis.

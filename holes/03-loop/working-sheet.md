@@ -2,11 +2,23 @@
 
 Started 16 Dec. This is a working sheet: the team's idea, Claude's reading of it, the facts that fill its gaps, the questions to settle, and the answers as they come. Nothing here is decided until the answers log says so.
 
-Picture: `reference/team-deck-2026-12-15/06-hole-3-loop.jpg`. Deck summary: `docs/team-deck.md` §4. Drawing: `holes/03-loop/plan.png` (made by `tools/make_hole03_sheet.py`; change a number there and re-run).
+Picture: `reference/team-deck-2026-12-15/06-hole-3-loop.jpg`. Deck summary: `docs/team-deck.md` §4. Drawing of round 2: `holes/03-loop/plan.png` (made by `tools/make_hole03_sheet.py`; change a number there and re-run).
 
-**Where it stands (16 Dec): round 1.**
-- Claude's reading of the slide, with proposed sizes, is in section 2.
-- Eight questions are waiting for the team (section 4).
+**Where it stands (17 Dec): round 2 (section 6).**
+- **Settled by the team member:**
+  - a New York street;
+  - the road is painted wood (no carpet);
+  - the loop is 3D printed in one solid colour;
+  - two or three taxis after the loop;
+  - medium difficulty;
+  - the slide's numbers are only a visual reference: sizes come from what prints, the room and players standing outside.
+- **Claude's proposal, waiting for confirmation:**
+  - the loop ≈ 42 across;
+  - the lane 61 × 332 outside;
+  - the three taxis' places and the cup behind T2;
+  - the paint test and the foam stop;
+  - the cut list (6.5).
+- Sections 2–4 are round 1. Where they differ, section 6 wins.
 
 ## 1. The idea, as the team described it
 
@@ -108,7 +120,8 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 - **Rolling-ball loop speed:** v² = 27/7 g (R − r): energy conservation for a solid sphere rolling without slipping (textbook mechanics). The +20% for losses is Claude's estimate.
 - **Carpet drag:** ≈ 0.6 m/s² (archive doc 14); short grass ≈ 1.0 (assumed).
 - **The loop stalls on carpet:** the 27 Nov 3D model (`archive/status/3d-iter1-wip/notes/golf.md`).
-- **Printer:** `docs/printer-h2c.md`.
+- **Printer:** `docs/printer-h2c.md` (build volume 305 × 320 × 325 mm, one nozzle).
+- **Taxi scale:** a New York cab is roughly 4.5–5 m long (Claude's general knowledge), so 30 cm is about 1:16.
 
 ## 4. Questions for you
 
@@ -130,4 +143,165 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 
 | Date | Question | Answer | Decided? |
 |---|---|---|---|
-| | | Waiting for round 1 answers | |
+| 17 Dec | 1. The slide's numbers | "Purely for visual reference." Size the hole to what we can realistically print, the room, and players standing outside | Yes. Claude's sizing: 6.1 |
+| 17 Dec | 2. Loop size | "Again purely visual" | Claude proposes ≈ 42 (6.1); not confirmed |
+| 17 Dec | 3. After the loop | "Add 2 or 3 NYC taxis to fill in the gaps after the loop", since the theme is the road | Yes: taxis. Claude's layout: three, 6.3; not confirmed |
+| 17 Dec | 4. The road | "Probably street. We might even just paint the wood" | Yes: a New York street, painted wood. Partly right; how to make it work: 6.2 |
+| 17 Dec | 5. Loop material | "Solid colour" | Yes: printed, one solid colour |
+| 17 Dec | 6. Difficulty | "Medium" | Yes. Par 3 (6.3) |
+| 17 Dec | 7. New York touch | "Taxi maybe?" | Yes: the taxis are it; road paint (crosswalk, yellow centre line) adds to it |
+| 17 Dec | 8. Length | "Using the earlier reasoning find out what is reasonable" | Claude's answer: 61 × 332 (6.1); not confirmed |
+
+## 6. Round 2: a painted New York street with taxis (17 Dec)
+
+Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
+
+### 6.1 Sizing from first principles: the printer, the putt, the room
+
+- **The loop, ≈ 42 across (track floor). Three things set it:**
+  - **Printing:**
+    - At 42, the loop splits into four quarters of ≈ 23 × 23 × 15 (each carries a quarter of the 13 cm sideways shift), plus an entry and an exit piece.
+    - Each piece fits the H2C's 30.5 × 32 cm bed with room to spare.
+    - Above about 55, the quarters no longer fit, so it would need 6–8 pieces and more joins inside the track: more ridges for the ball to hit.
+  - **The putt:**
+    - A 42 loop needs ≈ 3.2 m/s going in: firm, but most adults and older kids can do it. That's "medium".
+    - At 30, almost any putt gets round, which is too easy. At 60, it needs ≈ 3.9 m/s, too hard for kids (2.2).
+  - **The look:**
+    - Its top is ≈ 52 above the floor: knee-high, about 4 times the rails, and visible across the room.
+    - The 30 cm taxis read as toy cars next to it, which is the right feel.
+- **The lane, 61 × 332 outside (58.6 × 330 inside):**
+  - **Width:**
+    - 61 is half a plywood sheet, so there's no waste.
+    - Nowhere is more than 30 from a rail, so even kids reach every ball.
+    - It fits the loop's funnel and taxis two abreast with a clear lane between them.
+    - Wider would only add wood and floor.
+  - **Length, built up from what has to fit:**
+
+    | Part | cm |
+    |---|---|
+    | Tee and crosswalk | 30 |
+    | Run-up to the funnel: room to line up a firm putt | 75 |
+    | Funnel | 45 |
+    | Loop | 44 |
+    | Taxis and the cup | ≈ 100 |
+    | Run-out to the foam | ≈ 36 |
+
+    Shorter squeezes the taxis together, which makes ball traps. Longer adds nothing to the play.
+  - **In the room:** ≈ 4.3 × 2.2 m with standing room, ≈ 9.5 m². That's half the ≈ 19–21 m² a hole the venue allows for 8 holes (`venue/README.md`), so it's the compact hole that balances holes 1 and 2.
+- **Deck:** 10 high, like holes 1 and 2 (the team chose 10 cm on 16 Dec). The cup needs the depth.
+
+### 6.2 Painting the wood instead of carpet: partly right
+
+- **What's good:**
+  - It's cheaper and simpler than carpet.
+  - It looks like a real road: grey, with a yellow centre line and a white crosswalk.
+  - The loop can start flush with the road, with no carpet edge to trip the ball. That matters more on this hole than any other.
+- **What it costs:**
+  - **The ball runs much further on smooth paint.** It leaves the loop at about 2.5–3 m/s. Hard surfaces were modelled at ≈ 0.15 m/s² drag, against ≈ 0.6 for carpet (archive model), so it could run 10–20 m.
+    - The taxis and the end stop have to take that speed (6.3).
+  - **The second putt is touchier on a fast surface.** A ball only drops at about 1.3 m/s or less (Claude's estimate), so it's harder to judge. That's part of "medium".
+  - **Joints show.** On paint, every module joint is a ridge the ball feels. Carpet would have covered it.
+- **How to make it work:**
+  - **Use textured floor paint, or mix fine sand into the grey.** It adds grip and drag, hides scuffs and looks more like asphalt.
+  - **Test an offcut before painting the hole:**
+    - roll a ball down a fixed slope (a book under a board);
+    - measure how far it goes on the painted offcut and on a piece of carpet;
+    - if paint runs more than about twice as far, use more texture.
+  - **Only one module joint, and it's hidden under the loop** (6.4).
+  - **Seal the paint with a clear matt varnish,** so putters don't scuff it on the night.
+
+### 6.3 The taxis and how the hole plays
+
+- **Three taxis, 3D printed in yellow, each ≈ 30 long × 12 wide × 10 tall:**
+  - about 1:16 scale;
+  - hollow shells with no bottom;
+  - each screwed down through the deck into printed bosses inside, so nothing is loose;
+  - no real logos: a generic yellow cab with a roof light and a chequer stripe.
+- **Where they go** (a: from the inside of the tee-end rail; c: from the centre line, + to the right from the tee):
+
+  | Taxi | Where | Why |
+  |---|---|---|
+  | T1 | Parked at the left kerb, a 205–235, touching the rail | Fills the left side after the loop |
+  | T3 | Parked at the right kerb, a 215–245, touching the rail | Fills the right side; it keeps 11 clear of the loop's exit line |
+  | T2 | Pulling out from the left kerb, angled 20°, a 272–304. Its far corner touches the rail | Hides the cup from where the ball usually stops |
+
+- **The cup:** parked at the kerb between T1 and T2, at a 255, 20 left of the centre line.
+- **How it plays:**
+  1. **Putt 1:** one firm, straight putt through the funnel and round the loop.
+     - The ball comes out 6.5 right of centre, running straight.
+     - It passes the taxis (14 or more clear of T2) into the foam at the end, and stops somewhere near the end.
+     - Too soft: it falls back out of the loop and rolls to the player, who plays it again.
+  2. **Putt 2:** the straight line to the cup is blocked by T2, so play round T2's near end. On a fast painted road, that's the skill shot.
+  3. **Par 3, medium.**
+     - A good player makes 2–3.
+     - A hole-in-one is very rare: the exit line and the foam's rebound both miss the cup by ≈ 26.
+- **Gaps:** every gap is either closed (a taxi touching a rail) or at least 11 cm.
+  - The tightest is 11 between T2 and the cup's edge; the next is 14 between T2 and the exit line.
+  - No ≈ 2.4 cm traps (`docs/design-rules.md`). Claude checked this with a small geometry script.
+- **The end stop:**
+  - **Start with half a pool noodle along the end rail.**
+  - **If balls bounce back too far on the paint,** hang a flap of felt or rubber strips in front of it, like a car-wash curtain. A ball that runs into a hanging flap loses almost all its speed.
+  - Test it with the loop.
+
+### 6.4 The loop on a painted road
+
+- **Printing:**
+  - one solid colour, in PETG (tough when a hard putt hits it);
+  - 4 quarters plus entry and exit pieces, bolted through flanges;
+  - the joins inside the track sanded smooth.
+- **Fixing it flush:** the hole's one module joint is at a 172, under the middle of the loop.
+  - Cut a notch ≈ 46 × 27 across the joint, half in each module top.
+  - Screw a 12 mm plywood insert to cleats underneath, set ≈ 0.4 cm (the track floor's thickness) below the road.
+  - The loop screws to the insert, so its track floor starts exactly level with the road.
+  - Shim with washers at the venue until a ball rolls on and off without a bump.
+  - The insert also ties the two modules together.
+- **Print and test the loop before the wood is cut:**
+  - will balls get round at a firm putt;
+  - how fast do they come out;
+  - do they hop at the entry.
+
+### 6.5 Cut list (12 mm plywood, cm; no diagram yet)
+
+- **2 × 12 mm, S$47.48** at Sing Mah Hup Kee's prices.
+- **Two modules:** module 1, 61 × 173.2 (the tee end to the joint under the loop); module 2, 61 × 159.2.
+  - **They're longer than the course's usual ≈ 122 module.** That's so the only joint hides under the loop. Most cars with the rear seats folded take about 160–175 (estimate). **Measure the car first;** if it doesn't fit, use three modules and fill and sand the second joint.
+
+| Part | Size | Qty | From |
+|---|---|---|---|
+| Module tops | 61 × 173.2 and 61 × 159.2 | 1 each | Sheet A ripped lengthwise into two 61 strips; one top from each strip |
+| Ribs (two at the edges and one down the middle of each module) | 173.2 × 8.8 and 159.2 × 8.8 | 3 each | Sheet B: six 8.8 strips |
+| End caps (the two ends, and both sides of the joint) | 58.6 × 8.8 | 4 | Rib strips' offcuts |
+| Side rails | 173.2 × 10 and 159.2 × 10 | 2 each | Sheet B: four 10 strips |
+| End rails | 58.6 × 10 | 2 | Rail strips' offcuts |
+| Funnel walls | ≈ 48 × 10 and ≈ 54 × 10, ends cut to the angle at home | 1 each | Rail strips' offcuts |
+| Loop insert | ≈ 46 × 27 | 1 | Sheet A's offcut |
+| Splice plates | 20 × 8 | 2 | Offcuts: across the joint, outside the rails |
+| Cup hole | ⌀ 11.1 | 1 | In module 2's top, at home |
+
+- **Spare:** two 61 × ≈ 70–85 pieces from sheet A and a ≈ 26 strip from sheet B.
+- **The drawing of the cuts comes after the OK.**
+
+### 6.6 What it needs
+
+| Item | Quantity | Cost (S$, estimate) |
+|---|---|---|
+| 12 mm plywood | 2 sheets | 47.48 |
+| Textured grey floor paint, yellow and white line paint, clear matt varnish | ≈ 1 L grey, small tins of yellow and white, ≈ 0.5 L varnish | ≈ 40–70 |
+| Loop (PETG, one colour) | ≈ 0.6–1 kg; ≈ 20–30 printer-hours | Filament |
+| Taxis (yellow PLA) | 3 × ≈ 350 g; 3 × ≈ 6–9 printer-hours | Filament |
+| Pool noodle, cup sleeve (10 cm of 110 mm uPVC, 3.6 foam pad), screws, cleats, washers | | Small |
+
+- **Printer time for hole 3:** ≈ 40–55 hours (estimate; slice to check). That's a third of the H2C's ≈ 150–200 hours before 31 Dec.
+- **If hours run short,** cut the taxis' bodies from XPS foam or stacked plywood offcuts and paint them yellow.
+- **Taxi model:**
+  - either a simple one Claude scripts (as with other printed parts);
+  - or a free model with a licence that allows it, credited at the hole.
+
+### 6.7 Round 2 questions
+
+1. **Sizes:** the loop ≈ 42 across, and the lane 61 × 332 (6.1)?
+2. **Three taxis where 6.3 puts them,** with the cup tucked behind T2? Or two taxis, which makes it easier?
+3. **Paint:** textured grey with sand, sealed, tested on an offcut first (6.2)?
+4. **Two long modules** (173 and 159) with the joint hidden under the loop? Can someone measure the car first?
+5. **The loop's colour,** and is PETG OK?
+6. **Taxis:** print them (≈ 20–27 h), or foam or wood bodies painted yellow?
