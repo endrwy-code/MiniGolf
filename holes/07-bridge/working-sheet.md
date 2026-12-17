@@ -178,6 +178,29 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 | 17 Dec | Q7, the greens | Rectangles, not the photo's T shapes | **Yes** |
 | 17 Dec | Q8, the place | Below hole 1, the same way round, as on the deck's plan (to check on the room layout) | **Yes.** All round 1 answered: next, the build and cut list |
 
+## 6. The build (17 Dec, after the round 1 answers)
+
+Drawings: `holes/07-bridge/build.png` and `for-the-carpenter/hole-07-cutting.png`, from `tools/make_hole07_build.py` (sizes in `B7`; the layout comes from `H7` in `make_hole07_sheet.py`). Claude's proposal, checked by an adversarial review (6.2); the team hasn't OK'd it yet.
+
+### 6.1 How it's built
+
+- **Three pieces:** the tee platform (70 × 80 inside, 71.2 × 82.4 outside), the bridge (180 × 25) and the goal platform (110 × 100 inside, 111.2 × 102.4 outside). 362.4 long overall; the river is 130 wide.
+- **Platforms:** hollow boxes like hole 1's island. Side rails stand on the floor, 20.8 high (10 above the 8 mm grass); ribs 8.8 high; the top sits on the ribs at 10, the grass on it at 10.8. Short front rails stand on the top from each tower's pier to the side rail, so nothing rolls off beside the bridge.
+- **Bridge:** one 180 piece, no joint: a 25 wide deck on two 9.6 ribs under its edges, standing on the floor, with three spacers. Its painted top is at 10.8, level with the grass. It can't sag.
+- **Cup:** 10 cm of 110 mm uPVC standing on the floor, a 4.4 cm foam pad inside: 6.4 deep below the grass.
+- **Plywood:** 2 sheets of 12 mm, S$47.48; the parts use 1.45 sheets' worth.
+
+### 6.2 The adversarial review (17 Dec)
+
+No blockers: every length and height checks, the front rails close the platform edges, the river is closed on all sides, the cup clears the ribs, and the packing is panel-saw cuts. Fixed in the build notes:
+1. **Level the bridge across its width at set-up.** It stands on two 12 mm rib edges, so an uneven floor passes straight through. A 0.5° tilt drifts a ball about 10 cm over the 1.8 s crossing (½ × 5/7 g sin 0.5° × 1.8²); at 12.5 it falls off. Spirit level at three points, shims under the ribs, then roll balls down the centre line.
+2. **The bridge's end brackets go outside:** the bridge is closed once built, so two L-brackets on each rib's river face, screwed to the platform's front rib, painted.
+3. **Assembly order:** the front rails and the towers are screwed up through the top before it goes on the ribs. Print threaded inserts into the towers' bases.
+4. **Grass edges** at both bridge ends: glued and trimmed flush.
+5. **Nits:** cut the bridge ribs last, to the measured grass top (12 mm ply is often 11.5); the goal's grass takes the roll's full 1 m width; a second roll of edging (holes 1 and 7 need 9.6 of 10 m), weighted, with light tape on top (a trip hazard in the dark); join each printed tower's halves firmly above the arches.
+
+**Raised with the team, not changed:** "a ball stopped on the bridge is played where it lies" (Q6) is hard to play. The ball can be 65 cm from the edging (the reach rule is about 60), a putter from the side passes through the cable strings, and painted plywood drags more than metal, so a weak putt stopping on the bridge may not be rare (the reviewer's estimate: about 1.25–1.45 m/s to cross, not measured). Options: move it to the start of the bridge, no penalty; or let players step onto the felt (taped down) to reach it.
+
 ## Sources
 
 - Brooklyn Bridge: [NPS, National Register documentation](https://npgallery.nps.gov/GetAsset/763eefb2-3e0e-44e3-be5e-c7bdd9608e7b) (tower 140 × 59 ft at the waterline, 276 ft 6 in above high water) · [Wikipedia](https://en.wikipedia.org/wiki/Brooklyn_Bridge) (main span 1,595.5 ft, deck 85 ft wide, arches 117 × 33.75 ft) · [Structure magazine, the bridge's masonry](https://www.structuremag.org/article/the-brooklyn-bridge-masonry-1860-2019/) · [ASCE](https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/07/new-yorks-brooklyn-bridge-is-an-engineering-marvel). Sources differ by a few feet on the heights.

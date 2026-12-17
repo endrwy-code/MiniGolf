@@ -3,7 +3,7 @@
 Usage:  python3 tools/make_cut_list.py
 Writes: for-the-carpenter/all-holes.svg and .png
 The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2) and
-tools/make_hole05_build.py (hole 5) and tools/make_hole06_build.py (hole 6): change a size
+tools/make_hole05_build.py (hole 5), tools/make_hole06_build.py (hole 6) and tools/make_hole07_build.py (hole 7): change a size
 there, re-run those and then this. The text version is for-the-carpenter/README.md; keep the two in step.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
@@ -14,6 +14,7 @@ import make_yard_sheets as Y          # noqa: E402
 import make_hole02_sheets as H2M      # noqa: E402
 import make_hole05_build as H5M       # noqa: E402
 import make_hole06_build as H6M       # noqa: E402
+import make_hole07_build as H7M       # noqa: E402
 
 from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  # noqa: E402
 
@@ -21,10 +22,12 @@ from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  
 HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "settled 16 Dec: cut it (measure the wheels before cutting the slots)", 4, 0, H2M.cut_sheets, "p2"),
-    ("Hole 5, the Arcade Board", "designed and reviewed; round 2 questions open (holes/05-arcade-board/README.md): confirm before cutting", 2, 1,
+    ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),
-    ("Hole 6, Pipes", "build drawn 16 Dec; wait for the team's OK (holes/06-pipes/README.md)", len(H6M.pack()), 0,
+    ("Hole 6, Pipes", "wait: the build still needs work (holes/06-pipes/README.md)", len(H6M.pack()), 0,
      H6M.cutting_sheet, "p6"),
+    ("Hole 7, the Bridge", "build drawn and reviewed 17 Dec; wait for the team's OK and the tape test (holes/07-bridge/README.md)", len(H7M.pack()), 0,
+     H7M.cutting_sheet, "p7"),
 ]
 
 

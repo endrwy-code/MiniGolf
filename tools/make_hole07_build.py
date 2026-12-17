@@ -182,17 +182,20 @@ def build_sheet():
     used, nsh = areas()
     sheets = pack()
     notes = [
-        "1. Shop: every part is a rectangle (cutting sheet). At home: the 111 mm cup hole in G1, 55 from its front edge on the centre line.",
-        f"2. Platforms: hollow boxes like hole 1's island. Side rails stand on the floor ({b['side_h']:g} high, 10 above the grass); ribs ({b['rib_h']:g}) stand on the floor",
-        "   between them; the top sits on the ribs, glued and screwed (pre-drill, 30 mm screws). The front rails stand on the top, from the tower to the side.",
-        f"3. Bridge: one 180 piece, no joint. Two ribs ({b['deck_rib_h']:g}) under its edges and three spacers; its top is level with the grass top ({b['surf']:g}).",
-        "   Check both ends with a straight edge: no step, no gap. Fix each end to the platform's front rib with two angle brackets inside.",
-        "4. Paint the bridge top metallic grey (two coats, sand lightly between) and the ribs' outsides as the steel truss. Roll a ball along it to check.",
-        f"5. Cup: {b['cup_pipe']} cm of 110 mm uPVC on the floor under the hole, a {b['cup_pad']:g} cm foam pad inside: 6.4 deep below the grass.",
-        "6. Towers: printed (each about four pieces), screwed down through the platform top from underneath; their outer piers stand beside the bridge.",
-        "7. River: blue felt on the floor under and beside the bridge, 180 × 130; lawn edging 10 high along both long sides, with short returns to the platforms. Cables: cord, taut, 3 outside the deck.",
-        "8. Transport: the bridge is 180 long, so it needs an MPV or a car with the seats folded. Measure the car.",
-        "9. Before cutting the bridge: the tape test (working-sheet §3.2): ten people, two tape lines 2.2 m long at 20, 25 and 30 apart.",
+        "1. Shop: every part is a rectangle (cutting sheet). At home: the 111 mm cup hole in G1. Cut the bridge ribs last, to the measured height",
+        "   of the finished grass top less the deck (12 mm ply is often 11.5).",
+        f"2. Platforms: hollow boxes like hole 1's island. Side rails stand on the floor ({b['side_h']:g} high, 10 above the grass); ribs ({b['rib_h']:g}) between them.",
+        "   Before the top goes on: screw the front rails (standing on the top's front edge) and the towers' bases up through the top. Then glue and screw",
+        "   the top onto the ribs (pre-drill, 30 mm screws). Print threaded inserts into the towers' bases: people will lean on them.",
+        f"3. Bridge: one 180 piece, no joint: two ribs ({b['deck_rib_h']:g}) under its edges and three spacers; its top level with the grass top ({b['surf']:g}).",
+        "   Fix each end with two L-brackets on the ribs' outer (river) faces, screwed to the platform's front rib, painted to match. No step, no gap.",
+        "4. Paint the bridge top metallic grey (two coats, sand lightly between) and the ribs' outsides as the steel truss.",
+        "5. Grass: glue its edge at both bridge ends and trim it flush with the plywood, so no frayed edge lifts or turns the ball.",
+        f"6. Cup: {b['cup_pipe']} cm of 110 mm uPVC on the floor under the hole, a {b['cup_pad']:g} cm foam pad inside: 6.4 deep below the grass.",
+        "7. River: blue felt taped to the floor, 180 × 130; lawn edging 10 high along both sides with short returns, weighted, light tape on top.",
+        "8. SET-UP: level the bridge across its width at three points with a spirit level, shim under the ribs, then roll balls down the centre line.",
+        "   A 0.5° tilt drifts a ball about 10 cm over the crossing, almost off a 25 cm deck.",
+        "9. Transport: the bridge is 180 × 25 × 10.8: an MPV or a car with the seats folded. Before cutting the bridge: the tape test (§3.2).",
     ]
     for i, n_ in enumerate(notes):
         out.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))

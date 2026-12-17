@@ -40,7 +40,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | 🟡 round 4 (17 Dec): box moves before the corner, 3 crossing pipes to 3 exits round the corner, an obstacle; reading to confirm | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
-| 7 | Bridge | ✅ 17 Dec: level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test), printed towers, hole 1's water rule | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Build and cut list next; do the tape test |
+| 7 | Bridge | ✅ 17 Dec: level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | OK `holes/07-bridge/build.png`; tape test; the stopped-on-bridge rule |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -89,7 +89,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Hole 1's statue: start now (`holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | Start Thu 17 |
 | ⬜ | Hole 3's loop: print one section and test it, once its size is agreed | | Mon 21 |
 | ⬜ | Hole 2's three fillers: design them after measuring the wheels, then print | | Wed 23 |
-| ⬜ | Hole 7's towers, once its questions are answered | | Thu 24 |
+| ⬜ | Hole 7's towers (design settled 17 Dec) | | Thu 24 |
 
 ### Building
 
@@ -118,7 +118,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 |---|---|---|---|
 | 1 | Statue, 60 cm, three pieces plus pins, ≈ 1 kg | 15–25 | ⬜ settled; ready to print |
 | 3 | Loop, about 6 pieces of PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ size (≈ 42) waits for the OK |
-| 7 | Two towers | 16–24 | ⬜ waits for round 1's answers |
+| 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
 | **Planned so far** | | **≈ 69–106** | Leaves ≈ 45–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
@@ -157,10 +157,10 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 - **6 Pipes (332.4 × 262.4, ≈ 332 × 298 with the tray; 4 × 12 mm, S$94.96):**
   - an L lane, 60 wide: a raised deck 24 off the floor for leg 1 and the corner, then a green 10 off the floor with the cup;
   - after the corner, a 70 cm box with three mouths: Express (lucky, near the cup), Local (beside the cup) and Wrong Way (unlucky, into a tray: back to the start). Subway theme.
-- **7 Bridge (≈ 360 × 132; a proposal):**
-  - putt from a tee platform across a 180 × 25 cm bridge with no rails to a goal platform;
+- **7 Bridge (362.4 × 130; settled 17 Dec, build waiting for the OK):**
+  - putt from a tee platform across a level Brooklyn Bridge, 180 × 25 cm, painted plywood, no rails, to a goal platform;
   - fall off into the "river" (blue felt): +1, replay;
-  - printed towers 46 cm tall.
+  - printed towers 46 cm above the deck; level the bridge at set-up.
 - **4 Broadway, 8 Sand, 9 Hoops and 10 Quarter pipe:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
