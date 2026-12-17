@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Hole 4, the Subway Car (round 3, 17 Dec): the plan, how it's built, and the cutting diagram.
 
+Round 3, after the adversarial review (17 Dec): door boards, 20 mm poles, the bank line, cup, joints fixed.
+
 Usage:  python3 tools/make_hole04_build.py
 Writes: holes/04-subway-car/plan.svg and .png             from above and from the side, every size
         for-the-carpenter/hole-04-cutting.svg and .png    the parts packed onto 122 x 244 sheets of 12 mm plywood
@@ -30,10 +32,10 @@ B4 = {
     "doors": (30.0, 120.0, 240.0, 330.0),   # door centres, both sides: the module joints fall in doors
     "tee_x": 22.0,               # the tee spot, on the centre line
     "cup_x": 330.0,              # the cup, on the centre line, 30 from the cab wall (team: far at the end)
-    "poles": ((75, 0), (110, 9), (165, -9), (200, 9), (250, -9), (290, 0)),   # (x, y): the slalom
-    "pole_d": 1.2,               # 12 mm rod or dowel, standing on the room floor through the deck
+    "poles": ((75, 0), (110, -9), (165, -9), (200, 9), (250, -9), (290, 0)),   # (x, y): the slalom (110 at -9 opens one bank line)
+    "pole_d": 2.0,               # 20 mm aluminium tube (review: 12 mm dowel snaps, and reads as random, not as gates)
     "ribs": ((0.6, 45, 90, 119.4), (0.6, 60, 119.4), (0.6, 30, 70, 119.4)),   # rib centres in each module
-    "cup_pipe": 10, "cup_pad": 3.5,   # 10 cm of 110 mm uPVC on the floor + a 3.5 foam pad: 6.5 deep
+    "cup_pipe": 9, "cup_pad": 1.3,    # 9 cm of 110 mm uPVC glued in the hole, 1.2 ply disc + 1.3 foam in the bottom: 6.5 deep
     "kerf": 0.4,
 }
 B = B4
@@ -53,6 +55,25 @@ def seat_runs():
     return [(edges[i], edges[i + 1]) for i in range(0, len(edges), 2) if edges[i + 1] - edges[i] > 1]
 
 
+def joints():
+    out, x = [], 0.0
+    for m in B["mods"][:-1]:
+        x += m
+        out.append(x)
+    return out
+
+
+def door_boards():
+    """(full boards, half boards): a door that straddles a module joint gets two half boards a side."""
+    full = half = 0
+    for d in B["doors"]:
+        if any(abs(d - j) < B["door_w"] / 2 for j in joints()):
+            half += 4
+        else:
+            full += 2
+    return full, half
+
+
 def parts():
     """(id, part, length, width, qty, note). All 12 mm, all rectangles."""
     b, T = B, B["t"]
@@ -68,9 +89,10 @@ def parts():
     for i, (ln, q) in enumerate(sorted(runs.items())):
         out.append((f"S{i+1}", f"seat block, {ln:g} long", ln, b["seat_d"], q, "top; front and back boards below"))
         out.append((f"S{i+1}f", f"seat front + back, {ln:g} long", ln, b["seat_h"] - T, 2 * q, "the front is the rail"))
-    ends = sum(1 if (x0 == 0 or x1 == b["L"]) else 2 for x0, x1 in seat_runs()) * 2
-    out.append(("Sc", "seat end caps", b["seat_d"] - 2 * T, b["seat_h"] - T, ends, "close each seat end by a door"))
-    out.append(("P", "pole feet (3 layers each)", 8.0, 8.0, 3 * len(b["poles"]), "under the deck: 12 mm hole through"))
+    full, half = door_boards()
+    out.append(("D1", "door boards (rail across a door)", b["door_w"], b["seat_h"], full, "in line with the seat fronts; door printed behind"))
+    out.append(("D2", "door boards, split at a joint", b["door_w"] / 2, b["seat_h"], half, "one each side of the module joint"))
+    out.append(("P", "pole feet (5 layers each)", 8.0, 8.0, 5 * len(b["poles"]), "under the deck: 20 mm hole through; screw to the deck"))
     return out
 
 
@@ -115,14 +137,18 @@ def rect(x, y, w, h, fill, stroke=INK, sw=1.0, extra=""):
     return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
 
 
+def bank_x():
+    """Where a mirror bounce off the left seat front joins the tee to the cup (both on the centre line)."""
+    return (B["tee_x"] + B["cup_x"]) / 2
+
+
 def checks():
     """Gaps a ball must pass, and reach. Returns lines of text."""
     b, r = B, 4.27 / 2
     out = []
     half = b["aisle"] / 2
     for x, y in b["poles"]:
-        in_door = any(abs(x - d) < b["door_w"] / 2 for d in b["doors"])
-        edge = b["W"] / 2 if in_door else half
+        edge = half                       # door boards keep the aisle 42 everywhere
         g1, g2 = edge - abs(y) - b["pole_d"] / 2, edge + abs(y) - b["pole_d"] / 2
         out.append(f"pole at {x:g}: gaps {min(g1, g2):.1f} and {max(g1, g2):.1f} (ball 4.3)")
     # straight line tee -> cup blocked?
@@ -170,8 +196,13 @@ def plan_sheet():
             out.append(f'<line x1="{X(d - b["door_w"] / 2):.1f}" y1="{Y(yw):.1f}" x2="{X(d + b["door_w"] / 2):.1f}" y2="{Y(yw):.1f}" '
                        f'stroke="#f2c14e" stroke-width="5"/>')
     out.append(t(X(b["doors"][1]), Y(hw + T) - 8, "doors (printed on the walls; the wall is unbroken)", 12, INK2, "middle"))
-    # cab
-    out.append(rect(X(L - 3), Y(hw), 3 * S, b["W"] * S, CAB_C, INK, 1))
+    # door boards (rails across the doors)
+    for d in b["doors"]:
+        for s_ in (1, -1):
+            yy = s_ * (hw - b["seat_d"]) + (T if s_ > 0 else 0)
+            out.append(rect(X(d - b["door_w"] / 2), Y(yy), b["door_w"] * S, T * S, "#f2c14e", INK, 0.8))
+    # foam strip on the cab wall
+    out.append(rect(X(L - 1), Y(hw - b["seat_d"]), 1 * S, b["aisle"] * S, "#e07a5f", INK, 0.8))
     out.append(t(X(L), Y(-hw - T) + 30, "cab end ▸", 13, INK, "end", "bold"))
     out.append(t(X(-T), Y(-hw - T) + 30, "◂ tee end", 13, INK, "start", "bold"))
     # poles
@@ -184,10 +215,10 @@ def plan_sheet():
     out.append(f'<circle cx="{X(b["cup_x"]):.1f}" cy="{Y(0):.1f}" r="{5.55 * S:.1f}" fill="#111" stroke="#fff" stroke-width="2"/>')
     out.append(t(X(b["cup_x"]), Y(0) + 4, "cup", 10, "#fff", "middle", "bold"))
     # one sample line: bank off a seat front
-    out.append(f'<polyline points="{X(b["tee_x"]):.1f},{Y(0):.1f} {X(144):.1f},{Y(b["aisle"] / 2 - 2.2):.1f} '
+    out.append(f'<polyline points="{X(b["tee_x"]):.1f},{Y(0):.1f} {X(bank_x()):.1f},{Y(b["aisle"] / 2 - 2.2):.1f} '
                f'{X(b["cup_x"]):.1f},{Y(0):.1f}" fill="none" stroke="{EST}" stroke-width="1.5" stroke-dasharray="3 4"/>')
-    out.append(t(X(L / 2), Y(-hw - T) + 52, "Dashed: one bank shot that clears every pole by a mirror bounce (a window about 12 long, at 138–150). "
-                 "Most players will thread a gap, then putt again: par 3.", 12, EST, "middle"))
+    out.append(t(X(L / 2), Y(-hw - T) + 52, f"Dashed: the one bank ace, off the left seat front at about {bank_x():.0f} (mirror bounce; a real rail kicks steeper, so find it in the test). "
+                 "Most players thread a gap, then putt again: par 3.", 12, EST, "middle"))
     # dims
     out.append(dim(X(-T), Y(hw + T) - 44, X(L + T), Y(hw + T) - 44, f"{L + 2 * T:g} outside, {L:g} inside", -12, INK2, size=12))
     xa = 0
@@ -225,23 +256,24 @@ def plan_sheet():
     sheets = pack()
     ck = checks()
     notes = [
-        f"Play: tee on the centre line {b['tee_x']:g} from the tee wall; cup on the centre line by the cab. Poles on the centre line at 75 and 290 block the straight putt,",
-        "   and the four between zigzag 9 off the centre: thread the gaps or bank off a seat front. Players stand along either long side.",
-        f"Reach: a 70° putter shaft clears a {b['wall']:g} wall when the ball is {b['shaft_min']:.1f} or more inside it. A ball against a seat front is 11 in: fine.",
-        "   In a doorway a ball can lie against the wall: play it from the other side (≈ 58 in, inside the 60 reach), or the rule below.",
-        "   Proposed rule: a ball touching a wall or a pole may be moved one putter-head (10) straight away from it, no penalty.",
+        f"Play: tee on the centre line {b['tee_x']:g} from the tee wall; cup on the centre line by the cab. Poles on the centre line at 75 and 290 block the straight putt;",
+        "   the four between sit 9 off the centre (110, 165 and 250 right, 200 left): thread the gaps, or try the bank ace off the left seats. Stand along either long side.",
+        f"Reach: a 70° putter shaft clears a {b['wall']:g} wall when the ball is {b['shaft_min']:.1f} or more inside it. A ball against a seat front or door board is 11 in: fine.",
+        "   Proposed rule: a ball touching a pole or an end wall may be moved one putter-head (10) straight away from it, no penalty.",
         "Gaps (all well over a ball): " + "; ".join(ck[:3]) + ";",
         "   " + "; ".join(ck[3:6]) + ". " + ck[6] + ".",
         f"Modules: three boxes, {b['mods'][0] + T:g}, {b['mods'][1]:g} and {b['mods'][2] + T:g} long × {b['W'] + 2 * T:g} wide × {b['wall_h']:g} tall. Joints fall in doorways, so no seat crosses one.",
-        "   Bolt the modules through the touching ribs (2 × M8 each joint). Level them with shims; the floor vinyl is cut at each joint: press the edges flat, no step.",
+        "   Bolt the modules through the touching ribs (2 × M8 each joint) and clip the wall tops together (one M8 or a hook-and-eye near the top of each wall joint).",
+        "   Level them with shims; the floor vinyl is cut at each joint: press the edges flat, no step.",
         f"Decks: 12 mm top on ribs {b['rib_h']:g} tall between the side walls; the walls stand on the room floor. Glue and screw (pre-drill, 30 mm screws).",
-        f"Seats: boxes of 12 mm (top {b['seat_d']:g} deep, front and back boards, end caps by the doors), {b['seat_h']:g} tall: the fronts are the rails.",
-        "   Screw them down through the deck from below and to the wall. 3D-printed seat covers (individual seats) glue on top.",
-        f"Poles: {len(b['poles'])} × 12 mm aluminium rod or hardwood dowel painted silver, {b['wall_h']:g} long, standing on the room floor through a 12 mm hole",
-        "   in the deck and a 3-layer foot block glued under it. Push-fit, so they come out for transport. Printed base flange and cap on each.",
-        f"Cup: {b['cup_pipe']} cm of 110 mm uPVC on the room floor under the 111 mm hole, a {b['cup_pad']:g} foam pad inside: {b['top'] + b['cup_pipe'] - b['top'] - b['cup_pad']:.1f} deep.",
+        f"Seats: boxes of 12 mm (top {b['seat_d']:g} deep, front and back boards), {b['seat_h']:g} tall: the fronts are the rails. Screw down through the deck from below,",
+        "   and the back boards to the wall every 15 (the seats brace the low walls). Door boards (yellow) run the rail across every door: no pockets. Printed seat covers on top.",
+        f"Poles: {len(b['poles'])} × 20 mm aluminium tube, {b['wall_h']:g} long, standing on the room floor through a 20 mm hole in the deck and a 5-layer foot block (6 tall)",
+        "   glued and screwed under it: 7.2 of grip. Push-fit, so they come out for transport. Printed base flange (3 mm or less, chamfered) and cap.",
+        f"Cup: {b['cup_pipe']} cm of 110 mm uPVC glued into the 111 mm hole, top flush with the deck, a 12 mm ply disc glued in its bottom, {b['cup_pad']:g} foam on it: 6.5 deep.",
+        "   It hangs 1 off the room floor and travels with module 3. A 1 cm foam or rubber strip, 5 tall, along the cab wall (red) stops overhits bouncing back.",
         "Print (vinyl, matte laminate; course rule): car floor (anti-slip floor-graphic laminate), outer walls, inner walls above the seats, both ends.",
-        "   About 8 m² in all (estimate). Sand and seal the plywood first; wrap or paint the edges. The floor plays fast: test the pace on an offcut.",
+        "   About 8 m² in all (estimate). Sand and seal the plywood first; wrap or paint the edges. The floor plays fast: test the pace and the roll on an offcut.",
     ]
     for i, n_ in enumerate(notes):
         out.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))
@@ -261,8 +293,8 @@ def cutting_sheet():
     b = [t(40, 56, "Hole 4, the Subway Car: cutting diagram and parts (cm)", 30, INK, weight="bold"),
          t(40, 90, f"{n} sheets of 12 mm plywood, 122 × 244 (S${n * PRICES['12']:.2f} at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {B['kerf']} between parts.", 16, INK2),
-         t(40, 114, "Round 3 proposal, not settled: don't cut yet. Every part is a rectangle. At home: the cup hole and the 6 pole holes.", 16, EST)]
-    cols = {"F": "#e4e7ea", "W": "#d9e6f2", "E": "#d9e6f2", "R": "#efe3cd", "S": "#dbe5f5", "P": "#f2e6d9"}
+         t(40, 114, "Round 3 proposal, not settled: don't cut yet. Every part is a rectangle. At home: the cup hole and the 6 pole holes (20 mm).", 16, EST)]
+    cols = {"F": "#e4e7ea", "W": "#d9e6f2", "E": "#d9e6f2", "R": "#efe3cd", "S": "#dbe5f5", "P": "#f2e6d9", "D": "#f6e3a8"}
     y0 = 140
     for i, items in enumerate(sheets):
         b.append(t(40, y0 + 18, f"12 mm sheet {i + 1}", 17, INK, weight="bold"))
@@ -290,11 +322,12 @@ def cutting_sheet():
         b.append(t(tx + 400, ty, note, 12, INK3))
     ty += 40
     b.append(t(tx, ty, "Also needed (not plywood)", 15, INK, weight="bold"))
-    hw = ["10 cm of 110 mm uPVC (cup sleeve), a 3.5 cm foam pad; 111 mm hole saw (shared)",
-          f"{len(B['poles'])} × 12 mm aluminium rod or hardwood dowel, {B['wall_h']:g} long; 12 mm drill bit",
+    hw = ["9 cm of 110 mm uPVC (cup sleeve), a ply disc and 1.3 cm foam; 111 mm hole saw (shared)",
+          f"{len(B['poles'])} × 20 mm aluminium tube, {B['wall_h']:g} long; 20 mm spade or Forstner bit",
+          "1 cm foam or rubber strip, 42 × 5, for the cab wall",
           "Printed vinyl, matte laminate, ≈ 8 m² (floor with anti-slip laminate): price not checked",
           "3D prints: seat covers ≈ 15–20 h, pole flanges and caps ≈ 2 h (estimates)",
-          "4 × M8 bolts with washers and wing nuts (module joints); 30 mm screws, PVA glue",
+          "8 × M8 bolts, washers, wing nuts (4 at the ribs, 4 at the wall tops); 30 mm screws, PVA glue",
           "Non-slip underlay under the modules"]
     for i, h_ in enumerate(hw):
         b.append(t(tx, ty + 22 + i * 19, h_, 13, INK2))

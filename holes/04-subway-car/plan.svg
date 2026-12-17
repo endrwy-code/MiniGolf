@@ -76,27 +76,35 @@
 <line x1="1463.5" y1="201.5" x2="1568.5" y2="201.5" stroke="#f2c14e" stroke-width="5"/>
 <line x1="1463.5" y1="458.5" x2="1568.5" y2="458.5" stroke="#f2c14e" stroke-width="5"/>
 <text x="634.0" y="191.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >doors (printed on the walls; the wall is unbroken)</text>
-<rect x="1629.4" y="204.0" width="12.6" height="252.0" fill="#555b66" stroke="#1d2433" stroke-width="1" />
+<rect x="203.5" y="236.8" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="203.5" y="418.2" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="581.5" y="236.8" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="581.5" y="418.2" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="1085.5" y="236.8" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="1085.5" y="418.2" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="1463.5" y="236.8" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="1463.5" y="418.2" width="105.0" height="5.0" fill="#f2c14e" stroke="#1d2433" stroke-width="0.8" />
+<rect x="1637.8" y="241.8" width="4.2" height="176.4" fill="#e07a5f" stroke="#1d2433" stroke-width="0.8" />
 <text x="1642.0" y="491.0" font-size="13" fill="#1d2433" text-anchor="end" font-weight="bold" >cab end ▸</text>
 <text x="125.0" y="491.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >◂ tee end</text>
-<circle cx="445.0" cy="330.0" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="445.0" cy="330.0" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
 <text x="445.0" y="321.0" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >75</text>
-<circle cx="592.0" cy="292.2" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
-<text x="592.0" y="283.2" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >110</text>
-<circle cx="823.0" cy="367.8" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="592.0" cy="367.8" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<text x="592.0" y="358.8" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >110</text>
+<circle cx="823.0" cy="367.8" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
 <text x="823.0" y="358.8" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >165</text>
-<circle cx="970.0" cy="292.2" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="970.0" cy="292.2" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
 <text x="970.0" y="283.2" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >200</text>
-<circle cx="1180.0" cy="367.8" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="1180.0" cy="367.8" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
 <text x="1180.0" y="358.8" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >250</text>
-<circle cx="1348.0" cy="330.0" r="3.0" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="1348.0" cy="330.0" r="4.2" fill="#d8d8d8" stroke="#1d2433" stroke-width="1.5"/>
 <text x="1348.0" y="321.0" font-size="10" fill="#4a5263" text-anchor="middle" font-weight="normal" >290</text>
 <circle cx="222.4" cy="330.0" r="9.2" fill="#fff" stroke="#1d2433" stroke-width="2"/>
 <text x="222.4" y="334.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
 <circle cx="1516.0" cy="330.0" r="23.3" fill="#111" stroke="#fff" stroke-width="2"/>
 <text x="1516.0" y="334.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" >cup</text>
-<polyline points="222.4,330.0 734.8,251.0 1516.0,330.0" fill="none" stroke="#b0552e" stroke-width="1.5" stroke-dasharray="3 4"/>
-<text x="886.0" y="513.0" font-size="12" fill="#b0552e" text-anchor="middle" font-weight="normal" >Dashed: one bank shot that clears every pole by a mirror bounce (a window about 12 long, at 138–150). Most players will thread a gap, then putt again: par 3.</text>
+<polyline points="222.4,330.0 869.2,251.0 1516.0,330.0" fill="none" stroke="#b0552e" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="886.0" y="513.0" font-size="12" fill="#b0552e" text-anchor="middle" font-weight="normal" >Dashed: the one bank ace, off the left seat front at about 176 (mirror bounce; a real rail kicks steeper, so find it in the test). Most players thread a gap, then putt again: par 3.</text>
 <line x1="125.0" y1="155.0" x2="1647.0" y2="155.0" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="125.0" y1="150.0" x2="125.0" y2="160.0" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="1647.0" y1="150.0" x2="1647.0" y2="160.0" stroke="#4a5263" stroke-width="1.2"/>
@@ -151,23 +159,24 @@
 <text x="1661.0" y="680.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >seat tops 20</text>
 <text x="1661.0" y="617.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >wall tops 35 (25 above the car floor)</text>
 <text x="40.0" y="830.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >3. How it plays and how it's built</text>
-<text x="40.0" y="860.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Play: tee on the centre line 22 from the tee wall; cup on the centre line by the cab. Poles on the centre line at 75 and 290 block the straight putt,</text>
-<text x="40.0" y="882.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   and the four between zigzag 9 off the centre: thread the gaps or bank off a seat front. Players stand along either long side.</text>
-<text x="40.0" y="904.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Reach: a 70° putter shaft clears a 25 wall when the ball is 9.1 or more inside it. A ball against a seat front is 11 in: fine.</text>
-<text x="40.0" y="926.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   In a doorway a ball can lie against the wall: play it from the other side (≈ 58 in, inside the 60 reach), or the rule below.</text>
-<text x="40.0" y="948.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Proposed rule: a ball touching a wall or a pole may be moved one putter-head (10) straight away from it, no penalty.</text>
-<text x="40.0" y="970.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Gaps (all well over a ball): pole at 75: gaps 20.4 and 20.4 (ball 4.3); pole at 110: gaps 20.4 and 38.4 (ball 4.3); pole at 165: gaps 11.4 and 29.4 (ball 4.3);</text>
-<text x="40.0" y="992.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   pole at 200: gaps 11.4 and 29.4 (ball 4.3); pole at 250: gaps 20.4 and 38.4 (ball 4.3); pole at 290: gaps 20.4 and 20.4 (ball 4.3). straight tee-to-cup line blocked by the poles at 75, 290.</text>
-<text x="40.0" y="1014.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Modules: three boxes, 121.2, 120 and 121.2 long × 62.4 wide × 35 tall. Joints fall in doorways, so no seat crosses one.</text>
-<text x="40.0" y="1036.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Bolt the modules through the touching ribs (2 × M8 each joint). Level them with shims; the floor vinyl is cut at each joint: press the edges flat, no step.</text>
+<text x="40.0" y="860.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Play: tee on the centre line 22 from the tee wall; cup on the centre line by the cab. Poles on the centre line at 75 and 290 block the straight putt;</text>
+<text x="40.0" y="882.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the four between sit 9 off the centre (110, 165 and 250 right, 200 left): thread the gaps, or try the bank ace off the left seats. Stand along either long side.</text>
+<text x="40.0" y="904.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Reach: a 70° putter shaft clears a 25 wall when the ball is 9.1 or more inside it. A ball against a seat front or door board is 11 in: fine.</text>
+<text x="40.0" y="926.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Proposed rule: a ball touching a pole or an end wall may be moved one putter-head (10) straight away from it, no penalty.</text>
+<text x="40.0" y="948.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Gaps (all well over a ball): pole at 75: gaps 20.0 and 20.0 (ball 4.3); pole at 110: gaps 11.0 and 29.0 (ball 4.3); pole at 165: gaps 11.0 and 29.0 (ball 4.3);</text>
+<text x="40.0" y="970.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   pole at 200: gaps 11.0 and 29.0 (ball 4.3); pole at 250: gaps 11.0 and 29.0 (ball 4.3); pole at 290: gaps 20.0 and 20.0 (ball 4.3). straight tee-to-cup line blocked by the poles at 75, 290.</text>
+<text x="40.0" y="992.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Modules: three boxes, 121.2, 120 and 121.2 long × 62.4 wide × 35 tall. Joints fall in doorways, so no seat crosses one.</text>
+<text x="40.0" y="1014.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Bolt the modules through the touching ribs (2 × M8 each joint) and clip the wall tops together (one M8 or a hook-and-eye near the top of each wall joint).</text>
+<text x="40.0" y="1036.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Level them with shims; the floor vinyl is cut at each joint: press the edges flat, no step.</text>
 <text x="40.0" y="1058.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Decks: 12 mm top on ribs 8.8 tall between the side walls; the walls stand on the room floor. Glue and screw (pre-drill, 30 mm screws).</text>
-<text x="40.0" y="1080.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Seats: boxes of 12 mm (top 9 deep, front and back boards, end caps by the doors), 10 tall: the fronts are the rails.</text>
-<text x="40.0" y="1102.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Screw them down through the deck from below and to the wall. 3D-printed seat covers (individual seats) glue on top.</text>
-<text x="40.0" y="1124.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Poles: 6 × 12 mm aluminium rod or hardwood dowel painted silver, 35 long, standing on the room floor through a 12 mm hole</text>
-<text x="40.0" y="1146.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   in the deck and a 3-layer foot block glued under it. Push-fit, so they come out for transport. Printed base flange and cap on each.</text>
-<text x="40.0" y="1168.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Cup: 10 cm of 110 mm uPVC on the room floor under the 111 mm hole, a 3.5 foam pad inside: 6.5 deep.</text>
-<text x="40.0" y="1190.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Print (vinyl, matte laminate; course rule): car floor (anti-slip floor-graphic laminate), outer walls, inner walls above the seats, both ends.</text>
-<text x="40.0" y="1212.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   About 8 m² in all (estimate). Sand and seal the plywood first; wrap or paint the edges. The floor plays fast: test the pace on an offcut.</text>
-<text x="40.0" y="1258.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.45 sheets' worth. Cutting: for-the-carpenter/hole-04-cutting.png.</text>
+<text x="40.0" y="1080.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Seats: boxes of 12 mm (top 9 deep, front and back boards), 10 tall: the fronts are the rails. Screw down through the deck from below,</text>
+<text x="40.0" y="1102.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   and the back boards to the wall every 15 (the seats brace the low walls). Door boards (yellow) run the rail across every door: no pockets. Printed seat covers on top.</text>
+<text x="40.0" y="1124.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Poles: 6 × 20 mm aluminium tube, 35 long, standing on the room floor through a 20 mm hole in the deck and a 5-layer foot block (6 tall)</text>
+<text x="40.0" y="1146.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   glued and screwed under it: 7.2 of grip. Push-fit, so they come out for transport. Printed base flange (3 mm or less, chamfered) and cap.</text>
+<text x="40.0" y="1168.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Cup: 9 cm of 110 mm uPVC glued into the 111 mm hole, top flush with the deck, a 12 mm ply disc glued in its bottom, 1.3 foam on it: 6.5 deep.</text>
+<text x="40.0" y="1190.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   It hangs 1 off the room floor and travels with module 3. A 1 cm foam or rubber strip, 5 tall, along the cab wall (red) stops overhits bouncing back.</text>
+<text x="40.0" y="1212.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Print (vinyl, matte laminate; course rule): car floor (anti-slip floor-graphic laminate), outer walls, inner walls above the seats, both ends.</text>
+<text x="40.0" y="1234.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   About 8 m² in all (estimate). Sand and seal the plywood first; wrap or paint the edges. The floor plays fast: test the pace and the roll on an offcut.</text>
+<text x="40.0" y="1280.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.51 sheets' worth. Cutting: for-the-carpenter/hole-04-cutting.png.</text>
 <text x="40.0" y="1460.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's drawing from the round 2 answers; for the team to check. Heights above the room floor.</text>
 </svg>

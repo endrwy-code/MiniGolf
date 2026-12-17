@@ -103,7 +103,7 @@ Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at th
 
 ## Hole 4, Subway Car: round 3, wait
 
-3 sheets of 12 mm, every part a rectangle. Diagram and part list: `hole-04-cutting.png` (made by `tools/make_hole04_build.py`). Floor decks 120 × 60 (3), side walls 121.2 × 35 (4) and 120 × 35 (2), end walls 60 × 35 (2), ribs 60 × 8.8 (11), seat parts 9 and 8.8 wide in 17.5, 65 and 95 lengths, end caps 6.6 × 8.8 (16), pole feet 8 × 8 (18). At home: the 111 mm cup hole and six 12 mm pole holes.
+3 sheets of 12 mm, every part a rectangle. Diagram and part list: `hole-04-cutting.png` (made by `tools/make_hole04_build.py`). Floor decks 120 × 60 (3), side walls 121.2 × 35 (4) and 120 × 35 (2), end walls 60 × 35 (2), ribs 60 × 8.8 (11), seat parts 9 and 8.8 wide in 17.5, 65 and 95 lengths, door boards 25 × 10 (4) and 12.5 × 10 (8), pole feet 8 × 8 (30). At home: the 111 mm cup hole and six 20 mm pole holes.
 
 ## Hole 5, Arcade Board: settled, cut now
 

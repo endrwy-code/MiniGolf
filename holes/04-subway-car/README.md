@@ -1,17 +1,19 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: round 3 (17 Dec): drawn, for the team to check.** `plan.png` (plan, side, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22). Not settled: don't cut yet.
+**Status: round 3 (17 Dec): drawn and reviewed (adversarial review: 2 blockers, 4 fixes, all made), for the team to check.** `plan.png` (plan, side, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22). Not settled: don't cut yet.
 
 ## Round 3: the drawing (Claude's proposal from the round 2 answers)
 
 - **Size, proportionate (the team member asked):** a real car is about 6 : 1 (R160 18.35 × 2.98 m, R142 15.65 × 2.68 m, Wikipedia, checked 17 Dec). So **60 wide × 360 long inside, 6 : 1, about 1:5.** Round 2's 70 × 250–300 was squashed (4 : 1).
 - **Three modules of 120** (121.2, 120, 121.2 with the end walls) × 62.4 × 35 tall. The module joints fall in doorways, so no seat crosses one.
 - **Heights:** car floor 10 (room for the cup), seats 10 above it (the rails), walls 25 above it (35 from the room floor). The hidden 10 under the floor is printed as wheels and running gear.
-- **Doors:** four each side at 30, 120, 240 and 330 (25 wide): gaps in the seat rows, printed on the unbroken wall. Seats: runs of 17.5, 65, 95, 65, 17.5 each side, aisle 42.
+- **Doors:** four each side at 30, 120, 240 and 330 (25 wide), printed on the unbroken wall. A **door board** (10 tall) runs the rail across each door in line with the seat fronts, so the aisle is 42 everywhere and there are no pockets (review blocker: a ball in a 25 × 9 door pocket could only be played sideways). Seats: runs of 17.5, 65, 95, 65, 17.5 each side.
 - **Tee** on the centre line 22 from the tee wall; **cup** on the centre line by the cab, 30 from the cab wall (team).
-- **The slalom (Claude's choice; the team member: "go for it"):** six poles. At 75 and 290 on the centre line, so the straight putt is blocked; at 110, 165, 200 and 250 zigzag 9 off the centre. Gaps 11–38, all well over a ball. A one-bank shot exists (bank off the left seat front at about 138–150, mirror bounce) but it's narrow: most players thread a gap, then putt again. Par 3 (estimate).
-- **Reach:** with 25 walls, a ball must be 9.1 in to swing over; a ball at a seat front is 11 in. In a doorway a ball can lie against the wall: play from the other side (≈ 58, inside the 60 reach). **Proposed rule:** a ball touching a wall or pole may be moved one putter-head (10) away, no penalty.
-- **Poles:** 12 mm aluminium rod or hardwood dowel painted silver, 35 long, standing on the room floor through the deck and a 3-layer foot block; push-fit for transport. Printed base flanges and caps.
+- **The slalom (Claude's choice; the team member: "go for it"):** six 20 mm poles. At 75 and 290 on the centre line, so the straight putt is blocked; 110, 165 and 250 sit 9 to the right, 200 9 to the left. Gaps 11 and 29 (20 either side of the centre poles), all well over a ball. **One bank ace:** off the left seat front at about 176 (a mirror bounce clears every pole by up to 3 cm; a real rail kicks steeper, so find the spot in the play test). Most players thread a gap, then putt again. Par 3 (estimate). (Round 3's first draft claimed a bank at 138–150: wrong, the review caught it.)
+- **Reach:** with 25 walls, a ball must be 9.1 in to swing over; a ball at a seat front or door board is 11 in. **Proposed rule:** a ball touching a pole or an end wall may be moved one putter-head (10) away, no penalty.
+- **Poles:** 20 mm aluminium tube, 35 long, standing on the room floor through the deck and a 5-layer foot block (7.2 of grip); push-fit for transport. Printed base flanges (3 mm or less) and caps. (Review: 12 mm dowel snaps and 4.8 of grip is too little; 12 mm poles read as random, not as gates.)
+- **Cup:** 9 cm of 110 mm uPVC glued in the hole flush with the deck, a ply disc and 1.3 foam in the bottom: 6.5 deep; it travels with module 3. A foam strip along the cab wall stops overhits bouncing back.
+- **Joints:** bolted at the ribs and clipped at the wall tops; seat backs screwed to the walls every 15 (they brace the low walls).
 - **Seats:** 12 mm plywood boxes (the rails), with 3D-printed seat covers glued on top (≈ 15–20 h, estimate).
 - **Floor:** printed floor-graphic vinyl with anti-slip laminate (team, 17 Dec). Plays fast: test the pace on an offcut.
 - **Print in all:** ≈ 8 m² (floor, outer walls, inner walls, ends). Price not found: a web search found no published Singapore per-m² rate (17 Dec), so ask print shops for quotes.
@@ -98,6 +100,6 @@
 ## Open questions (round 3)
 
 1. OK `plan.png`: 60 × 360, three modules, the six-pole slalom?
-2. The touching-a-wall rule (move one putter-head away): this hole only, or course-wide?
+2. The touching rule (a ball against a pole or an end wall moves one putter-head away): this hole only, or course-wide?
 3. Seat covers printed (≈ 15–20 h) or vinyl seat graphics (0 printer-hours)?
 4. Who designs the print artwork (car sides, floor, cab, made-up ads), and which print shop? Claude can draft the artwork layout to size.

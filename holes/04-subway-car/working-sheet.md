@@ -53,7 +53,15 @@ The subway car fixes both. The check is in `README.md`.
 - Tool: `tools/make_hole04_build.py` (sizes in B4 at its top). Output: `plan.png`, `for-the-carpenter/hole-04-cutting.png`.
 - Proportion: R160 18.35 × 2.98 m (6.2 : 1); R142 15.65 × 2.68 m (5.8 : 1) (Wikipedia via web search, 17 Dec). 60 × 360 = 6 : 1.
 - Door positions are spaced for play and the module joints, not copied from a real car (a real B-division car has four door pairs a side).
-- Gaps (pole to seat front, or to the wall in a doorway): 75: 20.4 / 20.4; 110: 20.4 / 38.4; 165: 11.4 / 29.4; 200: 11.4 / 29.4; 250: 20.4 / 38.4; 290: 20.4 / 20.4. The ball is 4.3.
-- One-bank lines that clear every pole by a mirror bounce: off the left seat front at x ≈ 138–150, or the right at ≈ 212–232; clearance only 1–2 cm beyond touching. A real rail rebounds steeper than a mirror (design rules), so the real window shifts: find it in the play test.
+- Gaps, after the review (20 mm poles, door boards): 75 and 290: 20 / 20; 110, 165, 200, 250: 11 / 29. The ball is 4.3.
+- Bank line: a mirror bounce from the tee (22, 0) to the cup (330, 0) hits the seat front at x = (22 + 330) / 2 = 176. With the pole at 110 moved to the right (−9), the left bank clears every pole by up to 3.0 cm for 11 of 17 aim points across the cup (±4); the right bank never clears. A real rail rebounds steeper than a mirror (design rules): find the spot in the play test.
 - Ribs are placed clear of the pole feet (8 × 8) and the cup pipe.
 - Printing: no Singapore per-m² price found online (17 Dec); get quotes.
+
+### Adversarial review (17 Dec) and what changed
+
+- **Blocker: door pockets** (25 × 9, eight of them, two beside the cup) left a ball playable only sideways. Fixed: door boards 10 tall in line with the seat fronts; the 16 seat end caps are dropped.
+- **Blocker: the bank claim was wrong** (138–150 and 212–232 aren't mirror bounces; the real point is 176 and the pole at 110 blocked it). Fixed: pole 110 moved to −9; one left bank ace at about 176.
+- **Fixes made:** poles 20 mm aluminium with a 5-layer foot (7.2 grip, was 4.8); the cup sleeve glued flush in the deck with a ply disc, not standing on the floor; a foam strip on the cab wall; wall tops clipped at the joints, seat backs screwed to the walls every 15; flanges 3 mm or less.
+- **Kept:** seat back boards (simpler than cleats for volunteers); 3 sheets still.
+- **Checked correct by the review:** packing, rib clearances, dimensions, deck stiffness (≈ 2 mm under 300 N on the 59.4 span), reach and gap numbers.
