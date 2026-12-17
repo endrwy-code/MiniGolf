@@ -36,4 +36,4 @@ Drawings: `build.png` (how it's built), `plan.png` (round 1, the look). Cutting:
 
 All eight answered on 17 Dec (`working-sheet.md` §5): also printed towers with the arches above the deck, hole 1's water rule, a ball stopped on the bridge played where it lies, rectangular platforms, placed below hole 1. Do the tape test before cutting the deck.
 
-**Raised by the review:** a ball stopped on the bridge can be 65 cm from the edge (the reach rule is about 60), and a putter from the side hits the cable strings. Keep "play it where it lies", or move it to the start of the bridge with no penalty?
+**Kept after the review (17 Dec):** a ball stopped on the bridge is played where it lies. It can be 65 cm from the edge, so players may step onto the taped-down felt to reach it.

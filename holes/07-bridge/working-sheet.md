@@ -176,6 +176,7 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 | 17 Dec | Q5, the towers | 3D-printed; the middle pier stops above the deck, so the ball passes under both arches untouched | **Yes** |
 | 17 Dec | Q6, rules | Hole 1's water rule (+1 stroke, replay from where you played); a ball that stops on the bridge is played where it lies | **Yes** |
 | 17 Dec | Q7, the greens | Rectangles, not the photo's T shapes | **Yes** |
+| 17 Dec | 6.2, the stopped ball | After the review's warning (65 cm reach, the cable strings): "Keep where it lies" | **Yes: played where it lies** (team member). So players may step onto the taped-down felt to reach it |
 | 17 Dec | Q8, the place | Below hole 1, the same way round, as on the deck's plan (to check on the room layout) | **Yes.** All round 1 answered: next, the build and cut list |
 
 ## 6. The build (17 Dec, after the round 1 answers)
@@ -199,7 +200,7 @@ No blockers: every length and height checks, the front rails close the platform 
 4. **Grass edges** at both bridge ends: glued and trimmed flush.
 5. **Nits:** cut the bridge ribs last, to the measured grass top (12 mm ply is often 11.5); the goal's grass takes the roll's full 1 m width; a second roll of edging (holes 1 and 7 need 9.6 of 10 m), weighted, with light tape on top (a trip hazard in the dark); join each printed tower's halves firmly above the arches.
 
-**Raised with the team, not changed:** "a ball stopped on the bridge is played where it lies" (Q6) is hard to play. The ball can be 65 cm from the edging (the reach rule is about 60), a putter from the side passes through the cable strings, and painted plywood drags more than metal, so a weak putt stopping on the bridge may not be rare (the reviewer's estimate: about 1.25–1.45 m/s to cross, not measured). Options: move it to the start of the bridge, no penalty; or let players step onto the felt (taped down) to reach it.
+**Raised with the team; kept (17 Dec):** "a ball stopped on the bridge is played where it lies" (Q6) is hard to play. The ball can be 65 cm from the edging (the reach rule is about 60), a putter from the side passes through the cable strings, and painted plywood drags more than metal, so a weak putt stopping on the bridge may not be rare (the reviewer's estimate: about 1.25–1.45 m/s to cross, not measured). The team member kept the rule, so the felt is taped down for players to step onto, and the cable strings must stay clear of a putter coming along the deck.
 
 ## Sources
 
