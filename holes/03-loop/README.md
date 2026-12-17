@@ -8,7 +8,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **A New York street:** the road is painted wood, not carpet.
 - **A 3D-printed loop** in one solid colour.
-- **Two or three taxis after the loop,** as the New York touch.
+- **Taxis as the New York touch: maybe.** Not committed yet (17 Dec).
 - **Medium difficulty.**
 - **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
 
@@ -30,14 +30,14 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Funnel | 105–150, narrowing to the loop's 11 cm mouth |
 | Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
 | Taxis | **Open.** The drawing's kerb layout was turned down (17 Dec). Options are in `working-sheet.md` §6.8: none; perpendicular blockers; or a plywood side profile |
-| Cup | 255 from the back rail, 20 left of centre: at the kerb between T1 and T2 |
+| Cup | Moves with the taxi decision (the drawing has it at 255, 20 left of centre) |
 | End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
 
 ## Materials (estimates)
 
 - **Plywood:** 2 × 12 mm, S$47.48 (cut list in `working-sheet.md` §6.5; no diagram until the OK).
 - **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
-- **Printing:** ≈ 40–55 printer-hours.
+- **Printing:** the loop ≈ 20–30 printer-hours; taxis undecided.
   - The loop is ≈ 20–30 h in PETG.
   - The taxis are ≈ 6–9 h each in yellow PLA.
 - **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
