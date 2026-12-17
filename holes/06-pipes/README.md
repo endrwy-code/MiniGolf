@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-**Status: round 4 (17 Dec).** The team member redirected the hole: the box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2. Drawn and reviewed: `round4.png`, `working-sheet.md` §8. **Waiting for the team's OK; then a new build and cut list.** Round 3's build and cut list below are superseded.
+**Status: round 4 OK'd (17 Dec); build and cut list drawn and reviewed, waiting for the team's OK on the build.** The box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2 (`round4.png`). Build: `build.png`; cutting: `for-the-carpenter/hole-06-cutting.png` (3 × 12 mm, S$71.22). Round 3's material below is superseded.
 
 ## Round 4 in short
 
@@ -8,7 +8,9 @@
 - **Left mouth → exit 2:** past the wall, kicked left against it (middle).
 - **Right mouth → exit 1:** behind the wall, no line to the cup (worst; costs about a stroke).
 - L 60 wide, legs 250; tee deck 24 off the floor; box 70 × 60 × 27; green 10 off the floor. Footprint ≈ 2.5 × 2.5 m.
-- About 1.2 m of 110 mm uPVC; wood about 3–4 sheets of 12 mm (estimate, no cut list yet).
+- **Build (`working-sheet.md` §9):** four modules: the tee deck (60 × 120, plywood top 24), the pipe box (60 × 70, 37 tall), the green in two (125 × 60 each, top 10). Rails 10 above the grass.
+- **Wood:** 3 sheets of 12 mm, S$71.22 (2.47 sheets of parts). **Also:** about 1.8 m of 110 mm uPVC, ≈ 2.3 m² of grass, foam, bolts, screws, glue, paint.
+- **Reviewed:** 3 blockers (the low channel ran into the box floor; the stop board could wedge a ball; too little pipe) and 4 fixes, all made.
 
 ## Superseded: round 3 (kept for reference)
 
@@ -33,22 +35,13 @@ The full reasoning and every round are in `working-sheet.md`; section 8 (round 4
 
 Drawings: `L-box.png` (round 3, the current proposal), `twist-box.png` (round 2, superseded: its crossings clash) and `reading.png` (round 1).
 
-## The build (16 Dec, `working-sheet.md` §7)
-
-- **The green is a hollow deck 10 high,** so the cup has depth (as holes 1 and 2). So the raised deck is 24 off the floor, the box 37, and the rails' tops 34 on the deck and 20 on the green.
-- **Six modules:** D1 tee deck and D2 leg 1 deck (60 × 100 each), D3 corner deck (90 × 60, with the bank), the pipe box (70 × 60), and the green in two (85 × 60 each).
-- **Plywood:** 4 sheets of 12 mm, S$94.96 (about half of sheet 4 spare). Every part is a rectangle the shop can cut.
-- **Also:** ≈ 1.6 m of 110 mm uPVC, ≈ 3.1 m² of 8 mm grass, a tray screwed to the box for the Wrong Way.
-- **Reviewed:** an adversarial review found two blockers (the slanted Wrong Way pipe couldn't pass the front wall; the tray was in the wrong place) and eight fixes, all made (`working-sheet.md` §7.2).
-
-Drawings: `build.png` (how it's built), `L-box.png` (round 3, how it plays). Cutting: `for-the-carpenter/hole-06-cutting.png`.
-
 ## Decided by the team member (16 Dec, round 3)
 
 The raised deck with the box after the corner; three pipes (Express, Local, Wrong Way); the Wrong Way sends you back to the tee, with that shot counted and no extra stroke; the Express can now and then give a hole-in-one; the New York subway theme, with made-up names and no real line symbols.
 
 ## Still open
 
-1. **OK the build** (`build.png`): a green 10 high, decks 24, box 37, rails 34 on the deck. Then the 4 sheets can join the order.
-2. **Who builds,** and the subway sign's design for the lid.
-3. **Test once built:** 20 hard putts at the mouths and 20 balls down each pipe, with the lid off.
+1. **OK the round 4 build** (`build.png`): tee deck 24 off the floor, box 37, green 10, rails 34.8 on the deck and 20.8 on the green. Then its 3 sheets join the order.
+2. **The names** (round 4 left them for later), who builds, and the lid's sign.
+3. **Measure the car:** the green modules are 126 long.
+4. **Test once built:** tape the floor, putt 20 balls into each mouth with the lid off, and see where each exit stops.

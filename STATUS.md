@@ -39,7 +39,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 3 | Loop | 🟡 round 3 (17 Dec): sizes OK; two plywood taxis across the road proposed ("maybe"); paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint, felt | ⬜ loop 20–30 h (print and test it before cutting wood) | ⬜ | ⬜ | ⬜ | Test the paint; OK the taxi layout; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
-| 6 | Pipes | 🟡 round 4 drawn and reviewed (17 Dec): waiting for the team's OK | ⬜ (round 3's superseded) | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/round4.png`, then a new build and cut list |
+| 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`; measure the car (greens 126 long) |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Tape test, then buy and cut with the first order; model the towers |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -78,7 +78,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm) if its tape test is done: S$260.90 | | Fri 18 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |
-| ⬜ | Wood order 2, hole 6: about 3–4 × 12 mm (round 4, estimate), after its OK and cut list | | Mon 21 |
+| ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (round 4 cut list drawn 17 Dec), after the OK on its build | | Mon 21 |
 | ⬜ | Wood order 3: hole 3, hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 
@@ -136,7 +136,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 - **Cut lists drawn: holes 1, 2, 5, 6 and 7.** That's 14 × 12 mm and 2 × 3.6 mm sheets, S$355.86.
 - **Holes 1, 2 and 5 are confirmed, so cut those now:** 8 × 12 mm and 2 × 3.6 mm, S$213.42.
 - **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48, after the five-minute tape test. Done before the shop trip, it joins order 1: 10 × 12 mm + 2 × 3.6 mm, S$260.90.
-- **Hole 6** waits: its build "still needs some work" (17 Dec).
+- **Hole 6** (round 4): build and cut list drawn and reviewed 17 Dec, 3 × 12 mm, S$71.22; waits for the OK on the build.
 - **Hole 3** has a draft cut list (2 × 12 mm).
 
 ## What each started hole is (one line each)
@@ -191,7 +191,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 ## Open questions for the whole course (the to-do list tracks the actions)
 
 1. **The room layout.** Nobody has placed all the holes on The Yard's plan yet: `venue/yard-plan.png` shows only hole 1.
-   - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 3.4 × 3.0, hole 7 ≈ 3.6 × 1.3 plus standing room.
+   - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 2.5 × 2.5 (round 4), hole 7 ≈ 3.6 × 1.3 plus standing room.
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
 2. **Course rules still open:**
    - a stroke cap;

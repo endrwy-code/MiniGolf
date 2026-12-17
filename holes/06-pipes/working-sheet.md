@@ -256,6 +256,27 @@ Notes: `holes/06-pipes/review-round4-notes.md`. Four blockers, all fixed in the 
 
 Fixes to carry into the build: the bank for exit 3; cross-battens pinning the channels (split uPVC springs); arches about 14 × 10 over each exit in the far wall, and the left channel's 5°→26° bend rounded; angled channel ends (16°, 17°, 30°). Still to test with tape and a real ball: where each exit's ball stops.
 
+## 9. The round 4 build (17 Dec)
+
+Drawings: `holes/06-pipes/build.png` and `for-the-carpenter/hole-06-cutting.png`, from `tools/make_hole06_build.py` (sizes in `H6`; the lane and routes from `R4`). Round 3's build (section 7) is superseded. Claude's proposal, checked by an adversarial review (9.2); waiting for the team's OK.
+
+### 9.1 How it's built
+
+- **Four modules:** D1 tee deck (x 0–60, y 130–250; plywood top 24, so the mouths' inside bottoms sit level with it), BX the pipe box (y 60–130; walls 37 tall from the floor; lid 62.4 × 70), G1 the green's corner (125 × 60, the 30 × 30 bevel) and G2 leg 2 with the cup (125 × 60). Green plywood top 10, grass 0.8; rails 34.8 on the deck, 20.8 on the green.
+- **Hollow decks as on the other holes:** side boards stand on the floor and are the rails; ribs 22.8 (deck) and 8.8 (green) between them; the top on the ribs.
+- **The wall (40), kicker (17) and bank (31.1)** are 12 mm boards 10.8 tall, screwed up through the green's top before it goes on.
+- **Cup:** 111 mm hole in G2's top at (190, 30); a 10 cm uPVC sleeve glued into it, on the floor, with a 4.4 cm pad: 6.4 deep below the grass.
+- **Plywood:** 3 sheets of 12 mm, S$71.22 (2.47 sheets of parts; cleats, cradles and the bank's back from offcuts).
+
+### 9.2 The adversarial review (17 Dec) and what changed
+
+Notes: `/tmp` scratch, summarised here. Three blockers, all fixed:
+1. **The low channel (exit 1) ran into the box floor** (its outside bottom was up to 1.1 below the floor's top). **Now:** the floor sits lower, top 16.6 at the front and 10.8 at the back (about 4.8°), so the low channel lies on it all the way (which also meets the "support every 25" rule); the two upper channels sit on cradles 1.2 taller.
+2. **The stop board could wedge a ball** (a 4.8 gap less 1 cm of foam, for a 4.27 ball). **Now:** the board sits 8 inside the mouths' wall with its foam face at 7, 18 long, on a block from the right wall; the low channel runs to the front wall, capped there.
+3. **Not enough pipe:** the three half-channels are 80.6, 73.4 and 72.8 long. **Now:** about 1.8 m of 110 mm uPVC.
+
+Fixes made: the far wall is full height (60 × 37) with the arches 14 × 10 from 10.8 up, so balls from the green can't roll into the box and the floor's back cleat has something to fix to (the floor, 4D, is 67.8 between the walls); the bank gets a back board (22, offcut) so its triangle is closed; the foam fill gets a hard 3.6 mm top sloping 5° or more toward an exit, so a stray ball still rolls out; 4 screws hold the lid for the night; one corner rib is 58.8 so it doesn't clash; the cup sleeve is glued into G2's top so it travels with it. **To check:** G1 and G2 are 126.2 × 62.4, over the 122 car rule, so measure the boot first. The gap between the wall's end and the bevel is about 7 (not 10): a ball fits.
+
 ## Sources
 
 - Team deck, slides 1 and 9 (15 Dec): `reference/team-deck-2026-12-15/01-floor-plan.jpg`, `09-hole-6-pipes.jpg`.

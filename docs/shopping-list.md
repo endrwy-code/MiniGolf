@@ -5,7 +5,8 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 **How firm each hole is:**
 - **Final** (design settled, cut list drawn): holes 1, 2, 5 and 7. Buy these now. Hole 7: do the five-minute tape test before its wood is cut.
 - **Draft:** hole 3 (cut list drafted; the layout, paint test and modules are still open).
-- **Estimate only:** hole 6 (round 4 not yet OK'd; no cut list) and hole 10 (round 1; keep or drop still open).
+- **Build drawn, waiting for the OK:** hole 6 (round 4).
+- **Estimate only:** hole 10 (round 1; keep or drop still open).
 - **Not started:** hole 4. Holes 8 and 9 are left out.
 
 ## 1. Plywood, hole by hole
@@ -16,11 +17,11 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | 2 Bike wheels | 4 | – | 94.96 | Final: cut now (half a sheet spare) |
 | 3 Loop | 2 | – | 47.48 | Draft |
 | 5 Arcade Board | 2 | 1 | 59.23 | Final: cut now |
-| 6 Pipes (round 4) | 3–4 | – | 71.22–94.96 | Estimate |
+| 6 Pipes (round 4) | 3 | – | 71.22 | Build drawn and reviewed; waiting for the OK |
 | 7 Bridge | 2 | – | 47.48 | Final: cut after the tape test (half a sheet spare) |
 | 10 Quarter pipe | 2 | 2 | 70.98 | Estimate (the ribs can come from holes 2 and 7's spare halves) |
 | **Final holes (1, 2, 5, 7)** | **10** | **2** | **260.90** | **Buy now** |
-| **Every hole above** | **17–18** | **4** | **≈ 451–475** | |
+| **Every hole above** | **17** | **4** | **≈ 451** | |
 
 12 mm S$23.74 a sheet, 3.6 mm S$11.75 (Sing Mah Hup Kee, 1078 Eunos Ave 6, the team's price list of 15 Dec). Cutting: the team has its own contact to cut the wood (17 Dec); hand them the cutting diagrams in `for-the-carpenter/`.
 
@@ -75,14 +76,15 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
-### Hole 6, Pipes (estimate: round 4 not OK'd yet)
+### Hole 6, Pipes (round 4 build drawn; waiting for the OK)
 
 | Item | Amount | S$ |
 |---|---|---|
-| 110 mm uPVC (three open channels, cut lengthways) | ≈ 1.2 m | from the shared length |
-| 8 mm artificial grass | ≈ 3 m² (estimate) | ≈ 40 |
-| Foam (the stop board's face) and a 4.4 cm cup pad | small pieces | ≈ 5 |
-| Bolts, screws, glue; paint for the subway sign | | ≈ 20–30 |
+| 110 mm uPVC (three open channels cut lengthways, and the cup) | ≈ 1.8 m | from the shared length |
+| 8 mm artificial grass | ≈ 2.3 m² | ≈ 32 |
+| Foam: fill round the channels (3.6 mm offcut top), stop-board face; a 4.4 cm cup pad | | ≈ 10 |
+| 4 M6 × 50 bolts, 2 mending plates, screws, glue | | ≈ 15 |
+| Paint for the box and lid | | ≈ 15–25 |
 
 ### Hole 7, Bridge (final; the river's look still open)
 
@@ -110,12 +112,12 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
 | Item | Total | Where (walk-in, Singapore) |
 |---|---|---|
-| 12 mm plywood, 4 × 8 ft | **10 sheets** (+2 hole 3, +3–4 hole 6, +2 hole 10 later) | Sing Mah Hup Kee, 1078 Eunos Ave 6 |
+| 12 mm plywood, 4 × 8 ft | **10 sheets** (+2 hole 3, +3 hole 6, +2 hole 10 later) | Sing Mah Hup Kee, 1078 Eunos Ave 6 |
 | 3.6 mm plywood, 4 × 8 ft | **2 sheets** (+2 hole 10 later) | same |
 | 8 mm artificial grass | **≈ 13 m²** for holes 1, 2 and 7 (≈ 21 m² with 6 and 10) | Garden Group, Kallang Pudding (stock was low on 15 Dec: phone first) |
 | Lawn edging, 10 cm × 10 m | **2 rolls** | Garden Group (found S$39.90) |
 | Blue felt | ≈ 3 × 1.8 m pieces (holes 1 and 7) | fabric or craft shop |
-| 110 mm uPVC drainage pipe | **one standard length** covers every cup and hole 6's channels (≈ 1.7 m needed) | hardware or plumbing shop |
+| 110 mm uPVC drainage pipe | **one standard length** covers every cup and hole 6's channels (≈ 2.2 m needed) | hardware or plumbing shop |
 | 160 mm PVC pipe | a 10 cm offcut (hole 1) | plumbing shop: ask for an offcut |
 | 111 mm hole saw | **1**, shared by every hole | hardware shop |
 | Wood screws 30 mm (and 12, 25, 40, 100 mm for holes 2 and 5) | ≈ 1 box of 30 mm (500) plus small boxes | hardware shop |

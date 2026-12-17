@@ -13,9 +13,9 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
-| 6 Pipes | 4 | – | 94.96 | **Do not cut:** round 3, superseded by round 4 (17 Dec), which needs a new cut list (`holes/06-pipes/README.md`) |
+| 6 Pipes | 3 | – | 71.22 | **Wait** for the team's OK on the round 4 build (`holes/06-pipes/README.md`); measure the car (greens 126 long) |
 | 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec: cut after the tape test** (5 minutes; it sets the bridge's width, which changes D1, D3, T5 and G5). Half a sheet spare |
-| **Total** | **14** | **2** | **355.86** | |
+| **Total** | **13** | **2** | **332.12** | |
 
 - **Holes 3, 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
@@ -101,13 +101,13 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
 - **Skin:** six ⌀ 11.1 holes, all with the 111 mm hole saw. The layout copies the team's reference photo (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
-## Hole 6, Pipes: wait for the team's OK on the build
+## Hole 6, Pipes (round 4): wait for the team's OK on the build
 
-Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, every part a rectangle,** so the shop can cut them all.
+Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, every part a rectangle.** Round 3's cut list is gone.
 
-- **Six modules:** D1 tee deck and D2 leg 1 deck (60 × 100 each), D3 corner deck (90 × 60), BX the pipe box (70 × 60), G1 and G2 the green (85 × 60 each). Decks 24 high, green 10, box 37; side boards are the rails (10 above the surface).
-- **The parts** (cm): side boards 1A 101.2 × 34 (2), 2A 100 × 34 (2), 3A 60 × 34, 3B 30 × 34, 3C bank 45 × 34 (trim to fit), 3D 28.8 × 34, 5A 85 × 20 (2), 6A 86.2 × 20 (2); end rails 1B 60 × 34, 6B 60 × 20; tops 1C, 2C 60 × 100, 3E 90 × 60, 5C, 6C 60 × 85; ribs 60 × 22.8 (9: 1D, 2D, 3F) and 60 × 8.8 (6: 5D, 6D); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 21, 4D floor 60 × 69.2 (bevel both ends), 4E lid 62.4 × 70, 4F cleats 60 × 3 (4); tray 7A 32.4 × 32.4, 7B 32.4 × 8 (2), 7C 30 × 8, 7D back board 30 × 20.
-- **At home:** the 30 × 30 corner off 3E, the bevels on 3C, three 111 mm mouths in 4B, the 111 mm cup hole in 5C, and the Wrong Way slot in the outer 4A (mark it round the pipe, about 19 × 11, then open its downstream edge 2–3 cm).
+- **Four modules:** D1 tee deck 60 × 120 (top 24), BX pipe box 60 × 70 (37 tall), G1 and G2 the green, 125 × 60 each (top 10).
+- **The parts** (cm): tee deck 1A sides 121.2 × 34.8 (2), 1B back rail 60 × 34.8, 1C top 60 × 120, 1D ribs 60 × 22.8 (3); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 37, 4D floor 60 × 67.8, 4E lid 62.4 × 70, 4G stop board 18 × 12; green 5A 95 × 20.8, 5B 30 × 20.8, 5C bevel 45 × 20.8 (trim), 5D 63.8 × 20.8, 5E top 125 × 60, 5F ribs 60 × 8.8 (4), 5G rib 58.8 × 8.8, 6A sides 126.2 × 20.8 (2), 6B end rail 60 × 20.8, 6C top 125 × 60, 6D ribs 60 × 8.8 (4); 7A wall 40 × 10.8, 7B kicker 17 × 10.8, 7C bank 31.1 × 10.8. From offcuts: cleats and cradles (4F), the bank's back (7D, 22 × 10.8).
+- **At home:** the 30 × 30 corner off 5E, trim 5C and 7C to fit, three 111 mm mouths in 4B (bottoms at 24), the far wall's three arches 14 × 10 (from 10.8 up), and the 111 mm cup hole in 6C.
 
 ## Hole 7, Bridge: OK'd 17 Dec; cut after the tape test
 
@@ -140,10 +140,10 @@ Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm,
   - non-slip rug underlay;
   - paint and varnish.
 - **Hole 6:**
-  - about 1.6 m of 110 mm uPVC (two open channels, the closed Wrong Way pipe, the cup sleeve);
-  - ≈ 3.1 m² of 8 mm grass and carpet tape (join pieces mid-module, not over a joint);
-  - 8 M6 × 50 bolts, 2 mending plates, 30 mm screws, PVA glue;
-  - 1 cm EVA foam and a 4.4 cm foam pad (the cup); paint for the subway sign.
+  - about 1.8 m of 110 mm uPVC (three open channels cut lengthways, and the cup sleeve);
+  - ≈ 2.3 m² of 8 mm grass and carpet tape (join pieces mid-module, not over a joint);
+  - 4 M6 × 50 bolts, 2 mending plates, 30 mm screws, PVA glue;
+  - foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board, and a 4.4 cm foam pad (the cup); paint for the box and lid.
 - **Hole 7:**
   - 10 cm of 110 mm uPVC and a 4.4 cm foam pad (the cup);
   - one 1 × 2 m piece of 8 mm grass (the goal needs the roll's full 1 m width: check it);

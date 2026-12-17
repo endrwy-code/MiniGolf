@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="8726" viewBox="0 0 1920 8726" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="8726" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="8348" viewBox="0 0 1920 8348" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="8348" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="28" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood cut list: every hole so far (16 Dec). All sizes in cm</text>
-<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 14 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$355.86 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
+<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 13 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$332.12 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
 <text x="40.0" y="108.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop makes the straight cuts (squares, strips, pieces across the sheet). At home: the island circle, the diagonals, arcs, short trims and the cup holes. Saw cuts allow 0.3–0.4 cm.</text>
 <text x="40.0" y="140.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 1, Statue of Liberty: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 16 Dec: cut it.</text>
 <text x="40.0" y="164.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 2, Bike wheels: 4 × 12 mm (S$94.96); settled 16 Dec: cut it (measure the wheels before cutting the slots).</text>
 <text x="40.0" y="188.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 5, the Arcade Board: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 17 Dec: cut it.</text>
-<text x="40.0" y="212.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 4 × 12 mm (S$94.96); wait: the build still needs work (holes/06-pipes/README.md).</text>
+<text x="40.0" y="212.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 3 × 12 mm (S$71.22); round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md).</text>
 <text x="40.0" y="236.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build OK'd 17 Dec: cut after the tape test (it sets the bridge width).</text>
 <line x1="30" y1="284" x2="1329" y2="284" stroke="#4a5263" stroke-width="3"/>
 <svg x="0" y="290" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
@@ -536,112 +536,86 @@
 </svg>
 
 <line x1="30" y1="5702" x2="1612" y2="5702" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="5708" xmlns="http://www.w3.org/2000/svg" width="1592" height="1882" viewBox="0 0 1592 1882" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1882" fill="#ffffff"/>
-<text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes: cutting diagram and parts (cm)</text>
-<text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >4 sheets of 12 mm plywood, 122 × 244 (S$94.96 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
-<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. At home: the corner off 3E, the bevels on 3C, the three mouths (4B), the cup hole (5C) and the Wrong Way slot (4A). Cut 3C a little long and trim it.</text>
+<svg x="0" y="5708" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
+<text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes (round 4): cutting diagram and parts (cm)</text>
+<text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood, 122 × 244 (S$71.22 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
+<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle. At home: the corner off 5E, the bevel (5C) and bank (7C) trimmed to fit, the mouths (4B), the arches (4C) and the cup hole (6C).</text>
 <text x="40.0" y="158.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6 · 12 mm sheet 1</text>
 <rect x="40.0" y="170.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <rect x="40.0" y="170.0" width="210.0" height="187.2" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
 <text x="145.0" y="267.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4E 70 × 62.4</text>
-<rect x="251.2" y="170.0" width="300.0" height="180.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="401.2" y="264.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1C 100 × 60</text>
-<rect x="552.4" y="170.0" width="207.6" height="180.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<text x="656.2" y="264.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4D 69.2 × 60</text>
+<rect x="251.2" y="170.0" width="375.0" height="180.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="438.7" y="264.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5E 125 × 60</text>
 <rect x="40.0" y="358.4" width="210.0" height="111.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
 <text x="145.0" y="417.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4A 70 × 37</text>
 <rect x="251.2" y="358.4" width="210.0" height="111.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
 <text x="356.2" y="417.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4A 70 × 37</text>
 <rect x="462.4" y="358.4" width="180.0" height="111.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
 <text x="552.4" y="417.9" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4B 60 × 37</text>
-<rect x="643.6" y="358.4" width="97.2" height="97.2" fill="#f3d6d1" stroke="#1d2433" stroke-width="0.9" />
-<text x="692.2" y="411.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >7A</text>
-<rect x="40.0" y="470.6" width="180.0" height="63.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="506.1" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4C 60 × 21</text>
-<rect x="221.2" y="470.6" width="258.6" height="60.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="350.5" y="504.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6A 86.2 × 20</text>
-<rect x="481.0" y="470.6" width="258.6" height="60.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="610.3" y="504.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6A 86.2 × 20</text>
+<rect x="40.0" y="470.6" width="378.6" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="229.3" y="505.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6A 126.2 × 20.8</text>
+<rect x="419.8" y="470.6" width="285.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="562.3" y="505.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5A 95 × 20.8</text>
+<rect x="627.4" y="170.0" width="135.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="694.9" y="205.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5C 45 × 20.8</text>
+<rect x="643.6" y="358.4" width="90.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="688.6" y="393.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >5B</text>
+<rect x="706.0" y="470.6" width="54.0" height="36.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
+<text x="733.0" y="492.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >4G</text>
 <text x="40.0" y="576.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6 · 12 mm sheet 2</text>
 <rect x="40.0" y="588.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
-<rect x="40.0" y="588.0" width="300.0" height="180.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="190.0" y="682.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2C 100 × 60</text>
-<rect x="341.2" y="588.0" width="270.0" height="180.0" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="476.2" y="682.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3E 90 × 60</text>
-<rect x="40.0" y="769.2" width="255.0" height="180.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="167.5" y="863.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5C 85 × 60</text>
-<rect x="296.2" y="769.2" width="255.0" height="180.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="423.7" y="863.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6C 85 × 60</text>
-<rect x="552.4" y="769.2" width="180.0" height="102.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="642.4" y="824.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1B 60 × 34</text>
-<rect x="612.4" y="588.0" width="135.0" height="102.0" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="679.9" y="643.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3C 45 × 34</text>
+<rect x="40.0" y="588.0" width="375.0" height="180.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="227.5" y="682.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6C 125 × 60</text>
+<rect x="40.0" y="769.2" width="360.0" height="180.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="863.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1C 120 × 60</text>
+<rect x="416.2" y="588.0" width="203.4" height="180.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
+<text x="517.9" y="682.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4D 67.8 × 60</text>
+<rect x="401.2" y="769.2" width="180.0" height="111.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
+<text x="491.2" y="828.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4C 60 × 37</text>
+<rect x="582.4" y="769.2" width="180.0" height="104.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="672.4" y="825.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1B 60 × 34.8</text>
+<rect x="620.8" y="588.0" width="120.0" height="32.4" fill="#e7ddd0" stroke="#1d2433" stroke-width="0.9" />
+<text x="680.8" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >7A 40 × 10.8</text>
 <text x="40.0" y="994.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6 · 12 mm sheet 3</text>
 <rect x="40.0" y="1006.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
-<rect x="40.0" y="1006.0" width="303.6" height="102.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="191.8" y="1061.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1A 101.2 × 34</text>
-<rect x="344.8" y="1006.0" width="303.6" height="102.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="496.6" y="1061.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1A 101.2 × 34</text>
-<rect x="40.0" y="1109.2" width="300.0" height="102.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="190.0" y="1164.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2A 100 × 34</text>
-<rect x="341.2" y="1109.2" width="300.0" height="102.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="491.2" y="1164.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2A 100 × 34</text>
-<rect x="40.0" y="1212.4" width="180.0" height="102.0" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="1267.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3A 60 × 34</text>
-<rect x="649.6" y="1006.0" width="102.0" height="90.0" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="700.6" y="1055.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3B 34 × 30</text>
-<rect x="642.4" y="1109.2" width="102.0" height="86.4" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="693.4" y="1156.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3D 34 × 28.8</text>
-<rect x="221.2" y="1212.4" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="311.2" y="1250.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
-<rect x="402.4" y="1212.4" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="492.4" y="1250.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
-<rect x="583.6" y="1212.4" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="673.6" y="1250.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
-<rect x="40.0" y="1315.6" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="1332.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5D 60 × 8.8</text>
-<rect x="221.2" y="1315.6" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="311.2" y="1332.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5D 60 × 8.8</text>
-<rect x="402.4" y="1315.6" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="492.4" y="1332.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5D 60 × 8.8</text>
-<rect x="583.6" y="1315.6" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="673.6" y="1332.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
-<rect x="40.0" y="1343.2" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="1360.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
-<rect x="221.2" y="1343.2" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="311.2" y="1360.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
-<rect x="402.4" y="1343.2" width="97.2" height="24.0" fill="#f3d6d1" stroke="#1d2433" stroke-width="0.9" />
-<text x="451.0" y="1359.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >7B</text>
-<rect x="500.8" y="1343.2" width="97.2" height="24.0" fill="#f3d6d1" stroke="#1d2433" stroke-width="0.9" />
-<text x="549.4" y="1359.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >7B</text>
-<rect x="599.2" y="1343.2" width="90.0" height="24.0" fill="#f3d6d1" stroke="#1d2433" stroke-width="0.9" />
-<text x="644.2" y="1359.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >7C</text>
-<text x="40.0" y="1412.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6 · 12 mm sheet 4</text>
-<rect x="40.0" y="1424.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
-<rect x="40.0" y="1424.0" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="1462.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2D 60 × 22.8</text>
-<rect x="221.2" y="1424.0" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="311.2" y="1462.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2D 60 × 22.8</text>
-<rect x="402.4" y="1424.0" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="492.4" y="1462.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >2D 60 × 22.8</text>
-<rect x="583.6" y="1424.0" width="180.0" height="68.4" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="673.6" y="1462.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3F 60 × 22.8</text>
-<rect x="40.0" y="1493.6" width="180.0" height="68.4" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="130.0" y="1531.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3F 60 × 22.8</text>
-<rect x="221.2" y="1493.6" width="180.0" height="68.4" fill="#d3e8c4" stroke="#1d2433" stroke-width="0.9" />
-<text x="311.2" y="1531.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3F 60 × 22.8</text>
-<rect x="402.4" y="1493.6" width="255.0" height="60.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="529.9" y="1527.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5A 85 × 20</text>
-<rect x="40.0" y="1563.2" width="255.0" height="60.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="167.5" y="1597.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5A 85 × 20</text>
-<rect x="296.2" y="1563.2" width="180.0" height="60.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="386.2" y="1597.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6B 60 × 20</text>
-<rect x="658.6" y="1493.6" width="90.0" height="60.0" fill="#f3d6d1" stroke="#1d2433" stroke-width="0.9" />
-<text x="703.6" y="1527.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >7D</text>
-<rect x="477.4" y="1563.2" width="180.0" height="9.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<rect x="40.0" y="1624.4" width="180.0" height="9.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<rect x="221.2" y="1624.4" width="180.0" height="9.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<rect x="402.4" y="1624.4" width="180.0" height="9.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
+<rect x="40.0" y="1006.0" width="363.6" height="104.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="221.8" y="1062.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1A 121.2 × 34.8</text>
+<rect x="404.8" y="1006.0" width="363.6" height="104.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="586.6" y="1062.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1A 121.2 × 34.8</text>
+<rect x="40.0" y="1111.6" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1149.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
+<rect x="221.2" y="1111.6" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1149.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
+<rect x="402.4" y="1111.6" width="180.0" height="68.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="492.4" y="1149.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1D 60 × 22.8</text>
+<rect x="40.0" y="1181.2" width="378.6" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="229.3" y="1216.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6A 126.2 × 20.8</text>
+<rect x="419.8" y="1181.2" width="191.4" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="515.5" y="1216.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5D 63.8 × 20.8</text>
+<rect x="583.6" y="1111.6" width="180.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="673.6" y="1146.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >6B 60 × 20.8</text>
+<rect x="612.4" y="1181.2" width="93.3" height="32.4" fill="#e7ddd0" stroke="#1d2433" stroke-width="0.9" />
+<text x="659.1" y="1201.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >7C</text>
+<rect x="706.9" y="1181.2" width="51.0" height="32.4" fill="#e7ddd0" stroke="#1d2433" stroke-width="0.9" />
+<text x="732.4" y="1201.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >7B</text>
+<rect x="40.0" y="1244.8" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1262.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5F 60 × 8.8</text>
+<rect x="221.2" y="1244.8" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1262.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5F 60 × 8.8</text>
+<rect x="402.4" y="1244.8" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="492.4" y="1262.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5F 60 × 8.8</text>
+<rect x="583.6" y="1244.8" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="673.6" y="1262.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5F 60 × 8.8</text>
+<rect x="40.0" y="1272.4" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="130.0" y="1289.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
+<rect x="221.2" y="1272.4" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="311.2" y="1289.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
+<rect x="402.4" y="1272.4" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="492.4" y="1289.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
+<rect x="583.6" y="1272.4" width="180.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="673.6" y="1289.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >6D 60 × 8.8</text>
+<rect x="40.0" y="1300.0" width="176.4" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="128.2" y="1317.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >5G 58.8 × 8.8</text>
 <text x="822.0" y="160.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Parts (all 12 mm)</text>
 <text x="822.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >ID</text>
 <text x="862.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Part</text>
@@ -650,165 +624,145 @@
 <text x="1242.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Note</text>
 <text x="822.0" y="214.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >1A</text>
 <text x="862.0" y="214.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tee deck sides</text>
-<text x="1092.0" y="214.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >101.2 × 34</text>
+<text x="1092.0" y="214.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >121.2 × 34.8</text>
 <text x="1202.0" y="214.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="214.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >rails 10 above the deck</text>
+<text x="1242.0" y="214.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >rails 10 above the grass</text>
 <text x="822.0" y="234.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >1B</text>
 <text x="862.0" y="234.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tee deck back rail</text>
-<text x="1092.0" y="234.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 34</text>
+<text x="1092.0" y="234.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 34.8</text>
 <text x="1202.0" y="234.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
 <text x="1242.0" y="234.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the sides</text>
 <text x="822.0" y="254.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >1C</text>
 <text x="862.0" y="254.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tee deck top</text>
-<text x="1092.0" y="254.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 100</text>
+<text x="1092.0" y="254.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 120</text>
 <text x="1202.0" y="254.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
 <text x="1242.0" y="254.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
 <text x="822.0" y="274.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >1D</text>
 <text x="862.0" y="274.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tee deck ribs</text>
 <text x="1092.0" y="274.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 22.8</text>
 <text x="1202.0" y="274.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1242.0" y="274.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >at both ends and the middle</text>
-<text x="822.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2A</text>
-<text x="862.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >leg 1 deck sides</text>
-<text x="1092.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >100 × 34</text>
+<text x="1242.0" y="274.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one at the box end, one middle, one at the back</text>
+<text x="822.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4A</text>
+<text x="862.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box side walls</text>
+<text x="1092.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >70 × 37</text>
 <text x="1202.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="294.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2C</text>
-<text x="862.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >leg 1 deck top</text>
-<text x="1092.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 100</text>
+<text x="1242.0" y="294.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >the rails along the box</text>
+<text x="822.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4B</text>
+<text x="862.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box front wall (mouths)</text>
+<text x="1092.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 37</text>
 <text x="1202.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="314.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2D</text>
-<text x="862.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >leg 1 deck ribs</text>
-<text x="1092.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 22.8</text>
-<text x="1202.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1242.0" y="334.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >at both ends and the middle</text>
-<text x="822.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3A</text>
-<text x="862.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner outer side (leg 2)</text>
-<text x="1092.0" y="354.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 34</text>
+<text x="1242.0" y="314.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >three ⌀11.1 holes, bottoms at 24, at home</text>
+<text x="822.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4C</text>
+<text x="862.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box far wall</text>
+<text x="1092.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 37</text>
+<text x="1202.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="334.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >full height; arches 14 wide × 10 tall over the exits, from 10.8 up, at home</text>
+<text x="822.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4D</text>
+<text x="862.0" y="354.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box floor</text>
+<text x="1092.0" y="354.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 67.8</text>
 <text x="1202.0" y="354.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="354.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3B</text>
-<text x="862.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner outer side (leg 1)</text>
-<text x="1092.0" y="374.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >30 × 34</text>
+<text x="1242.0" y="354.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the walls; slopes to the far wall, level with the grass there</text>
+<text x="822.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4E</text>
+<text x="862.0" y="374.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box lid</text>
+<text x="1092.0" y="374.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >62.4 × 70</text>
 <text x="1202.0" y="374.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="374.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3C</text>
-<text x="862.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner bank (45°)</text>
-<text x="1092.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >45 × 34</text>
-<text x="1202.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="394.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >trim to fit at home (about 43.6–44.8)</text>
-<text x="822.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3D</text>
-<text x="862.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner inner side</text>
-<text x="1092.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >28.8 × 34</text>
+<text x="1242.0" y="374.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >lift-off to test; 4 screws for the night</text>
+<text x="822.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4F</text>
+<text x="862.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cleats and cradles</text>
+<text x="1092.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 3</text>
+<text x="1202.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
+<text x="1242.0" y="394.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): floor and lid cleats, pipe cradles</text>
+<text x="822.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4G</text>
+<text x="862.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >stop board</text>
+<text x="1092.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >18 × 12</text>
 <text x="1202.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >leg 2's first 30 inside the L, less 2A's thickness</text>
-<text x="822.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3E</text>
-<text x="862.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner top</text>
-<text x="1092.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >90 × 60</text>
+<text x="1242.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >8 inside the right mouth, foam face at 7; on a block from the right wall</text>
+<text x="822.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5A</text>
+<text x="862.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green outer side (leg 2)</text>
+<text x="1092.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >95 × 20.8</text>
 <text x="1202.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="434.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >cut the 30 × 30 corner off at home</text>
-<text x="822.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3F</text>
-<text x="862.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >corner ribs</text>
-<text x="1092.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 22.8</text>
-<text x="1202.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1242.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one under the box end, one at leg 1, one between</text>
-<text x="822.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4A</text>
-<text x="862.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box side walls</text>
-<text x="1092.0" y="474.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >70 × 37</text>
-<text x="1202.0" y="474.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="474.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >outer one: the Wrong Way slot, at home</text>
-<text x="822.0" y="494.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4B</text>
-<text x="862.0" y="494.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box front wall (mouths)</text>
-<text x="1092.0" y="494.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 37</text>
+<text x="1242.0" y="434.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from the corner's bevel to the module joint</text>
+<text x="822.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5B</text>
+<text x="862.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green outer side (leg 1)</text>
+<text x="1092.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >30 × 20.8</text>
+<text x="1202.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >beside the box's end</text>
+<text x="822.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5C</text>
+<text x="862.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green corner bevel (45°)</text>
+<text x="1092.0" y="474.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >45 × 20.8</text>
+<text x="1202.0" y="474.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="474.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >trim to fit at home (≈ 43.6–44.8)</text>
+<text x="822.0" y="494.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5D</text>
+<text x="862.0" y="494.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green inner side</text>
+<text x="1092.0" y="494.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >63.8 × 20.8</text>
 <text x="1202.0" y="494.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="494.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >three ⌀11.1 holes, bottoms at 24, at home</text>
-<text x="822.0" y="514.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4C</text>
-<text x="862.0" y="514.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box far wall</text>
-<text x="1092.0" y="514.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 21</text>
+<text x="1242.0" y="494.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >inside the L, from the box to the joint</text>
+<text x="822.0" y="514.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5E</text>
+<text x="862.0" y="514.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green top (corner)</text>
+<text x="1092.0" y="514.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >125 × 60</text>
 <text x="1202.0" y="514.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="514.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stops 6 above the green: balls roll out under it</text>
-<text x="822.0" y="534.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4D</text>
-<text x="862.0" y="534.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box floor</text>
-<text x="1092.0" y="534.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 69.2</text>
-<text x="1202.0" y="534.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="534.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >slopes 7 over 68.8; bevel both ends</text>
-<text x="822.0" y="554.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4E</text>
-<text x="862.0" y="554.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >box lid</text>
-<text x="1092.0" y="554.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >62.4 × 70</text>
+<text x="1242.0" y="514.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >cut the 30 × 30 corner off at home</text>
+<text x="822.0" y="534.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5F</text>
+<text x="862.0" y="534.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green ribs (corner)</text>
+<text x="1092.0" y="534.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 8.8</text>
+<text x="1202.0" y="534.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1242.0" y="534.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >three across, one along under the box edge</text>
+<text x="822.0" y="554.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5G</text>
+<text x="862.0" y="554.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green rib at x 31</text>
+<text x="1092.0" y="554.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >58.8 × 8.8</text>
 <text x="1202.0" y="554.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="554.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >subway sign painted on; screw down for the night</text>
-<text x="822.0" y="574.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4F</text>
-<text x="862.0" y="574.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cleats</text>
-<text x="1092.0" y="574.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 3</text>
-<text x="1202.0" y="574.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
-<text x="1242.0" y="574.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >two under the floor, two flat under the lid</text>
-<text x="822.0" y="594.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5A</text>
-<text x="862.0" y="594.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green sides (cup end)</text>
-<text x="1092.0" y="594.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >85 × 20</text>
-<text x="1202.0" y="594.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="594.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="614.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5C</text>
-<text x="862.0" y="614.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green top (cup end)</text>
-<text x="1092.0" y="614.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 85</text>
+<text x="1242.0" y="554.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stops at the rib along the box edge</text>
+<text x="822.0" y="574.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6A</text>
+<text x="862.0" y="574.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green sides (leg 2)</text>
+<text x="1092.0" y="574.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >126.2 × 20.8</text>
+<text x="1202.0" y="574.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1242.0" y="574.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
+<text x="822.0" y="594.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6B</text>
+<text x="862.0" y="594.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green end rail</text>
+<text x="1092.0" y="594.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 20.8</text>
+<text x="1202.0" y="594.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="594.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the sides</text>
+<text x="822.0" y="614.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6C</text>
+<text x="862.0" y="614.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green top (leg 2)</text>
+<text x="1092.0" y="614.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >125 × 60</text>
 <text x="1202.0" y="614.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="614.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >⌀11.1 cup hole, 111 mm hole saw, at home</text>
-<text x="822.0" y="634.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5D</text>
-<text x="862.0" y="634.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green ribs (cup end)</text>
+<text x="1242.0" y="614.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >⌀11.1 cup hole at home, 190 along, 30 in</text>
+<text x="822.0" y="634.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6D</text>
+<text x="862.0" y="634.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green ribs (leg 2)</text>
 <text x="1092.0" y="634.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 8.8</text>
-<text x="1202.0" y="634.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1242.0" y="634.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >keep the middle one clear of the cup</text>
-<text x="822.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6A</text>
-<text x="862.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green sides (far end)</text>
-<text x="1092.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >86.2 × 20</text>
-<text x="1202.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="654.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6B</text>
-<text x="862.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green end rail</text>
-<text x="1092.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 20</text>
+<text x="1202.0" y="634.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1242.0" y="634.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >clear of the cup</text>
+<text x="822.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7A</text>
+<text x="862.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the wall</text>
+<text x="1092.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >40 × 10.8</text>
+<text x="1202.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="654.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between exits 1 and 2; screwed up from below</text>
+<text x="822.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7B</text>
+<text x="862.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the kicker</text>
+<text x="1092.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17 × 10.8</text>
 <text x="1202.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="674.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the sides</text>
-<text x="822.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6C</text>
-<text x="862.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green top (far end)</text>
-<text x="1092.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 85</text>
+<text x="1242.0" y="674.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45°, turns exit 2 left</text>
+<text x="822.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7C</text>
+<text x="862.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the bank</text>
+<text x="1092.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >31.1 × 10.8</text>
 <text x="1202.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >6D</text>
-<text x="862.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green ribs (far end)</text>
-<text x="1092.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 8.8</text>
-<text x="1202.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1242.0" y="714.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" ></text>
-<text x="822.0" y="734.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7A</text>
-<text x="862.0" y="734.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tray base</text>
-<text x="1092.0" y="734.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >32.4 × 32.4</text>
-<text x="1202.0" y="734.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="734.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >1 cm foam on it</text>
-<text x="822.0" y="754.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7B</text>
-<text x="862.0" y="754.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tray sides</text>
-<text x="1092.0" y="754.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >32.4 × 8</text>
-<text x="1202.0" y="754.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1242.0" y="754.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >along the box, and the outer side</text>
-<text x="822.0" y="774.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7C</text>
-<text x="862.0" y="774.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tray upstream rim</text>
-<text x="1092.0" y="774.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >30 × 8</text>
-<text x="1202.0" y="774.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="774.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the sides</text>
-<text x="822.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7D</text>
-<text x="862.0" y="794.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tray back board</text>
-<text x="1092.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >30 × 20</text>
-<text x="1202.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="794.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >downstream end, between the sides: stops the ball</text>
-<text x="822.0" y="834.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
-<text x="822.0" y="856.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >110 mm uPVC drainage pipe, about 1.6 m: one 72 piece halved lengthways (Express and Local),</text>
-<text x="822.0" y="875.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  one 72 piece whole (Wrong Way), one 10 piece (the cup sleeve); cut the ends to fit</text>
-<text x="822.0" y="894.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (shared with holes 1, 2 and 5)</text>
-<text x="822.0" y="913.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 3.1 m² of 8 mm grass, carpet tape; 1 cm EVA foam (tray) and a 4.4 cm foam pad (cup)</text>
-<text x="822.0" y="932.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wood screws 30 mm (≈ 200), PVA glue; 8 M6 × 50 bolts with washers and nuts; 2 mending plates</text>
-<text x="822.0" y="951.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the lid's subway sign and the box; non-slip rug underlay under every module</text>
+<text x="1242.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45° in leg 2's outer corner; ends trimmed</text>
+<text x="822.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7D</text>
+<text x="862.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the bank's back</text>
+<text x="1092.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >22 × 10.8</text>
+<text x="1202.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="714.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): closes the triangle behind the bank</text>
+<text x="822.0" y="754.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
+<text x="822.0" y="776.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >110 mm uPVC drainage pipe, about 1.8 m: pieces of about 81 and 74 cut lengthways give the three</text>
+<text x="822.0" y="795.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  channels (80.6, 73.4, 72.8), plus a 10 cm cup sleeve and spare for the mitres</text>
+<text x="822.0" y="814.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (shared); a jigsaw for the arches</text>
+<text x="822.0" y="833.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 2.3 m² of 8 mm grass, carpet tape; foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board</text>
+<text x="822.0" y="852.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >a 4.4 cm foam pad (cup); 30 mm screws, PVA glue; 4 M6 × 50 bolts; 2 mending plates</text>
+<text x="822.0" y="871.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the box and its lid (the names come later); non-slip underlay under the modules</text>
 </svg>
 
-<line x1="30" y1="7614" x2="1572" y2="7614" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="7620" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
+<line x1="30" y1="7236" x2="1572" y2="7236" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="7242" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >2 sheets of 12 mm plywood, 122 × 244 (S$47.48 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). The bridge parts are 180 long: keep them whole.</text>

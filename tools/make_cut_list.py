@@ -24,7 +24,7 @@ HOLES = [
     ("Hole 2, Bike wheels", "settled 16 Dec: cut it (measure the wheels before cutting the slots)", 4, 0, H2M.cut_sheets, "p2"),
     ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),
-    ("Hole 6, Pipes", "wait: the build still needs work (holes/06-pipes/README.md)", len(H6M.pack()), 0,
+    ("Hole 6, Pipes", "round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md)", len(H6M.pack()), 0,
      H6M.cutting_sheet, "p6"),
     ("Hole 7, the Bridge", "build OK'd 17 Dec: cut after the tape test (it sets the bridge width)", len(H7M.pack()), 0,
      H7M.cutting_sheet, "p7"),

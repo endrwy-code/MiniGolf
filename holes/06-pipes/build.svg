@@ -91,17 +91,18 @@
 <rect x="1330.0" y="830.0" width="150.0" height="50.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" fill-opacity="0.8"/>
 <text x="1405.0" y="859.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1</text>
 <rect x="974.0" y="695.0" width="6.0" height="185.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
-<rect x="1330.0" y="695.0" width="6.0" height="105.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
+<rect x="1330.0" y="695.0" width="6.0" height="185.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
+<rect x="1328.0" y="776.0" width="10.0" height="50.0" fill="#f6efe2" stroke="none" stroke-width="0" />
 <rect x="974.0" y="689.0" width="362.0" height="6.0" fill="#c9a46c" stroke="#a8743f" stroke-width="1" />
-<line x1="980.0" y1="791.0" x2="1330.0" y2="826.0" stroke="#a8743f" stroke-width="4"/>
+<line x1="986.0" y1="797.0" x2="1324.0" y2="826.0" stroke="#a8743f" stroke-width="4"/>
 <text x="1120.0" y="852.0" font-size="12" fill="#a8743f" text-anchor="middle" font-weight="normal" >box floor (4D) on cleats; foam fills round the channels</text>
 <polyline points="980.0,760.0 1250.0,784.6 1330.0,824.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
 <polyline points="980.0,760.0 1120.0,772.8 1330.0,824.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
 <polyline points="980.0,760.0 1005.0,797.5 1330.0,824.5" fill="none" stroke="#c0392b" stroke-width="3.5"/>
-<line x1="1010.0" y1="757.5" x2="1010.0" y2="705.0" stroke="#1f6fb2" stroke-width="6"/>
+<line x1="1020.0" y1="757.5" x2="1020.0" y2="705.0" stroke="#1f6fb2" stroke-width="6"/>
 <text x="1030.0" y="730.0" font-size="12" fill="#1f6fb2" text-anchor="start" font-weight="normal" >stop board (4G), foam face</text>
-<text x="1345.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C): 6 gap,</text>
-<text x="1345.0" y="725.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >arches 14 × 10 at exits</text>
+<text x="1345.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C), full height:</text>
+<text x="1345.0" y="725.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >arches 14 × 10 at the exits</text>
 <text x="965.0" y="740.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >mouths, bottoms at 24</text>
 <line x1="890" y1="911" x2="914" y2="911" stroke="#e8a33a" stroke-width="3.5"/>
 <text x="922.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >exit 2 (left mouth): falls 5° then 26°</text>
@@ -115,13 +116,14 @@
 <text x="40.0" y="1052.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   (111 mm hole saw), and the far wall's three arches (jigsaw).</text>
 <text x="40.0" y="1074.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs (22.8 and 8.8) between them;</text>
 <text x="40.0" y="1096.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). Screw the wall, kicker and bank up through G1's and G2's tops before they go on.</text>
-<text x="40.0" y="1118.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box: walls on the floor, front and far walls between the sides; the floor on two cleats (17.8 at the front, 10.8 at the back).</text>
-<text x="40.0" y="1140.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Channels: about 1.2 m of 110 mm uPVC cut lengthways, on offcut cradles, pinned with cross-battens; the low channel supported every 25.</text>
-<text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Round the left channel's bend, mitre every channel's end to the far wall, and fill the voids round the channels with foam so nothing is lost.</text>
-<text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: foam-faced, 6 inside the right mouth, with the low channel's capped end right under it.</text>
+<text x="40.0" y="1118.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box: walls on the floor, both end walls full height between the sides; the floor between them on cleats, top 16.6 at the front, 10.8 at the back.</text>
+<text x="40.0" y="1140.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   The low channel (exit 1) lies on the floor all the way; the two upper channels sit on cradles, pinned with cross-battens. Round the left channel's bend;</text>
+<text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   mitre each end to the far wall's arch. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.</text>
+<text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: 8 inside the right mouth (foam face at 7), screwed to a block on the right wall; the low channel runs to the front wall, capped there.</text>
 <text x="40.0" y="1206.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
-<text x="40.0" y="1228.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Grass in two pieces, joined mid-module.</text>
-<text x="40.0" y="1250.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Test with the lid off: putt 20 balls into each mouth, see where each exit stops (tape the floor first), then screw the lid down for the night.</text>
-<text x="40.0" y="1296.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.43 sheets' worth. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
+<text x="40.0" y="1228.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Glue the cup sleeve into 6C.</text>
+<text x="40.0" y="1250.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Test with the lid off: putt 20 balls into each mouth, see where each exit stops (tape the floor first); then 4 screws hold the lid. G1 and G2 are 126 long:</text>
+<text x="40.0" y="1272.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   measure the car boot before cutting.</text>
+<text x="40.0" y="1318.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.47 sheets' worth. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
 <text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from round 4; for the team to check. Footprint ≈ 252 × 252 outside.</text>
 </svg>
