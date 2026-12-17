@@ -51,6 +51,25 @@ Slide 13 of the 15 Dec deck: "10", "Grass", and a photo of an outdoor course. Th
 - **Overlap with other holes:** holes 1 (ramp), 3 (loop) and 5 (ramp) already lift the ball. A wall ride is different, but the course has 10 holes and the team expects to cut to 8 (Q1).
 - **The hand:** at 10 tall it can't be jumped; screw it down. Plywood layers glued up and sanded, or dense foam with a ply base, painted. A New York version could swap it (Q3).
 
+### 3.5 How to make the curve from the team's plywood (asked 17 Dec)
+
+The quarter pipe is 12 mm **formers** (curved ribs) with a thin 3.6 mm **skin** bent over them, the same method as hole 5's curve.
+
+1. **Formers (12 mm):** about 12, one every 33 cm along the 300 cm lane. Each starts as a rectangle 41 wide × 61 tall. Mark the arc with a string compass: pin at the top front corner, 41 in from the back and 50.8 up from the floor, string 41 long. Cut along the arc with a jigsaw. That's 41, not 40, so the finished surface (skin plus grass) ends up at radius 40. Cut one, check it, then trace it for the rest. They fit in the half-sheets spare from holes 2 and 7.
+2. **Skin (3.6 mm):** three pieces 73 × 100, one per module: the 63 cm arc plus the 10 cm lip. The bend runs along the lane, so cut each piece with the sheet's face grain running along the lane too. That bends across the grain, which is the easy way.
+3. **Test-bend first.** Rule of thumb (not measured): 3–4 mm plywood bends to roughly a 30–45 cm radius, so 40 is near the limit. If a test strip cracks:
+   - lay a hot wet towel on it for 20 minutes, then bend it;
+   - or use two layers of 3 mm, bent and glued one at a time;
+   - or open the radius to 50 (the formers grow to 51 × 71).
+4. **Fix it:** glue and pin the skin to every former, starting at the bottom edge and working up. Add a 12 mm back wall along the formers' backs: it stiffens the pipe and is the rail people lean on.
+5. **No step where the curve meets the flat:** skin the whole lane in 3.6 mm too (three pieces 80 × 100, one sheet), so the flat and the curve are one surface, as on hole 5. Then lay the grass over the joint in one piece.
+
+**Other ways, if bending fails:**
+- **Facets:** six flat 12 mm strips, each about 10.5 wide, stepping up 15° at a time. No bending, but the ride is rougher at each kink, so test it.
+- **Kerf-bending:** saw cuts across the back of a 12 mm sheet about every 1 cm, two-thirds of the way through, so it bends tight. It's slow and needs a circular saw.
+
+**Wood for this:** 12 mm formers and back wall from spare half-sheets, plus 2 sheets of 3.6 mm for the skins (S$23.50). That's an estimate until the cut list.
+
 ### 3.4 What it would take (round 1, rough)
 
 - **Plywood:** deck tops, ribs, formers, rails and a back wall come to about 2 sheets of 12 mm; the curved skin, three pieces 73 × 100, to 1 sheet of 3.6 mm. ≈ S$59.23 at Sing Mah Hup Kee's prices (estimate, not a cut list).
