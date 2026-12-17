@@ -22,8 +22,8 @@
 <text x="694.9" y="205.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >5C 45 × 20.8</text>
 <rect x="643.6" y="358.4" width="90.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
 <text x="688.6" y="393.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >5B</text>
-<rect x="706.0" y="470.6" width="54.0" height="36.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
-<text x="733.0" y="492.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >4G</text>
+<rect x="706.0" y="470.6" width="64.5" height="36.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" />
+<text x="738.3" y="492.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >4G</text>
 <text x="40.0" y="576.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 2</text>
 <rect x="40.0" y="588.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <rect x="40.0" y="588.0" width="375.0" height="180.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
@@ -36,8 +36,8 @@
 <text x="491.2" y="828.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >4C 60 × 37</text>
 <rect x="582.4" y="769.2" width="180.0" height="104.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
 <text x="672.4" y="825.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >1B 60 × 34.8</text>
-<rect x="620.8" y="588.0" width="120.0" height="32.4" fill="#e7ddd0" stroke="#1d2433" stroke-width="0.9" />
-<text x="680.8" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >7A 40 × 10.8</text>
+<rect x="620.8" y="588.0" width="108.0" height="32.4" fill="#e7ddd0" stroke="#1d2433" stroke-width="0.9" />
+<text x="674.8" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >7A 36 × 10.8</text>
 <text x="40.0" y="994.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 3</text>
 <rect x="40.0" y="1006.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <rect x="40.0" y="1006.0" width="363.6" height="104.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
@@ -136,9 +136,9 @@
 <text x="1242.0" y="394.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): floor and lid cleats, pipe cradles</text>
 <text x="822.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >4G</text>
 <text x="862.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >stop board</text>
-<text x="1092.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >18 × 12</text>
+<text x="1092.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >21.5 × 12</text>
 <text x="1202.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >8 inside the right mouth, foam face at 7; on a block from the right wall</text>
+<text x="1242.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >8 inside the right mouth, foam face at 7; from the right wall to 38.5 from the left</text>
 <text x="822.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >5A</text>
 <text x="862.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >green outer side (leg 2)</text>
 <text x="1092.0" y="434.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >95 × 20.8</text>
@@ -196,29 +196,40 @@
 <text x="1242.0" y="634.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >clear of the cup</text>
 <text x="822.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7A</text>
 <text x="862.0" y="654.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the wall</text>
-<text x="1092.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >40 × 10.8</text>
+<text x="1092.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >36 × 10.8</text>
 <text x="1202.0" y="654.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="654.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between exits 1 and 2; screwed up from below</text>
+<text x="1242.0" y="654.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between exits 1 and 2; stands on the grass; screwed up from below after the test</text>
 <text x="822.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7B</text>
 <text x="862.0" y="674.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the kicker</text>
 <text x="1092.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17 × 10.8</text>
 <text x="1202.0" y="674.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="674.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45°, turns exit 2 left</text>
+<text x="1242.0" y="674.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45°, turns exit 2 left; on the grass; screwed from below after the test</text>
 <text x="822.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7C</text>
 <text x="862.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the bank</text>
 <text x="1092.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >31.1 × 10.8</text>
 <text x="1202.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1242.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45° in leg 2's outer corner; ends trimmed</text>
+<text x="1242.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >45° in leg 2's outer corner; ends trimmed; screwed from below after the test</text>
 <text x="822.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7D</text>
 <text x="862.0" y="714.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >the bank's back</text>
 <text x="1092.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >22 × 10.8</text>
 <text x="1202.0" y="714.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
 <text x="1242.0" y="714.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): closes the triangle behind the bank</text>
-<text x="822.0" y="754.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
-<text x="822.0" y="776.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >110 mm uPVC drainage pipe, about 1.8 m: pieces of about 81 and 74 cut lengthways give the three</text>
-<text x="822.0" y="795.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  channels (80.6, 73.4, 72.8), plus a 10 cm cup sleeve and spare for the mitres</text>
-<text x="822.0" y="814.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (shared); a jigsaw for the arches</text>
-<text x="822.0" y="833.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 2.3 m² of 8 mm grass, carpet tape; foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board</text>
-<text x="822.0" y="852.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >a 4.4 cm foam pad (cup); 30 mm screws, PVA glue; 4 M6 × 50 bolts; 2 mending plates</text>
-<text x="822.0" y="871.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the box and its lid (the names come later); non-slip underlay under the modules</text>
+<text x="822.0" y="734.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7E</text>
+<text x="862.0" y="734.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >funnel wedges, between mouths</text>
+<text x="1092.0" y="734.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12 × 10</text>
+<text x="1202.0" y="734.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >8</text>
+<text x="1242.0" y="734.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): triangles, 2 wedges × 4 layers glued; screwed to 4B</text>
+<text x="822.0" y="754.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >7F</text>
+<text x="862.0" y="754.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >funnel wedges, at the rails</text>
+<text x="1092.0" y="754.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12 × 8</text>
+<text x="1202.0" y="754.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >8</text>
+<text x="1242.0" y="754.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from offcuts (not on the sheets): right triangles, 2 wedges × 4 layers; screwed to 4B</text>
+<text x="822.0" y="794.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
+<text x="822.0" y="816.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >110 mm uPVC drainage pipe, about 1.8 m: pieces of about 81 and 74 cut lengthways give the three</text>
+<text x="822.0" y="835.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  channels (80.6, 73.4, 72.8), plus a 10 cm cup sleeve and spare for the mitres</text>
+<text x="822.0" y="854.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >111 mm hole saw (shared); a jigsaw for the arches</text>
+<text x="822.0" y="873.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 2.3 m² of 8 mm grass, carpet tape; foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board</text>
+<text x="822.0" y="892.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >a 4.4 cm foam pad (cup); 30 mm screws, PVA glue; 4 M6 × 50 bolts; 2 mending plates</text>
+<text x="822.0" y="911.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >weights to hold the wall, kicker and bank for the test; spare pipe offcuts (to raise the drop's sides if balls hop out)</text>
+<text x="822.0" y="930.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the box and its lid (the names come later); non-slip underlay under the modules</text>
 </svg>

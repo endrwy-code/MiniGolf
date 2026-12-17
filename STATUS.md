@@ -39,7 +39,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops; add its wood to an order |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
-| 6 | Pipes | ✅ 17 Dec: round 4 and its build OK'd (Claude's 4 play tweaks still to confirm) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Confirm Claude's 4 tweaks (§9.3); build and test the pipe box first; buy the 110 mm pipe; add its wood to an order; measure the car (greens 126 long) |
+| 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; add its wood to an order; build and test the pipe box first; measure the car (greens 126 long) |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
@@ -61,7 +61,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Pick the 8 holes: which two of 8, 9 and 10 go? (hole 4 settled 17 Dec) | | Fri 18 |
 | ✅ | OK hole 6's build (17 Dec) | | |
-| ⬜ | Hole 6: confirm Claude's four play tweaks: wedges funnelling the ball into the mouths, wall 36 not 40, obstacles movable until the test, felt where the right mouth's ball lands (`holes/06-pipes/working-sheet.md` §9.3) | | Fri 18 |
+| ✅ | Hole 6: the four play fixes agreed (17 Dec), then corrected by a second review: funnel wedges, wall 36, blocks fixed after the test, the drop checked (no felt) (`holes/06-pipes/final.png`) | | |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
@@ -161,9 +161,11 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - putt up a 12° varnished-plywood ramp into one of six cups laid out as in the team's reference photo, with a gutter for overhits;
   - each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number;
   - a Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
-- **6 Pipes (round 4 OK'd, ≈ 252 × 252; build drawn, 3 × 12 mm, waiting for the OK):**
+- **6 Pipes (settled 17 Dec, ≈ 252 × 252; 3 × 12 mm, S$71.22; picture: `holes/06-pipes/final.png`):**
   - an L, 60 wide: tee on a deck 24 off the floor, then a lidded box before the corner with three mouths;
-  - crossing routes drop the ball at three exits round the corner: middle mouth toward the cup (best), left mouth past a wall but kicked left, right mouth behind the wall (costs about a stroke).
+  - crossing routes drop the ball at three exits round the corner: middle mouth toward the cup (best), left mouth past a wall but kicked left, right mouth behind the wall (costs about a stroke);
+  - four play fixes (17 Dec): wedges funnel the ball into the mouths, the wall is 36 so the way out is 9.5, the wall, kicker and bank are fixed only after the test, the drop is checked in the pipe test;
+  - the worst mouth costs about two strokes (the bank's back also blocks the cup); a sloped bank back would make it one (not decided).
 - **7 Bridge (362.4 × 130; settled and build OK'd 17 Dec):**
   - putt from a tee platform across a level Brooklyn Bridge, 180 × 20 cm, painted plywood, no rails, to a goal platform;
   - fall off into the "river" (blue felt): +1, replay;

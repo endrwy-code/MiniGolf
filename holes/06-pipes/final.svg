@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" font-family="Helvetica, Arial, sans-serif"><title>Hole 6: the final plan</title><rect width="1800" height="1180" fill="#ffffff"/>
+<text x="40.0" y="52.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes: the final plan</text>
+<text x="40.0" y="86.0" font-size="17" fill="#4a5263" text-anchor="start" font-weight="normal" >Putt from the tee into one of three mouths. Inside the box the pipes cross, so each mouth drops the ball out somewhere else round the corner. Sizes in cm.</text>
+<text x="40.0" y="110.0" font-size="15" fill="#8a91a0" text-anchor="start" font-weight="normal" >Settled 17 Dec: round 4, its build and the four fixes. How to build it: build.png and the cutting diagram.</text>
+<defs><marker id="ah-lucky" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,0 L13,6.5 L0,13 z" fill="#2f9e44"/></marker><marker id="ah-middle" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,0 L13,6.5 L0,13 z" fill="#e8a33a"/></marker><marker id="ah-unlucky" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto"><path d="M0,0 L13,6.5 L0,13 z" fill="#c0392b"/></marker></defs>
+<rect x="150.0" y="629.0" width="198.0" height="396.0" fill="#9fd08a"/>
+<polygon points="150.0,299.0 249.0,200.0 975.0,200.0 975.0,398.0 150.0,398.0" fill="#6fb35a"/>
+<rect x="150.0" y="398.0" width="198.0" height="231.0" fill="#efe3cd"/>
+<line x1="308.4" y1="629.0" x2="176.4" y2="398.0" stroke="#c0392b" stroke-width="34.3" stroke-opacity="0.55"/>
+<line x1="189.6" y1="629.0" x2="255.6" y2="398.0" stroke="#e8a33a" stroke-width="34.3" stroke-opacity="0.55"/>
+<line x1="249.0" y1="629.0" x2="321.6" y2="398.0" stroke="#2f9e44" stroke-width="34.3" stroke-opacity="0.55"/>
+<rect x="150.0" y="398.0" width="198.0" height="231.0" fill="none" stroke="#a8743f" stroke-width="3" stroke-dasharray="9 6"/>
+<polygon points="150.0,1025.0 150.0,299.0 249.0,200.0 975.0,200.0 975.0,398.0 348.0,398.0 348.0,1025.0" fill="none" stroke="#a8743f" stroke-width="7" stroke-linejoin="round"/>
+<line x1="562.5" y1="200.0" x2="562.5" y2="398.0" stroke="#a8743f" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="302.7" cy="619.1" r="10.6" fill="none" stroke="#1f3a93" stroke-width="2.5"/>
+<polygon points="150.0,629.0 176.4,629.0 150.0,668.6" fill="#6b4b2a"/>
+<polygon points="202.8,629.0 235.8,629.0 219.3,668.6" fill="#6b4b2a"/>
+<polygon points="262.2,629.0 295.2,629.0 278.7,668.6" fill="#6b4b2a"/>
+<polygon points="321.6,629.0 348.0,629.0 348.0,668.6" fill="#6b4b2a"/>
+<line x1="216.0" y1="398.0" x2="216.0" y2="279.2" stroke="#2b2b2b" stroke-width="7.0"/>
+<line x1="262.2" y1="318.8" x2="301.79999999999995" y2="358.4" stroke="#6b4b2a" stroke-width="7.0"/>
+<polygon points="341.4,272.6 414.0,200.0 341.4,200.0" fill="#6b4b2a"/>
+<line x1="214.0" y1="279.2" x2="191.9" y2="257.1" stroke="#1f3a93" stroke-width="2.5"/>
+<rect x="447.0" y="219.8" width="508.2" height="158.4" rx="10" fill="#2f9e44" fill-opacity="0.22" stroke="#2f9e44" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="222.6" y="328.7" width="62.7" height="59.4" rx="10" fill="#e8a33a" fill-opacity="0.22" stroke="#e8a33a" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="156.6" y="295.7" width="54.4" height="79.2" rx="10" fill="#c0392b" fill-opacity="0.22" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 3"/>
+<polyline points="321.6,398.0 366.8,247.2 503.1,207.9 634.2,246.3" fill="none" stroke="#2f9e44" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#ah-lucky)"/>
+<polyline points="255.6,398.0 274.7,331.3 225.6,345.5 236.2,352.4" fill="none" stroke="#e8a33a" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#ah-middle)"/>
+<polyline points="176.4,398.0 157.9,364.0 167.9,345.2" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#ah-unlucky)"/>
+<polyline points="192.9,332.0 192.9,268.6 295.2,268.6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="2 4" marker-end="url(#ah-unlucky)"/>
+<circle cx="777.0" cy="299.0" r="17.8" fill="#111"/>
+<text x="777.0" y="333.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
+<circle cx="249.0" cy="926.0" r="13.2" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+<text x="249.0" y="962.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
+<text x="189.6" y="691.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >left</text>
+<text x="249.0" y="691.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >middle</text>
+<text x="308.4" y="691.7" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >right</text>
+<text x="249.0" y="715.5" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >mouths</text>
+<text x="361.2" y="827.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >tee deck</text>
+<text x="361.2" y="845.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >24 off the floor</text>
+<text x="361.2" y="497.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >pipe box (lid off here)</text>
+<text x="361.2" y="515.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >37 tall; the right mouth's pipe</text>
+<text x="361.2" y="531.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >runs under the other two</text>
+<text x="777.0" y="424.0" font-size="14" fill="#4a5263" text-anchor="middle" font-weight="normal" >green, 10 off the floor</text>
+<line x1="216.0" y1="188.45" x2="216.0" y2="277.55" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="216.0" y="183.5" font-size="14" fill="#1d2433" text-anchor="middle" font-weight="bold" >wall</text>
+<line x1="305.1" y1="188.45" x2="285.29999999999995" y2="336.95" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="305.1" y="183.5" font-size="14" fill="#6b4b2a" text-anchor="middle" font-weight="bold" >kicker</text>
+<line x1="377.7" y1="188.45" x2="364.5" y2="226.4" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="377.7" y="183.5" font-size="14" fill="#6b4b2a" text-anchor="middle" font-weight="bold" >bank</text>
+<line x1="150.0" y1="147.2" x2="975.0" y2="147.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="150.0" y1="142.2" x2="150.0" y2="152.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="975.0" y1="142.2" x2="975.0" y2="152.2" stroke="#4a5263" stroke-width="1.2"/>
+<text x="562.5" y="135.2" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 562.5 135.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250 along the outside</text>
+<line x1="90.6" y1="200.0" x2="90.6" y2="1025.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="95.6" y1="200.0" x2="85.6" y2="200.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="95.6" y1="1025.0" x2="85.6" y2="1025.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="104.6" y="612.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 104.6 612.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250 along the outside</text>
+<line x1="150.0" y1="1051.4" x2="348.0" y2="1051.4" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="150.0" y1="1046.4" x2="150.0" y2="1056.4" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="348.0" y1="1046.4" x2="348.0" y2="1056.4" stroke="#4a5263" stroke-width="1.2"/>
+<text x="249.0" y="1063.4" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 249.0 1063.4)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60 wide</text>
+<line x1="400.8" y1="662.0" x2="338.1" y2="638.9" stroke="#1f3a93" stroke-width="1.8"/>
+<circle cx="400.8" cy="662.0" r="15" fill="#1f3a93"/>
+<text x="400.8" y="667.5" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
+<line x1="159.9" y1="213.2" x2="201.0" y2="266.1" stroke="#1f3a93" stroke-width="1.8"/>
+<circle cx="159.9" cy="213.2" r="15" fill="#1f3a93"/>
+<text x="159.9" y="218.7" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold" >2</text>
+<circle cx="433.8" cy="171.6" r="15" fill="#1f3a93"/>
+<text x="433.8" y="177.1" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold" >3</text>
+<line x1="400.8" y1="582.8" x2="313.3" y2="619.1" stroke="#1f3a93" stroke-width="1.8"/>
+<circle cx="400.8" cy="582.8" r="15" fill="#1f3a93"/>
+<text x="400.8" y="588.3" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold" >4</text>
+<text x="1050.0" y="175.0" font-size="21" fill="#1d2433" text-anchor="start" font-weight="bold" >How it plays</text>
+<rect x="1050" y="195" width="22" height="16" rx="3" fill="#2f9e44"/>
+<text x="1084.0" y="209.0" font-size="16" fill="#2f9e44" text-anchor="start" font-weight="bold" >Middle mouth → exit 3: the best</text>
+<text x="1084.0" y="230.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The bank turns it down leg 2 toward the cup.</text>
+<rect x="1050" y="251" width="22" height="16" rx="3" fill="#e8a33a"/>
+<text x="1084.0" y="265.0" font-size="16" fill="#e8a33a" text-anchor="start" font-weight="bold" >Left mouth → exit 2: in between</text>
+<text x="1084.0" y="286.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The kicker turns it back against the wall, and often</text>
+<text x="1084.0" y="305.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >blocks the cup: about one extra stroke.</text>
+<rect x="1050" y="326" width="22" height="16" rx="3" fill="#c0392b"/>
+<text x="1084.0" y="340.0" font-size="16" fill="#c0392b" text-anchor="start" font-weight="bold" >Right mouth → exit 1: the worst</text>
+<text x="1084.0" y="361.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >It drops into the corner behind the wall, with no line to</text>
+<text x="1084.0" y="380.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >the cup. Putt straight up off the angled rail to get out,</text>
+<text x="1084.0" y="399.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >then round the bank: about two extra strokes.</text>
+<rect x="1050" y="420" width="22" height="16" rx="3" fill="#8a91a0"/>
+<text x="1084.0" y="434.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Miss all three</text>
+<text x="1084.0" y="455.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The ball bounces back to you: play it from there.</text>
+<text x="1050.0" y="490.0" font-size="13.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >Shaded areas: where each exit's ball should stop. Worked out</text>
+<text x="1050.0" y="508.0" font-size="13.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >on paper (exit 3 depends on how hard you putt); the test confirms it.</text>
+<text x="1050.0" y="550.0" font-size="21" fill="#1d2433" text-anchor="start" font-weight="bold" >The four fixes (agreed 17 Dec)</text>
+<circle cx="1061" cy="578" r="13" fill="#1f3a93"/>
+<text x="1061.0" y="583.5" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
+<text x="1084.0" y="584.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Wedges in front of the mouths</text>
+<text x="1084.0" y="605.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >A funnel: a putt a little off line still goes in. Hit</text>
+<text x="1084.0" y="624.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >a wedge's point and it bounces back: putt again.</text>
+<circle cx="1061" cy="651" r="13" fill="#1f3a93"/>
+<text x="1061.0" y="656.5" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >2</text>
+<text x="1084.0" y="657.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >A shorter wall: 36, not 40</text>
+<text x="1084.0" y="678.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The way out of the corner is 9.5 wide, more than</text>
+<text x="1084.0" y="697.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >twice the ball (4.3).</text>
+<circle cx="1061" cy="724" r="13" fill="#1f3a93"/>
+<text x="1061.0" y="729.5" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >3</text>
+<text x="1084.0" y="730.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Wall, kicker and bank fixed after the test</text>
+<text x="1084.0" y="751.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Stand them on the grass, weighted; putt balls from each</text>
+<text x="1084.0" y="770.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >exit; move them if needed; then screw them from underneath.</text>
+<circle cx="1061" cy="797" r="13" fill="#1f3a93"/>
+<text x="1061.0" y="802.5" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >4</text>
+<text x="1084.0" y="803.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Check the drop in the right mouth</text>
+<text x="1084.0" y="824.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The ball drops about 7 cm onto the pipe. If balls hop out</text>
+<text x="1084.0" y="843.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >in the pipe test, raise the pipe's sides there with offcuts.</text>
+<text x="1050.0" y="898.0" font-size="21" fill="#1d2433" text-anchor="start" font-weight="bold" >Sizes and parts</text>
+<text x="1050.0" y="926.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >An L, 60 wide, 250 × 250 along the outside, in four pieces that fit a car:</text>
+<text x="1050.0" y="946.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >the tee deck, the pipe box and the green in two (measure the boot: 126 long).</text>
+<text x="1050.0" y="966.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Off the floor: tee deck 24, box 37, green 10; rails 10 above the grass.</text>
+<text x="1050.0" y="986.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood (S$71.22), about 1.8 m of 110 mm uPVC pipe,</text>
+<text x="1050.0" y="1006.0" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >about 2.3 m² of grass.</text>
+<text x="40.0" y="1113.4" font-size="15.5" fill="#1d2433" text-anchor="start" font-weight="bold" >Build order: the pipe box and the tee deck first, then test the pipes; then the green with its grass, and test where balls stop.</text>
+<text x="40.0" y="1135.4" font-size="14.5" fill="#4a5263" text-anchor="start" font-weight="normal" >If the crossing pipes won't behave, the fall-back is three pipes that don't cross: still a choice of mouths, without the surprise.</text>
+<text x="40.0" y="1162.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Drawn by Claude from round 4 and its build, OK'd by the team member 17 Dec, with the four fixes. Numbers from tools/make_hole06_build.py.</text>
+</svg>

@@ -29,7 +29,7 @@ HOLES = [
      H4M.cutting_sheet, "p4"),
     ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),
-    ("Hole 6, Pipes", "round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md)", len(H6M.pack()), 0,
+    ("Hole 6, Pipes", "build OK'd 17 Dec, with the four play fixes: cut it", len(H6M.pack()), 0,
      H6M.cutting_sheet, "p6"),
     ("Hole 7, the Bridge", "build OK'd 17 Dec, bridge 20 wide: cut it", len(H7M.pack()), 0,
      H7M.cutting_sheet, "p7"),

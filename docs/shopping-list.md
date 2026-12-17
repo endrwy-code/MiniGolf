@@ -76,7 +76,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
-### Hole 6, Pipes (round 4 build drawn; waiting for the OK)
+### Hole 6, Pipes (settled 17 Dec: round 4 build and the four play fixes)
 
 | Item | Amount | S$ |
 |---|---|---|

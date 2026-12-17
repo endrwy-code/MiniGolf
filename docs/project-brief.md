@@ -136,6 +136,7 @@ Add a dated row whenever something is decided, and update the "Decided" section 
 
 | Date | Decision | Decided by |
 |---|---|---|
+| 2026-12-17 | Hole 6's four play fixes agreed (team member, "Sure"): funnel wedges in front of the mouths; the wall 36, not 40, so exit 1's way out is 10; the wall, kicker and bank fixed only after the test; felt where the right mouth's ball lands. A second adversarial review then dropped the felt (it could stall the ball; check the drop instead), narrowed the funnel to 8 and lengthened the stop board to 21.5 (`holes/06-pipes/working-sheet.md` §9.3). Build the box and the tee deck first and test the pipes. Final picture: `holes/06-pipes/final.png` | Team member |
 | 2026-12-17 | Hole 6's round 4 build OK'd (team member): "Let's go ahead with our plan, this is what I generally want". 3 × 12 mm, S$71.22 (`holes/06-pipes/build.png`). Claude's play tweaks (wedges funnelling into the mouths, wall 36, obstacles movable until the test, felt where the dropped ball lands) still to confirm | Team member |
 | 2026-11-16 | Course is for a one-off event | Team |
 | 2026-11-16 | Event is the countdown party on 31 Dec 2026 | Team |

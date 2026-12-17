@@ -130,12 +130,12 @@ Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each par
 - **Deck:** six holes, each 1 cm wider than its finished size (jigsaw).
 - **Skin:** six ⌀ 11.1 holes, all with the 111 mm hole saw. The layout copies the team's reference photo (16 Dec): positions in `holes/05-arcade-board/plan.png`.
 
-## Hole 6, Pipes (round 4): wait for the team's OK on the build
+## Hole 6, Pipes (round 4): build OK'd 17 Dec, with the four play fixes
 
 Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, every part a rectangle.** Round 3's cut list is gone.
 
 - **Four modules:** D1 tee deck 60 × 120 (top 24), BX pipe box 60 × 70 (37 tall), G1 and G2 the green, 125 × 60 each (top 10).
-- **The parts** (cm): tee deck 1A sides 121.2 × 34.8 (2), 1B back rail 60 × 34.8, 1C top 60 × 120, 1D ribs 60 × 22.8 (3); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 37, 4D floor 60 × 67.8, 4E lid 62.4 × 70, 4G stop board 18 × 12; green 5A 95 × 20.8, 5B 30 × 20.8, 5C bevel 45 × 20.8 (trim), 5D 63.8 × 20.8, 5E top 125 × 60, 5F ribs 60 × 8.8 (4), 5G rib 58.8 × 8.8, 6A sides 126.2 × 20.8 (2), 6B end rail 60 × 20.8, 6C top 125 × 60, 6D ribs 60 × 8.8 (4); 7A wall 40 × 10.8, 7B kicker 17 × 10.8, 7C bank 31.1 × 10.8. From offcuts: cleats and cradles (4F), the bank's back (7D, 22 × 10.8).
+- **The parts** (cm): tee deck 1A sides 121.2 × 34.8 (2), 1B back rail 60 × 34.8, 1C top 60 × 120, 1D ribs 60 × 22.8 (3); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 37, 4D floor 60 × 67.8, 4E lid 62.4 × 70, 4G stop board 21.5 × 12; green 5A 95 × 20.8, 5B 30 × 20.8, 5C bevel 45 × 20.8 (trim), 5D 63.8 × 20.8, 5E top 125 × 60, 5F ribs 60 × 8.8 (4), 5G rib 58.8 × 8.8, 6A sides 126.2 × 20.8 (2), 6B end rail 60 × 20.8, 6C top 125 × 60, 6D ribs 60 × 8.8 (4); 7A wall 36 × 10.8, 7B kicker 17 × 10.8, 7C bank 31.1 × 10.8. From offcuts: cleats and cradles (4F), the bank's back (7D, 22 × 10.8), and the funnel wedges: 7E, 8 triangles 10 wide × 12 deep, and 7F, 8 right triangles 8 × 12 (4 layers glued into each of 4 wedges, 4.8 tall; screwed to the box's front wall, 4B).
 - **At home:** the 30 × 30 corner off 5E, trim 5C and 7C to fit, three 111 mm mouths in 4B (bottoms at 24), the far wall's three arches 14 × 10 (from 10.8 up), and the 111 mm cup hole in 6C.
 
 ## Hole 7, Bridge: OK'd 17 Dec; bridge 20 wide
@@ -175,6 +175,7 @@ Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm,
   - paint and varnish.
 - **Hole 6:**
   - about 1.8 m of 110 mm uPVC (three open channels cut lengthways, and the cup sleeve);
+  - weights to hold the wall, kicker and bank on the grass for the test (then screwed up from below through pilot holes); spare pipe offcuts (to raise the drop's sides if balls hop out);
   - ≈ 2.3 m² of 8 mm grass and carpet tape (join pieces mid-module, not over a joint);
   - 4 M6 × 50 bolts, 2 mending plates, 30 mm screws, PVA glue;
   - foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board, and a 4.4 cm foam pad (the cup); paint for the box and lid.
