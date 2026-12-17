@@ -243,6 +243,8 @@ Drawing: `holes/06-pipes/round4.png` (from `tools/make_hole06_sheets.py`, table 
 - **The drop:** three crossing routes in a 60 box need either a 40° plunge (a hard putt flies out) or one route on a lower level. So the right mouth's ball hits a foam-faced stop board 6 inside the mouth and drops 7.5 through a hole onto a low channel running under the other two (4.1°, supported every 25 cm). Crossings clear by 0.58 and 0.82 (0.5 needed).
 - **On the green:** a wall 40 long runs from the box face up leg 1 at 20 from the left rail, between exits 1 and 2. Exit 1's ball sits in the corridor behind it with no line to the cup, and plays out through the 10 cm gap by the chamfer. A 45° kicker turns exit 2's ball left against the wall. A 45° bank block in leg 2's outer corner turns exit 3 down leg 2.
 
+**OK'd (17 Dec):** the team member OK'd round 4 as drawn ("OK round 4"). Next: its build and cut list (section 9).
+
 ### 8.1 The adversarial review (17 Dec) and what changed
 
 Notes: `holes/06-pipes/review-round4-notes.md`. Four blockers, all fixed in the drawing:

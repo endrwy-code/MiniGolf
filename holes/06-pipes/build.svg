@@ -1,156 +1,127 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500" font-family="Helvetica, Arial, sans-serif"><title>Hole 6: how it's built</title><rect width="1900" height="1500" fill="#ffffff"/>
-<text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes: how it's built (cm)</text>
-<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Round 3 as the team member chose it on 16 Dec: the raised deck, the box after the corner, three pipes (Express, Local, Wrong Way), back to the tee from the Wrong Way, the subway theme.</text>
-<text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Six modules, each small enough for a car. Plywood: all 12 mm. The green is a hollow deck 10 high so the cup has depth; the raised deck is 14 above that, 24 off the floor.</text>
-<text x="40.0" y="150.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above: the six modules</text>
-<path d="M110.0,703.0 L248.0,703.0 L248.0,933.0 L110.0,933.0 Z" fill="#9fd08a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="179.0" y="814.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1</text>
-<text x="179.0" y="832.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee deck</text>
-<text x="179.0" y="847.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 24</text>
-<path d="M110.0,473.0 L248.0,473.0 L248.0,703.0 L110.0,703.0 Z" fill="#9fd08a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="179.0" y="584.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2</text>
-<text x="179.0" y="602.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >leg 1 deck</text>
-<text x="179.0" y="617.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 24</text>
-<path d="M110.0,404.0 L179.0,335.0 L317.0,335.0 L317.0,473.0 L110.0,473.0 Z" fill="#9fd08a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="213.5" y="400.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >D3</text>
-<text x="213.5" y="418.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >corner deck</text>
-<text x="213.5" y="433.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 24</text>
-<path d="M317.0,335.0 L478.0,335.0 L478.0,473.0 L317.0,473.0 Z" fill="#efe3cd" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="397.5" y="400.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >BX</text>
-<text x="397.5" y="418.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >pipe box</text>
-<text x="397.5" y="433.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 37 (lid)</text>
-<path d="M478.0,335.0 L673.5,335.0 L673.5,473.0 L478.0,473.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="575.8" y="400.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1</text>
-<text x="575.8" y="418.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >green, with the cup</text>
-<text x="575.8" y="433.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 10</text>
-<path d="M673.5,335.0 L869.0,335.0 L869.0,473.0 L673.5,473.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
-<text x="771.2" y="400.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2</text>
-<text x="771.2" y="418.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >green, far end</text>
-<text x="771.2" y="433.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >surface 10</text>
-<line x1="317.0" y1="362.6" x2="478.0" y2="362.6" stroke="#e8a33a" stroke-width="25.3" stroke-opacity="0.75"/>
-<line x1="317.0" y1="445.4" x2="478.0" y2="427.0" stroke="#2f9e44" stroke-width="25.3" stroke-opacity="0.75"/>
-<line x1="317.0" y1="404.0" x2="459.6" y2="328.1" stroke="#c0392b" stroke-width="25.3" stroke-opacity="0.75"/>
-<rect x="452.7" y="263.2" width="69.0" height="69.0" fill="#f3d6d1" stroke="#c0392b" stroke-width="2" rx="6"/>
-<text x="529.7" y="286.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="bold" >tray (7)</text>
-<text x="529.7" y="301.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >on the floor, screwed</text>
-<text x="529.7" y="316.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >to the box; back board</text>
-<text x="529.7" y="331.2" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal" >at the far end</text>
-<rect x="521.7" y="263.2" width="2.8" height="69.0" fill="#c0392b" stroke="#c0392b" stroke-width="1" />
-<circle cx="639.0" cy="408.6" r="12.8" fill="#111" stroke="#fff" stroke-width="2"/>
-<text x="639.0" y="434.6" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
-<circle cx="179.0" cy="875.5" r="9.2" fill="#fff" stroke="#1d2433" stroke-width="2"/>
-<text x="195.0" y="880.5" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >tee</text>
-<line x1="110.0" y1="192.4" x2="869.0" y2="192.4" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="110.0" y1="187.4" x2="110.0" y2="197.4" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="869.0" y1="187.4" x2="869.0" y2="197.4" stroke="#4a5263" stroke-width="1.2"/>
-<text x="489.5" y="180.4" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 489.5 180.4)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">330 inside, 332.4 outside</text>
-<line x1="110.0" y1="229.2" x2="317.0" y2="229.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="110.0" y1="224.2" x2="110.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="317.0" y1="224.2" x2="317.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="213.5" y="219.2" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 213.5 219.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">90</text>
-<line x1="317.0" y1="229.2" x2="478.0" y2="229.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="317.0" y1="224.2" x2="317.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="478.0" y1="224.2" x2="478.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="397.5" y="219.2" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 397.5 219.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">70</text>
-<line x1="478.0" y1="229.2" x2="673.5" y2="229.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="478.0" y1="224.2" x2="478.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="673.5" y1="224.2" x2="673.5" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="575.8" y="219.2" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 575.8 219.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">85</text>
-<line x1="673.5" y1="229.2" x2="869.0" y2="229.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="673.5" y1="224.2" x2="673.5" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="869.0" y1="224.2" x2="869.0" y2="234.2" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="771.2" y="219.2" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 771.2 219.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">85</text>
-<line x1="41.0" y1="335.0" x2="41.0" y2="933.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="46.0" y1="335.0" x2="36.0" y2="335.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="46.0" y1="933.0" x2="36.0" y2="933.0" stroke="#4a5263" stroke-width="1.2"/>
-<text x="55.0" y="634.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 55.0 634.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">260 inside</text>
-<line x1="82.4" y1="335.0" x2="82.4" y2="473.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="335.0" x2="77.4" y2="335.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="473.0" x2="77.4" y2="473.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="92.4" y="404.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 92.4 404.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
-<line x1="82.4" y1="473.0" x2="82.4" y2="703.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="473.0" x2="77.4" y2="473.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="703.0" x2="77.4" y2="703.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="92.4" y="588.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 92.4 588.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">100</text>
-<line x1="82.4" y1="703.0" x2="82.4" y2="933.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="703.0" x2="77.4" y2="703.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="87.4" y1="933.0" x2="77.4" y2="933.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="92.4" y="818.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 92.4 818.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">100</text>
-<line x1="110.0" y1="960.6" x2="248.0" y2="960.6" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="110.0" y1="955.6" x2="110.0" y2="965.6" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="248.0" y1="955.6" x2="248.0" y2="965.6" stroke="#4a5263" stroke-width="1.2"/>
-<text x="179.0" y="972.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 179.0 972.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
-<text x="980.0" y="160.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >2. The heights, unfolded along the lane (above the floor; heights drawn 1.6× taller)</text>
-<line x1="984.5" y1="440.0" x2="1837.0" y2="440.0" stroke="#1d2433" stroke-width="2"/>
-<rect x="1000.0" y="380.5" width="155.0" height="59.5" fill="#9fd08a" stroke="#a8743f" stroke-width="1.5" />
-<line x1="1000.0" y1="355.7" x2="1155.0" y2="355.7" stroke="#a8743f" stroke-width="3"/>
-<text x="1077.5" y="396.5" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1: 24</text>
-<rect x="1155.0" y="380.5" width="155.0" height="59.5" fill="#9fd08a" stroke="#a8743f" stroke-width="1.5" />
-<line x1="1155.0" y1="355.7" x2="1310.0" y2="355.7" stroke="#a8743f" stroke-width="3"/>
-<text x="1232.5" y="396.5" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2: 24</text>
-<rect x="1310.0" y="380.5" width="139.5" height="59.5" fill="#9fd08a" stroke="#a8743f" stroke-width="1.5" />
-<line x1="1310.0" y1="355.7" x2="1449.5" y2="355.7" stroke="#a8743f" stroke-width="3"/>
-<text x="1379.8" y="396.5" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >D3: 24</text>
-<rect x="1449.5" y="348.2" width="108.5" height="91.8" fill="#efe3cd" stroke="#a8743f" stroke-width="2" />
-<line x1="1449.5" y1="397.8" x2="1558.0" y2="415.2" stroke="#a8743f" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="1503.8" y="340.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >box 37</text>
-<rect x="1558.0" y="415.2" width="131.8" height="24.8" fill="#6fb35a" stroke="#a8743f" stroke-width="1.5" />
-<line x1="1558.0" y1="390.4" x2="1689.8" y2="390.4" stroke="#a8743f" stroke-width="3"/>
-<text x="1623.9" y="431.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1: 10</text>
-<rect x="1689.8" y="415.2" width="131.8" height="24.8" fill="#6fb35a" stroke="#a8743f" stroke-width="1.5" />
-<line x1="1689.8" y1="390.4" x2="1821.5" y2="390.4" stroke="#a8743f" stroke-width="3"/>
-<text x="1755.6" y="431.2" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2: 10</text>
-<text x="1077.5" y="347.7" font-size="11.5" fill="#a8743f" text-anchor="middle" font-weight="normal" >rail tops 34</text>
-<text x="1754.8" y="382.4" font-size="11.5" fill="#a8743f" text-anchor="middle" font-weight="normal" >rail tops 20</text>
-<text x="1000.0" y="462.0" font-size="11.5" fill="#4a5263" text-anchor="start" font-weight="normal" >tee end</text>
-<text x="1310.0" y="462.0" font-size="11.5" fill="#4a5263" text-anchor="start" font-weight="normal" >the corner (bank)</text>
-<text x="1821.5" y="462.0" font-size="11.5" fill="#4a5263" text-anchor="end" font-weight="normal" >far end</text>
-<text x="980.0" y="560.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >3. The pipe box from the side (true scale, near wall removed)</text>
-<line x1="935.0" y1="860.0" x2="1560.0" y2="860.0" stroke="#1d2433" stroke-width="2"/>
-<rect x="935.0" y="740.0" width="125.0" height="120.0" fill="#9fd08a" stroke="#3f7f32" stroke-width="1" fill-opacity="0.6"/>
-<text x="997.5" y="800.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >D3</text>
-<rect x="1410.0" y="810.0" width="150.0" height="50.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" fill-opacity="0.8"/>
-<text x="1485.0" y="839.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1</text>
-<rect x="1054.0" y="675.0" width="6.0" height="185.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
-<rect x="1410.0" y="675.0" width="6.0" height="105.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
-<rect x="1054.0" y="669.0" width="362.0" height="6.0" fill="#c9a46c" stroke="#a8743f" stroke-width="1" />
-<text x="1235.0" y="665.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >lid (4E), lifts off</text>
-<line x1="1060.0" y1="771.0" x2="1410.0" y2="806.0" stroke="#a8743f" stroke-width="4"/>
-<text x="1210.0" y="830.0" font-size="12" fill="#a8743f" text-anchor="start" font-weight="normal" >box floor (4D), on cleats</text>
-<polyline points="1060.0,740.0 1126.0,778.0 1410.0,804.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
-<polyline points="1060.0,740.0 1370.0,770.7" fill="none" stroke="#c0392b" stroke-width="3.5"/>
-<polyline points="1060.0,688.0 1370.0,718.7" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
-<polyline points="1060.0,740.0 1160.0,765.0 1410.0,804.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
-<text x="1418.0" y="695.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C) stops</text>
-<text x="1418.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >6 above the green</text>
-<text x="1045.0" y="690.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >front wall (4B):</text>
-<text x="1045.0" y="705.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >the three mouths,</text>
-<text x="1045.0" y="720.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >bottoms at 24</text>
-<text x="1418.0" y="735.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >Wrong Way (red) leaves</text>
-<text x="1418.0" y="750.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >through the outer wall</text>
-<text x="1418.0" y="765.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="normal" >into the tray</text>
-<text x="1570.0" y="744.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >24</text>
-<text x="1570.0" y="679.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >37</text>
-<text x="1570.0" y="814.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >10</text>
-<line x1="990" y1="891" x2="1014" y2="891" stroke="#e8a33a" stroke-width="3.5"/>
-<text x="1022.0" y="896.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Local: open, falls 30° then 5°</text>
-<line x1="990" y1="912" x2="1014" y2="912" stroke="#c0392b" stroke-width="3.5"/>
-<text x="1022.0" y="917.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wrong way: closed, falls 5°</text>
-<line x1="990" y1="933" x2="1014" y2="933" stroke="#2f9e44" stroke-width="3.5"/>
-<text x="1022.0" y="938.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Express: open, falls 14° then 9°</text>
-<text x="990.0" y="963.0" font-size="12.5" fill="#1d2433" text-anchor="start" font-weight="normal" >The closed pipe clears the Local channel by 0.6 (0.5 needed). Pipe: about 1.6 m of 110 mm uPVC, cup included.</text>
-<text x="40.0" y="1020.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Building it</text>
-<text x="40.0" y="1050.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 3E, trim the bank (3C) to fit, the mouths, the cup hole and the Wrong Way slot.</text>
-<text x="40.0" y="1072.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks (D1–D3) and greens (G1, G2): each a hollow box like hole 2's. Side boards stand on the floor and are the rails, 10 above the surface;</text>
-<text x="40.0" y="1094.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   ribs stand on the floor between them; the top sits on the ribs, glued and screwed. Pre-drill every edge screw (30 mm).</text>
-<text x="40.0" y="1116.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box (BX): stand the walls on the floor, screw the front and far walls between the sides; fix the floor on two cleats, 17.8 high at the</text>
-<text x="40.0" y="1138.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   front and 10.8 at the back (level with the green's grass). Pipes on offcut cradles, glued; open channels end resting on the grass.</text>
-<text x="40.0" y="1160.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. The mouths: 111 mm hole saw through 4B, hole bottoms at 24. Cut each pipe's end to its angle (the Wrong Way's is 28°) and butt it on the inside face.</text>
-<text x="40.0" y="1182.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. The Wrong Way leaves through the outer wall at a slant: hold the pipe in place, mark round it (about 19 × 11), then open the slot's downstream edge 2–3 cm.</text>
-<text x="40.0" y="1204.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. The cup: 111 mm hole in 5C; 10 cm of 110 mm uPVC stands on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
-<text x="40.0" y="1226.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Joints: two M6 bolts through each pair of touching ribs (D1-D2, D2-D3, D3-box front, G1-G2); mending plates on the outside of the box-G1 joint.</text>
-<text x="40.0" y="1248.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. Grass: join pieces mid-module, never over a module joint. Lid: painted as the subway sign (made-up names, no real line symbols); lid cleats flat.</text>
-<text x="40.0" y="1270.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Test with the lid off: 20 hard putts at the mouths, 20 balls down each pipe. Then screw the lid down for the night. Screw the tray to the box.</text>
-<text x="40.0" y="1316.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 4 sheets of 12 mm (S$94.96); the parts use 3.1 sheets' worth, so about half of sheet 4 is spare. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
-<text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build proposal from the round 3 design; heights and sizes are for the team to check. The footprint is ≈ 332 × 262 outside, ≈ 332 × 298 with the tray.</text>
+<text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes, round 4: how it's built (cm)</text>
+<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Round 4 as the team member OK'd it on 17 Dec: the box before the corner, three crossing routes to three exits, a wall between exits 1 and 2. All 12 mm plywood.</text>
+<text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Four modules, each small enough for a car. The green is a hollow deck 10 high so the cup has depth; the tee deck is 14 above it (24 off the floor), level with the pipe mouths; the box top is 37.</text>
+<text x="40.0" y="150.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above: the four modules (the tee is at the bottom; you putt up leg 1)</text>
+<path d="M120.0,565.0 L270.0,565.0 L270.0,865.0 L120.0,865.0 Z" fill="#9fd08a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
+<text x="195.0" y="711.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1</text>
+<text x="195.0" y="728.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee deck</text>
+<text x="195.0" y="743.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >plywood top 24</text>
+<path d="M120.0,390.0 L270.0,390.0 L270.0,565.0 L120.0,565.0 Z" fill="#efe3cd" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
+<text x="357.5" y="473.5" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >BX</text>
+<text x="357.5" y="490.5" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >pipe box</text>
+<text x="357.5" y="505.5" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >top 37</text>
+<path d="M120.0,315.0 L195.0,240.0 L432.5,240.0 L432.5,390.0 L120.0,390.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
+<text x="357.5" y="336.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1</text>
+<text x="357.5" y="353.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >green: the corner</text>
+<text x="357.5" y="368.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >plywood top 10</text>
+<path d="M432.5,240.0 L745.0,240.0 L745.0,390.0 L432.5,390.0 Z" fill="#6fb35a" stroke="#a8743f" stroke-width="5" stroke-linejoin="round"/>
+<text x="495.0" y="306.0" font-size="17" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2</text>
+<text x="495.0" y="323.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >green: leg 2, the cup</text>
+<text x="495.0" y="338.0" font-size="11.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >plywood top 10</text>
+<line x1="240.0" y1="565.0" x2="140.0" y2="390.0" stroke="#c0392b" stroke-width="27.5" stroke-opacity="0.75"/>
+<text x="140.0" y="384.0" font-size="11.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >exit 1</text>
+<line x1="150.0" y1="565.0" x2="200.0" y2="390.0" stroke="#e8a33a" stroke-width="27.5" stroke-opacity="0.75"/>
+<text x="200.0" y="384.0" font-size="11.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >exit 2</text>
+<line x1="195.0" y1="565.0" x2="250.0" y2="390.0" stroke="#2f9e44" stroke-width="27.5" stroke-opacity="0.75"/>
+<text x="250.0" y="384.0" font-size="11.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >exit 3</text>
+<line x1="170.0" y1="390.0" x2="170.0" y2="290.0" stroke="#333" stroke-width="6.0"/>
+<line x1="205.0" y1="330.0" x2="235.0" y2="360.0" stroke="#6b4b2a" stroke-width="6.0"/>
+<polygon points="265.0,295.0 320.0,240.0 265.0,240.0" fill="#6b4b2a"/>
+<text x="175.0" y="275.0" font-size="11.5" fill="#1d2433" text-anchor="start" font-weight="bold" >wall (7A)</text>
+<text x="240.0" y="370.0" font-size="11.5" fill="#6b4b2a" text-anchor="start" font-weight="bold" >kicker (7B)</text>
+<text x="330.0" y="265.0" font-size="11.5" fill="#6b4b2a" text-anchor="start" font-weight="bold" >bank (7C)</text>
+<circle cx="595.0" cy="315.0" r="13.9" fill="#111" stroke="#fff" stroke-width="2"/>
+<text x="595.0" y="341.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
+<circle cx="195.0" cy="790.0" r="10.0" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+<text x="211.0" y="795.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="bold" >tee</text>
+<line x1="120.0" y1="190.0" x2="745.0" y2="190.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="120.0" y1="185.0" x2="120.0" y2="195.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="745.0" y1="185.0" x2="745.0" y2="195.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="432.5" y="178.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 432.5 178.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250 along the outside</text>
+<line x1="120.0" y1="220.0" x2="432.5" y2="220.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="120.0" y1="215.0" x2="120.0" y2="225.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="432.5" y1="215.0" x2="432.5" y2="225.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="276.2" y="211.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 276.2 211.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">125</text>
+<line x1="432.5" y1="220.0" x2="745.0" y2="220.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="432.5" y1="215.0" x2="432.5" y2="225.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="745.0" y1="215.0" x2="745.0" y2="225.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="588.8" y="211.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 588.8 211.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">125</text>
+<line x1="60.0" y1="240.0" x2="60.0" y2="865.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="65.0" y1="240.0" x2="55.0" y2="240.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="65.0" y1="865.0" x2="55.0" y2="865.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="74.0" y="552.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 74.0 552.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">250 along the outside</text>
+<line x1="95.0" y1="240.0" x2="95.0" y2="390.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="240.0" x2="90.0" y2="240.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="390.0" x2="90.0" y2="390.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="104.0" y="315.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 104.0 315.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
+<line x1="95.0" y1="390.0" x2="95.0" y2="565.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="390.0" x2="90.0" y2="390.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="565.0" x2="90.0" y2="565.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="104.0" y="477.5" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 104.0 477.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">70</text>
+<line x1="95.0" y1="565.0" x2="95.0" y2="865.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="565.0" x2="90.0" y2="565.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="100.0" y1="865.0" x2="90.0" y2="865.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="104.0" y="715.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 104.0 715.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">120</text>
+<line x1="120.0" y1="895.0" x2="270.0" y2="895.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="120.0" y1="890.0" x2="120.0" y2="900.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="270.0" y1="890.0" x2="270.0" y2="900.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="195.0" y="907.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 195.0 907.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
+<text x="880.0" y="150.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >2. The heights, unfolded from the tee to the far end (heights drawn 1.6× taller)</text>
+<line x1="883.0" y1="430.0" x2="1716.0" y2="430.0" stroke="#1d2433" stroke-width="2"/>
+<rect x="900.0" y="364.7" width="204.0" height="65.3" fill="#9fd08a" stroke="#a8743f" stroke-width="1.5" />
+<line x1="900.0" y1="335.3" x2="1104.0" y2="335.3" stroke="#a8743f" stroke-width="3"/>
+<text x="1002.0" y="380.7" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1: 24</text>
+<rect x="1104.0" y="329.4" width="119.0" height="100.6" fill="#efe3cd" stroke="#a8743f" stroke-width="2" />
+<text x="1163.5" y="321.4" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >box 37</text>
+<rect x="1223.0" y="402.8" width="153.0" height="27.2" fill="#6fb35a" stroke="#a8743f" stroke-width="1.5" />
+<line x1="1223.0" y1="373.4" x2="1376.0" y2="373.4" stroke="#a8743f" stroke-width="3"/>
+<text x="1299.5" y="418.8" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1: 10</text>
+<rect x="1376.0" y="402.8" width="323.0" height="27.2" fill="#6fb35a" stroke="#a8743f" stroke-width="1.5" />
+<line x1="1376.0" y1="373.4" x2="1699.0" y2="373.4" stroke="#a8743f" stroke-width="3"/>
+<text x="1537.5" y="418.8" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2: 10</text>
+<text x="1002.0" y="327.3" font-size="11.5" fill="#a8743f" text-anchor="middle" font-weight="normal" >rail tops 34.8</text>
+<text x="1546.0" y="365.4" font-size="11.5" fill="#a8743f" text-anchor="middle" font-weight="normal" >rail tops 20.8</text>
+<text x="900.0" y="452.0" font-size="11.5" fill="#4a5263" text-anchor="start" font-weight="normal" >tee end</text>
+<text x="1699.0" y="452.0" font-size="11.5" fill="#4a5263" text-anchor="end" font-weight="normal" >far end (leg 2)</text>
+<text x="880.0" y="540.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >3. The pipe box from the side (true scale): mouths on the left, the corner on the right</text>
+<line x1="870.0" y1="880.0" x2="1480.0" y2="880.0" stroke="#1d2433" stroke-width="2"/>
+<rect x="870.0" y="760.0" width="110.0" height="120.0" fill="#9fd08a" stroke="#3f7f32" stroke-width="1" fill-opacity="0.6"/>
+<text x="925.0" y="820.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1</text>
+<rect x="1330.0" y="830.0" width="150.0" height="50.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" fill-opacity="0.8"/>
+<text x="1405.0" y="859.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G1</text>
+<rect x="974.0" y="695.0" width="6.0" height="185.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
+<rect x="1330.0" y="695.0" width="6.0" height="105.0" fill="#d8c39b" stroke="#a8743f" stroke-width="1" />
+<rect x="974.0" y="689.0" width="362.0" height="6.0" fill="#c9a46c" stroke="#a8743f" stroke-width="1" />
+<line x1="980.0" y1="791.0" x2="1330.0" y2="826.0" stroke="#a8743f" stroke-width="4"/>
+<text x="1120.0" y="852.0" font-size="12" fill="#a8743f" text-anchor="middle" font-weight="normal" >box floor (4D) on cleats; foam fills round the channels</text>
+<polyline points="980.0,760.0 1250.0,784.6 1330.0,824.5" fill="none" stroke="#e8a33a" stroke-width="3.5"/>
+<polyline points="980.0,760.0 1120.0,772.8 1330.0,824.5" fill="none" stroke="#2f9e44" stroke-width="3.5"/>
+<polyline points="980.0,760.0 1005.0,797.5 1330.0,824.5" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+<line x1="1010.0" y1="757.5" x2="1010.0" y2="705.0" stroke="#1f6fb2" stroke-width="6"/>
+<text x="1030.0" y="730.0" font-size="12" fill="#1f6fb2" text-anchor="start" font-weight="normal" >stop board (4G), foam face</text>
+<text x="1345.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C): 6 gap,</text>
+<text x="1345.0" y="725.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >arches 14 × 10 at exits</text>
+<text x="965.0" y="740.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >mouths, bottoms at 24</text>
+<line x1="890" y1="911" x2="914" y2="911" stroke="#e8a33a" stroke-width="3.5"/>
+<text x="922.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >exit 2 (left mouth): falls 5° then 26°</text>
+<line x1="890" y1="932" x2="914" y2="932" stroke="#2f9e44" stroke-width="3.5"/>
+<text x="922.0" y="937.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >exit 3 (middle mouth): falls 5° then 13°</text>
+<line x1="890" y1="953" x2="914" y2="953" stroke="#c0392b" stroke-width="3.5"/>
+<text x="922.0" y="958.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >exit 1 (right mouth, drops to the low channel): falls 52° then 4°</text>
+<text x="890.0" y="983.0" font-size="12.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Where the channels cross they clear by 0.58 (0.5 needed): pin them with cross-battens; test-fit before the lid.</text>
+<text x="40.0" y="1000.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Building it</text>
+<text x="40.0" y="1030.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 5E, trim the bevel (5C) and the bank (7C), the three mouths and the cup hole</text>
+<text x="40.0" y="1052.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   (111 mm hole saw), and the far wall's three arches (jigsaw).</text>
+<text x="40.0" y="1074.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs (22.8 and 8.8) between them;</text>
+<text x="40.0" y="1096.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). Screw the wall, kicker and bank up through G1's and G2's tops before they go on.</text>
+<text x="40.0" y="1118.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box: walls on the floor, front and far walls between the sides; the floor on two cleats (17.8 at the front, 10.8 at the back).</text>
+<text x="40.0" y="1140.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Channels: about 1.2 m of 110 mm uPVC cut lengthways, on offcut cradles, pinned with cross-battens; the low channel supported every 25.</text>
+<text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Round the left channel's bend, mitre every channel's end to the far wall, and fill the voids round the channels with foam so nothing is lost.</text>
+<text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: foam-faced, 6 inside the right mouth, with the low channel's capped end right under it.</text>
+<text x="40.0" y="1206.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
+<text x="40.0" y="1228.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Grass in two pieces, joined mid-module.</text>
+<text x="40.0" y="1250.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Test with the lid off: putt 20 balls into each mouth, see where each exit stops (tape the floor first), then screw the lid down for the night.</text>
+<text x="40.0" y="1296.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 3 sheets of 12 mm (S$71.22); the parts use 2.43 sheets' worth. Cutting: for-the-carpenter/hole-06-cutting.png.</text>
+<text x="40.0" y="1480.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from round 4; for the team to check. Footprint ≈ 252 × 252 outside.</text>
 </svg>
