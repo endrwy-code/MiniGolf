@@ -75,6 +75,7 @@ Drawing: `holes/06-pipes/reading.png` (made by `tools/make_hole06_sheets.py`). T
 | 17 Dec | Round 4 questions | Sketch and mapping right (right mouth → exit 1 behind the wall, left → exit 2 past the wall rolling left, middle → exit 3 toward the cup). Players learning the best mouth is fine, "the nature of a hole like this". The wall needn't always add a stroke: "it can organically add a stroke". Drop the tray and back-to-the-tee. Names (Express etc.) later | **Decided.** Claude drew round 4 (`round4.png`, §8 to follow after the review) |
 | 17 Dec | Round 4 drawing | "Make the obstacle simpler, maybe an odd shape between tubes 1 and 2"; exit 2 rolls away from the hole and exit 3 toward it, both in front of the obstacle | Partly possible: a straight channel can't send exit 2 left, so something must turn it. Claude proposed one hook-shaped block doing both jobs; waiting for the answer |
 | 17 Dec | Round 4 as drawn | "Hole 6 is OK" (after seeing `round4.png` again, with the separate wall and kicker) | **Yes: round 4 as drawn** (wall + kicker + bank; the hook-shaped block not taken up). The build and cut list were drawn by the other session the same day (`build.png`, 3 × 12 mm): waiting for the OK |
+| 17 Dec | The round 4 build (`build.png`) and §9.3 | "Let's go ahead with our plan, this is what I generally want"; asked whether the issue is that the holes are too small, and where to buy the pipe | **Build OK'd.** The three tweaks in §9.3 are still to confirm. The pipe: 110 mm ("4-inch") uPVC drainage pipe, 5.8 m lengths (`docs/shopping-list.md`) |
 
 ## 5. Round 2: the twist box (16 Dec)
 
@@ -259,7 +260,7 @@ Fixes to carry into the build: the bank for exit 3; cross-battens pinning the ch
 
 ## 9. The round 4 build (17 Dec)
 
-Drawings: `holes/06-pipes/build.png` and `for-the-carpenter/hole-06-cutting.png`, from `tools/make_hole06_build.py` (sizes in `H6`; the lane and routes from `R4`). Round 3's build (section 7) is superseded. Claude's proposal, checked by an adversarial review (9.2); waiting for the team's OK.
+Drawings: `holes/06-pipes/build.png` and `for-the-carpenter/hole-06-cutting.png`, from `tools/make_hole06_build.py` (sizes in `H6`; the lane and routes from `R4`). Round 3's build (section 7) is superseded. Claude's proposal, checked by an adversarial review (9.2); **OK'd by the team member 17 Dec.**
 
 ### 9.1 How it's built
 

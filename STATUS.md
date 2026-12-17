@@ -39,13 +39,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops; add its wood to an order |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
-| 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png` and Claude's 3 proposed tweaks (§9.3); measure the car (greens 126 long) |
+| 6 | Pipes | ✅ 17 Dec: round 4 and its build OK'd (Claude's 3 play tweaks still to confirm) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Confirm Claude's 3 tweaks (§9.3); buy the 110 mm pipe; add its wood to an order; measure the car (greens 126 long) |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
-**In numbers:** 7 of 10 designs settled (hole 6's build still waits for the OK), 7 cut lists ready, 0 holes built, S$0 spent.
+**In numbers:** 7 of 10 designs settled, 7 cut lists ready, 0 holes built, S$0 spent.
 
 **Which two to drop is the team's call** (hole 4 is settled now, so it's two of 8, 9 and 10). Claude's suggestion: drop 8 and 9, which aren't started; hole 10 already has a proposal.
 - Hole 9 repeats hole 5's "aim at a target for a score".
@@ -60,7 +60,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ⬜ | Pick the 8 holes: which two of 8, 9 and 10 go? (hole 4 settled 17 Dec) | | Fri 18 |
-| ⬜ | OK hole 6's build (`holes/06-pipes/build.png`), and Claude's three proposed tweaks: arch-shaped mouths, wall 36 not 40, obstacles movable until the test (`holes/06-pipes/working-sheet.md` §9.3) | | Fri 18 |
+| ✅ | OK hole 6's build (17 Dec) | | |
+| ⬜ | Hole 6: confirm Claude's three play tweaks: arch-shaped mouths, wall 36 not 40, obstacles movable until the test (`holes/06-pipes/working-sheet.md` §9.3) | | Fri 18 |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
@@ -77,8 +78,9 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm, bridge 20 wide): S$260.90 | | Fri 18 |
-| ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |
-| ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (round 4 cut list drawn 17 Dec), after the OK on its build | | Mon 21 |
+| ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
+| ⬜ | One 5.8 m length of 110 mm ("4-inch") uPVC drainage pipe: every hole's cup and hole 6's channels (≈ 2.4 m used). About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
+| ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (build OK'd 17 Dec; it can join order 1) | | Mon 21 |
 | ⬜ | Wood order 3: hole 3, hole 4 (3 × 12 mm, S$71.22, settled 17 Dec), hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 | ⬜ | Hole 4's vinyl: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
@@ -140,7 +142,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 - **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** That's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
 - **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
 - **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
-- **Hole 6** (round 4): build and cut list drawn and reviewed 17 Dec, 3 × 12 mm, S$71.22; waits for the OK on the build.
+- **Hole 6** (round 4): build OK'd 17 Dec, 3 × 12 mm, S$71.22; it can join order 1.
 - **Hole 4** (settled 17 Dec): 3 × 12 mm, S$71.22; in order 3 for now (to-do list).
 
 ## What each started hole is (one line each)
