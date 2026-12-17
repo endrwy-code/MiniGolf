@@ -169,7 +169,10 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 
 | Date | Question | Answer | Decided? |
 |---|---|---|---|
-| | | | |
+| 17 Dec | Q1, the shot | A level bridge with no walls; line is the test, falling off into the river is the miss | **Yes** (team member) |
+| 17 Dec | Q2, which bridge | The Brooklyn Bridge (New York), not the Golden Gate | **Yes** |
+| 17 Dec | Q3, "metal plank" | Painted plywood, metallic grey; no metal sheet | **Yes** |
+| 17 Dec | Q4, how hard | 25 cm wide as drawn, then the five-minute tape test (3.2) at 20, 25 and 30 before cutting | **Yes:** 25, subject to the tape test |
 
 ## Sources
 
