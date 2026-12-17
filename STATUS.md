@@ -61,7 +61,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Pick the 8 holes: which two of 8, 9 and 10 go? (hole 4 settled 17 Dec) | | Fri 18 |
 | ✅ | OK hole 6's build (17 Dec) | | |
-| ⬜ | Hole 6: confirm Claude's four play tweaks: arch-shaped mouths, wall 36 not 40, obstacles movable until the test, felt where the right mouth's ball lands (`holes/06-pipes/working-sheet.md` §9.3) | | Fri 18 |
+| ⬜ | Hole 6: confirm Claude's four play tweaks: wedges funnelling the ball into the mouths, wall 36 not 40, obstacles movable until the test, felt where the right mouth's ball lands (`holes/06-pipes/working-sheet.md` §9.3) | | Fri 18 |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
