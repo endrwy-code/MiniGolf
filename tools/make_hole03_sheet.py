@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Draw hole 3 (Loop), round 2: the team member's answers of 17 Dec (street, painted road, taxis after the loop, medium).
+"""Draw hole 3 (Loop), round 3: plywood taxis standing across the road (team member, 17 Dec).
 
 Usage:  python3 tools/make_hole03_sheet.py
 Writes: holes/03-loop/plan.svg and .png (from above, and the loop from the side)
 
 Every size lives in the H3 table below, in cm, and must match holes/03-loop/working-sheet.md section 2.
-Decided by the team member: a street, painted wood, a solid-colour printed loop, 2-3 taxis after the loop, medium.
+Decided by the team member: a street, painted wood, a solid-colour PETG loop ≈ 42, the lane 61 x 332, medium; taxis cut from
+plywood, standing across the road ("maybe": round 3).
 Claude's proposal: every size and position. No cutting diagram yet (the cut list is in the working sheet, §6.5).
 Reuses the drawing helpers in make_yard_sheets.py. PNGs need node and Playwright (pre-installed in cloud sessions).
 """
@@ -29,11 +30,12 @@ H3 = {
     "track_w": 11.0,         # slide 6: "11"
     "lip_h": 2.0,            # slide 6: "2", read as the lip on each side of the track
     "shift": 13.0,           # the track comes out this far to the side of where it went in (track + lips)
-    "cup_a": 255, "cup_c": -20, "cup_d": 10.8,
+    "cup_a": 282, "cup_c": 15, "cup_d": 10.8,
     "joint_a": 172,          # the one module joint, under the loop's base plate
-    # taxis, 3D printed, 30 x 12 x 10: (name, centre a, centre c, angle in degrees; + turns toward +c)
-    "taxi_l": 30.0, "taxi_w": 12.0, "taxi_h": 10.0,
-    "taxis": [("T1", 220, -23.3, 0), ("T2", 288, -18.5, -20), ("T3", 230, 23.3, 0)],
+    # taxis: side profiles cut from two layers of 12 mm plywood (2.4 thick), 30 long x 10 tall, standing ACROSS the road,
+    # each touching one rail: (name, a of its centre, which rail). T1's tee-side face carries felt: it's the brake.
+    "taxi_l": 30.0, "taxi_w": 2.4, "taxi_h": 10.0,
+    "taxis": [("T1", 260, "right"), ("T2", 300, "left")],
     "foam": 6,               # pool-noodle bumper on the end rail
     "ball_d": 4.27,
 }
@@ -72,14 +74,18 @@ def top_view(x0, y0, s):
     ja = h["joint_a"]
     o.append(f'<line x1="{X(ja):.1f}" y1="{Y(-W/2):.1f}" x2="{X(ja):.1f}" y2="{Y(W/2):.1f}" stroke="#ffffff" stroke-opacity="0.6" stroke-dasharray="3 5"/>')
     # taxis
-    for (nm, ca, cc, ang) in h["taxis"]:
+    for (nm, ca, side) in h["taxis"]:
         l, w = h["taxi_l"], h["taxi_w"]
+        cc, ang = (W / 2 - l / 2 if side == "right" else -W / 2 + l / 2), 90
         o.append(f'<g transform="translate({X(ca):.1f},{Y(cc):.1f}) rotate({ang})">'
                  f'<rect x="{-l/2*s:.1f}" y="{-w/2*s:.1f}" width="{l*s:.1f}" height="{w*s:.1f}" rx="{2.5*s:.1f}" fill="{TAXI}" stroke="#8a6d00" stroke-width="1.5"/>'
                  f'<rect x="{-l/2*s+0.22*l*s:.1f}" y="{-w/2*s+1.3*s:.1f}" width="{0.45*l*s:.1f}" height="{(w-2.6)*s:.1f}" rx="{1.5*s:.1f}" fill="#2b2f36" opacity="0.75"/>'
                  f'<rect x="{-1.6*s:.1f}" y="{-1.8*s:.1f}" width="{3.2*s:.1f}" height="{3.6*s:.1f}" fill="#fff6c8" stroke="#8a6d00"/>'
                  f'</g>')
-        o.append(t(X(ca) + (0.33 * h["taxi_l"] * s if ang == 0 else 0), Y(cc) + (5 if ang == 0 else 5 + w / 2 * s + 14), nm, 13, INK if ang == 0 else "#fff", "middle", "bold"))
+        o.append(t(X(ca) + 14, Y(cc) + 5, nm, 14, "#fff", "start", "bold"))
+        if nm == "T1":
+            o.append(f'<rect x="{X(ca-w/2-0.8):.1f}" y="{Y(cc-l/2):.1f}" width="{0.8*s:.1f}" height="{l*s:.1f}" fill="{FOAM}"/>')
+            o.append(t(X(ca) - 6, Y(W / 2) + 16 + 4, "felt face: the brake", 11, INK2, "end"))
     # funnel walls
     f0, f1 = h["funnel_a"]
     mouth = h["track_w"] + 2 * 0.4
@@ -99,22 +105,22 @@ def top_view(x0, y0, s):
     o.append(f'<rect x="{X(h["tee_a"])-12:.1f}" y="{Y(0)-12:.1f}" width="24" height="24" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>')
     o.append(t(X(h["tee_a"]), Y(0) + 32, "tee", 13, INK, "middle", "bold"))
     o.append(f'<circle cx="{X(h["cup_a"]):.1f}" cy="{Y(h["cup_c"]):.1f}" r="{h["cup_d"]/2*s:.1f}" fill="#11151a" stroke="#fff" stroke-width="1.5"/>')
-    o.append(t(X(h["cup_a"]), Y(h["cup_c"]) - 28, "cup", 13, "#fff", "middle", "bold"))
+    o.append(t(X(h["cup_a"]) + 30, Y(h["cup_c"]) + 5, "cup", 13, "#fff", "start", "bold"))
     # the ball's line
     pts = [(h["tee_a"], 0), (f1, h["entry_c"])]
     o.append(f'<line x1="{X(pts[0][0]):.1f}" y1="{Y(0):.1f}" x2="{X(f1):.1f}" y2="{Y(h["entry_c"]):.1f}" stroke="{ROUTE}" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>')
-    o.append(f'<line x1="{X(la+ll):.1f}" y1="{Y(h["exit_c"]):.1f}" x2="{X(L-h["foam"]):.1f}" y2="{Y(h["exit_c"]):.1f}" stroke="{ROUTE}" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>')
-    rx_, ry_ = L - h["foam"] - 30, h["exit_c"]
+    o.append(f'<line x1="{X(la+ll):.1f}" y1="{Y(h["exit_c"]):.1f}" x2="{X(h["taxis"][0][1]-2):.1f}" y2="{Y(h["exit_c"]):.1f}" stroke="{ROUTE}" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>')
+    rx_, ry_ = h["taxis"][0][1] - 32, h["exit_c"]
     o.append(f'<circle cx="{X(rx_):.1f}" cy="{Y(ry_):.1f}" r="{h["ball_d"]/2*s+1:.1f}" fill="#fff" stroke="{ROUTE}" stroke-width="1.5"/>')
-    o.append(t(X(rx_), Y(ry_) + 26, "stops near the end", 11, "#fff", "middle"))
+    o.append(t(X(rx_), Y(ry_) - 14, "stops ≈ 30 short of T1", 11, "#fff", "middle"))
     # second putt: round T2's near end into the cup
-    o.append(f'<path d="M{X(rx_)-6:.1f},{Y(ry_):.1f} Q{X(262):.1f},{Y(4):.1f} {X(h["cup_a"])+6:.1f},{Y(h["cup_c"])+4:.1f}" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>')
-    o.append(t(X(262), Y(-2) - 6, "putt 2: round T2", 11, "#e7d3f2", "middle", "bold"))
+    o.append(f'<path d="M{X(rx_):.1f},{Y(ry_)-6:.1f} C{X(250):.1f},{Y(-16):.1f} {X(275):.1f},{Y(-14):.1f} {X(h["cup_a"])-4:.1f},{Y(h["cup_c"])-4:.1f}" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>')
+    o.append(t(X(244), Y(-20) - 4, "putt 2: round T1's end, into the gap", 11, "#e7d3f2", "middle", "bold"))
     # dimensions
     o.append(dim(X(-rt), Y(W / 2 + rt) + 32 * s, X(L + rt), Y(W / 2 + rt) + 32 * s,
                  f"≈ {h['base_l']:.0f} outside ({L:.0f} inside)", 14, EST))
     o.append(dim(X(L + rt) + 110, Y(-W / 2 - rt), X(L + rt) + 110, Y(W / 2 + rt), f"{h['base_w']:.0f} outside ({W:.1f} inside)", 16, EST, side=-1))
-    marks = [("tee", h["tee_a"]), ("funnel", f0), ("loop", la), ("", la + ll), ("cup", h["cup_a"]), ("", L)]  # noqa
+    marks = [("tee", h["tee_a"]), ("funnel", f0), ("loop", la), ("", la + ll), ("T1", 260), ("cup", h["cup_a"]), ("T2", 300), ("", L)]  # noqa
     for (n1, a1), (n2, a2) in zip(marks, marks[1:]):
         o.append(dim(X(a1), Y(W / 2 + rt) + 12 * s, X(a2), Y(W / 2 + rt) + 12 * s, f"{a2-a1:.0f}", 12, INK2, size=11))
     o.append(dim(X(0), Y(W / 2 + rt) + 12 * s, X(h["tee_a"]), Y(W / 2 + rt) + 12 * s, f"{h['tee_a']}", 12, INK2, size=11))
@@ -167,20 +173,20 @@ def side_view(x0, ybase, s):
 def sheet():
     w, H = 1650, 1290
     body = [
-        t(50, 52, "Hole 3, Loop: round 2 (17 Dec): a painted New York street, a loop and three taxis", 26, INK, "start", "bold"),
-        t(50, 82, "Decided by the team member: street, painted wood, solid-colour loop, taxis after the loop, medium. Sizes in orange are Claude's proposal. cm.", 14, INK2),
-        t(50, 104, "The cup is parked at the kerb behind T2, off the loop's exit line, so a rebound can't drop in; the second putt goes round the taxi. "
-                   "White dashes: the module joint (under the loop).", 14, INK2),
+        t(50, 52, "Hole 3, Loop: round 3 (17 Dec): a painted New York street, a loop, and two plywood taxis across the road", 26, INK, "start", "bold"),
+        t(50, 82, "Settled: street, painted wood, PETG loop ≈ 42, lane 61 × 332, medium. Claude's proposal: the taxis' places and the cup. cm.", 14, INK2),
+        t(50, 104, "Taxis: side profiles in 2 × 12 mm plywood, 30 × 10, each touching one rail (no gaps that trap). The ball out of the loop always hits T1's felt face and dies; "
+                   "the cup waits in the gap between T1 and T2.", 14, INK2),
     ]
     body += top_view(170, 240, 4.0)
     body.append(t(50, 770, "The loop from the side (1.75× the scale of the plan above)", 17, INK, "start", "bold"))
     body += side_view(60, 1180, 7.0)
     body += [
-        t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the ball runs past the taxis into the foam; "
-                    "then a putt round T2 to the cup. Par 3, medium. Too soft at the loop: it rolls back to you.", 13, INK2),
+        t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then an S-shaped putt round T1's "
+                    "end into the gap, or a bank off T2. Par 3, medium. No hole-in-one.", 13, INK2),
         t(50, 1255, "Details: holes/03-loop/working-sheet.md. Change a number in tools/make_hole03_sheet.py and re-run.", 13, INK3),
     ]
-    return wrap_svg(w, H, "Hole 3 Loop: round 2", body), w, H
+    return wrap_svg(w, H, "Hole 3 Loop: round 3", body), w, H
 
 
 if __name__ == "__main__":

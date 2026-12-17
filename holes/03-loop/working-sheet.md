@@ -157,6 +157,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | R2-4. Two long modules | "What do you mean?" | Explained in 6.8; open |
 | 17 Dec | R2-5. Loop colour and PETG | "Sure, I think we have that" | Yes: PETG in a colour the team already has |
 | 17 Dec | R2-6. Printed or foam taxis | Not committing yet; foam or wood blocks are "too low effort" | Open (6.8) |
+| 17 Dec | R3. The bounce-back, and plywood taxis | Challenged Claude's claim that a ball hitting a taxi would bounce back into the loop. "The taxis being out of wood is not the worst idea. Let's do that maybe" | Plywood side-profile taxis across the road: yes, "maybe". Claude's correction and layout: 7 |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
@@ -336,3 +337,50 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
   - where two pieces meet there's a seam, and on painted wood the ball feels it;
   - **the proposal:** two pieces (173 and 159), so the one seam sits under the loop, where no ball rolls over it. Each piece then needs a car that takes ≈ 175 cm;
   - **the alternative:** three pieces of ≈ 111, with one seam filled, sanded and painted over.
+
+## 7. Round 3: two plywood taxis across the road (17 Dec)
+
+### 7.1 Correcting the bounce-back claim (6.8)
+
+- **6.8 overstated it.**
+  - **What happens:** the loop sends the ball out on a fixed line, going the way it came in. A taxi standing square across that line takes the ball head-on and sends it straight back along the same line, toward the loop's exit.
+  - **What doesn't happen:** a hard plywood face returns roughly half the speed, about 1 m/s (estimate), well short of the 2.7 m/s needed to go round. So the ball can't loop back. At most it rolls a few cm up the exit, drops back and stops.
+- **So it's a nuisance, not a problem, and felt removes it:**
+  - felt (or a rubber strip) on the face the ball hits returns very little speed;
+  - the ball stops about 25–35 cm in front of the taxi (estimate; the paint test will tell);
+  - that taxi becomes the hole's brake, and the foam at the end is only a backstop.
+
+### 7.2 The layout
+
+- **Two taxis, standing across the road** (the team member's idea), **each touching one rail.** The other end leaves a 28.6 gap, so there are no ball traps.
+
+  | Taxi | Where | Role |
+  |---|---|---|
+  | T1 | a 260, touching the right rail (c −0.7 to 29.3) | Stands across the loop's exit line, with felt on its tee-side face: every ball out of the loop stops in front of it |
+  | T2 | a 300, touching the left rail (c −29.3 to 0.7) | Closes the far side, making a pocket for the cup |
+
+- **The cup:** at a 282, 15 right of centre, in the pocket behind T1.
+  - It's ≈ 15 from T1, ≈ 11 from T2 and ≈ 9 from the right rail.
+- **How it plays:**
+  1. **Putt 1:** firm and straight through the loop. The ball hits T1's felt and stops ≈ 30 short of it.
+  2. **Putt 2:** an S-shaped putt round T1's open end into the pocket, or a bank off T2's face.
+- **Par 3, medium.** No hole-in-one: the exit line always meets T1.
+- **Next to hole 2:** both have blockers across the lane, but here they come after a power shot and guard a pocket, not a zigzag. The team member chose it knowing that.
+
+### 7.3 The taxis
+
+- **What they are:** side profiles 30 long × 10 tall (≈ 1:16, matching the loop), cut with a jigsaw from two layers of 12 mm plywood glued together, 2.4 thick.
+- **Painted properly:** yellow, a chequer stripe, windows, wheels, a roof light and bumpers. No real logos.
+- **Cut them solid down to the road.**
+  - A real car's ground clearance would be ≈ 1 cm at this scale: a gap a ball could wedge in.
+  - Paint the wheels and the shadow under the body instead.
+- **Fixing:** screw up through the deck into each taxi's 24 mm bottom edge, with a small angle bracket behind it, so a hit can't move it.
+- **Felt:** on T1's tee-side face only.
+- **Effort and cost:** ≈ 1–2 hours each to cut and paint (estimate). The wood comes from hole 3's offcuts, and there's no printer time.
+- **Printer time for hole 3** is now only the loop: ≈ 20–30 h.
+
+### 7.4 Questions
+
+1. **The two-taxi layout and the cup in the pocket:** OK? (Still "maybe" until you confirm.)
+2. **Paint test:** report how far a ball runs on a painted offcut against carpet.
+3. **Modules:** two long pieces with the seam under the loop (a car that takes ≈ 175 cm), or three shorter pieces? (6.8)

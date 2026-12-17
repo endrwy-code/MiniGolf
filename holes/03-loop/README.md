@@ -1,6 +1,6 @@
 # Hole 3: Loop
 
-**Status: round 2 answered (17 Dec).** Sizes confirmed: the loop ≈ 42 across (PETG, a colour the team has) and the lane 61 × 332. **Open:** taxis or not (and how), the paint test, and the modules (`working-sheet.md` §6.8).
+**Status: round 3 (17 Dec).** Settled: the loop ≈ 42 (PETG, a colour the team has) and the lane 61 × 332. **Proposed, "maybe":** two plywood taxis across the road (`working-sheet.md` §7). **Open:** the layout's OK, the paint test, and the modules.
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
@@ -8,7 +8,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **A New York street:** the road is painted wood, not carpet.
 - **A 3D-printed loop** in one solid colour.
-- **Taxis as the New York touch: maybe.** Not committed yet (17 Dec).
+- **Taxis as the New York touch, cut from plywood and standing across the road: "maybe"** (17 Dec).
 - **Medium difficulty.**
 - **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
 
@@ -29,15 +29,15 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Tee | Centre line, 30 from the back rail |
 | Funnel | 105–150, narrowing to the loop's 11 cm mouth |
 | Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
-| Taxis | **Open.** The drawing's kerb layout was turned down (17 Dec). Options are in `working-sheet.md` §6.8: none; perpendicular blockers; or a plywood side profile |
-| Cup | Moves with the taxi decision (the drawing has it at 255, 20 left of centre) |
+| Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 260 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 300 (left rail) |
+| Cup | 282 from the back rail, 15 right of centre: in the pocket between T1 and T2 |
 | End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
 
 ## Materials (estimates)
 
 - **Plywood:** 2 × 12 mm, S$47.48 (cut list in `working-sheet.md` §6.5; no diagram until the OK).
 - **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
-- **Printing:** the loop ≈ 20–30 printer-hours; taxis undecided.
+- **Printing:** the loop only, ≈ 20–30 printer-hours (the taxis are plywood).
   - The loop is ≈ 20–30 h in PETG.
   - The taxis are ≈ 6–9 h each in yellow PLA.
 - **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
