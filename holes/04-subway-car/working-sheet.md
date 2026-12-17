@@ -65,3 +65,9 @@ The subway car fixes both. The check is in `README.md`.
 - **Fixes made:** poles 20 mm aluminium with a 5-layer foot (7.2 grip, was 4.8); the cup sleeve glued flush in the deck with a ply disc, not standing on the floor; a foam strip on the cab wall; wall tops clipped at the joints, seat backs screwed to the walls every 15; flanges 3 mm or less.
 - **Kept:** seat back boards (simpler than cleats for volunteers); 3 sheets still.
 - **Checked correct by the review:** packing, rib clearances, dimensions, deck stiffness (≈ 2 mm under 300 N on the 59.4 span), reach and gap numbers.
+
+### "Is it proportionate?" clarified (17 Dec): to the room, the 3D prints and the play
+
+- **Room:** 362.4 × 62.4, with about 1 m to stand on each long side and 0.5 at each end: ≈ 4.4 × 2.6 ≈ 11.5 m², inside the ≈ 19–21 m² a hole (`venue/`). As long as hole 7 (362); thin, so it can run along a wall. Wall tops at 35, below knee height.
+- **3D prints at 1:5:** a real seat is ≈ 45 wide a person, so 9 here: seat covers of 3 seats (27 long) fit the 30 × 32 bed. A real pole is ≈ 4 thick (8 mm at scale); ours are 20 mm, 2.5× too thick, on purpose, for play and strength. A 1:5 standing passenger would be ≈ 34 tall, taller than the walls, as in a real car. Each hole keeps its own scale (design rules: "life-sized" means in proportion to the hole).
+- **Play:** the golf ball (4.3) is ≈ 21 cm at 1:5, a beach ball in the car: unavoidable, and toy-like rather than wrong. Aisle 42 is narrower than most lanes (hole 6: 60) but wider than hole 7's bridge (20): a precision hole. 360 long, par 3, ≈ 3 min a group of four (estimate).
