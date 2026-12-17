@@ -37,7 +37,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Buy the wood, hand it to the cutting contact; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
-| 4 | Subway Car (replaces Broadway) | 🟡 round 1 (17 Dec): the team member's idea, an open-top subway car played from outside; Claude's check and 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Answer the round 1 questions (`holes/04-subway-car/README.md`) |
+| 4 | Subway Car (replaces Broadway) | 🟡 round 2 (17 Dec): replaces Broadway; low walls, cup at the far end; 3 questions left | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Answer floor, poles, size (`holes/04-subway-car/README.md`) |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`; measure the car (greens 126 long) |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
@@ -163,7 +163,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - fall off into the "river" (blue felt): +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
-- **4 Subway Car (round 1, 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. A proposal; it shares hole 6's subway theme.
+- **4 Subway Car (round 1, 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls (≈ 30), cup at the far end, sharing hole 6's subway theme is fine. Open: floor, the pole slalom, size.
 - **8 Sand and 9 Hoops:** not started. The deck's ideas for them are in `docs/team-deck.md` §4. An 11 Dec "Hot Dog Cart" pilot for an old hole 8 is in `archive/`.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
@@ -199,7 +199,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
    - one putter each, or shared;
    - proposed with the turn order but not confirmed: a coloured ball for each player, and a ball knocked by another goes back.
 3. **Overlaps between holes:**
-   - Hole 4's marquee and hole 5 were both "aim at holes for a score" (parked 16 Dec). If the subway car replaces Broadway (17 Dec, round 1), that overlap goes, but holes 4 and 6 then share the subway theme: pair them or re-theme one.
+   - Hole 4's marquee and hole 5 were both "aim at holes for a score" (parked 16 Dec). Resolved 17 Dec: the subway car replaced Broadway, and sharing hole 6's subway theme is fine.
    - The deck's plan joins holes 5 and 6 across the HeartTots wall: what does that mean? (Parked: hole 5 first.)
 4. **The venue:** when the team can set up; the fire rules for foam and turf; whether the External Meeting Room is in; whether other activities share the rooms.
 

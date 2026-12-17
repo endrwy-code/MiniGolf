@@ -31,6 +31,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
   - Rails are 10 cm above the playing surface.
 - **Modules:** 122 × 244 cm sheets don't fit in a car. Build in pieces of about 122 cm or less, joined at the venue, and measure the car boot first.
 - **Robustness:** no loose props; props fixed down; nothing to trip on; holes and queues mustn't block doors.
+- **Print, don't paint, anything with detail** (team, 17 Dec): windows, ads, signs and patterns go on large-format adhesive vinyl with a matte laminate, stuck on in one piece over sanded and sealed plywood, with the edges painted or wrapped. Paint big flat colours. Not A4 sheets pasted together (seams, wrinkles, peeling). Wall posters can be paper.
 - **No real logos or trademarks** (the subway "bullet", I ♥ NY, ride or brand names such as "Skee-Ball").
 
 ## Buying

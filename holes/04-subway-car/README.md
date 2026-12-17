@@ -1,6 +1,6 @@
 # Hole 4: Subway Car (replaces Broadway; round 1)
 
-**Status: round 1 (17 Dec): the team member's idea, with Claude's check.** Not decided. The questions are at the bottom.
+**Status: round 2 (17 Dec): round 1 answered.** Decided by the team member: subway car replaces Broadway; both walls low (about 30); cup at the far end; no "Mind the gap" doors (too fiddly to build); sharing the subway theme with hole 6 is fine; print, don't paint, detail (course-wide). Still open: below.
 
 ## The idea (the team member, 17 Dec)
 
@@ -53,7 +53,17 @@
 - **Never print the playing surface.** That stays carpet, grass or varnished ply.
 - **Shops and prices:** not checked yet. Claude will find walk-in large-format printers in Singapore once the idea is confirmed.
 
-## Open questions (round 1)
+## Round 2: answers and Claude's check (17 Dec)
+
+- **3D-printed seats and poles (team member's idea):** partly right. Print the *detail*, not the bulk.
+  - Solid printed benches along both sides (about 6 benches, ≈ 360 cm) would take ≈ 60–90 printer-hours (estimate), most of the ≈ 70–150 h left for the whole course. Instead: plywood seat blocks (they're the rails, so they must be stiff), topped with thin printed seat covers showing the individual seats (≈ 1 h each, ≈ 10–15 h in all, estimate).
+  - Poles: buy them, don't print them. A thin printed rod stood upright snaps along its layer lines when a putter knocks it. Use 10–12 mm aluminium or steel rod, or a hardwood dowel painted silver (estimate: real poles ≈ 4 cm thick, about 9 mm at this scale), screwed up through the floor. Print only the little floor flanges and caps.
+  - Poles stop at the wall height (≈ 30) so they don't catch a backswing over the wall.
+- **Does high fidelity make it more exciting?** It makes it *look* exciting (people look down into it at about 1–1.5 m, and it'll be photographed), but excitement in play comes from the shot. Detail finer than about 5 mm is lost from standing height. Spend the detail where eyes land: the seat tops, the poles, the cab at the cup end, the doors, the ads on the wall tops.
+- **A printed floor (team member's question):** partly right; round 1's "never print the playing surface" was too strong. Floor-graphic vinyl with a textured anti-slip laminate is a real product and balls roll on it. But it plays fast (hard and smooth, like hole 5's varnished ply), so the ball runs on past the cup, and it must be cut at every module joint and around the cup, where edges can lift. Claude's suggestion: grey needle-punch (exhibition) carpet, which looks like a speckled subway floor from above and plays at the same pace as the rest. Not checked: where to buy either in Singapore.
+- **Slalom** = weaving between a line of posts, like a skier round gates. Here: poles staggered down the aisle so there's no straight line to the cup, and you thread between them or bank off the seat fronts.
+
+## Round 1 questions (answered 17 Dec)
 
 1. Is the sketch right as read: the L shapes along both sides are seats, and the ovals down the middle are grab poles?
 2. **Walls:**
@@ -64,3 +74,9 @@
 4. **Hole 6:** pair the two subway holes, or re-theme one?
 5. **Twist:** poles as a slalom, plus "Mind the gap" doors as hazards? Where does the cup go: at the far end, by the driver's cab?
 6. **Print for the whole course:** should "print, don't paint, for anything with detail" become a course-wide rule?
+
+## Open questions (round 2)
+
+1. Floor: grey carpet (Claude's suggestion) or printed floor vinyl?
+2. Poles: about how many, and should the slalom be gentle (one clear gap) or tight (pick a gap, maybe bank off a seat)?
+3. Size: about 70 wide × 250–300 long as proposed? Then Claude draws the plan and the poles.
