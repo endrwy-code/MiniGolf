@@ -220,7 +220,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | `for-the-carpenter/` | The plywood order and every cut for every hole with a cut list. Hand this to the cutter |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
-| Slide deck (17 Dec) | Every hole: drawing and materials, then its cutting diagram; last, plywood and cost by hole and the combined buy list. A Claude artifact, private to the account that made it until shared: https://claude.ai/artifact/5orCL6VFX368LeAx7gLYVC |
+| Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), holes 6 and 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$379.60 for holes 1–5 and 7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |
+| Slide deck (17 Dec, earlier) | Every hole: drawing and materials, then its cutting diagram; last, plywood and cost by hole and the combined buy list. A Claude artifact, private to the account that made it until shared: https://claude.ai/artifact/5orCL6VFX368LeAx7gLYVC |
 | `holes/NN-name/` | One folder per started hole: `README.md` (the current design, short), `working-sheet.md` (the full reasoning, rounds and answers) and drawings |
 | `venue/` | The Yard to scale, and the team's measured sketch |
 | `docs/` | The team's deck (`team-deck.md`), the printer (`printer-h2c.md`), the design rules every hole follows (`design-rules.md`), and the decision log (`project-brief.md`) |
