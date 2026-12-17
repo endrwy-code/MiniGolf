@@ -1,6 +1,6 @@
 # Hole 3: Loop
 
-**Status: round 3 (17 Dec).** Settled: the loop ≈ 42 (PETG, a colour the team has) and the lane 61 × 332. **Proposed, "maybe":** two plywood taxis across the road (`working-sheet.md` §7). **Open:** the layout's OK, the paint test, and the modules.
+**Status: settled (17 Dec): "this hole is OK".** Cut it (`for-the-carpenter/hole-03-cutting.png`), after measuring the car for the 173 cm module. Before painting, test the paint on an offcut; before the wood, print and test the loop.
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
@@ -12,7 +12,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 - **Medium difficulty.**
 - **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
 
-## The design (Claude's proposal: confirm)
+## The design (settled 17 Dec)
 
 - **The shot:**
   1. Putt firmly and straight through a funnel and round the loop.
@@ -24,7 +24,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 | Part | Size (cm) |
 |---|---|
-| Overall | ≈ 61 × 332 outside; 58.6 × 330 inside. With standing room ≈ 4.3 × 2.2 m |
+| Overall | ≈ 61 × 332 outside (60.85 wide: a sheet ripped down the middle); 58.45 × 330 inside. With standing room ≈ 4.3 × 2.2 m |
 | Deck | 10 high (as holes 1 and 2); rails 10. Two modules, 173 and 159 long, joined under the loop |
 | Road | Painted plywood: textured grey, a yellow dashed centre line, a white crosswalk at the tee, clear matt varnish |
 | Tee | Centre line, 30 from the back rail |
@@ -36,7 +36,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 ## Materials (estimates)
 
-- **Plywood:** 2 × 12 mm, S$47.48 (cut list in `working-sheet.md` §6.5; no diagram until the OK).
+- **Plywood:** 2 × 12 mm, S$47.48. Cutting diagram: `for-the-carpenter/hole-03-cutting.png`; parts list in `for-the-carpenter/README.md`.
 - **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
 - **Printing:** the loop only, ≈ 20–30 printer-hours (the taxis are plywood).
   - The loop is ≈ 20–30 h in PETG.

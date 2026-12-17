@@ -12,6 +12,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_yard_sheets as Y          # noqa: E402
 import make_hole02_sheets as H2M      # noqa: E402
+import make_hole03_sheet as H3M       # noqa: E402
 import make_hole05_build as H5M       # noqa: E402
 import make_hole06_build as H6M       # noqa: E402
 import make_hole07_build as H7M       # noqa: E402
@@ -22,6 +23,7 @@ from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  
 HOLES = [
     ("Hole 1, Statue of Liberty", "settled 16 Dec: cut it", 2, 1, Y.cut_sheets, "p1"),
     ("Hole 2, Bike wheels", "settled 16 Dec: cut it (measure the wheels before cutting the slots)", 4, 0, H2M.cut_sheets, "p2"),
+    ("Hole 3, Loop", "settled 17 Dec: cut it (measure the car: tops 173 and 159 long)", 2, 0, H3M.cut_sheets, "p3"),
     ("Hole 5, the Arcade Board", "settled 17 Dec: cut it", 2, 1,
      H5M.cutting_sheet, "p5"),
     ("Hole 6, Pipes", "round 4 build drawn and reviewed 17 Dec: wait for the team's OK (holes/06-pipes/README.md)", len(H6M.pack()), 0,

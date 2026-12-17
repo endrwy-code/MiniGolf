@@ -2,25 +2,26 @@
 """Draw hole 3 (Loop), round 3: plywood taxis standing across the road (team member, 17 Dec).
 
 Usage:  python3 tools/make_hole03_sheet.py
-Writes: holes/03-loop/plan.svg and .png (from above, and the loop from the side)
+Writes: holes/03-loop/plan.svg and .png (from above, and the loop from the side),
+        for-the-carpenter/hole-03-cutting.svg and .png (plywood cutting diagram, cm)
 
 Every size lives in the H3 table below, in cm, and must match holes/03-loop/working-sheet.md section 2.
 Decided by the team member: a street, painted wood, a solid-colour PETG loop ≈ 42, the lane 61 x 332, medium; taxis cut from
 plywood, standing across the road ("maybe": round 3).
-Claude's proposal: every size and position. No cutting diagram yet (the cut list is in the working sheet, §6.5).
+Settled by the team member on 17 Dec: the whole design as drawn, with two long modules (the seam under the loop).
 Reuses the drawing helpers in make_yard_sheets.py. PNGs need node and Playwright (pre-installed in cloud sessions).
 """
 import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_yard_sheets import (ROOT, INK, INK2, INK3, WOOD, EST, t, dim, render, wrap_svg)  # noqa: E402
+from make_yard_sheets import (ROOT, INK, INK2, INK3, WOOD, EST, KERF, PRICES, t, dim, render, wrap_svg)  # noqa: E402
 
 ROAD, ROAD_D, LINE_Y, PRINT, FOAM, NO, ROUTE = "#5b6068", "#3f444b", "#f2c230", "#d64541", "#f08a5d", "#c0392b", "#2f6fa8"
 TAXI = "#f6c510"
 
 # a = along the lane from the inside face of the tee-end rail; c = across, 0 on the centre line, + to the right from the tee
 H3 = {
-    "base_w": 61.0,          # half a sheet's width: the lane is 58.6 inside, rails on top of the base
+    "base_w": (122 - KERF) / 2,   # a sheet ripped down the middle: 60.85; the lane is 58.45 inside, rails on top
     "rail_t": 1.2, "rail_h": 10, "deck_h": 10,   # 10 cm deck like holes 1 and 2 (12 mm top on 8.8 ribs), for the cup
     "lane_l": 330.0,         # inside
     "tee_a": 30,
@@ -192,8 +193,111 @@ def sheet():
     return wrap_svg(w, H, "Hole 3 Loop: round 3", body), w, H
 
 
+# =============================== cutting diagram =============================================
+M1 = h["joint_a"] + h["rail_t"]                     # module 1 top: from the tee-end outer edge to the joint (173.2)
+M2 = h["base_l"] - M1                               # module 2 top (159.2)
+
+
+def cut_parts():
+    """(sheet, parts): parts are (id, x, y, w, h, label) on a 244 (x) × 122 (y) sheet."""
+    k, bw = KERF, h["base_w"]
+    a = [("A1", 0, 0, M1, bw, "module 1 top (tee end)"),
+         ("A2", 0, bw + k, M2, 122 - bw - k, "module 2 top (cup end)"),
+         ("X1", M1 + k, 0, 2 * 30 + k, 2 * 10 + k, ""),
+         ("–", M1 + k, 2 * 10 + 2 * k, 244 - M1 - k, bw - 2 * 10 - 2 * k, "spare"),
+         ("–", M2 + k, bw + k, 244 - M2 - k, 122 - bw - k, "spare")]
+    b = []
+    y = 0
+    for i in range(3):                                 # rib strips, 8.8: one module-1 rib + one module-2... keep strips whole
+        b.append((f"B{i+1}", 0, y, M1, 8.8, "rib, module 1")); b.append(("cap", M1 + k, y, 244 - M1 - k, 8.8, f"end cap, trim to {h['lane_w']:.2f}"))
+        y += 8.8 + k
+    for i in range(3):
+        b.append((f"B{i+4}", 0, y, M2, 8.8, "rib, module 2")); b.append(("cap/plate", M2 + k, y, 244 - M2 - k, 8.8, f"end cap {h['lane_w']:.2f} + splice plate 20"))
+        y += 8.8 + k
+    for i, (lab, ln) in enumerate((("side rail, module 1", M1), ("side rail, module 1", M1), ("side rail, module 2", M2), ("side rail, module 2", M2))):
+        rest = f"end rail, trim to {h['lane_w']:.2f}" if ln == M1 else ("funnel wall ≈ 48" if i == 2 else "funnel wall ≈ 54")
+        b.append((f"R{i+1}", 0, y, ln, 10, lab)); b.append(("–r", ln + k, y, 244 - ln - k, 10, rest))
+        y += 10 + k
+    b.append(("–", 0, y, 244, 122 - y, "spare: cleats for the loop base come from here"))
+    return [("A", a), ("B", b)]
+
+
+def cut_sheets():
+    S = 3.4
+    W_ = int(244 * S + 120 + 430)
+    top0, gap = 150, 122 * S + 95
+    H_ = int(top0 + 2 * gap + 20)
+    price = PRICES["12"]
+    b = [t(40, 44, "Hole 3, Loop: plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
+         t(40, 70, f"Two 12 mm sheets (122 × 244 cm), S${2*price:.2f} at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. "
+                   "Hatched or white = spare. Settled 17 Dec: cut it.", 14, INK2),
+         t(40, 92, "The shop: rip sheet A down the middle and cross-cut the two tops; rip sheet B into six 8.8 strips and four 10 strips, "
+                   "then cut each strip at the module length. The notch, cup hole, taxis and trims are done at home.", 14, INK2)]
+    for si, (name, parts) in enumerate(cut_parts()):
+        ox, oy = 60, top0 + si * gap
+        X = lambda v: ox + v * S
+        Y = lambda v: oy + v * S
+        b.append(t(ox, oy - 14, f"Sheet {name}: 12 mm plywood, 122 × 244 cm (S${price:.2f} incl. GST)", 16, INK, weight="bold"))
+        b.append(f'<defs><pattern id="h{si}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>')
+        b.append(f'<rect x="{X(0)}" y="{Y(0)}" width="{244*S}" height="{122*S}" fill="url(#h{si})" stroke="{INK}" stroke-width="2"/>')
+        for (pid, x, y, w, hh, label) in parts:
+            spare = label.startswith("spare")
+            fill = "#ffffff" if spare else "#f3e3c6"
+            b.append(f'<rect x="{X(x):.1f}" y="{Y(y):.1f}" width="{w*S:.1f}" height="{hh*S:.1f}" fill="{fill}" stroke="#8b6b3d" stroke-width="1.2"/>')
+            if pid in ("A1", "A2"):
+                b.append(t(X(x + w / 2), Y(y + hh / 2) - 8, pid, 18, INK, "middle", "bold"))
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 14, label, 13, INK, "middle"))
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 32, f"{w:.1f} × {hh:.1f}", 12, INK2, "middle"))
+                nd = h["joint_a"] - (h["loop_a"] - 1)          # notch depth along the lane: loop start - 1 to the joint
+                nw = 27
+                if pid == "A1":
+                    nx, ny = x + w - nd, y + (hh - nw) / 2
+                else:
+                    nx, ny = x, y + (hh - nw) / 2
+                b.append(f'<rect x="{X(nx):.1f}" y="{Y(ny):.1f}" width="{nd*S:.1f}" height="{nw*S:.1f}" fill="#fff" stroke="#8b6b3d" stroke-dasharray="4 3"/>')
+                b.append(t(X(nx + nd / 2), Y(ny + nw) + 14, f"notch {nd:.0f} × {nw}", 11, INK2, "middle"))
+                if pid == "A2":
+                    ca = h["cup_a"] - h["joint_a"]                # from module 2's joint edge
+                    cc = h["base_w"] / 2 + h["cup_c"]             # from module 2's left edge
+                    b.append(f'<circle cx="{X(x+ca):.1f}" cy="{Y(y+cc):.1f}" r="{5.55*S:.1f}" fill="#fff" stroke="#8b6b3d" stroke-dasharray="4 3"/>')
+                    b.append(t(X(x + ca), Y(y + cc) - 24, "cup ⌀11.1", 11, INK2, "middle"))
+            elif pid == "X1":
+                for ii in range(2):
+                    for jj in range(2):
+                        b.append(f'<rect x="{X(x+ii*(30+KERF)):.1f}" y="{Y(y+jj*(10+KERF)):.1f}" width="{30*S:.1f}" height="{10*S:.1f}" fill="#f6c510" stroke="#8a6d00"/>')
+                b.append(t(X(x + 30), Y(y) - 6, "taxi blanks 4 × (30 × 10)", 11, INK, "middle"))
+            elif w > 40:
+                txt = f"{pid}  {label}" if not pid.startswith("–") and pid not in ("cap", "cap/plate") else label
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 4, txt, 11 if hh >= 9 else 10, INK2 if spare else INK, "middle"))
+            else:
+                b.append(t(X(x + w / 2), Y(y + hh / 2) + 4, label.split(",")[0], 9, INK, "middle"))
+        b.append(dim(X(0), Y(122) + 16, X(244), Y(122) + 16, "244", 12, INK2, size=11))
+        b.append(dim(X(0) - 16, Y(0), X(0) - 16, Y(122), "122", 14, INK2, size=11, side=-1))
+        nx_ = X(244) + 24
+        if name == "A":
+            lines = [f"A1, A2: the deck tops, {h['base_w']:.2f} wide (rip down the middle). Module 1 is", f"{M1:.1f} long (tee end to the joint), module 2",
+                     f"{M2:.1f}. Measure the car: they're longer", "than the course's usual 122.", "",
+                     "Notch: half the loop's base opening in each", "top, at the joint; jigsaw at home.",
+                     "The printed base halves sit in it, flush.", "",
+                     "Cup hole in A2: 111 mm hole saw, centre", f"{h['cup_a']-h['joint_a']:.0f} from the joint edge and {h['base_w']/2+h['cup_c']:.1f} from",
+                     "the left edge (as seen from the tee).", "",
+                     "Taxi blanks: four 30 × 10, glued in pairs", "(24 mm thick); taxi shapes cut at home."]
+        else:
+            lines = ["B1–B3: ribs for module 1, B4–B6 for", "module 2: two at the edges, one down", "the middle (under the notch it carries",
+                     "the loop's base).", f"Offcuts: four end caps {h['lane_w']:.2f} × 8.8 (the", "two ends and both sides of the joint),",
+                     "and two splice plates 20 × 8.8.", f"Trim the middle ribs 2.4 short ({M1-2.4:.1f}, {M2-2.4:.1f})", "to fit between the caps.", "",
+                     "R1–R4: side rails, on top of the long", f"edges. Offcuts: two end rails {h['lane_w']:.2f} × 10",
+                     "and the funnel walls (≈ 48 and ≈ 54,", "ends cut to the angle at home).", "",
+                     "Cleats under the notch edges: from", "the spare strip."]
+        for i, ln in enumerate(lines):
+            b.append(t(nx_, Y(0) + 14 + i * 17, ln, 12, INK2))
+    return wrap_svg(W_, H_, "Hole 3 cutting diagram", b), W_, H_
+
+
 if __name__ == "__main__":
     svg, w, H = sheet()
     render(svg, w, H, os.path.join(ROOT, "holes", "03-loop", "plan"))
+    svg, w, H = cut_sheets()
+    render(svg, w, H, os.path.join(ROOT, "for-the-carpenter", "hole-03-cutting"))
     print(f"lane {h['lane_w']:.1f} x {h['lane_l']:.0f} inside; loop {h['loop_d']:.1f}: "
           f"{loop_speed(h['loop_d']):.2f} m/s least, ≈ {loop_speed(h['loop_d'])*1.2:.2f} planned")

@@ -3,7 +3,7 @@
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**
 
 - `all-holes.png`: the order, then every hole's cutting diagram on one picture.
-- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-05-cutting.png`, `hole-06-cutting.png`, `hole-07-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
+- `hole-01-cutting.png`, `hole-02-cutting.png`, `hole-03-cutting.png`, `hole-05-cutting.png`, `hole-06-cutting.png`, `hole-07-cutting.png`: one diagram per hole, showing where each piece sits on each sheet.
 - **Made by** `tools/make_cut_list.py` (the combined picture) and each hole's tool. When a hole's design changes, re-run its tool, update this file, then re-run `make_cut_list.py`.
 
 ## The order
@@ -12,12 +12,13 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled: cut now** |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled: cut now** (the slots at home, after measuring the wheels) |
+| 3 Loop | 2 | – | 47.48 | **Settled 17 Dec: cut now.** Measure the car first: the two module tops are 173 and 159 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
 | 6 Pipes | 3 | – | 71.22 | **Wait** for the team's OK on the round 4 build (`holes/06-pipes/README.md`); measure the car (greens 126 long) |
 | 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec: cut after the tape test** (5 minutes; it sets the bridge's width, which changes D1, D3, T5 and G5). Half a sheet spare |
-| **Total** | **13** | **2** | **332.12** | |
+| **Total** | **15** | **2** | **379.60** | |
 
-- **Holes 3, 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
+- **Holes 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
 - **Sheets:** 122 × 244. Prices are from Sing Mah Hup Kee's list (1078 Eunos Ave 6, the team member's screenshot of 15 Dec): 12 mm S$23.74, 3.6 mm S$11.75.
 - **Cutting:** the team has its own contact to cut the wood (17 Dec). Hand them this folder: every hole's cutting diagram and parts list. Still to confirm with them: do they supply the plywood or do we buy it and bring it, and do they also cut the curves, circles and holes, or only the straight cuts?
 - **The shop makes the straight cuts:** squares, strips and rectangles. Ask the price a cut.
@@ -76,6 +77,29 @@ Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the
 
 **Shop cuts:** 4 cuts across the middle, 10 rips at 10 cm, and 21 rips at 8.8 cm. Spare: a half sheet, part of another, and one 10 cm strip.
 
+## Hole 3, Loop: settled, cut now
+
+Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at the edges, one down the middle), with 10 cm rails on top. The surface is 10 above the floor. **Module 1 is 173.2 long and module 2 is 159.2,** so the only seam sits under the loop. Measure the car.
+
+**Sheet 3-A, 12 mm:** rip down the middle (two strips of 60.85); cut A1 (173.2) from one and A2 (159.2) from the other.
+- At home: a 23 × 27 notch in each top at the joint end, centred across. The loop's two printed base halves sit in it, flush with the road, on cleats screwed under the notch edges and on the middle rib.
+- Cup hole in A2: ⌀ 11.1, centre 140 from the joint edge and 47.4 from the left edge (as seen from the tee).
+- Taxi blanks: four 30 × 10 from the offcut, glued in pairs (24 mm). Cut the taxi shapes at home, solid down to the road (no gap under the body).
+
+**Sheet 3-B, 12 mm:** rip into six 8.8 strips and four 10 strips; cut each at its module's length.
+
+| Part | Size | Qty | Notes |
+|---|---|---|---|
+| Ribs | 173.2 × 8.8 (module 1), 159.2 × 8.8 (module 2) | 3 each | Edges and middle. Trim the middle ones 2.4 short, to fit between the end caps |
+| End caps | 58.45 × 8.8 | 4 | The two ends and both sides of the joint, between the edge ribs |
+| Side rails | 173.2 × 10, 159.2 × 10 | 2 each | On top of the long edges |
+| End rails | 58.45 × 10 | 2 | Tee end and far end, between the side rails |
+| Funnel walls | ≈ 48 × 10 and ≈ 54 × 10 | 1 each | Ends cut to the angle at home (`holes/03-loop/plan.png`) |
+| Splice plates | 20 × 8.8 | 2 | Across the joint, outside the rails |
+| Cleats | ≈ 27 × 4 | 4 | From the spare strip; under the notch edges |
+
+**Shop cuts:** 1 rip and 2 cross-cuts on A; 9 rips on B, then a cross-cut on each strip. Spare: about a third of A and a 26 cm strip of B.
+
 ## Hole 5, Arcade Board: settled, cut now
 
 Two modules: a run-up and a ramp box. `hole-05-cutting.png` shows where each part sits on the three sheets; the curve and hole positions are on `holes/05-arcade-board/plan.png`.
@@ -133,6 +157,11 @@ Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm,
   - 100, 40 and 25 mm screws;
   - ≈ 6 m² of grass and carpet tape;
   - four whole 16-inch wheels (Shopee), and three small printed fillers.
+- **Hole 3:**
+  - 10 cm of 110 mm uPVC and a 3.6 cm foam pad (the cup);
+  - textured grey floor paint (or grey paint and fine sand), yellow and white line paint, clear matt varnish, yellow and black paint for the taxis;
+  - a strip of felt for T1's face; half a pool noodle for the end;
+  - wood glue, screws and two small angle brackets for the taxis.
 - **Hole 5:**
   - screws, panel pins and PVA glue;
   - 4 angle brackets, 8 M6 bolts and 2 mending plates;

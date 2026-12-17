@@ -3,11 +3,11 @@
 <text x="50.0" y="82.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Settled: street, painted wood, PETG loop ≈ 42, lane 61 × 332, medium. Claude's proposal: the taxis' places and the cup. cm.</text>
 <text x="50.0" y="104.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Taxis: side profiles in 2 × 12 mm plywood, 30 × 10, each touching one rail (no gaps that trap). The ball out of the loop always hits T1's felt face and dies; the cup is at the very end, behind both taxis.</text>
 <rect x="170.0" y="135.2" width="1320.0" height="100.0" fill="#f1f3f6"/>
-<rect x="170.0" y="479.2" width="1320.0" height="100.0" fill="#f1f3f6"/>
+<rect x="170.0" y="478.6" width="1320.0" height="100.0" fill="#f1f3f6"/>
 <text x="830.0" y="190.2" font-size="13" fill="#8a91a0" text-anchor="middle" font-weight="normal" >players stand here, outside the rail</text>
-<text x="830.0" y="569.2" font-size="13" fill="#8a91a0" text-anchor="middle" font-weight="normal" >players stand here, outside the rail</text>
-<rect x="165.2" y="235.2" width="1329.6" height="244.0" fill="#d9b98c"/>
-<rect x="170.0" y="240.0" width="1320.0" height="234.4" fill="#5b6068"/>
+<text x="830.0" y="568.6" font-size="13" fill="#8a91a0" text-anchor="middle" font-weight="normal" >players stand here, outside the rail</text>
+<rect x="165.2" y="235.2" width="1329.6" height="243.4" fill="#d9b98c"/>
+<rect x="170.0" y="240.0" width="1320.0" height="233.8" fill="#5b6068"/>
 <rect x="186.0" y="252.0" width="56.0" height="20.0" fill="#ffffff" opacity="0.8"/>
 <rect x="186.0" y="289.6" width="56.0" height="20.0" fill="#ffffff" opacity="0.8"/>
 <rect x="186.0" y="327.2" width="56.0" height="20.0" fill="#ffffff" opacity="0.8"/>
@@ -15,76 +15,76 @@
 <rect x="186.0" y="402.4" width="56.0" height="20.0" fill="#ffffff" opacity="0.8"/>
 <rect x="186.0" y="440.0" width="56.0" height="20.0" fill="#ffffff" opacity="0.8"/>
 <text x="214.0" y="234.0" font-size="11" fill="#8a91a0" text-anchor="middle" font-weight="normal" >crosswalk</text>
-<line x1="350.0" y1="357.2" x2="570.0" y2="357.2" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10"/>
-<line x1="970.0" y1="357.2" x2="1450.0" y2="357.2" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.7"/>
-<line x1="858.0" y1="240.0" x2="858.0" y2="474.4" stroke="#ffffff" stroke-opacity="0.6" stroke-dasharray="3 5"/>
-<g transform="translate(1150.0,414.4) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
-<text x="1164.0" y="419.4" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T1</text>
-<rect x="1142.0" y="354.4" width="3.2" height="120.0" fill="#f08a5d"/>
-<text x="1144.0" y="494.4" font-size="11" fill="#4a5263" text-anchor="end" font-weight="normal" >felt face: the brake</text>
+<line x1="350.0" y1="356.9" x2="570.0" y2="356.9" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10"/>
+<line x1="970.0" y1="356.9" x2="1450.0" y2="356.9" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.7"/>
+<line x1="858.0" y1="240.0" x2="858.0" y2="473.8" stroke="#ffffff" stroke-opacity="0.6" stroke-dasharray="3 5"/>
+<g transform="translate(1150.0,413.8) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
+<text x="1164.0" y="418.8" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T1</text>
+<rect x="1142.0" y="353.8" width="3.2" height="120.0" fill="#f08a5d"/>
+<text x="1144.0" y="493.8" font-size="11" fill="#4a5263" text-anchor="end" font-weight="normal" >felt face: the brake</text>
 <g transform="translate(1350.0,300.0) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
 <text x="1364.0" y="305.0" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T2</text>
-<line x1="590.0" y1="240.0" x2="770.0" y2="307.6" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
-<line x1="590.0" y1="474.4" x2="770.0" y2="354.8" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
+<line x1="590.0" y1="240.0" x2="770.0" y2="307.3" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
+<line x1="590.0" y1="473.8" x2="770.0" y2="354.5" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
 <text x="586.0" y="234.0" font-size="11" fill="#8a91a0" text-anchor="start" font-weight="normal" >funnel</text>
-<rect x="770.0" y="307.6" width="177.2" height="99.2" fill="#d64541" stroke="#4a5263" stroke-width="1.5"/>
-<line x1="770.0" y1="331.2" x2="947.2" y2="383.2" stroke="#8a91a0" stroke-dasharray="4 3"/>
+<rect x="770.0" y="307.3" width="177.2" height="99.2" fill="#d64541" stroke="#4a5263" stroke-width="1.5"/>
+<line x1="770.0" y1="330.9" x2="947.2" y2="382.9" stroke="#8a91a0" stroke-dasharray="4 3"/>
 <text x="858.6" y="234.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >THE LOOP (3D printed, one solid colour)</text>
-<rect x="1466.0" y="240.0" width="24.0" height="234.4" rx="6" fill="#f08a5d"/>
-<text x="1504.0" y="361.2" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >foam bumper</text>
-<rect x="278.0" y="345.2" width="24" height="24" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>
-<text x="290.0" y="389.2" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
-<circle cx="1418.0" cy="425.2" r="21.6" fill="#11151a" stroke="#fff" stroke-width="1.5"/>
-<text x="1448.0" y="430.2" font-size="13" fill="#fff" text-anchor="start" font-weight="bold" >cup</text>
-<line x1="290.0" y1="357.2" x2="770.0" y2="331.2" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
-<line x1="947.2" y1="383.2" x2="1142.0" y2="383.2" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
-<circle cx="1022.0" cy="383.2" r="9.5" fill="#fff" stroke="#2f6fa8" stroke-width="1.5"/>
-<text x="1022.0" y="369.2" font-size="11" fill="#fff" text-anchor="middle" font-weight="normal" >stops ≈ 30 short of T1</text>
-<polyline points="1022.0,383.2 1242.0,305.2 1418.0,425.2" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle cx="1242.0" cy="305.2" r="9.5" fill="#fff" stroke="#8e44ad" stroke-width="1.5"/>
-<text x="1122.0" y="267.2" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 2: past T1, into the gap</text>
-<text x="1294.0" y="397.2" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 3: past T2</text>
-<line x1="165.2" y1="607.2" x2="1494.8" y2="607.2" stroke="#b0552e" stroke-width="1.2"/>
-<line x1="165.2" y1="602.2" x2="165.2" y2="612.2" stroke="#b0552e" stroke-width="1.2"/>
-<line x1="1494.8" y1="602.2" x2="1494.8" y2="612.2" stroke="#b0552e" stroke-width="1.2"/>
-<text x="830.0" y="621.2" font-size="12" fill="#b0552e" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 830.0 621.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">≈ 332 outside (330 inside)</text>
-<line x1="1604.8" y1="235.2" x2="1604.8" y2="479.2" stroke="#b0552e" stroke-width="1.2"/>
+<rect x="1466.0" y="240.0" width="24.0" height="233.8" rx="6" fill="#f08a5d"/>
+<text x="1504.0" y="360.9" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >foam bumper</text>
+<rect x="278.0" y="344.9" width="24" height="24" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>
+<text x="290.0" y="388.9" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
+<circle cx="1418.0" cy="424.9" r="21.6" fill="#11151a" stroke="#fff" stroke-width="1.5"/>
+<text x="1448.0" y="429.9" font-size="13" fill="#fff" text-anchor="start" font-weight="bold" >cup</text>
+<line x1="290.0" y1="356.9" x2="770.0" y2="330.9" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
+<line x1="947.2" y1="382.9" x2="1142.0" y2="382.9" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="1022.0" cy="382.9" r="9.5" fill="#fff" stroke="#2f6fa8" stroke-width="1.5"/>
+<text x="1022.0" y="368.9" font-size="11" fill="#fff" text-anchor="middle" font-weight="normal" >stops ≈ 30 short of T1</text>
+<polyline points="1022.0,382.9 1242.0,304.9 1418.0,424.9" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="1242.0" cy="304.9" r="9.5" fill="#fff" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="1122.0" y="266.9" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 2: past T1, into the gap</text>
+<text x="1294.0" y="396.9" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 3: past T2</text>
+<line x1="165.2" y1="606.6" x2="1494.8" y2="606.6" stroke="#b0552e" stroke-width="1.2"/>
+<line x1="165.2" y1="601.6" x2="165.2" y2="611.6" stroke="#b0552e" stroke-width="1.2"/>
+<line x1="1494.8" y1="601.6" x2="1494.8" y2="611.6" stroke="#b0552e" stroke-width="1.2"/>
+<text x="830.0" y="620.6" font-size="12" fill="#b0552e" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 830.0 620.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">≈ 332 outside (330 inside)</text>
+<line x1="1604.8" y1="235.2" x2="1604.8" y2="478.6" stroke="#b0552e" stroke-width="1.2"/>
 <line x1="1609.8" y1="235.2" x2="1599.8" y2="235.2" stroke="#b0552e" stroke-width="1.2"/>
-<line x1="1609.8" y1="479.2" x2="1599.8" y2="479.2" stroke="#b0552e" stroke-width="1.2"/>
-<text x="1620.8" y="357.2" font-size="12" fill="#b0552e" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1620.8 357.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">61 outside (58.6 inside)</text>
-<line x1="290.0" y1="527.2" x2="590.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="290.0" y1="522.2" x2="290.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="590.0" y1="522.2" x2="590.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="440.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 440.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">75</text>
-<line x1="590.0" y1="527.2" x2="770.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="590.0" y1="522.2" x2="590.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="770.0" y1="522.2" x2="770.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="680.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 680.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">45</text>
-<line x1="770.0" y1="527.2" x2="947.2" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="770.0" y1="522.2" x2="770.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="947.2" y1="522.2" x2="947.2" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="858.6" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 858.6 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">44</text>
-<line x1="947.2" y1="527.2" x2="1150.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="947.2" y1="522.2" x2="947.2" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1150.0" y1="522.2" x2="1150.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1048.6" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1048.6 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">51</text>
-<line x1="1150.0" y1="527.2" x2="1350.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1150.0" y1="522.2" x2="1150.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1350.0" y1="522.2" x2="1350.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1250.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1250.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">50</text>
-<line x1="1350.0" y1="527.2" x2="1418.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1350.0" y1="522.2" x2="1350.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1418.0" y1="522.2" x2="1418.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1384.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1384.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">17</text>
-<line x1="1418.0" y1="527.2" x2="1490.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1418.0" y1="522.2" x2="1418.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1490.0" y1="522.2" x2="1490.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1454.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1454.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">18</text>
-<line x1="170.0" y1="527.2" x2="290.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="170.0" y1="522.2" x2="170.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="290.0" y1="522.2" x2="290.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="230.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 230.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">30</text>
-<text x="155.2" y="353.2" font-size="13" fill="#4a5263" text-anchor="end" font-weight="bold" >TEE END</text>
+<line x1="1609.8" y1="478.6" x2="1599.8" y2="478.6" stroke="#b0552e" stroke-width="1.2"/>
+<text x="1620.8" y="356.9" font-size="12" fill="#b0552e" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1620.8 356.9)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">61 outside (58.5 inside)</text>
+<line x1="290.0" y1="526.6" x2="590.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="290.0" y1="521.6" x2="290.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="590.0" y1="521.6" x2="590.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="440.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 440.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">75</text>
+<line x1="590.0" y1="526.6" x2="770.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="590.0" y1="521.6" x2="590.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="770.0" y1="521.6" x2="770.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="680.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 680.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">45</text>
+<line x1="770.0" y1="526.6" x2="947.2" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="770.0" y1="521.6" x2="770.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="947.2" y1="521.6" x2="947.2" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="858.6" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 858.6 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">44</text>
+<line x1="947.2" y1="526.6" x2="1150.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="947.2" y1="521.6" x2="947.2" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1150.0" y1="521.6" x2="1150.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1048.6" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1048.6 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">51</text>
+<line x1="1150.0" y1="526.6" x2="1350.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1150.0" y1="521.6" x2="1150.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1350.0" y1="521.6" x2="1350.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1250.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1250.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">50</text>
+<line x1="1350.0" y1="526.6" x2="1418.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1350.0" y1="521.6" x2="1350.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1418.0" y1="521.6" x2="1418.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1384.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1384.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">17</text>
+<line x1="1418.0" y1="526.6" x2="1490.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1418.0" y1="521.6" x2="1418.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1490.0" y1="521.6" x2="1490.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1454.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1454.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">18</text>
+<line x1="170.0" y1="526.6" x2="290.0" y2="526.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="170.0" y1="521.6" x2="170.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="290.0" y1="521.6" x2="290.0" y2="531.6" stroke="#4a5263" stroke-width="1.2"/>
+<text x="230.0" y="538.6" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 230.0 538.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">30</text>
+<text x="155.2" y="352.9" font-size="13" fill="#4a5263" text-anchor="end" font-weight="bold" >TEE END</text>
 <text x="50.0" y="770.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >The loop from the side (1.75× the scale of the plan above)</text>
 <rect x="60.0" y="1110.0" width="1416.1" height="70.0" fill="#f3e3c6" stroke="#d9b98c"/>
 <line x1="60.0" y1="1110.0" x2="1476.1" y2="1110.0" stroke="#3f444b" stroke-width="4"/>

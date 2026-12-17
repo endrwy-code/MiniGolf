@@ -159,6 +159,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | R2-6. Printed or foam taxis | Not committing yet; foam or wood blocks are "too low effort" | Open (6.8) |
 | 17 Dec | R3. The bounce-back, and plywood taxis | Challenged Claude's claim that a ball hitting a taxi would bounce back into the loop. "The taxis being out of wood is not the worst idea. Let's do that maybe" | Plywood side-profile taxis across the road: yes, "maybe". Claude's correction and layout: 7 |
 | 17 Dec | R4. The cup | "Make the hole at the very end, behind the 2 taxis" | Yes. Claude moved T2 to 295 to make it playable (7.5) |
+| 17 Dec | Modules, and the whole hole | "Two long pieces is good, then this hole is OK" | **Yes: settled.** Two modules (173.2 and 159.2), the seam under the loop. Cut list and diagram: 7.6 |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
@@ -403,3 +404,16 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
   - the loop, past T1, then past T2 into the cup;
   - **a 2** needs a lucky bank of about 41° or more off the left rail between the taxis;
   - **no hole-in-one.**
+
+### 7.6 Settled (17 Dec): the cut list
+
+- **The cutting diagram:** `for-the-carpenter/hole-03-cutting.png`. The parts list is in `for-the-carpenter/README.md`. Both are made by `tools/make_hole03_sheet.py`.
+- **Changes from the draft in 6.5:**
+  - **The tops are 60.85 wide:** sheet A is ripped down the middle, so both tops match. The lane is 58.45 inside.
+  - **No plywood insert under the loop.**
+    - Each top has a 23 × 27 notch at the joint.
+    - The loop's base is printed in two halves, 23 × 27 × 1.2, one per module.
+    - They rest on cleats under the notch edges and on the middle rib, so their surface is flush with the road. That's simpler than an insert set 4 mm low.
+  - **The middle ribs are trimmed 2.4 short** to fit between the end caps.
+  - **The taxi blanks:** four 30 × 10, glued in pairs, from sheet A's offcut.
+- **Spare:** about a third of sheet A, and a 26 strip of sheet B.

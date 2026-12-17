@@ -36,7 +36,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Buy the wood, hand it to the cutting contact; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; buy and cut with hole 1 |
-| 3 | Loop | 🟡 round 3 (17 Dec): sizes OK; two plywood taxis across the road proposed ("maybe"); paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint, felt | ⬜ loop 20–30 h (print and test it before cutting wood) | ⬜ | ⬜ | ⬜ | Test the paint; OK the taxi layout; print the loop |
+| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop; measure the car (173 cm) |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`; measure the car (greens 126 long) |
@@ -63,7 +63,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | OK hole 6's build (`holes/06-pipes/build.png`) | | Fri 18 |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
-| ⬜ | Answer hole 3's round 2 questions (`holes/03-loop/working-sheet.md` §6.7) | | Sat 19 |
+| ✅ | Answer hole 3's questions: settled 17 Dec | | |
+| ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
@@ -87,7 +88,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ⬜ | Hole 1's statue: start now (`holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | Start Thu 17 |
-| ⬜ | Hole 3's loop: print one section and test it, once its size is agreed | | Mon 21 |
+| ⬜ | Hole 3's loop (≈ 42, PETG): print it and test it with a ball before cutting hole 3's wood | | Mon 21 |
 | ⬜ | Hole 2's three fillers: design them after measuring the wheels, then print | | Wed 23 |
 | ⬜ | Hole 7's towers (design settled 17 Dec) | | Thu 24 |
 
@@ -117,7 +118,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | Hole | Part | Hours | Status |
 |---|---|---|---|
 | 1 | Statue, 60 cm, three pieces plus pins, ≈ 1 kg | 15–25 | ⬜ settled; ready to print |
-| 3 | Loop, about 6 pieces of PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ size (≈ 42) waits for the OK |
+| 3 | Loop ≈ 42, 4 quarters + 2 base halves (23 × 27 × 1.2) in PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ settled; ready to model and print |
 | 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
 | **Planned so far** | | **≈ 69–106** | Leaves ≈ 45–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
@@ -126,18 +127,18 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 | | Planned (S$) | Spent (S$) |
 |---|---|---|
-| Plywood, holes 1, 2, 5 and 6 (Sing Mah Hup Kee's prices) | 308.38 | 0 reported |
+| Plywood, holes 1, 2, 3, 5, 6 and 7: 15 × 12 mm + 2 × 3.6 mm (Sing Mah Hup Kee's prices) | 379.60 | 0 reported |
+| Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
 | Everything else | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |
 
 ## The wood order (details in `for-the-carpenter/`)
 
-- **Cut lists drawn: holes 1, 2, 5, 6 and 7.** That's 14 × 12 mm and 2 × 3.6 mm sheets, S$355.86.
-- **Holes 1, 2 and 5 are confirmed, so cut those now:** 8 × 12 mm and 2 × 3.6 mm, S$213.42.
-- **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48, after the five-minute tape test. Done before the shop trip, it joins order 1: 10 × 12 mm + 2 × 3.6 mm, S$260.90.
+- **Cut lists drawn: holes 1, 2, 3, 5, 6 and 7.** That's 15 × 12 mm and 2 × 3.6 mm sheets, S$379.60.
+- **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
+- **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48, after the five-minute tape test. Done before the shop trip, it joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
 - **Hole 6** (round 4): build and cut list drawn and reviewed 17 Dec, 3 × 12 mm, S$71.22; waits for the OK on the build.
-- **Hole 3** has a draft cut list (2 × 12 mm).
 
 ## What each started hole is (one line each)
 
@@ -148,7 +149,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 - **2 Bike wheels (122 × 487; 4 × 12 mm, S$94.96):**
   - a straight grass lane, 120 wide, on a deck 10 cm high (four modules);
   - four whole 16-inch wheels stand on the floor through slots, a quarter hidden, zigzagging across it, so there's no straight putt. Par 3.
-- **3 Loop (≈ 61 × 332; 2 × 12 mm draft, S$47.48):**
+- **3 Loop (≈ 61 × 332; 2 × 12 mm, S$47.48; settled 17 Dec):**
   - a painted New York street on a 10 cm deck, with a funnel into a 3D-printed PETG loop ≈ 42 across;
   - putt hard through it; the ball stops at a plywood taxi standing across the road (felt face); then putt past it and past a second taxi to the cup at the very end. Par 3, medium.
 - **5 Arcade Board (253.5 × 82.4; 2 × 12 mm + 1 × 3.6 mm, S$59.23):**
