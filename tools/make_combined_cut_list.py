@@ -1,0 +1,654 @@
+#!/usr/bin/env python3
+"""One combined plywood order for every hole with a cut list: all the pieces nested together, so the spare on one
+hole's sheets is used by the others (Claude's proposal, 17 Dec; the per-hole diagrams stay as the build reference).
+
+Usage:  python3 tools/make_combined_cut_list.py
+Writes: for-the-carpenter/combined-cutting.svg and .png  (every sheet, every piece labelled hole·part)
+        for-the-carpenter/combined-order.md              (the order, the strip-by-strip cutting list for the shop,
+                                                           and what every piece does and where it goes)
+
+The pieces come straight from each hole's tool (make_yard_sheets.py for hole 1, make_hole02_sheets.py,
+make_hole03_sheet.py, make_hole04_build.py ... make_hole07_build.py), so change a size there, re-run that tool,
+then re-run this one. Holes 8-10 have no cut list yet: add them to HOLES_IN and collect() when they do.
+
+How the 12 mm sheets are nested: a seeded random search over "3-stage guillotine" layouts. Every layout can be
+cut on a panel saw with edge-to-edge cuts only: (1) rip the sheet into strips along its 244 length, (2) cross-cut
+each strip into blocks, (3) rip each block into pieces; a piece shorter than its block gets one short trim.
+The 3.6 mm sheet is laid out by hand (LAYOUT_36) so the island band stays across the grain and bends.
+Saw allowance 0.4 cm between pieces. PNGs need node and Playwright (pre-installed in cloud sessions).
+"""
+import math, os, random, sys
+from collections import Counter, OrderedDict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_yard_sheets as Y          # noqa: E402
+import make_hole02_sheets as H2M      # noqa: E402
+import make_hole03_sheet as H3M       # noqa: E402
+import make_hole04_build as H4M       # noqa: E402
+import make_hole05_build as H5M       # noqa: E402
+import make_hole06_build as H6M       # noqa: E402
+import make_hole07_build as H7M       # noqa: E402
+from make_yard_sheets import ROOT, INK, INK2, INK3, PAPER, EST, PRICES, t, render, wrap_svg  # noqa: E402
+
+SX, SY, K = 244.0, 122.0, 0.4          # sheet (cm) and saw allowance
+SEED, RUNS = 7, 2500                    # the search is seeded: the same inputs always give the same layout
+HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
+HOLE_NAME = {1: "Statue of Liberty", 2: "Bike wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board",
+             6: "Pipes", 7: "Bridge"}
+HOLE_FILL = {1: "#f3d9b1", 2: "#cfe8c4", 3: "#d9dce2", 4: "#cddbf2", 5: "#f4cdc8", 6: "#f6e5a6", 7: "#ddd1ef"}
+HOLE_EDGE = {1: "#a8793c", 2: "#4f8a3f", 3: "#6b7280", 4: "#4a6fa8", 5: "#b5534a", 6: "#a8892a", 7: "#7a5fa8"}
+
+# ------------------------------------------------------------------ what each piece does and where it goes ------
+# (hole, part id) -> text. Part ids are the ones on each hole's own cutting diagram.
+DOES = {
+    (1, "A1"): "The island's top: a ⌀120 circle with a straight 60 edge for the ramp, cut at home from the square. Grass on top; the cup hole 35 behind the centre",
+    (1, "A2"): "Island rib, along the hole 15 off the centre line: holds the top 10 off the floor",
+    (1, "A3"): "Island rib, along the hole 15 off the centre line: holds the top 10 off the floor",
+    (1, "A4"): "Island rib, along the hole 45 off the centre line",
+    (1, "A5"): "Island rib, along the hole 45 off the centre line",
+    (1, "A6"): "Block between the two middle ribs, under the statue: the bumper's bottom disc screws into it",
+    (1, "A7"): "The ramp's top (6.7°, lane to island); grass on it; its foot lies on the floor against the lane base",
+    (1, "A8"): "Blank for the two ramp walls: cut on the diagonal at home into trapezoids 11.2 → 20 tall; they carry the lane rails up to the island",
+    (1, "A9"): "Blank for two ramp ribs: cut on the diagonal at home into right triangles that stand on the floor under the ramp top",
+    (1, "A10"): "Blank for two more ramp ribs (3 are used, 1 spare)",
+    (1, "B1"): "The lane base: flat on the floor, the tee on it, grass on top",
+    (1, "B3"): "Lane side rail, on the base's edge (10 high)",
+    (1, "B4"): "Lane side rail, on the base's edge (10 high)",
+    (1, "B5"): "Back rail across the tee end",
+    (1, "C"): "Island band: bent round the island's edge (glued and stapled, joints on small blocks). Hides the ribs and stops a ball in the water rolling under the island",
+    (1, "Bd"): "Bumper discs: inside the 160 mm PVC bumper, one screwed to the island over the block, one on top for the statue",
+    (2, "top"): "Module top: the lane's surface, one per module (122 × 121.85). Wheel slots (37 × 6) cut at home after measuring the wheels; the cup hole in module 4",
+    (2, "R side"): "Side rail: on top of each module's long edges (two per module)",
+    (2, "R end"): "End rail, trimmed to 119.6: across the tee end (module 1) and the far end (module 4)",
+    (2, "P"): "Splice plate: screwed outside the side rails across each of the 3 module joints, keeping the modules in line",
+    (2, "E"): "Edge rib: under each module's long edges (two per module); the rails sit above them",
+    (2, "I"): "Inner rib: two per module, at the positions on hole 2's diagram, so no rib crosses a wheel. I1, I2, I7 and I8 trimmed to 120.6",
+    (2, "K"): "End cap, trimmed to 119.6: closes the hollow under the tee end and the far end",
+    (2, "G"): "Wheel guide: under the top, one each side of each wheel slot, 6 apart: keeps the wheel upright",
+    (3, "A1"): "Module 1's top: the road from the tee to the loop, with the 23 × 27 notch for the loop's base at the joint end",
+    (3, "A2"): "Module 2's top: the road from the loop to the end, the notch's other half and the cup hole",
+    (3, "B"): "Rib under a top (edges and middle). The middle ones are trimmed 2.4 short to fit between the end caps",
+    (3, "EC"): "End cap: across both ends and both sides of the joint, between the edge ribs",
+    (3, "SP"): "Splice plate: across the joint, outside the rails",
+    (3, "R"): "Side rail: on the long edges of each top",
+    (3, "ER"): "End rail, trimmed to 58.45: across the tee end and the far end",
+    (3, "FW"): "Funnel wall (≈ 48 and ≈ 54): the two angled walls that steer the ball into the loop's mouth; ends cut to the angle at home",
+    (3, "TX"): "Taxi blank: glued in pairs (2.4 thick) and cut into the two taxi profiles at home; T1 (felt face) stops the ball after the loop",
+    (3, "CL"): "Cleat under the notch's edges: the loop's printed base halves rest on them, flush with the road",
+    (4, "F"): "Car floor deck, one per module: printed floor vinyl on top; the cup hole in module 3",
+    (4, "W1"): "Side wall of an end module: stands on the room floor, 25 above the car floor, overlapping the end wall",
+    (4, "W2"): "Side wall of the middle module",
+    (4, "E"): "End wall (tee end and cab end), between the side walls",
+    (4, "R"): "Rib across the car under each floor deck (4, 3 and 4 per module)",
+    (4, "S1"): "Seat top, 17.5 long: printed seat covers go on it",
+    (4, "S1f"): "Seat front or back, 17.5 long: under the seat top; the front is the rail",
+    (4, "S2"): "Seat top, 65 long",
+    (4, "S2f"): "Seat front or back, 65 long",
+    (4, "S3"): "Seat top, 95 long",
+    (4, "S3f"): "Seat front or back, 95 long",
+    (4, "D1"): "Door board: closes a door gap in line with the seat fronts (door printed behind)",
+    (4, "D2"): "Half door board: the same at the two doors that sit on a module joint",
+    (4, "P"): "Pole foot: 5 layers glued under the deck round each pole, a 20 mm hole through; holds the aluminium pole upright",
+    (4, "CD"): "Disc in the bottom of the cup sleeve (with 1.3 foam on it)",
+    (5, "1A"): "Run-up base: flat on the floor at the tee end; its last 4 is a tongue under the ramp skin",
+    (5, "1B"): "Run-up rail: on the base's edges",
+    (5, "1C"): "Back rail at the tee end",
+    (5, "1D"): "Run-up skin (3.6): the smooth playing surface on the base",
+    (5, "2A"): "Blank for the two ramp-box side boards: cut on the diagonal at home into a nested pair, 11.6 → 37.5 tall",
+    (5, "2B"): "Cross rib: stands on the floor across the ramp box and holds the deck (four heights)",
+    (5, "2C"): "Ramp deck (12°): on the ribs, with six oversize holes for the cups",
+    (5, "2D"): "Curve former: its top edge is cut to the offsets on hole 5's plan; shapes the curve from the flat into the ramp",
+    (5, "2F"): "Gutter floor at the top (felt on it): catches overhits",
+    (5, "2G"): "Gutter cleat: holds the gutter floor to the side boards",
+    (5, "2H"): "Sign blank: BOARDWALK ROLL, arched top cut at home; stands between the side boards",
+    (5, "2J"): "Ramp skin (3.6): one piece over the formers and the deck; six ⌀11.1 holes",
+    (5, "3A"): "Cup box side: four per box, a box under each of the six holes",
+    (5, "3B"): "Cup box bottom (3.6), 1 cm foam inside",
+    (6, "1A"): "Tee deck side: stands on the floor; its top is the rail, 10 above the grass on the 24 deck",
+    (6, "1B"): "Tee deck back rail",
+    (6, "1C"): "Tee deck top (the tee, 24 off the floor); grass on it",
+    (6, "1D"): "Tee deck rib (22.8 tall)",
+    (6, "4A"): "Pipe box side wall: the rails along the box",
+    (6, "4B"): "Box front wall: the three ⌀11.1 mouths, bottoms at 24 (hole saw at home)",
+    (6, "4C"): "Box far wall: arches 14 × 10 over the three exits, cut at home",
+    (6, "4D"): "Box floor: slopes toward the far wall",
+    (6, "4E"): "Box lid: lift off to test, 4 screws for the night; painted as the subway sign",
+    (6, "4F"): "Cleats and pipe cradles (from offcuts)",
+    (6, "4G"): "Stop board: 8 inside the right mouth, foam face",
+    (6, "5A"): "Green outer side, leg 2 (from the corner bevel to the joint)",
+    (6, "5B"): "Green outer side, leg 1 (beside the box's end)",
+    (6, "5C"): "Green corner bevel (45°), trimmed to fit at home",
+    (6, "5D"): "Green inner side, inside the L",
+    (6, "5E"): "Green top, the corner module (the 30 × 30 corner cut off at home)",
+    (6, "5F"): "Green rib, corner module",
+    (6, "5G"): "Green rib at x 31 (stops at the rib along the box edge)",
+    (6, "6A"): "Green side, leg 2",
+    (6, "6B"): "Green end rail",
+    (6, "6C"): "Green top, leg 2: the cup hole 190 along, 30 in",
+    (6, "6D"): "Green rib, leg 2 (clear of the cup)",
+    (6, "7A"): "The wall between exits 1 and 2: on the grass, screwed from below after the test",
+    (6, "7B"): "The kicker (45°): turns exit 2 left",
+    (6, "7C"): "The bank (45°) in leg 2's outer corner",
+    (6, "7D"): "The bank's back (closes the triangle behind it)",
+    (6, "7E"): "Funnel wedge layer between mouths (triangles, 4 layers glued, screwed to 4B)",
+    (6, "7F"): "Funnel wedge layer at the rails (right triangles)",
+    (6, "FT"): "False floor over the foam in the box (3.6): cut to fit between the channels, sloping 5° or more to an exit",
+    (7, "T1"): "Tee platform top (Brooklyn): grass on it",
+    (7, "T2"): "Tee side rail: stands on the floor, 10 above the grass",
+    (7, "T3"): "Tee back rail",
+    (7, "T4"): "Tee rib",
+    (7, "T5"): "Tee front rail: on the top, from the tower to the side rail",
+    (7, "G1"): "Goal platform top (Manhattan): the cup 55 from its front edge",
+    (7, "G2"): "Goal side rail: stands on the floor",
+    (7, "G3"): "Goal back rail",
+    (7, "G4"): "Goal rib (clear of the cup)",
+    (7, "G5"): "Goal front rail: on the top, from the tower to the side rail",
+    (7, "D1"): "Bridge deck, 180 × 20, one piece: painted metallic grey; level with the grass",
+    (7, "D2"): "Bridge rib under each edge: cut last, to the measured grass top less the deck",
+    (7, "D3"): "Bridge spacer between the ribs: keeps it square",
+}
+
+
+def does(hole, pid):
+    for key in ((hole, pid), (hole, pid.rstrip("0123456789")), (hole, pid[:2]), (hole, pid[:1])):
+        if key in DOES:
+            return DOES[key]
+    return ""
+
+
+# ------------------------------------------------------------------ collect every piece from the hole tools ------
+def collect():
+    """Every plywood piece: dict(hole, id, name, th ('12' or '3.6'), L, W, q, kind, key). kind: rect, blank, offcut."""
+    P = []
+
+    def add(hole, pid, name, th, L, W, q=1, kind="rect", key=None):
+        P.append(dict(hole=hole, id=pid, name=name, th=th, L=round(float(L), 2), W=round(float(W), 2), q=int(q),
+                      kind=kind, key=key or pid))
+    # hole 1
+    sheets, rib, rw, rr, w0, w1 = Y.cut_parts()
+    for _, thick, parts in sheets:
+        th = "12" if thick == "12 mm" else "3.6"
+        for (pid, x, y, w, hh, label, shape) in parts:
+            if th == "3.6":
+                continue                                   # the band is laid out by hand on the 3.6 mm sheet
+            name = {"island": "island top (square; circle at home)", "walls": "ramp walls blank",
+                    "tri": "ramp ribs blank"}.get(shape, label)
+            add(1, pid, name, th, w, hh, 1, "blank" if shape in ("island", "walls", "tri") else "rect")
+    add(1, "Bd", "bumper discs (⌀≈15)", "12", 15.5, 15.5, 2, "offcut")
+    # hole 2
+    for _, parts in H2M.cut_parts():
+        for (pid, x, y, w, hh, label) in parts:
+            if pid == "–" or label.startswith("spare"):
+                continue
+            key = {"A": "top", "B": "top", "P": "P", "E": "E", "I": "I", "K": "K", "G": "G"}[pid[0]] if pid[0] != "R" else \
+                ("R side" if label.startswith("side") else "R end")
+            name = {"top": label, "R side": "side rail", "R end": "end rail (trim to 119.6)", "P": "splice plate",
+                    "E": "edge rib", "I": label, "K": "end cap (trim to 119.6)", "G": "wheel guide"}[key]
+            add(2, pid, name, "12", w, hh, 1, "rect", key)
+    # hole 3
+    lw = H3M.h["lane_w"]
+    n = Counter()
+
+    def nid(base):
+        n[base] += 1
+        return f"{base}{n[base]}"
+    for _, parts in H3M.cut_parts():
+        for (pid, x, y, w, hh, label) in parts:
+            if pid == "–" or label.startswith("spare"):
+                continue
+            if pid == "X1":
+                for _ in range(4):
+                    add(3, nid("TX"), "taxi blank", "12", 30, 10, 1, "blank", "TX")
+            elif pid in ("cap", "cap/plate"):
+                # hole 3's sheet B has room for 6 end caps and 3 plates in its offcuts; the hole needs 4 and 2 (README)
+                if n["EC"] < 4:
+                    add(3, nid("EC"), "end cap", "12", lw, 8.8, 1, "rect", "EC")
+                if pid == "cap/plate" and n["SP"] < 2:
+                    add(3, nid("SP"), "splice plate", "12", 20, 8.8, 1, "rect", "SP")
+            elif pid == "–r":
+                if label.startswith("end rail"):
+                    add(3, nid("ER"), "end rail (trim to 58.45)", "12", lw, 10, 1, "rect", "ER")
+                else:
+                    ln = 48 if "48" in label else 54
+                    add(3, nid("FW"), f"funnel wall ≈ {ln}", "12", ln, 10, 1, "blank", "FW")
+            else:
+                add(3, pid, label, "12", w, hh, 1, "rect", pid[0] if pid[0] in "BR" else pid)
+    for _ in range(4):
+        add(3, nid("CL"), "cleat under the notch", "12", 27, 4, 1, "rect", "CL")
+    # hole 4
+    for pid, name, L, Wd, q, note in H4M.parts():
+        add(4, pid, name, "12", L, Wd, q)
+    add(4, "CD", "cup disc (⌀≈10.3)", "12", 10.5, 10.5, 1, "offcut")
+    # hole 5
+    g = H5M.G5
+    for pid, name, th, L, W, q, note in H5M.parts():
+        th = "12" if th == 12 else "3.6"
+        if th == "3.6":
+            continue                                       # laid out by hand on the 3.6 mm sheet
+        if pid == "2A":
+            _, Hp = H5M.layout_sheets()
+            add(5, pid, "side boards blank (nested pair)", th, round(g["x_end"] - g["xc0"], 1), round(Hp, 1), 1, "blank")
+        elif pid == "2B":
+            for h_ in g["rib_h"]:
+                add(5, pid, f"cross rib, {h_:.1f} high", th, 80, round(h_, 1))
+        elif pid == "3A":
+            for ln, q_ in sorted(Counter(round(s_, 1) for s_ in H5M.box_sides()).items()):
+                add(5, pid, f"cup box side, {ln:g} long", th, ln, H5M.H5["box_side"], q_)
+        elif pid == "2H":
+            add(5, pid, "sign blank (arch at home)", th, H5M.H5["sign_h"], H5M.H5["w"], 1, "blank")
+        elif pid == "2D":
+            add(5, pid, "curve former (top edge at home)", th, L, W, q, "blank")
+        else:
+            add(5, pid, name, th, L, W, q)
+    # hole 6
+    for pid, name, L, Wd, q, note in H6M.parts():
+        add(6, pid, name, "12", L, Wd, q, "offcut" if note.startswith("from offcuts") else "rect")
+    # hole 7
+    for pid, name, L, Wd, q, note in H7M.parts():
+        add(7, pid, name, "12", L, Wd, q)
+    return [p for p in P if p["hole"] in HOLES_IN]
+
+
+# ------------------------------------------------------------------ the 3.6 mm sheet, by hand -------------------
+def layout_36():
+    """[(hole, id, name, x, y, w, h)] on one 244 × 122 sheet. The band pieces run across the sheet (across the grain)."""
+    h5 = H5M.H5
+    g = H5M.G5
+    skin_l = round(g["arc_len"] + g["deck_len"] + h5["skin_extra"], 1)       # 141.7
+    run_l = round(g["xc0"] - h5["t"], 1)                                     # 101.0
+    w = h5["w"]                                                              # 80
+    band_total = Y.band_len() * 100                                          # 314
+    box = round(11.1 + 2 * h5["box_gap"] + 2 * h5["t"], 1)                   # 14.5
+    out = [(5, "2J", "ramp skin", 0, 0, skin_l, w),
+           (5, "1D", "run-up skin (turned)", skin_l + K, 0, w, run_l)]
+    xb = skin_l + K + w + K                                                  # the band's two full strips
+    out += [(1, "C1", "island band", xb, 0, 10, SY), (1, "C2", "island band", xb + 10 + K, 0, 10, SY)]
+    short = SY - w - K                                                       # 41.6: the rest of the band, in two
+    out += [(1, "C3", "island band (short)", 0, w + K, 10, short), (1, "C4", "island band (short)", 10 + K, w + K, 10, short)]
+    x0 = 2 * (10 + K)
+    for i in range(6):
+        out.append((5, "3B", "cup box bottom", x0 + i * (box + K), w + K, box, box))
+    yb = w + K + box + K
+    out.append((6, "FT", "false floor over the foam (piece 1)", x0, yb, skin_l - x0, SY - yb))
+    out.append((6, "FT", "false floor over the foam (piece 2)", skin_l + K, run_l + K, w, SY - run_l - K))
+    assert xb + 2 * 10 + K <= SX + 1e-6 and 2 * SY + 2 * short >= band_total
+    return out
+
+
+# ------------------------------------------------------------------ the 12 mm nesting ---------------------------
+def expand(parts):
+    out = []
+    for p in parts:
+        for i in range(p["q"]):
+            L, W = max(p["L"], p["W"]), min(p["L"], p["W"])
+            out.append(dict(p, L=L, W=W, rot=L <= SY + 1e-9, n=i + 1))
+    return out
+
+
+class Sheet:
+    def __init__(self):
+        self.strips, self.y_used = [], 0.0
+
+    def y_next(self):
+        return self.y_used + (K if self.strips else 0.0)
+
+
+def _options(sheets, orients):
+    opts = []
+    for (l, h) in orients:
+        if l > SX + 1e-9 or h > SY + 1e-9:
+            continue
+        for si, sh in enumerate(sheets):
+            for ti, st in enumerate(sh.strips):
+                if h > st["h"] + 1e-9:
+                    continue
+                for ki, sk in enumerate(st["stacks"]):
+                    if l <= sk["w"] + 1e-9 and sk["h_used"] + K + h <= st["h"] + 1e-9:
+                        opts.append(((sk["w"] - l) * h, "stack", si, ti, ki, l, h))
+                xn = st["x_used"] + (K if st["stacks"] else 0.0)
+                if xn + l <= SX + 1e-9:
+                    opts.append(((st["h"] - h) * l * 0.55 + 0.01, "newstack", si, ti, None, l, h))
+            if sh.y_next() + h <= SY + 1e-9:
+                opts.append((h * 3.0 + 50.0, "newstrip", si, None, None, l, h))
+    return opts
+
+
+def _pack(pieces, rng, noise, rot_bias):
+    prep = []
+    for pc in pieces:
+        if pc["rot"]:
+            flat, stand = (pc["L"], pc["W"]), (pc["W"], pc["L"])
+            prep.append((pc, [flat, stand] if rng.random() < rot_bias else [stand, flat]))
+        else:
+            prep.append((pc, [(pc["L"], pc["W"])]))
+    prep.sort(key=lambda t_: -(t_[1][0][1] * (1 + noise * (rng.random() - 0.5))) - 0.002 * t_[1][0][0])
+    sheets = []
+    for pc, orients in prep:
+        opts = _options(sheets, orients)
+        if not opts:
+            sh = Sheet()
+            sheets.append(sh)
+            l, h = next(o for o in orients if o[0] <= SX and o[1] <= SY)
+            sh.strips.append(dict(y=0.0, h=h, x_used=l, stacks=[dict(x=0.0, w=l, h_used=h, items=[(pc, 0.0, 0.0, l, h)])]))
+            sh.y_used = h
+            continue
+        opts.sort(key=lambda o: (o[0], o[2]))
+        pick = opts[0] if rng.random() < 0.85 or len(opts) == 1 else opts[min(len(opts) - 1, rng.randrange(3))]
+        _, kind, si, ti, ki, l, h = pick
+        sh = sheets[si]
+        if kind == "stack":
+            st = sh.strips[ti]
+            sk = st["stacks"][ki]
+            sk["items"].append((pc, sk["x"], st["y"] + sk["h_used"] + K, l, h))
+            sk["h_used"] += K + h
+        elif kind == "newstack":
+            st = sh.strips[ti]
+            x = st["x_used"] + (K if st["stacks"] else 0.0)
+            st["stacks"].append(dict(x=x, w=l, h_used=h, items=[(pc, x, st["y"], l, h)]))
+            st["x_used"] = x + l
+        else:
+            y = sh.y_next()
+            sh.strips.append(dict(y=y, h=h, x_used=l, stacks=[dict(x=0.0, w=l, h_used=h, items=[(pc, 0.0, y, l, h)])]))
+            sh.y_used = y + h
+    return sheets
+
+
+def used(sh):
+    return sum(l * h for st in sh.strips for sk in st["stacks"] for (_, _, _, l, h) in sk["items"])
+
+
+def spares(sh):
+    """The leftover rectangles a layout leaves (each one comes off as its own piece)."""
+    fr = []
+    yn = sh.y_next()
+    if SY - yn > 0.5:
+        fr.append((0.0, yn, SX, SY - yn))
+    for st in sh.strips:
+        xn = st["x_used"] + K
+        if SX - xn > 0.5:
+            fr.append((xn, st["y"], SX - xn, st["h"]))
+        for sk in st["stacks"]:
+            top = st["y"] + sk["h_used"] + K
+            if st["y"] + st["h"] - top > 0.5:
+                fr.append((sk["x"], top, sk["w"], st["y"] + st["h"] - top))
+            for (pc, x, y, l, h) in sk["items"]:
+                if sk["w"] - l - K > 0.5:
+                    fr.append((x + l + K, y, sk["w"] - l - K, h))
+    return fr
+
+
+def holes_on(sh):
+    return sorted({pc["hole"] for st in sh.strips for sk in st["stacks"] for (pc, *_r) in sk["items"]})
+
+
+def pack_12(pieces):
+    rng = random.Random(SEED)
+    best, bs = None, None
+    for _ in range(RUNS):
+        sh = _pack(pieces, rng, rng.choice((0.0, 0.05, 0.15, 0.3, 0.6)), rng.choice((0.6, 0.75, 0.9, 1.0)))
+        big = max((w * h for s in sh for (_, _, w, h) in spares(s)), default=0)
+        score = (len(sh), round(used(sh[-1])), -round(big), sum(len(holes_on(s)) for s in sh))
+        if bs is None or score < bs:
+            best, bs = sh, score
+    # put the fullest sheets first and the one with the big spare last
+    best.sort(key=lambda s: -used(s))
+    return best
+
+
+def cuts(sheets):
+    n = 0
+    for sh in sheets:
+        n += len(sh.strips) - (0 if SY - sh.y_used > 0.5 else 1)
+        for st in sh.strips:
+            n += len(st["stacks"]) - (0 if SX - st["x_used"] > 0.5 else 1)
+            for sk in st["stacks"]:
+                n += len(sk["items"]) - 1 + (1 if st["h"] - sk["h_used"] > 0.5 else 0)
+                n += sum(1 for (_, _, _, l, h) in sk["items"] if sk["w"] - l > 0.5)
+    return n
+
+
+def shop_cuts(sheets):
+    """Cuts if the shop only rips the strips and cross-cuts the blocks; the rips inside blocks and trims done at home."""
+    n = 0
+    for sh in sheets:
+        n += len(sh.strips) - (0 if SY - sh.y_used > 0.5 else 1)
+        for st in sh.strips:
+            n += len(st["stacks"]) - (0 if SX - st["x_used"] > 0.5 else 1)
+    return n
+
+
+# ------------------------------------------------------------------ drawing --------------------------------------
+def fmt(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def first_cuts(sh):
+    """The first cuts on a sheet, in words: rips into strips, or (one full-height strip) cross-cuts into blocks."""
+    if len(sh.strips) == 1 and sh.strips[0]["h"] >= SY - 1.0:
+        return "No rip: cross-cut the sheet into blocks " + " | ".join(fmt(sk["w"]) for sk in sh.strips[0]["stacks"]) + ", left to right"
+    return "Rip into strips " + " | ".join(fmt(st["h"]) for st in sh.strips) + ", from the top edge"
+
+
+def label_of(pc):
+    return f"{pc['hole']}·{pc['id']}"
+
+
+def draw_sheet(b, ox, oy, S, title, sub, items, spare_rects, hatch_id):
+    """items: [(hole, label, x, y, w, h)] in sheet cm."""
+    X = lambda v: ox + v * S
+    Yp = lambda v: oy + v * S
+    b.append(t(ox, oy - 30, title, 17, INK, weight="bold"))
+    b.append(t(ox, oy - 11, sub, 12.5, INK2))
+    b.append(f'<defs><pattern id="{hatch_id}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+             f'<line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>')
+    b.append(f'<rect x="{X(0)}" y="{Yp(0)}" width="{SX*S}" height="{SY*S}" fill="url(#{hatch_id})" stroke="{INK}" stroke-width="2"/>')
+    for (fx, fy, fw, fh) in spare_rects:
+        if fw * fh > 300:
+            b.append(f'<rect x="{X(fx):.1f}" y="{Yp(fy):.1f}" width="{fw*S:.1f}" height="{fh*S:.1f}" fill="#ffffff" '
+                     f'stroke="#9aa1ad" stroke-dasharray="4 3"/>')
+            if fw * S > 70 and fh * S > 16:
+                b.append(t(X(fx + fw / 2), Yp(fy + fh / 2) + 4, f"spare {fmt(fw)} × {fmt(fh)}", 10.5, INK3, "middle"))
+    for (hole, lab, x, y, w, h) in items:
+        b.append(f'<rect x="{X(x):.1f}" y="{Yp(y):.1f}" width="{w*S:.1f}" height="{h*S:.1f}" fill="{HOLE_FILL[hole]}" '
+                 f'stroke="{HOLE_EDGE[hole]}" stroke-width="1.2"/>')
+        wp, hp = w * S, h * S
+        size = f"{fmt(max(w, h))} × {fmt(min(w, h))}"
+        if wp >= 74 and hp >= 26:
+            fs = 12.5 if hp >= 34 else 10.5
+            b.append(t(X(x + w / 2), Yp(y + h / 2) - (2 if hp >= 34 else -3), lab, fs, INK, "middle", "bold"))
+            if hp >= 34:
+                b.append(t(X(x + w / 2), Yp(y + h / 2) + 12, size, 10.5, INK2, "middle"))
+        elif wp >= 52 and hp >= 14:
+            b.append(t(X(x + w / 2), Yp(y + h / 2) + 3.5, f"{lab}  {size}" if wp >= 110 else lab, 9, INK, "middle"))
+        elif hp >= 52 and wp >= 14:
+            cx, cy = X(x + w / 2), Yp(y + h / 2)
+            b.append(t(cx, cy + 3, f"{lab}  {size}" if hp >= 110 else lab, 9, INK, "middle",
+                       extra=f'transform="rotate(-90 {cx:.1f} {cy:.1f})"'))
+        elif wp >= 24 and hp >= 10:
+            b.append(t(X(x + w / 2), Yp(y + h / 2) + 3, lab, 7.5, INK, "middle"))
+    return b
+
+
+def combined_svg(sheets12, lay36):
+    S = 3.7
+    col_w, row_h = SX * S + 70, SY * S + 92
+    cols = 2
+    n = len(sheets12) + 1
+    rows = math.ceil(n / cols)
+    W = int(40 + cols * col_w)
+    top = 290
+    H = int(top + rows * row_h + 30)
+    n12 = len(sheets12)
+    cost = n12 * PRICES["12"] + PRICES["3.6"]
+    b = [t(40, 46, "Combined plywood order: every hole nested together (Claude's proposal, 17 Dec). All sizes in cm", 26, INK, weight="bold"),
+         t(40, 78, f"Buy {n12} sheets of 12 mm and 1 of 3.6 mm (122 × 244), S${cost:.2f} incl. GST at Sing Mah Hup Kee's prices, "
+                   f"instead of 18 + 2 (S$450.82) when each hole is cut on its own sheets. Holes {', '.join(map(str, HOLES_IN))}.", 15, INK),
+         t(40, 102, "Every layout is cut with edge-to-edge cuts only: (1) rip the sheet into strips along its length, (2) cross-cut each strip "
+                    "into blocks, (3) rip each block into pieces, (4) trim a short piece. Saw allowance 0.4.", 14, INK2),
+         t(40, 124, "Label every piece with its hole·part (e.g. 2·E3) in pencil as it comes off the saw, then sort into one pile per hole. "
+                    "Part ids are the ones on each hole's own cutting diagram. Hatched / dashed = spare, keep it.", 14, INK2),
+         t(40, 146, "Rotated pieces and pieces under 8 cm are fine; circles, diagonals, arches, slots and holes are cut at home from the blanks shown.",
+           14, INK2)]
+    lx = 40
+    for h in HOLES_IN:
+        b.append(f'<rect x="{lx}" y="168" width="22" height="16" fill="{HOLE_FILL[h]}" stroke="{HOLE_EDGE[h]}"/>')
+        b.append(t(lx + 28, 181, f"Hole {h} {HOLE_NAME[h]}", 13.5, INK))
+        lx += 52 + 8.2 * len(f"Hole {h} {HOLE_NAME[h]}")
+    b.append(t(40, 212, "Sheets 1–" + f"{n12}: 12 mm.  Sheet {n12 + 1}: 3.6 mm (the island band stays across the grain so it bends round the island).",
+               14, INK2))
+    for i, sh in enumerate(sheets12):
+        r, c = divmod(i, cols)
+        ox, oy = 40 + c * col_w, top + r * row_h
+        items = [(pc["hole"], label_of(pc), x, y, l, h) for st in sh.strips for sk in st["stacks"] for (pc, x, y, l, h) in sk["items"]]
+        hs = ", ".join(str(h) for h in holes_on(sh))
+        draw_sheet(b, ox, oy, S, f"Sheet {i+1} · 12 mm · holes {hs} · {used(sh)/(SX*SY)*100:.0f}% used",
+                   first_cuts(sh), items, spares(sh), f"hz{i}")
+    r, c = divmod(n12, cols)
+    ox, oy = 40 + c * col_w, top + r * row_h
+    items = [(h, f"{h}·{pid}", x, y, w, hh) for (h, pid, name, x, y, w, hh) in lay36]
+    draw_sheet(b, ox, oy, S, f"Sheet {n12+1} · 3.6 mm · holes 1, 5, 6 · all of it used",
+               "Cut 1 across at 222.1 | 232.5, then as drawn; band pieces C1–C4 run across the grain", items, [], "hz36")
+    return wrap_svg(W, H, "Combined plywood cutting plan", b), W, H
+
+
+# ------------------------------------------------------------------ the markdown order --------------------------
+def order_md(parts, sheets12, lay36):
+    n12 = len(sheets12)
+    cost = n12 * PRICES["12"] + PRICES["3.6"]
+    sheet_of = {}
+    for i, sh in enumerate(sheets12):
+        for st in sh.strips:
+            for sk in st["stacks"]:
+                for (pc, *_r) in sk["items"]:
+                    sheet_of.setdefault((pc["hole"], pc["id"]), []).append(i + 1)
+    for (h, pid, *_r) in lay36:
+        sheet_of.setdefault((h, pid), []).append(n12 + 1)
+    pieces = expand(parts)
+    area12 = sum(p["L"] * p["W"] for p in pieces) / (SX * SY)
+    L = [
+        "# The combined plywood order (Claude's proposal, 17 Dec; not yet OK'd by the team)",
+        "",
+        f"Made by `tools/make_combined_cut_list.py` from each hole's own tool. Picture: `combined-cutting.png`. All sizes in cm.",
+        "",
+        "## The order",
+        "",
+        "| | Cut each hole on its own sheets (the per-hole diagrams) | Combined (this plan) |",
+        "|---|---|---|",
+        f"| 12 mm sheets | 18 | **{n12}** |",
+        "| 3.6 mm sheets | 2 | **1** |",
+        f"| Cost at Sing Mah Hup Kee's prices (incl. GST) | S$450.82 | **S${cost:.2f}** (S${450.82 - cost:.2f} less) |",
+        f"| Weight to carry (≈ 20–25 kg a 12 mm sheet, estimate) | ≈ 370–460 kg | ≈ {n12*20 + 6:.0f}–{n12*25 + 8:.0f} kg |",
+        f"| Holes | {', '.join(map(str, HOLES_IN))} | {', '.join(map(str, HOLES_IN))} |",
+        "",
+        f"- **Why {n12} and not fewer:** the pieces add up to {area12:.1f} sheets of 12 mm by area, so {math.ceil(area12)} is the floor; saw cuts and "
+        "the big pieces (the 122 × 122 island, hole 2's four half-sheet tops, hole 3's 173 and 159 long tops, hole 7's 180 long bridge) "
+        "make the last sheet unavoidable.",
+        "- **Why each hole wasted wood on its own:** every hole's parts end part-way into its last sheet (hole 1's second sheet is 55% spare, "
+        "hole 2's fourth half spare, holes 3 and 7 a third to a half). Nested together, those gaps take other holes' pieces.",
+        f"- **What's left over:** the dashed rectangles on the picture, about {sum(SX*SY - used(s) for s in sheets12)/(SX*SY):.1f} "
+        "sheets in all, the biggest on the last 12 mm sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.",
+        "- **3.6 mm:** one sheet carries hole 5's two skins and six box bottoms, hole 1's band and hole 6's false floor. The band is cut in four "
+        "pieces (122, 122, 41.6, 41.6; it needs 314) instead of three, so it fits; every band piece runs across the grain (see below).",
+        "",
+        "## How to cut it",
+        "",
+        "1. **Measure one sheet first** (length, width, thickness). Plywood sold as 12 mm is often 11–11.5. Tell Claude if it is under "
+        "243.5 × 121.5: the tops of hole 2 and the island use the full width.",
+        "2. **Grain:** on most sheets the face grain runs along the 244 length. The island band (3.6 mm, C1–C4) must have its grain running "
+        "up its 10 cm height, so it bends round the 60 cm radius: that's how it's drawn (pieces standing across the sheet). If your sheet's "
+        "grain runs the short way, turn those four pieces.",
+        "3. **Label as you cut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the saw, and keep one pile "
+        "(or bag, for small pieces) per hole. The hole's own cutting diagram and README say where each part goes.",
+        f"4. **Shop or home:** cutting every piece takes about {cuts(sheets12)} saw cuts. If the cutter charges by the cut, ask them for the "
+        f"rips and the cross-cuts only (about {shop_cuts(sheets12)} cuts), and rip the short blocks into pieces at home.",
+        "5. **At home, as before:** circles (island, discs), diagonals (ramp walls and ribs, hole 5's side boards), arches (hole 5's sign, "
+        "hole 6's far wall), curves (hole 5's formers), slots (hole 2's wheels, after measuring them), notches and every cup hole.",
+        "",
+        "## The cutting list, sheet by sheet",
+        "",
+        "Strips are ripped along the sheet's 244 length, in order from one long edge. Inside a strip: cross-cut the blocks in order, then "
+        "rip each block into the pieces listed with it.",
+        "",
+    ]
+    for i, sh in enumerate(sheets12):
+        hs = ", ".join(str(h) for h in holes_on(sh))
+        L.append(f"### Sheet {i+1} · 12 mm · holes {hs} · {used(sh)/(SX*SY)*100:.0f}% used")
+        L.append("")
+        L.append(f"- {first_cuts(sh)}.")
+        for j, st in enumerate(sh.strips):
+            blocks = []
+            for sk in st["stacks"]:
+                its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
+                if len(its) == 1:
+                    blocks.append(its[0])
+                else:
+                    blocks.append(f"[{fmt(sk['w'])} block → " + "; ".join(its) + "]")
+            head = "Blocks" if (len(sh.strips) == 1 and st["h"] >= SY - 1.0) else f"Strip {j+1}, **{fmt(st['h'])} wide**"
+            L.append(f"- {head}: " + " · ".join(blocks))
+        sp = sorted(spares(sh), key=lambda r: -r[2] * r[3])
+        big = [f"{fmt(w)} × {fmt(h)}" for (_, _, w, h) in sp if w * h >= 300][:4]
+        if big:
+            L.append(f"- Spare: {', '.join(big)}")
+        L.append("")
+    L.append(f"### Sheet {n12+1} · 3.6 mm · holes 1, 5, 6")
+    L.append("")
+    L.append("- Cross-cut at 222.1: the right part (21.9 wide) rips into band pieces 1·C1 and 1·C2 (10 × 122 each, across the grain).")
+    L.append("- Left part: cross-cut at 141.7. Its left block: rip off 5·2J ramp skin 141.7 × 80; from the 41.6 left over, cut band pieces "
+             "1·C3 and 1·C4 (10 × 41.6, across the grain), then six 5·3B box bottoms 14.5 × 14.5, and 6·FT (false floor) from the rest.")
+    L.append("- The middle block (80 wide): 5·1D run-up skin 80 × 101 (turned), and 6·FT's second piece 80 × 20.6.")
+    L.append("")
+    # the parts table
+    L += ["## Every piece: what it does and where it goes", "",
+          "Grouped by hole. Qty is pieces to cut; Sheet is where they are in this combined plan.", ""]
+    rows = OrderedDict()
+    for p in parts:
+        key = (p["hole"], p["key"], p["name"], p["L"], p["W"], p["kind"], "12")
+        rows.setdefault(key, []).append(p)
+    for (h, pid, name, x, y, w, hh) in lay36:
+        base = pid.rstrip("0123456789")
+        key = (h, base, name.split(" (")[0], round(max(w, hh), 1), round(min(w, hh), 1), "rect", "3.6")
+        rows.setdefault(key, []).append(dict(hole=h, id=pid, q=1))
+    cur = None
+    for key in sorted(rows, key=lambda k: (k[0], k[6] != "12")):
+        ps = rows[key]
+        h, k, name, Lc, Wc, kind, th = key
+        if h != cur:
+            cur = h
+            L += ["", f"### Hole {h}, {HOLE_NAME[h]}", "", "| Part | Size | Qty | mm | What it does, where it goes | Sheet |", "|---|---|---|---|---|---|"]
+        ids = [p["id"] for p in ps]
+        q = sum(p["q"] for p in ps)
+        idtxt = ids[0] if len(set(ids)) == 1 else f"{ids[0]}–{ids[-1]}"
+        shs = sorted({s_ for p in ps for s_ in sheet_of.get((h, p["id"]), [])})
+        size = f"{fmt(max(Lc, Wc))} × {fmt(min(Lc, Wc))}"
+        note = does(h, ps[0]["id"]) or does(h, k)
+        if kind == "blank":
+            note = note + " (a blank: shaped at home)" if note else "A blank: shaped at home"
+        if kind == "offcut":
+            note += " (small: from any offcut)"
+        L.append(f"| {h}·{idtxt} {name} | {size} | {q} | {th} | {note} | {', '.join(map(str, shs)) if shs else 'offcut'} |")
+    L.append("")
+    return "\n".join(L)
+
+
+def main():
+    parts = collect()
+    p12 = [p for p in parts if p["th"] == "12"]
+    sheets12 = pack_12(expand(p12))
+    lay36 = layout_36()
+    svg, w, h = combined_svg(sheets12, lay36)
+    out = os.path.join(ROOT, "for-the-carpenter", "combined-cutting")
+    render(svg, w, h, out)
+    md = order_md(p12, sheets12, lay36)
+    open(os.path.join(ROOT, "for-the-carpenter", "combined-order.md"), "w").write(md)
+    pieces = expand(p12)
+    print(f"12 mm: {len(pieces)} pieces, {sum(p['L']*p['W'] for p in pieces)/(SX*SY):.2f} sheets of area -> {len(sheets12)} sheets; "
+          f"cuts {cuts(sheets12)} (shop rips and cross-cuts only: {shop_cuts(sheets12)})")
+    for i, sh in enumerate(sheets12):
+        sp = max(spares(sh), key=lambda r: r[2] * r[3], default=None)
+        print(f"  sheet {i+1}: {used(sh)/(SX*SY)*100:5.1f}% used, holes {holes_on(sh)}"
+              + (f", biggest spare {sp[2]:.0f} × {sp[3]:.0f}" if sp else ""))
+    print("wrote for-the-carpenter/combined-order.md")
+
+
+if __name__ == "__main__":
+    main()
