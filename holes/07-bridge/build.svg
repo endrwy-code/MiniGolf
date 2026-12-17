@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1400" viewBox="0 0 1900 1400" font-family="Helvetica, Arial, sans-serif"><title>Hole 7: how it's built</title><rect width="1900" height="1400" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: how it's built (cm)</text>
-<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 25 wide (tape-test it first), printed towers, hole 1's water rule, rectangular platforms.</text>
+<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 20 wide, printed towers, hole 1's water rule, rectangular platforms.</text>
 <text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Three pieces, all 12 mm plywood: the tee platform (Brooklyn), the bridge, the goal platform (Manhattan). Platforms 10.0 high with 8 mm grass (10.8); the bridge's painted top is level with the grass.</text>
 <text x="40.0" y="132.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above</text>
 <rect x="352.1" y="189.0" width="612.0" height="442.0" fill="#7fb8e6" stroke="#2f6fa8" stroke-width="1" />
@@ -13,19 +13,19 @@
 <rect x="964.1" y="235.9" width="378.1" height="348.2" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="964.1" y="240.0" width="374.0" height="340.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" />
 <text x="1151.1" y="262.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Manhattan: goal platform</text>
-<rect x="348.0" y="274.0" width="4.1" height="66.3" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
-<rect x="311.3" y="340.3" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
-<rect x="348.0" y="479.7" width="4.1" height="66.3" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
-<rect x="311.3" y="452.5" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
-<rect x="311.3" y="340.3" width="40.8" height="139.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
-<rect x="964.1" y="240.0" width="4.1" height="100.3" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
-<rect x="964.1" y="340.3" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
-<rect x="964.1" y="479.7" width="4.1" height="100.3" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
-<rect x="964.1" y="452.5" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
-<rect x="964.1" y="340.3" width="40.8" height="139.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="331.7" y="332.3" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >tower (printed)</text>
-<rect x="352.1" y="367.5" width="612.0" height="85.0" fill="#9aa3ad" stroke="#1d2433" stroke-width="1.2" />
-<text x="658.1" y="415.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >bridge: 180 × 25, painted plywood, no rails</text>
+<rect x="348.0" y="274.0" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="311.3" y="348.8" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
+<rect x="348.0" y="471.2" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="311.3" y="444.0" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
+<rect x="311.3" y="348.8" width="40.8" height="122.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="964.1" y="240.0" width="4.1" height="108.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="964.1" y="348.8" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
+<rect x="964.1" y="471.2" width="4.1" height="108.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="964.1" y="444.0" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
+<rect x="964.1" y="348.8" width="40.8" height="122.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="331.7" y="340.8" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >tower (printed)</text>
+<rect x="352.1" y="376.0" width="612.0" height="68.0" fill="#9aa3ad" stroke="#1d2433" stroke-width="1.2" />
+<text x="658.1" y="415.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >bridge: 180 × 20, painted plywood, no rails</text>
 <circle cx="216.1" cy="410.0" r="7.5" fill="#fff" stroke="#1d2433" stroke-width="2"/>
 <text x="216.1" y="436.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
 <circle cx="1151.1" cy="410.0" r="18.9" fill="#111" stroke="#fff" stroke-width="2"/>
@@ -84,8 +84,8 @@
 <text x="40.0" y="1188.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Cup: 10 cm of 110 mm uPVC on the floor under the hole, a 4.4 cm foam pad inside: 6.4 deep below the grass.</text>
 <text x="40.0" y="1210.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. River: blue felt taped to the floor, 180 × 130; lawn edging 10 high along both sides with short returns, weighted, light tape on top.</text>
 <text x="40.0" y="1232.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. SET-UP: level the bridge across its width at three points with a spirit level, shim under the ribs, then roll balls down the centre line.</text>
-<text x="40.0" y="1254.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   A 0.5° tilt drifts a ball about 10 cm over the crossing, almost off a 25 cm deck.</text>
-<text x="40.0" y="1276.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Transport: the bridge is 180 × 25 × 10.8: an MPV or a car with the seats folded. Before cutting the bridge: the tape test (§3.2).</text>
-<text x="40.0" y="1322.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 2 sheets of 12 mm (S$47.48); the parts use 1.45 sheets' worth. Cutting: for-the-carpenter/hole-07-cutting.png.</text>
+<text x="40.0" y="1254.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   A 0.5° tilt drifts a ball about 10 cm over the crossing: off the edge of a 20 cm deck.</text>
+<text x="40.0" y="1276.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Transport: the bridge is 180 × 20 × 10.8: an MPV or a car with the seats folded. Optional: the tape test at 20 (§3.2) to see it's not too hard.</text>
+<text x="40.0" y="1322.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 2 sheets of 12 mm (S$47.48); the parts use 1.42 sheets' worth. Cutting: for-the-carpenter/hole-07-cutting.png.</text>
 <text x="40.0" y="1380.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from the round 1 answers; for the team to check. Heights above the floor.</text>
 </svg>

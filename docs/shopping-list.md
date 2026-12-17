@@ -3,7 +3,7 @@
 Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price or amount the team has seen (Sing Mah Hup Kee's list, Garden Group, Shopee); everything else is an estimate. Each hole's own folder has the detail; this page is the one list to buy from. Update it when a hole changes.
 
 **How firm each hole is:**
-- **Final** (design settled, cut list drawn): holes 1, 2, 5 and 7. Buy these now. Hole 7: do the five-minute tape test before its wood is cut.
+- **Final** (design settled, cut list drawn): holes 1, 2, 5 and 7. Buy these now. Hole 7's bridge is 20 wide (17 Dec).
 - **Draft:** hole 3 (cut list drafted; the layout, paint test and modules are still open).
 - **Build drawn, waiting for the OK:** hole 6 (round 4).
 - **Estimate only:** hole 10 (round 1; keep or drop still open).
@@ -18,7 +18,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | 3 Loop | 2 | – | 47.48 | Draft |
 | 5 Arcade Board | 2 | 1 | 59.23 | Final: cut now |
 | 6 Pipes (round 4) | 3 | – | 71.22 | Build drawn and reviewed; waiting for the OK |
-| 7 Bridge | 2 | – | 47.48 | Final: cut after the tape test (half a sheet spare) |
+| 7 Bridge | 2 | – | 47.48 | Final: cut now, bridge 20 wide (half a sheet spare) |
 | 10 Quarter pipe | 2 | 2 | 70.98 | Estimate (the ribs can come from holes 2 and 7's spare halves) |
 | **Final holes (1, 2, 5, 7)** | **10** | **2** | **260.90** | **Buy now** |
 | **Every hole above** | **17** | **4** | **≈ 451** | |

@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: settled (17 Dec): design and build OK'd by the team member. Cut after the tape test,** which sets the bridge's width (at 25 the cut list stands; otherwise re-run the tool). Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
+**Status: settled (17 Dec): design and build OK'd by the team member. Bridge narrowed to 20 cm (17 Dec);** the cut list is redrawn to match. Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -14,18 +14,18 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 |---|---|
 | Overall | ≈ 360 × 132, about hole 1's size. On the deck's plan it's just below hole 1 |
 | Tee platform | 70 long × 80 wide, top 10 above the floor, rails 10 high. A hollow plywood box like hole 1's island |
-| Bridge deck | 180 long × 25 wide, no rails, its top flush with the grass. Smooth metal sheet on plywood, or painted plywood ("metal plank") |
+| Bridge deck | 180 long × **20 wide** (17 Dec), no rails, its top flush with the grass. Painted plywood, metallic grey |
 | Goal platform | 110 long × 100 wide, top 10 above the floor, rails 10 high |
 | Cup | ⌀ 10.8, 55 past the end of the bridge, on the centre line |
 | River | Blue felt, 180 × 130, with 10 cm lawn edging along both sides |
-| Towers | Brooklyn Bridge style, 41 wide × 12 deep × 46 above the deck, 3D-printed (about 16–24 h for both, estimate) |
+| Towers | Brooklyn Bridge style, 36 wide × 12 deep × 46 above the deck; two arches 7.5 wide; printed, or plywood (`look.png`) |
 | Cables and lights | String cables, with a battery LED string along each main cable |
 
 Drawing: `plan.png`.
 
 ## The build (17 Dec, `working-sheet.md` §6)
 
-- **Three pieces:** the tee platform (71.2 × 82.4 outside), the bridge (180 × 25, one piece, painted metallic grey) and the goal platform (111.2 × 102.4). 362.4 long; the river 130 wide.
+- **Three pieces:** the tee platform (71.2 × 82.4 outside), the bridge (180 × 20, one piece, painted metallic grey) and the goal platform (111.2 × 102.4). 362.4 long; the river 130 wide.
 - **Heights:** platform tops 10, grass 10.8, the bridge's top level with the grass at 10.8; rails 20.8.
 - **Plywood:** 2 sheets of 12 mm, S$47.48. **Also:** a 1 × 2 m piece of grass, blue felt 180 × 130, a second roll of lawn edging, the cup sleeve and pad, paint, cord and LED strings.
 - **Reviewed:** no blockers; five fixes in the build notes. The big one: **level the bridge across its width at set-up**, since a 0.5° tilt drifts a ball about 10 cm, nearly off the deck.

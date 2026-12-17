@@ -40,7 +40,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
 | 6 | Pipes | ✅ round 4 OK'd 17 Dec; build drawn and reviewed, waiting for the OK | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`; measure the car (greens 126 long) |
-| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 25 wide (tape test), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Tape test, then buy and cut with the first order; model the towers |
+| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Buy and cut with the first order; towers printed or plywood (`look.png`) |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
@@ -77,7 +77,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
-| ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm) if its tape test is done: S$260.90 | | Fri 18 |
+| ⬜ | Wood order 1, holes 1, 2 and 5: 8 × 12 mm + 2 × 3.6 mm, S$213.42, cut by the shop (`for-the-carpenter/`). Add hole 7 (2 × 12 mm, bridge 20 wide): S$260.90 | | Fri 18 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt, a 160 mm PVC offcut, 110 mm uPVC cup sleeves (Garden Group, Kallang Pudding) | | Sat 19 |
 | ⬜ | Wood order 2, hole 6: 3 × 12 mm, S$71.22 (round 4 cut list drawn 17 Dec), after the OK on its build | | Mon 21 |
 | ⬜ | Wood order 3: hole 3, hole 7 if not in order 1, and the rest, once they have cut lists | | Tue 22 |
@@ -137,7 +137,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 - **Cut lists drawn: holes 1, 2, 3, 5, 6 and 7.** That's 15 × 12 mm and 2 × 3.6 mm sheets, S$379.60.
 - **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
-- **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48, after the five-minute tape test. Done before the shop trip, it joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
+- **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
 - **Hole 6** (round 4): build and cut list drawn and reviewed 17 Dec, 3 × 12 mm, S$71.22; waits for the OK on the build.
 
 ## What each started hole is (one line each)
@@ -156,11 +156,11 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - putt up a 12° varnished-plywood ramp into one of six cups laid out as in the team's reference photo, with a gutter for overhits;
   - each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number;
   - a Coney Island boardwalk arcade sign, "BOARDWALK ROLL".
-- **6 Pipes (round 4, ≈ 250 × 250; a proposal; wood ≈ 3–4 × 12 mm, no cut list yet):**
+- **6 Pipes (round 4 OK'd, ≈ 252 × 252; build drawn, 3 × 12 mm, waiting for the OK):**
   - an L, 60 wide: tee on a deck 24 off the floor, then a lidded box before the corner with three mouths;
   - crossing routes drop the ball at three exits round the corner: middle mouth toward the cup (best), left mouth past a wall but kicked left, right mouth behind the wall (costs about a stroke).
 - **7 Bridge (362.4 × 130; settled and build OK'd 17 Dec):**
-  - putt from a tee platform across a level Brooklyn Bridge, 180 × 25 cm, painted plywood, no rails, to a goal platform;
+  - putt from a tee platform across a level Brooklyn Bridge, 180 × 20 cm, painted plywood, no rails, to a goal platform;
   - fall off into the "river" (blue felt): +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.

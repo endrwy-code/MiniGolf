@@ -117,7 +117,7 @@ def build_sheet():
     X = lambda x: ox + x * S
     Y = lambda y: oy + y * S
     out = [t(40, 50, "Hole 7, the Bridge: how it's built (cm)", 30, INK, weight="bold"),
-           t(40, 82, "As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 25 wide (tape-test it first), "
+           t(40, 82, "As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 20 wide, "
                      "printed towers, hole 1's water rule, rectangular platforms.", 16, INK2),
            t(40, 106, f"Three pieces, all 12 mm plywood: the tee platform (Brooklyn), the bridge, the goal platform (Manhattan). "
                       f"Platforms {b['top']} high with 8 mm grass ({b['surf']}); the bridge's painted top is level with the grass.", 16, INK2),
@@ -194,8 +194,8 @@ def build_sheet():
         f"6. Cup: {b['cup_pipe']} cm of 110 mm uPVC on the floor under the hole, a {b['cup_pad']:g} cm foam pad inside: 6.4 deep below the grass.",
         "7. River: blue felt taped to the floor, 180 × 130; lawn edging 10 high along both sides with short returns, weighted, light tape on top.",
         "8. SET-UP: level the bridge across its width at three points with a spirit level, shim under the ribs, then roll balls down the centre line.",
-        "   A 0.5° tilt drifts a ball about 10 cm over the crossing, almost off a 25 cm deck.",
-        "9. Transport: the bridge is 180 × 25 × 10.8: an MPV or a car with the seats folded. Before cutting the bridge: the tape test (§3.2).",
+        "   A 0.5° tilt drifts a ball about 10 cm over the crossing: off the edge of a 20 cm deck.",
+        f"9. Transport: the bridge is {b['span']:g} × {b['deck_w']:g} × 10.8: an MPV or a car with the seats folded. Optional: the tape test at 20 (§3.2) to see it's not too hard.",
     ]
     for i, n_ in enumerate(notes):
         out.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))

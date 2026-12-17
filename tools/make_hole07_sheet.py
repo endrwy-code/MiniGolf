@@ -20,14 +20,14 @@ CABLE, LIGHT = "#4a4f57", "#f2b632"
 # ---- hole 7, round 1 (metres). x along the hole from the tee's back rail; y across, 0 on the centre line ----
 H7 = {
     "tee_len": 0.70, "tee_w": 0.80, "tee_x": 0.30,          # Brooklyn: the tee platform, tee spot 30 from the back rail
-    "span": 1.80, "deck_w": 0.25,                             # the bridge deck: smooth metal on plywood, no rails
+    "span": 1.80, "deck_w": 0.20,                             # the bridge deck: smooth metal on plywood, no rails
     "goal_len": 1.10, "goal_w": 1.00, "cup_after": 0.55,     # Manhattan: the goal platform; cup 55 past the bridge's end
     "river_w": 1.30, "edge_t": 0.01,                          # East River: blue felt on the floor; lawn edging round it
     "top": 0.10, "grass": 0.008, "rail_h": 0.10, "rail_t": 0.012,
     "cup_d": 0.108, "sleeve": 0.064,
     # towers (Brooklyn style), standing on the platforms where the deck meets them
-    "tw_w": 0.41, "tw_d": 0.12, "tw_h": 0.46,                 # width across, depth along the hole, height above the deck
-    "arch_w": 0.10, "arch_h": 0.34, "pier_gap": 0.06,         # two pointed arches; the middle pier stops 6 cm above the deck
+    "tw_w": 0.36, "tw_d": 0.12, "tw_h": 0.46,                 # width across, depth along the hole, height above the deck
+    "arch_w": 0.075, "arch_h": 0.34, "pier_gap": 0.06,         # two pointed arches; the middle pier stops 6 cm above the deck
     "sag_to": 0.24,                                           # main cable's lowest point above the floor, mid-span
     "rod_h": 0.08,                                            # strings tie to a thin rod 8 above the deck, so they never act as rails
 }

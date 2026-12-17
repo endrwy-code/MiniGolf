@@ -15,7 +15,7 @@ All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cu
 | 3 Loop | 2 | – | 47.48 | **Settled 17 Dec: cut now.** Measure the car first: the two module tops are 173 and 159 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec: cut now** |
 | 6 Pipes | 3 | – | 71.22 | **Wait** for the team's OK on the round 4 build (`holes/06-pipes/README.md`); measure the car (greens 126 long) |
-| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec: cut after the tape test** (5 minutes; it sets the bridge's width, which changes D1, D3, T5 and G5). Half a sheet spare |
+| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec): cut now.** Half a sheet spare |
 | **Total** | **15** | **2** | **379.60** | |
 
 - **Holes 4, 8, 9 and 10 have no cut list yet** (see `STATUS.md`).
@@ -133,15 +133,15 @@ Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, 
 - **The parts** (cm): tee deck 1A sides 121.2 × 34.8 (2), 1B back rail 60 × 34.8, 1C top 60 × 120, 1D ribs 60 × 22.8 (3); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 37, 4D floor 60 × 67.8, 4E lid 62.4 × 70, 4G stop board 18 × 12; green 5A 95 × 20.8, 5B 30 × 20.8, 5C bevel 45 × 20.8 (trim), 5D 63.8 × 20.8, 5E top 125 × 60, 5F ribs 60 × 8.8 (4), 5G rib 58.8 × 8.8, 6A sides 126.2 × 20.8 (2), 6B end rail 60 × 20.8, 6C top 125 × 60, 6D ribs 60 × 8.8 (4); 7A wall 40 × 10.8, 7B kicker 17 × 10.8, 7C bank 31.1 × 10.8. From offcuts: cleats and cradles (4F), the bank's back (7D, 22 × 10.8).
 - **At home:** the 30 × 30 corner off 5E, trim 5C and 7C to fit, three 111 mm mouths in 4B (bottoms at 24), the far wall's three arches 14 × 10 (from 10.8 up), and the 111 mm cup hole in 6C.
 
-## Hole 7, Bridge: OK'd 17 Dec; cut after the tape test
+## Hole 7, Bridge: OK'd 17 Dec; bridge 20 wide
 
-The tape test (`holes/07-bridge/working-sheet.md` §3.2) sets the bridge's width. At 25 the sizes below stand; at another width, re-run `tools/make_hole07_build.py` first (D1, D3, T5 and G5 change).
+The bridge is 20 wide (team member, 17 Dec); the sizes below are for that width.
 
 Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm, every part a rectangle.**
 
-- **Tee platform (Brooklyn):** T1 top 70 × 80; T2 side rails 71.2 × 20.8 (2); T3 back rail 80 × 20.8; T4 ribs 80 × 8.8 (3); T5 front rails 19.5 × 10.8 (2).
-- **Goal platform (Manhattan):** G1 top 110 × 100; G2 side rails 111.2 × 20.8 (2); G3 back rail 100 × 20.8; G4 ribs 100 × 8.8 (4); G5 front rails 29.5 × 10.8 (2).
-- **Bridge:** D1 deck 180 × 25 (one piece); D2 ribs 180 × 9.6 (2); D3 spacers 22.6 × 9.6 (3). **Cut the bridge ribs last,** to the measured grass top less the deck (plywood sold as 12 mm is often 11.5).
+- **Tee platform (Brooklyn):** T1 top 70 × 80; T2 side rails 71.2 × 20.8 (2); T3 back rail 80 × 20.8; T4 ribs 80 × 8.8 (3); T5 front rails 22 × 10.8 (2).
+- **Goal platform (Manhattan):** G1 top 110 × 100; G2 side rails 111.2 × 20.8 (2); G3 back rail 100 × 20.8; G4 ribs 100 × 8.8 (4); G5 front rails 32 × 10.8 (2).
+- **Bridge (20 wide, 17 Dec):** D1 deck 180 × 20 (one piece); D2 ribs 180 × 9.6 (2); D3 spacers 17.6 × 9.6 (3). Front rails: T5 22 × 10.8 (2), G5 32 × 10.8 (2). **Cut the bridge ribs last,** to the measured grass top less the deck (plywood sold as 12 mm is often 11.5).
 - **At home:** the 111 mm cup hole in G1, 55 from its front edge on the centre line.
 - **Sheet 1** is filled to 121.2 of its 122 cm height: measure the real sheets first.
 

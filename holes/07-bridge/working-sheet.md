@@ -178,6 +178,7 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 | 17 Dec | Q7, the greens | Rectangles, not the photo's T shapes | **Yes** |
 | 17 Dec | 6.2, the stopped ball | After the review's warning (65 cm reach, the cable strings): "Keep where it lies" | **Yes: played where it lies** (team member). So players may step onto the taped-down felt to reach it |
 | 17 Dec | The build (§6) | "OK hole 7 build" | **Yes: build OK'd** (team member). Cut after the tape test |
+| 17 Dec | Width, again | "Can we make the bridge thinner?" → "Narrower bridge 20 cm" | **Yes: 20 wide** (team member). Claude's estimate: about 50–60% of putts stay on, against 60–70% at 25 (line ±2.6° instead of ±3.3°). The towers narrow to 36 with 7.5 arches (the middle pier stays 5); the bridge parts and front rails are redrawn; still 2 sheets |
 | 17 Dec | Q8, the place | Below hole 1, the same way round, as on the deck's plan (to check on the room layout) | **Yes.** All round 1 answered: next, the build and cut list |
 
 ## 6. The build (17 Dec, after the round 1 answers)

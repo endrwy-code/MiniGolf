@@ -12,50 +12,50 @@
 <text x="206.8" y="506.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2 111.2 × 20.8</text>
 <rect x="374.8" y="471.2" width="333.6" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
 <text x="541.6" y="506.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >G2 111.2 × 20.8</text>
-<rect x="612.4" y="170.0" width="88.5" height="32.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="656.7" y="190.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >G5</text>
-<rect x="702.1" y="170.0" width="58.5" height="32.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="731.4" y="190.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >T5</text>
-<rect x="709.6" y="471.2" width="58.5" height="32.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="738.9" y="491.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >T5</text>
+<rect x="612.4" y="170.0" width="96.0" height="32.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="660.4" y="190.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >G5</text>
+<rect x="709.6" y="170.0" width="52.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="736.0" y="188.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
+<rect x="709.6" y="471.2" width="52.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="736.0" y="489.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
 <text x="40.0" y="576.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 2</text>
 <rect x="40.0" y="588.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
-<rect x="40.0" y="588.0" width="540.0" height="75.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="310.0" y="629.5" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1 180 × 25</text>
-<rect x="40.0" y="664.2" width="300.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="190.0" y="699.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >G3 100 × 20.8</text>
-<rect x="341.2" y="664.2" width="240.0" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="461.2" y="699.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T3 80 × 20.8</text>
-<rect x="40.0" y="727.8" width="213.6" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="146.8" y="763.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T2 71.2 × 20.8</text>
-<rect x="254.8" y="727.8" width="213.6" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="361.6" y="763.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T2 71.2 × 20.8</text>
-<rect x="581.2" y="588.0" width="88.5" height="32.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="625.5" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >G5</text>
-<rect x="40.0" y="791.4" width="540.0" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="310.0" y="809.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2 180 × 9.6</text>
-<rect x="40.0" y="821.4" width="540.0" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="310.0" y="839.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2 180 × 9.6</text>
-<rect x="670.9" y="588.0" width="67.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="704.8" y="606.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
-<rect x="582.4" y="664.2" width="67.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="616.3" y="682.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
-<rect x="651.4" y="664.2" width="67.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
-<text x="685.3" y="682.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
-<rect x="469.6" y="727.8" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="619.6" y="745.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
-<rect x="40.0" y="851.4" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="190.0" y="868.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
-<rect x="341.2" y="851.4" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="491.2" y="868.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
-<rect x="40.0" y="879.0" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
-<text x="190.0" y="896.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
-<rect x="341.2" y="879.0" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="461.2" y="896.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
-<rect x="40.0" y="906.6" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="160.0" y="923.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
-<rect x="281.2" y="906.6" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
-<text x="401.2" y="923.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
+<rect x="40.0" y="588.0" width="300.0" height="62.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="190.0" y="623.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >G3 100 × 20.8</text>
+<rect x="341.2" y="588.0" width="240.0" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="461.2" y="623.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T3 80 × 20.8</text>
+<rect x="40.0" y="651.6" width="213.6" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="146.8" y="686.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T2 71.2 × 20.8</text>
+<rect x="254.8" y="651.6" width="213.6" height="62.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="361.6" y="686.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >T2 71.2 × 20.8</text>
+<rect x="40.0" y="715.2" width="540.0" height="60.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="310.0" y="749.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1 180 × 20</text>
+<rect x="582.4" y="588.0" width="96.0" height="32.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="630.4" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >G5</text>
+<rect x="679.6" y="588.0" width="66.0" height="32.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="712.6" y="608.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >T5</text>
+<rect x="469.6" y="651.6" width="66.0" height="32.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="502.6" y="671.8" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >T5</text>
+<rect x="40.0" y="776.4" width="540.0" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="310.0" y="794.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2 180 × 9.6</text>
+<rect x="40.0" y="806.4" width="540.0" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="310.0" y="824.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2 180 × 9.6</text>
+<rect x="536.8" y="651.6" width="52.8" height="28.8" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="563.2" y="670.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="normal" >D3</text>
+<rect x="40.0" y="836.4" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="190.0" y="853.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
+<rect x="341.2" y="836.4" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="491.2" y="853.6" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
+<rect x="40.0" y="864.0" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="190.0" y="881.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
+<rect x="341.2" y="864.0" width="300.0" height="26.4" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="491.2" y="881.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >G4 100 × 8.8</text>
+<rect x="40.0" y="891.6" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="160.0" y="908.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
+<rect x="281.2" y="891.6" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="401.2" y="908.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
+<rect x="522.4" y="891.6" width="240.0" height="26.4" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="642.4" y="908.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >T4 80 × 8.8</text>
 <text x="822.0" y="160.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Parts (all 12 mm)</text>
 <text x="822.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >ID</text>
 <text x="862.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Part</text>
@@ -84,7 +84,7 @@
 <text x="1202.0" y="274.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >front edge, middle, back</text>
 <text x="822.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >T5</text>
 <text x="862.0" y="294.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >tee front rails</text>
-<text x="1052.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >19.5 × 10.8</text>
+<text x="1052.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >22 × 10.8</text>
 <text x="1162.0" y="294.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
 <text x="1202.0" y="294.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >on the top, from the tower to the side rail</text>
 <text x="822.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >G1</text>
@@ -109,12 +109,12 @@
 <text x="1202.0" y="374.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >at 0.6, 30, 80 and 109.4 from the front: clear of the cup</text>
 <text x="822.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >G5</text>
 <text x="862.0" y="394.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >goal front rails</text>
-<text x="1052.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >29.5 × 10.8</text>
+<text x="1052.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >32 × 10.8</text>
 <text x="1162.0" y="394.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
 <text x="1202.0" y="394.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >on the top, from the tower to the side rail</text>
 <text x="822.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >D1</text>
 <text x="862.0" y="414.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >bridge deck</text>
-<text x="1052.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >180 × 25</text>
+<text x="1052.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >180 × 20</text>
 <text x="1162.0" y="414.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
 <text x="1202.0" y="414.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >painted metallic grey; one piece, no joint</text>
 <text x="822.0" y="434.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >D2</text>
@@ -124,7 +124,7 @@
 <text x="1202.0" y="434.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >under its two edges, flush with them</text>
 <text x="822.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >D3</text>
 <text x="862.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >bridge spacers</text>
-<text x="1052.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >22.6 × 9.6</text>
+<text x="1052.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.6 × 9.6</text>
 <text x="1162.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
 <text x="1202.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the ribs: keep it square</text>
 <text x="822.0" y="494.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>

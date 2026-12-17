@@ -172,7 +172,7 @@ def look():
     # numbered callouts
     marks = [
         ((20, -30, SU), (-40, 10), "tee platform: a hollow plywood box like hole 1's island, grass on top (10.8)"),
-        ((X0 + 60, -HW, 5), (-10, 50), "the bridge: a 180 × 25 deck on two ribs standing on the floor; paint the ribs as the truss"),
+        ((X0 + 60, -HW, 5), (-10, 50), f"the bridge: a {B['span']:g} × {B['deck_w']:g} deck on two ribs standing on the floor; paint the ribs as the truss"),
         ((X0 - TD / 2, -TW, SU + TH), (-50, -30), "a tower: two 12 mm plywood faces with pointed arches, 10 cm spacer blocks between"),
         ((X0 + 90, -HW - 4, SU + 15), (40, -60), "cables: cord tower top to tower top; strings down to a taut cord 8 above the bridge"),
         ((X0 + 140, -RW + 20, 0), (50, 40), "the river: blue felt taped to the floor, lawn edging 10 high along both sides"),

@@ -29,8 +29,8 @@ DRAWINGS = [
     ("6 Pipes", "Cutting diagram (round 4)", "for-the-carpenter/hole-06-cutting.png", "Cut after the OK on the build"),
     ("7 Bridge", "How it looks and how to make it", "holes/07-bridge/look.png", "Settled; build OK'd 17 Dec"),
     ("7 Bridge", "How it's built", "holes/07-bridge/build.png", "Settled; build OK'd 17 Dec"),
-    ("7 Bridge", "Round 1 plan, the look (deck now painted plywood, not metal)", "holes/07-bridge/plan.png", "Settled 17 Dec"),
-    ("7 Bridge", "Cutting diagram", "for-the-carpenter/hole-07-cutting.png", "Cut after the tape test"),
+    ("7 Bridge", "Round 1 plan (deck now painted plywood, 20 wide)", "holes/07-bridge/plan.png", "Settled 17 Dec"),
+    ("7 Bridge", "Cutting diagram", "for-the-carpenter/hole-07-cutting.png", "Cut now (bridge 20 wide)"),
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
