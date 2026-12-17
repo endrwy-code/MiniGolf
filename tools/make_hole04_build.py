@@ -280,6 +280,39 @@ def plan_sheet():
     out.append(t(40, ny + 30 + len(notes) * 22 + 24,
                  f"Plywood: {len(sheets)} sheets of 12 mm (S${len(sheets) * PRICES['12']:.2f}); the parts use {nsh:.2f} sheets' worth. "
                  "Cutting: for-the-carpenter/hole-04-cutting.png.", 14, INK, weight="bold"))
+    # ---------- end-on cross-section with a player ----------
+    S3, gx, gy = 2.4, 1510, 1330          # px per cm; x of the car's centre line; y of the room floor
+    XS = lambda y: gx + y * S3            # y across the car (cm), + to the right here
+    ZS = lambda h: gy - h * S3
+    out.append(t(1180, 850, "4. End-on: a 170 cm player putting (true scale)", 18, INK, weight="bold"))
+    out.append(f'<line x1="{XS(-hw - 110):.1f}" y1="{gy}" x2="{XS(hw + 40):.1f}" y2="{gy}" stroke="{INK}" stroke-width="2"/>')
+    for s_ in (-1, 1):                    # walls
+        out.append(rect(XS(s_ * hw - (T if s_ < 0 else 0)), ZS(b["wall_h"]), T * S3, b["wall_h"] * S3, BODY_C, INK, 1))
+    out.append(rect(XS(-hw), ZS(b["top"]), b["W"] * S3, T * S3, FLOOR_C, INK, 1))
+    out.append(rect(XS(-hw), ZS(b["top"] - T), b["W"] * S3, (b["top"] - T) * S3, "#efe3cd", INK3, 0.6))
+    for s_ in (-1, 1):                    # seats
+        x0 = s_ * hw if s_ < 0 else hw - b["seat_d"]
+        out.append(rect(XS(x0), ZS(b["top"] + b["seat_h"]), b["seat_d"] * S3, b["seat_h"] * S3, SEAT_C, INK, 1))
+    out.append(rect(XS(9 - 1), ZS(b["wall_h"]), 2 * S3, b["wall"] * S3, POLE_C, INK, 1))     # a pole, 9 off centre
+    bx = -hw + b["seat_d"] + 2.135                  # ball against the near seat front
+    out.append(f'<circle cx="{XS(bx):.1f}" cy="{ZS(b["top"] + 2.135):.1f}" r="{2.135 * S3:.1f}" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
+    # player: hands at 80, shaft at 70° to the ball
+    hx = bx - (80 - b["top"] - 2) / 2.75
+    out.append(f'<line x1="{XS(bx - 3):.1f}" y1="{ZS(b["top"] + 1):.1f}" x2="{XS(hx):.1f}" y2="{ZS(80):.1f}" stroke="#333" stroke-width="3"/>')
+    fx, sh, hd = hx - 22, (hx - 8, 140), (hx - 4, 158)
+    P = lambda x, h: f"{XS(x):.1f},{ZS(h):.1f}"
+    for a_, e_ in (((fx - 8, 0), (fx - 2, 85)), ((fx + 8, 0), (fx + 2, 85)), ((fx, 85), sh), (sh, (hx, 80))):
+        out.append(f'<line x1="{XS(a_[0]):.1f}" y1="{ZS(a_[1]):.1f}" x2="{XS(e_[0]):.1f}" y2="{ZS(e_[1]):.1f}" stroke="#555" stroke-width="4" stroke-linecap="round"/>')
+    out.append(f'<circle cx="{XS(hd[0]):.1f}" cy="{ZS(hd[1]):.1f}" r="{11 * S3:.1f}" fill="none" stroke="#555" stroke-width="3"/>')
+    # dims
+    out.append(dim(XS(hw + T) + 18, ZS(0), XS(hw + T) + 18, ZS(b["wall_h"]), f"{b['wall_h']:g}", 12, INK2, size=11))
+    out.append(dim(XS(hw + T) + 52, ZS(b["top"]), XS(hw + T) + 52, ZS(b["wall_h"]), f"{b['wall']:g}", 12, INK2, size=11))
+    out.append(dim(XS(-hw), ZS(b["wall_h"]) - 16, XS(hw), ZS(b["wall_h"]) - 16, f"{b['W']:g}", -10, INK2, size=11))
+    out.append(dim(XS(-hw + b["seat_d"]), ZS(b["top"] + b["seat_h"]) - 8, XS(hw - b["seat_d"]), ZS(b["top"] + b["seat_h"]) - 8, f"aisle {b['aisle']:g}", -9, INK3, size=10))
+    out.append(dim(XS(-hw - 110) + 6, ZS(0), XS(-hw - 110) + 6, ZS(170), "170", 12, INK3, size=11, side=-1))
+    out.append(t(XS(-hw - 100), ZS(80) + 4, "hands ≈ 80", 11, INK3))
+    out.append(t(XS(bx) - 20, gy + 20, "ball against the seat: 11 in from the wall", 11, INK2))
+    out.append(t(XS(9), ZS(b["wall_h"]) - 6, "pole", 11, INK2, "middle"))
     out.append(t(40, Hd - 20, "Claude's drawing from the round 2 answers; for the team to check. Heights above the room floor.", 12, INK3))
     return wrap_svg(Wd, Hd, "Hole 4: plan and build", out), Wd, Hd
 
