@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: round 1, questions 1–4 answered (17 Dec).** Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test. Questions 5–8 are open. **There's no cut list yet,** so it isn't ready for the carpenter.
+**Status: round 1 answered (17 Dec); the build and cut list are next.** Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 25 cm wide subject to the tape test, printed towers, hole 1's water rule, rectangular platforms, below hole 1. **There's no cut list yet,** so it isn't ready for the carpenter.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -28,10 +28,6 @@ Drawing: `plan.png`.
 - **Plywood:** about 1½ sheets of 12 mm, so buy 2 (S$47.48).
 - **Also:** a 1 × 2 m piece of 8 mm grass, ≈ 4.4 m of lawn edging, blue felt 180 × 130, a cup sleeve, cord, a rod and two battery LED strings. The metal sheet isn't priced yet.
 
-## Open questions (`working-sheet.md` §4). Questions 1–4 decide most of the rest
+## Questions (`working-sheet.md` §4)
 
-1–4. **Answered 17 Dec** (above; `working-sheet.md` §5). Do the tape test before cutting the deck.
-5. **The towers:** printed, or plywood with printed trim? Which arches?
-6. **Rules:** hole 1's water rule? Play a ball that stops on the bridge where it lies?
-7. **The greens:** do the photo's T shapes matter, or are rectangles fine?
-8. **The place:** below hole 1, the same way round, as on the deck's plan?
+All eight answered on 17 Dec (`working-sheet.md` §5): also printed towers with the arches above the deck, hole 1's water rule, a ball stopped on the bridge played where it lies, rectangular platforms, placed below hole 1. Do the tape test before cutting the deck.

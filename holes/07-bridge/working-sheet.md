@@ -173,6 +173,10 @@ Answer in your own words; short is fine. **1–4 decide most of the rest.**
 | 17 Dec | Q2, which bridge | The Brooklyn Bridge (New York), not the Golden Gate | **Yes** |
 | 17 Dec | Q3, "metal plank" | Painted plywood, metallic grey; no metal sheet | **Yes** |
 | 17 Dec | Q4, how hard | 25 cm wide as drawn, then the five-minute tape test (3.2) at 20, 25 and 30 before cutting | **Yes:** 25, subject to the tape test |
+| 17 Dec | Q5, the towers | 3D-printed; the middle pier stops above the deck, so the ball passes under both arches untouched | **Yes** |
+| 17 Dec | Q6, rules | Hole 1's water rule (+1 stroke, replay from where you played); a ball that stops on the bridge is played where it lies | **Yes** |
+| 17 Dec | Q7, the greens | Rectangles, not the photo's T shapes | **Yes** |
+| 17 Dec | Q8, the place | Below hole 1, the same way round, as on the deck's plan (to check on the room layout) | **Yes.** All round 1 answered: next, the build and cut list |
 
 ## Sources
 
