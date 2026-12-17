@@ -39,7 +39,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 3 | Loop | 🟡 round 3 (17 Dec): sizes OK; two plywood taxis across the road proposed ("maybe"); paint test and modules open | 🟡 draft, 2 × 12 mm, S$47.48 | ⬜ | ⬜ paint, felt | ⬜ loop 20–30 h (print and test it before cutting wood) | ⬜ | ⬜ | ⬜ | Test the paint; OK the taxi layout; print the loop |
 | 4 | Broadway | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Overlaps hole 5 |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Buy and cut its wood with holes 1 and 2 |
-| 6 | Pipes | 🟡 build drawn; "still needs some work" (17 Dec): what to change? | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
+| 6 | Pipes | 🟡 round 4 (17 Dec): box moves before the corner, 3 crossing pipes to 3 exits round the corner, an obstacle; reading to confirm | ✅ | ⬜ | ⬜ uPVC, grass | – | ⬜ | ⬜ | ⬜ | OK `holes/06-pipes/build.png`, then order its wood |
 | 7 | Bridge | 🟡 round 1, 8 questions | ⬜ | ⬜ | ⬜ | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Answer questions 1–4 first |
 | 8 | Sand | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |

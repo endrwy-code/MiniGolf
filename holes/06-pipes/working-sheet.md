@@ -71,6 +71,7 @@ Drawing: `holes/06-pipes/reading.png` (made by `tools/make_hole06_sheets.py`). T
 | 16 Dec | 6.5 Q5 | The New York subway theme: Express, Local and Wrong Way, made-up names, no real line symbols | **Decided.** Next: the cut list (section 7) |
 | 17 Dec | 7, the build | "I think so? I'd have to see it first"; asked for the drawings. Test after building: "Sure" | Build OK pending the drawings (`build.png`, `L-box.png`); the test is agreed |
 | 17 Dec | 7, the build, after seeing the drawings | "Hole 6 still needs some work" | Not OK'd. Asked what to change |
+| 17 Dec | What "needs work" means | Not the look or the size: the gimmick isn't used to its full potential. Put the box **before** the corner, as in the original sketch, with crossing pipes that drop the ball at three places round the corner. Right mouth → the far-left exit (furthest from the cup, behind an obstacle that costs about one extra hit); middle mouth → the rightmost exit (closest to the cup); left mouth → an exit past the obstacle, but the ball rolls left, away from the cup | Round 4 to draw. Claude's reading and questions in chat (17 Dec); waiting for confirmation before drawing |
 
 ## 5. Round 2: the twist box (16 Dec)
 
