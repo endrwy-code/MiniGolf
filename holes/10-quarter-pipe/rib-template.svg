@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1150" viewBox="0 0 1500 1150" font-family="Helvetica, Arial, sans-serif"><title>Hole 10 rib template</title><rect width="1500" height="1150" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-size="26" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 10: quarter-pipe rib (former) template, 12 mm plywood (cm)</text>
+<text x="40.0" y="74.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Make 12, one every 33 along the lane (4 per 100 cm module). Finished curve radius 40 after the 3.6 mm skin and 8 mm grass. Full-size print: rib-template-A4.pdf.</text>
+<polygon points="140.0,1020.0 659.2,1020.0 659.2,910.0 647.3,909.8 635.5,909.4 623.7,908.6 611.9,907.5 600.1,906.1 588.4,904.4 576.7,902.4 565.1,900.1 553.5,897.5 542.0,894.6 530.6,891.4 519.3,887.8 508.1,884.0 496.9,879.9 485.9,875.5 475.0,870.9 464.3,865.9 453.7,860.7 443.2,855.1 432.8,849.3 422.6,843.3 412.6,837.0 402.8,830.4 393.1,823.5 383.6,816.4 374.3,809.1 365.2,801.5 356.2,793.7 347.5,785.7 339.1,777.4 330.8,768.9 322.7,760.2 314.9,751.3 307.3,742.2 300.0,732.9 292.9,723.4 286.1,713.7 279.5,703.8 273.2,693.8 267.1,683.6 261.3,673.3 255.8,662.8 250.5,652.2 245.6,641.4 240.9,630.5 236.5,619.5 232.4,608.4 228.6,597.2 225.1,585.8 221.9,574.4 218.9,562.9 216.3,551.4 214.0,539.7 212.0,528.1 210.3,516.3 208.9,504.6 207.8,492.8 207.1,480.9 206.6,469.1 206.4,457.2 206.0,346.8 140.0,346.8" fill="#e8d3ad" stroke="#1d2433" stroke-width="2"/>
+<polyline points="659.2,897.2 641.9,896.9 624.7,895.9 607.5,894.2 590.4,891.8 573.4,888.8 556.5,885.1 539.8,880.7 523.2,875.7 506.9,870.0 490.8,863.7 475.0,856.8 459.4,849.3 444.2,841.1 429.3,832.4 414.7,823.1 400.6,813.2 386.8,802.8 373.4,791.8 360.5,780.3 348.1,768.4 336.1,755.9 324.6,743.0 313.7,729.6 303.2,715.9 293.4,701.7 284.0,687.1 275.3,672.2 267.2,657.0 259.6,641.5 252.7,625.6 246.4,609.5 240.7,593.2 235.7,576.7 231.4,560.0 227.7,543.1 224.6,526.1 222.2,509.0 220.6,491.8 219.5,474.5 219.2,457.2" fill="none" stroke="#3f7f32" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="505.2" y="778.0" font-size="12" fill="#3f7f32" text-anchor="end" font-weight="normal" >finished surface (skin + grass), radius 40</text>
+<circle cx="659.2" cy="457.2" r="6" fill="#c0392b"/>
+<line x1="659.2" y1="457.2" x2="368.2" y2="804.1" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="671.2" y="462.2" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold" >compass pin: on the front edge, 51.2 up</text>
+<text x="671.2" y="479.2" font-size="13" fill="#c0392b" text-anchor="start" font-weight="normal" >string 41.2 (pin to pencil)</text>
+<line x1="140.0" y1="1060.0" x2="659.2" y2="1060.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="140.0" y1="1055.0" x2="140.0" y2="1065.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="659.2" y1="1055.0" x2="659.2" y2="1065.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="399.6" y="1074.0" font-size="14" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 399.6 1074.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">47.2</text>
+<line x1="100.0" y1="1020.0" x2="100.0" y2="346.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="95.0" y1="1020.0" x2="105.0" y2="1020.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="95.0" y1="346.8" x2="105.0" y2="346.8" stroke="#4a5263" stroke-width="1.2"/>
+<text x="86.0" y="683.4" font-size="14" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 86.0 683.4)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">61.2</text>
+<line x1="699.2" y1="1020.0" x2="699.2" y2="910.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="694.2" y1="1020.0" x2="704.2" y2="1020.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="694.2" y1="910.0" x2="704.2" y2="910.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="713.2" y="965.0" font-size="13" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 713.2 965.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">10 (front edge)</text>
+<line x1="140.0" y1="322.8" x2="206.0" y2="322.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="140.0" y1="317.8" x2="140.0" y2="327.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="206.0" y1="317.8" x2="206.0" y2="327.8" stroke="#4a5263" stroke-width="1.2"/>
+<text x="173.0" y="312.8" font-size="13" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 173.0 312.8)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">6</text>
+<line x1="224.0" y1="457.2" x2="224.0" y2="346.8" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="219.0" y1="457.2" x2="229.0" y2="457.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="219.0" y1="346.8" x2="229.0" y2="346.8" stroke="#4a5263" stroke-width="1.2"/>
+<text x="236.0" y="402.0" font-size="13" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 236.0 402.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">lip 10</text>
+<text x="173.0" y="683.4" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" transform="rotate(-90 173.0 683.4)">back: the 12 mm back wall screws on here</text>
+<text x="461.9" y="954.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >stands on the floor</text>
+<text x="1010.0" y="330.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Or mark it without a string: the curve's height</text>
+<text x="1010.0" y="352.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >measured back from the front edge (cm). Join the marks with a bent batten.</text>
+<text x="1010.0" y="382.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >back from the front edge</text>
+<text x="1240.0" y="382.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >height above the floor</text>
+<text x="1010.0" y="408.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >0</text>
+<text x="1240.0" y="408.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >10.0</text>
+<text x="1010.0" y="431.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >5</text>
+<text x="1240.0" y="431.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >10.3</text>
+<text x="1010.0" y="454.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >10</text>
+<text x="1240.0" y="454.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >11.2</text>
+<text x="1010.0" y="477.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >15</text>
+<text x="1240.0" y="477.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >12.8</text>
+<text x="1010.0" y="500.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >20</text>
+<text x="1240.0" y="500.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >15.2</text>
+<text x="1010.0" y="523.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >25</text>
+<text x="1240.0" y="523.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >18.5</text>
+<text x="1010.0" y="546.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >30</text>
+<text x="1240.0" y="546.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >23.0</text>
+<text x="1010.0" y="569.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >33</text>
+<text x="1240.0" y="569.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >26.6</text>
+<text x="1010.0" y="592.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >36</text>
+<text x="1240.0" y="592.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >31.2</text>
+<text x="1010.0" y="615.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >38</text>
+<text x="1240.0" y="615.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >35.3</text>
+<text x="1010.0" y="638.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >40</text>
+<text x="1240.0" y="638.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >41.5</text>
+<text x="1010.0" y="661.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >41.16</text>
+<text x="1240.0" y="661.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >51.2</text>
+<text x="1010.0" y="708.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Cut one with a jigsaw, check it against a straight edge and the table,</text>
+<text x="1010.0" y="728.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >then trace it for the other eleven. Sand the curve smooth: the skin</text>
+<text x="1010.0" y="748.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >takes the shape of every bump. Cut slowly near the top, where the</text>
+<text x="1010.0" y="768.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >curve turns upright.</text>
+</svg>

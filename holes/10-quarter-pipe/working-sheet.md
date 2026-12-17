@@ -55,12 +55,12 @@ Slide 13 of the 15 Dec deck: "10", "Grass", and a photo of an outdoor course. Th
 
 The quarter pipe is 12 mm **formers** (curved ribs) with a thin 3.6 mm **skin** bent over them, the same method as hole 5's curve.
 
-1. **Formers (12 mm):** about 12, one every 33 cm along the 300 cm lane. Each starts as a rectangle 41 wide × 61 tall. Mark the arc with a string compass: pin at the top front corner, 41 in from the back and 50.8 up from the floor, string 41 long. Cut along the arc with a jigsaw. That's 41, not 40, so the finished surface (skin plus grass) ends up at radius 40. Cut one, check it, then trace it for the rest. They fit in the half-sheets spare from holes 2 and 7.
-2. **Skin (3.6 mm):** three pieces 73 × 100, one per module: the 63 cm arc plus the 10 cm lip. The bend runs along the lane, so cut each piece with the sheet's face grain running along the lane too. That bends across the grain, which is the easy way.
+1. **Formers (12 mm):** 12, one every 33 cm along the 300 cm lane (4 per module). Each starts as a rectangle **47.2 wide × 61.2 tall**. Mark the curve with a string compass: pin on the front edge, 51.2 up from the floor, string 41.2. Cut along it with a jigsaw. The 41.2 radius leaves room for the skin and grass, so the finished surface is radius 40. A 6 cm strip of solid wood stays behind the curve, so the upright lip has wood to fix to (corrected 17 Dec: the first version, 41 × 61, left none). **Template:** `rib-template.png` (with a table of heights, if you'd rather not use a string) and `rib-template-A4.pdf` (full size on 9 A4 pages; print at 100%). Cut one, check it, then trace it for the rest. They fit in the half-sheets spare from holes 2 and 7.
+2. **Skin (3.6 mm):** three pieces 74 × 100, one per module: the 64 cm arc plus the 10 cm lip. The bend runs along the lane, so cut each piece with the sheet's face grain running along the lane too. That bends across the grain, which is the easy way.
 3. **Test-bend first.** Rule of thumb (not measured): 3–4 mm plywood bends to roughly a 30–45 cm radius, so 40 is near the limit. If a test strip cracks:
    - lay a hot wet towel on it for 20 minutes, then bend it;
    - or use two layers of 3 mm, bent and glued one at a time;
-   - or open the radius to 50 (the formers grow to 51 × 71).
+   - or open the radius to 50 (the formers grow to about 57 × 71).
 4. **Fix it:** glue and pin the skin to every former, starting at the bottom edge and working up. Add a 12 mm back wall along the formers' backs: it stiffens the pipe and is the rail people lean on.
 5. **No step where the curve meets the flat:** skin the whole lane in 3.6 mm too (three pieces 80 × 100, one sheet), so the flat and the curve are one surface, as on hole 5. Then lay the grass over the joint in one piece.
 

@@ -21,7 +21,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 | Tee, cup | Tee 30 from the back rail; cup 272 along, on the tee's line, behind the fingers |
 | Modules | Three of 100, each small enough for a car |
 
-Drawing: `plan.png`.
+Drawings: `plan.png` (round 1); `rib-template.png` and `rib-template-A4.pdf` (the quarter pipe's curved ribs, full size on A4: print at 100%).
 
 ## Rough materials (not a cut list)
 
