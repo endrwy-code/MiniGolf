@@ -19,7 +19,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 - **Unknown, and it moves the whole schedule:** when can the team get into The Yard to set up (30 Dec, or only on the day)? Ask the venue.
 - **Claude's check of the timeline (estimate, not measured):**
-  - no hole is built yet, and four holes aren't started;
+  - no hole is built yet, and two holes (8 and 9) aren't started;
   - hole 5's build estimate is 1.5–2 days for two people, about 3–4 person-days;
   - if that's typical, 8 holes take about 25–30 person-days of building;
   - the 6 building days from 22 to 28 Dec (Christmas off) then need **about 4–5 people building every day**;
@@ -47,8 +47,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 **In numbers:** 7 of 10 designs settled (hole 6's build still waits for the OK), 7 cut lists ready, 0 holes built, S$0 spent.
 
-**Which two to drop is the team's call.** Claude's suggestion: drop two of the four unstarted holes.
-- Holes 4 and 9 both repeat hole 5's "aim at a target for a score".
+**Which two to drop is the team's call** (hole 4 is settled now, so it's two of 8, 9 and 10). Claude's suggestion: drop 8 and 9, which aren't started; hole 10 already has a proposal.
+- Hole 9 repeats hole 5's "aim at a target for a score".
 - Hole 8 brings sand, and the fire-rule question for blue XPS foam.
 
 ## To-do list
@@ -59,13 +59,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | | Task | Who | By |
 |---|---|---|---|
-| ⬜ | Pick the 8 holes: which two of 4, 8, 9 and 10 go? | | Fri 18 |
+| ⬜ | Pick the 8 holes: which two of 8, 9 and 10 go? (hole 4 settled 17 Dec) | | Fri 18 |
 | ⬜ | OK hole 6's build (`holes/06-pipes/build.png`) | | Fri 18 |
 | ✅ | Hole 5: OK the size and cup layout (17 Dec) | | |
 | ✅ | Answer hole 3's 8 questions (17 Dec) | | |
 | ⬜ | Hole 3: test the painted road on an offcut against carpet, and report | Team member | Sat 19 |
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
-| ⬜ | Design the holes that stay from 4, 8, 9 and 10 | | Mon 21 |
+| ⬜ | Design the hole that stays from 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
 | ⬜ | Room layout: place every hole on `venue/yard-plan.png`; tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
@@ -137,10 +137,11 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 
 ## The wood order (details in `for-the-carpenter/`)
 
-- **Cut lists drawn: holes 1, 2, 3, 5, 6 and 7.** That's 15 × 12 mm and 2 × 3.6 mm sheets, S$379.60.
+- **Cut lists drawn: holes 1, 2, 3, 4, 5, 6 and 7.** That's 18 × 12 mm and 2 × 3.6 mm sheets, S$450.82.
 - **Holes 1, 2, 3 and 5 are confirmed, so cut those now:** 10 × 12 mm and 2 × 3.6 mm, S$260.90. (Hole 3: measure the car for its 173 cm module first.)
 - **Hole 7's build is OK'd (17 Dec):** 2 × 12 mm, S$47.48; the bridge is 20 wide (17 Dec), so no tape test is needed before cutting. It joins order 1: 12 × 12 mm + 2 × 3.6 mm, S$308.38.
 - **Hole 6** (round 4): build and cut list drawn and reviewed 17 Dec, 3 × 12 mm, S$71.22; waits for the OK on the build.
+- **Hole 4** (settled 17 Dec): 3 × 12 mm, S$71.22; in order 3 for now (to-do list).
 
 ## What each started hole is (one line each)
 
