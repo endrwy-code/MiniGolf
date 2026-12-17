@@ -121,7 +121,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | 3 | Three taxis, ≈ 30 × 12 × 10, yellow PLA, ≈ 350 g each (or foam bodies instead) | 18–27 | ⬜ not modelled |
 | 7 | Two towers | 16–24 | ⬜ waits for round 1's answers |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
-| **Planned so far** | | **≈ 51–79** | Leaves ≈ 70–150 h for the other holes and signs |
+| **Planned so far** | | **≈ 69–106** | Leaves ≈ 45–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
 ## Money
 
