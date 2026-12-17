@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1650" height="1290" viewBox="0 0 1650 1290" font-family="Helvetica, Arial, sans-serif"><title>Hole 3 Loop: round 3</title><rect width="1650" height="1290" fill="#ffffff"/>
 <text x="50.0" y="52.0" font-size="26" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 3, Loop: round 3 (17 Dec): a painted New York street, a loop, and two plywood taxis across the road</text>
 <text x="50.0" y="82.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Settled: street, painted wood, PETG loop ≈ 42, lane 61 × 332, medium. Claude's proposal: the taxis' places and the cup. cm.</text>
-<text x="50.0" y="104.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Taxis: side profiles in 2 × 12 mm plywood, 30 × 10, each touching one rail (no gaps that trap). The ball out of the loop always hits T1's felt face and dies; the cup waits in the gap between T1 and T2.</text>
+<text x="50.0" y="104.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Taxis: side profiles in 2 × 12 mm plywood, 30 × 10, each touching one rail (no gaps that trap). The ball out of the loop always hits T1's felt face and dies; the cup is at the very end, behind both taxis.</text>
 <rect x="170.0" y="135.2" width="1320.0" height="100.0" fill="#f1f3f6"/>
 <rect x="170.0" y="479.2" width="1320.0" height="100.0" fill="#f1f3f6"/>
 <text x="830.0" y="190.2" font-size="13" fill="#8a91a0" text-anchor="middle" font-weight="normal" >players stand here, outside the rail</text>
@@ -18,12 +18,12 @@
 <line x1="350.0" y1="357.2" x2="570.0" y2="357.2" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10"/>
 <line x1="970.0" y1="357.2" x2="1450.0" y2="357.2" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.7"/>
 <line x1="858.0" y1="240.0" x2="858.0" y2="474.4" stroke="#ffffff" stroke-opacity="0.6" stroke-dasharray="3 5"/>
-<g transform="translate(1210.0,414.4) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
-<text x="1224.0" y="419.4" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T1</text>
-<rect x="1202.0" y="354.4" width="3.2" height="120.0" fill="#f08a5d"/>
-<text x="1204.0" y="494.4" font-size="11" fill="#4a5263" text-anchor="end" font-weight="normal" >felt face: the brake</text>
-<g transform="translate(1370.0,300.0) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
-<text x="1384.0" y="305.0" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T2</text>
+<g transform="translate(1150.0,414.4) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
+<text x="1164.0" y="419.4" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T1</text>
+<rect x="1142.0" y="354.4" width="3.2" height="120.0" fill="#f08a5d"/>
+<text x="1144.0" y="494.4" font-size="11" fill="#4a5263" text-anchor="end" font-weight="normal" >felt face: the brake</text>
+<g transform="translate(1350.0,300.0) rotate(90)"><rect x="-60.0" y="-4.8" width="120.0" height="9.6" rx="10.0" fill="#f6c510" stroke="#8a6d00" stroke-width="1.5"/><rect x="-33.6" y="0.4" width="54.0" height="-0.8" rx="6.0" fill="#2b2f36" opacity="0.75"/><rect x="-6.4" y="-7.2" width="12.8" height="14.4" fill="#fff6c8" stroke="#8a6d00"/></g>
+<text x="1364.0" y="305.0" font-size="14" fill="#fff" text-anchor="start" font-weight="bold" >T2</text>
 <line x1="590.0" y1="240.0" x2="770.0" y2="307.6" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
 <line x1="590.0" y1="474.4" x2="770.0" y2="354.8" stroke="#d9b98c" stroke-width="6.8" stroke-linecap="round"/>
 <text x="586.0" y="234.0" font-size="11" fill="#8a91a0" text-anchor="start" font-weight="normal" >funnel</text>
@@ -34,14 +34,16 @@
 <text x="1504.0" y="361.2" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >foam bumper</text>
 <rect x="278.0" y="345.2" width="24" height="24" rx="4" fill="#3d8a33" stroke="#fff" stroke-width="1.5"/>
 <text x="290.0" y="389.2" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
-<circle cx="1298.0" cy="417.2" r="21.6" fill="#11151a" stroke="#fff" stroke-width="1.5"/>
-<text x="1328.0" y="422.2" font-size="13" fill="#fff" text-anchor="start" font-weight="bold" >cup</text>
+<circle cx="1418.0" cy="425.2" r="21.6" fill="#11151a" stroke="#fff" stroke-width="1.5"/>
+<text x="1448.0" y="430.2" font-size="13" fill="#fff" text-anchor="start" font-weight="bold" >cup</text>
 <line x1="290.0" y1="357.2" x2="770.0" y2="331.2" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
-<line x1="947.2" y1="383.2" x2="1202.0" y2="383.2" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
-<circle cx="1082.0" cy="383.2" r="9.5" fill="#fff" stroke="#2f6fa8" stroke-width="1.5"/>
-<text x="1082.0" y="369.2" font-size="11" fill="#fff" text-anchor="middle" font-weight="normal" >stops ≈ 30 short of T1</text>
-<path d="M1082.0,377.2 C1170.0,293.2 1270.0,301.2 1294.0,413.2" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>
-<text x="1146.0" y="273.2" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 2: round T1's end, into the gap</text>
+<line x1="947.2" y1="383.2" x2="1142.0" y2="383.2" stroke="#2f6fa8" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="1022.0" cy="383.2" r="9.5" fill="#fff" stroke="#2f6fa8" stroke-width="1.5"/>
+<text x="1022.0" y="369.2" font-size="11" fill="#fff" text-anchor="middle" font-weight="normal" >stops ≈ 30 short of T1</text>
+<polyline points="1022.0,383.2 1242.0,305.2 1418.0,425.2" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="1242.0" cy="305.2" r="9.5" fill="#fff" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="1122.0" y="267.2" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 2: past T1, into the gap</text>
+<text x="1294.0" y="397.2" font-size="11" fill="#e7d3f2" text-anchor="middle" font-weight="bold" >putt 3: past T2</text>
 <line x1="165.2" y1="607.2" x2="1494.8" y2="607.2" stroke="#b0552e" stroke-width="1.2"/>
 <line x1="165.2" y1="602.2" x2="165.2" y2="612.2" stroke="#b0552e" stroke-width="1.2"/>
 <line x1="1494.8" y1="602.2" x2="1494.8" y2="612.2" stroke="#b0552e" stroke-width="1.2"/>
@@ -62,22 +64,22 @@
 <line x1="770.0" y1="522.2" x2="770.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="947.2" y1="522.2" x2="947.2" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
 <text x="858.6" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 858.6 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">44</text>
-<line x1="947.2" y1="527.2" x2="1210.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="947.2" y1="527.2" x2="1150.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="947.2" y1="522.2" x2="947.2" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1210.0" y1="522.2" x2="1210.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1078.6" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1078.6 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">66</text>
-<line x1="1210.0" y1="527.2" x2="1298.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1210.0" y1="522.2" x2="1210.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1298.0" y1="522.2" x2="1298.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1254.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1254.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">22</text>
-<line x1="1298.0" y1="527.2" x2="1370.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1298.0" y1="522.2" x2="1298.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1370.0" y1="522.2" x2="1370.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1334.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1334.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">18</text>
-<line x1="1370.0" y1="527.2" x2="1490.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1370.0" y1="522.2" x2="1370.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1150.0" y1="522.2" x2="1150.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1048.6" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1048.6 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">51</text>
+<line x1="1150.0" y1="527.2" x2="1350.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1150.0" y1="522.2" x2="1150.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1350.0" y1="522.2" x2="1350.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1250.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1250.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">50</text>
+<line x1="1350.0" y1="527.2" x2="1418.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1350.0" y1="522.2" x2="1350.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1418.0" y1="522.2" x2="1418.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1384.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1384.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">17</text>
+<line x1="1418.0" y1="527.2" x2="1490.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1418.0" y1="522.2" x2="1418.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="1490.0" y1="522.2" x2="1490.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1430.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1430.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">30</text>
+<text x="1454.0" y="539.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1454.0 539.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">18</text>
 <line x1="170.0" y1="527.2" x2="290.0" y2="527.2" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="170.0" y1="522.2" x2="170.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="290.0" y1="522.2" x2="290.0" y2="532.2" stroke="#4a5263" stroke-width="1.2"/>
@@ -108,6 +110,6 @@
 <text x="956.1" y="941.9" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Too soft: the ball drops back and rolls to the player. Play it again.</text>
 <text x="956.1" y="961.9" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >The loop sits in a notch over the module joint, its track floor flush with the painted road.</text>
 <text x="956.1" y="981.9" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Printed in 4 quarters (each ≈ 23 × 23 × 15, inside the H2C's 30.5 × 32 bed) plus entry and exit.</text>
-<text x="50.0" y="1225.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then an S-shaped putt round T1's end into the gap, or a bank off T2. Par 3, medium. No hole-in-one.</text>
+<text x="50.0" y="1225.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then putt 2 past T1's end into the gap, and putt 3 past T2's end to the cup at the far end. Par 3, medium. A 2 needs a lucky ≈ 41° bank off the left rail; no hole-in-one.</text>
 <text x="50.0" y="1255.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="normal" >Details: holes/03-loop/working-sheet.md. Change a number in tools/make_hole03_sheet.py and re-run.</text>
 </svg>

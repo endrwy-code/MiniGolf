@@ -158,6 +158,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | R2-5. Loop colour and PETG | "Sure, I think we have that" | Yes: PETG in a colour the team already has |
 | 17 Dec | R2-6. Printed or foam taxis | Not committing yet; foam or wood blocks are "too low effort" | Open (6.8) |
 | 17 Dec | R3. The bounce-back, and plywood taxis | Challenged Claude's claim that a ball hitting a taxi would bounce back into the loop. "The taxis being out of wood is not the worst idea. Let's do that maybe" | Plywood side-profile taxis across the road: yes, "maybe". Claude's correction and layout: 7 |
+| 17 Dec | R4. The cup | "Make the hole at the very end, behind the 2 taxis" | Yes. Claude moved T2 to 295 to make it playable (7.5) |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
@@ -356,8 +357,8 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 
   | Taxi | Where | Role |
   |---|---|---|
-  | T1 | a 260, touching the right rail (c −0.7 to 29.3) | Stands across the loop's exit line, with felt on its tee-side face: every ball out of the loop stops in front of it |
-  | T2 | a 300, touching the left rail (c −29.3 to 0.7) | Closes the far side, making a pocket for the cup |
+  | T1 | a 260, touching the right rail (c −0.7 to 29.3); moved to 245 in 7.5 | Stands across the loop's exit line, with felt on its tee-side face: every ball out of the loop stops in front of it |
+  | T2 | a 300, touching the left rail (c −29.3 to 0.7); moved to 295 in 7.5 | Closes the far side, making a pocket for the cup |
 
 - **The cup:** at a 282, 15 right of centre, in the pocket behind T1.
   - It's ≈ 15 from T1, ≈ 11 from T2 and ≈ 9 from the right rail.
@@ -384,3 +385,21 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 1. **The two-taxi layout and the cup in the pocket:** OK? (Still "maybe" until you confirm.)
 2. **Paint test:** report how far a ball runs on a painted offcut against carpet.
 3. **Modules:** two long pieces with the seam under the loop (a car that takes ≈ 175 cm), or three shorter pieces? (6.8)
+
+### 7.5 The cup at the very end, behind both taxis (team member, 17 Dec)
+
+- **Partly right as asked.**
+  - **Good:** the whole lane gets used, and the cup is the last thing you reach, like the end of the street.
+  - **The catch:** with the taxis 35 apart (7.2), getting past both is a zigzag: round T1's open left end, then back right past T2's open end. No straight putt does that in 35, so most players would need three putts after the loop. That's hard, not medium.
+- **The fix:**
+  - **T1 moves to a 245,** so the ball stops ≈ 30 short of it, about 20 clear of the loop's exit;
+  - **T2 moves to a 295,** making the gap between the taxis 50;
+  - **the cup goes at a 312, 17 right of centre.**
+- **Checked:**
+  - **Putt 2:** from where the ball stops (≈ a 213, c 6.5) to a stop in the gap at about (268, −13), the ball's centre clears T1's end by ≈ 1.6–2.5. That's a real window, not a gift.
+  - **Putt 3:** from there to the cup, it clears T2's end by ≈ 1.8–3.4.
+  - **The cup's edge** is 10.4 from T2, 6.6 from the foam and 6.9 from the rail.
+- **Par 3:**
+  - the loop, past T1, then past T2 into the cup;
+  - **a 2** needs a lucky bank of about 41° or more off the left rail between the taxis;
+  - **no hole-in-one.**

@@ -16,9 +16,10 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **The shot:**
   1. Putt firmly and straight through a funnel and round the loop.
-  2. The ball runs past the taxis into a foam stop at the end.
-  3. Putt round the angled taxi (T2) to the cup, parked at the kerb behind it.
-- **Par 3.**
+  2. The ball hits taxi T1's felt face and stops.
+  3. Putt past T1's open end into the gap between the taxis.
+  4. Putt past T2's open end to the cup at the very end.
+- **Par 3.** A 2 needs a lucky bank off the left rail; no hole-in-one.
 - **Too soft at the loop:** the ball rolls back to you. Play it again.
 
 | Part | Size (cm) |
@@ -29,8 +30,8 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Tee | Centre line, 30 from the back rail |
 | Funnel | 105–150, narrowing to the loop's 11 cm mouth |
 | Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
-| Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 260 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 300 (left rail) |
-| Cup | 282 from the back rail, 15 right of centre: in the pocket between T1 and T2 |
+| Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 245 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 295 (left rail). 50 apart |
+| Cup | At the very end, behind both taxis: 312 from the back rail, 17 right of centre |
 | End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
 
 ## Materials (estimates)

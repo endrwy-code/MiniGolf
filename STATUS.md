@@ -150,7 +150,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - four whole 16-inch wheels stand on the floor through slots, a quarter hidden, zigzagging across it, so there's no straight putt. Par 3.
 - **3 Loop (≈ 61 × 332; 2 × 12 mm draft, S$47.48):**
   - a painted New York street on a 10 cm deck, with a funnel into a 3D-printed PETG loop ≈ 42 across;
-  - putt hard through it; the ball stops at a plywood taxi standing across the road (felt face); then putt round it to the cup in the pocket before a second taxi. Par 3, medium.
+  - putt hard through it; the ball stops at a plywood taxi standing across the road (felt face); then putt past it and past a second taxi to the cup at the very end. Par 3, medium.
 - **5 Arcade Board (253.5 × 82.4; 2 × 12 mm + 1 × 3.6 mm, S$59.23):**
   - putt up a 12° varnished-plywood ramp into one of six cups laid out as in the team's reference photo, with a gutter for overhits;
   - each hole scores 1 to 6 strokes: the top one 1, and the harder a hole, the lower its number;

@@ -30,12 +30,12 @@ H3 = {
     "track_w": 11.0,         # slide 6: "11"
     "lip_h": 2.0,            # slide 6: "2", read as the lip on each side of the track
     "shift": 13.0,           # the track comes out this far to the side of where it went in (track + lips)
-    "cup_a": 282, "cup_c": 15, "cup_d": 10.8,
+    "cup_a": 312, "cup_c": 17, "cup_d": 10.8,
     "joint_a": 172,          # the one module joint, under the loop's base plate
     # taxis: side profiles cut from two layers of 12 mm plywood (2.4 thick), 30 long x 10 tall, standing ACROSS the road,
     # each touching one rail: (name, a of its centre, which rail). T1's tee-side face carries felt: it's the brake.
     "taxi_l": 30.0, "taxi_w": 2.4, "taxi_h": 10.0,
-    "taxis": [("T1", 260, "right"), ("T2", 300, "left")],
+    "taxis": [("T1", 245, "right"), ("T2", 295, "left")],
     "foam": 6,               # pool-noodle bumper on the end rail
     "ball_d": 4.27,
 }
@@ -114,13 +114,16 @@ def top_view(x0, y0, s):
     o.append(f'<circle cx="{X(rx_):.1f}" cy="{Y(ry_):.1f}" r="{h["ball_d"]/2*s+1:.1f}" fill="#fff" stroke="{ROUTE}" stroke-width="1.5"/>')
     o.append(t(X(rx_), Y(ry_) - 14, "stops ≈ 30 short of T1", 11, "#fff", "middle"))
     # second putt: round T2's near end into the cup
-    o.append(f'<path d="M{X(rx_):.1f},{Y(ry_)-6:.1f} C{X(250):.1f},{Y(-16):.1f} {X(275):.1f},{Y(-14):.1f} {X(h["cup_a"])-4:.1f},{Y(h["cup_c"])-4:.1f}" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>')
-    o.append(t(X(244), Y(-20) - 4, "putt 2: round T1's end, into the gap", 11, "#e7d3f2", "middle", "bold"))
+    g = (268, -13)                                   # where putt 2 stops, in the gap between the taxis
+    o.append(f'<polyline points="{X(rx_):.1f},{Y(ry_):.1f} {X(g[0]):.1f},{Y(g[1]):.1f} {X(h["cup_a"]):.1f},{Y(h["cup_c"]):.1f}" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-dasharray="6 4"/>')
+    o.append(f'<circle cx="{X(g[0]):.1f}" cy="{Y(g[1]):.1f}" r="{h["ball_d"]/2*s+1:.1f}" fill="#fff" stroke="#8e44ad" stroke-width="1.5"/>')
+    o.append(t(X(238), Y(-22) - 2, "putt 2: past T1, into the gap", 11, "#e7d3f2", "middle", "bold"))
+    o.append(t(X(281), Y(10), "putt 3: past T2", 11, "#e7d3f2", "middle", "bold"))
     # dimensions
     o.append(dim(X(-rt), Y(W / 2 + rt) + 32 * s, X(L + rt), Y(W / 2 + rt) + 32 * s,
                  f"≈ {h['base_l']:.0f} outside ({L:.0f} inside)", 14, EST))
     o.append(dim(X(L + rt) + 110, Y(-W / 2 - rt), X(L + rt) + 110, Y(W / 2 + rt), f"{h['base_w']:.0f} outside ({W:.1f} inside)", 16, EST, side=-1))
-    marks = [("tee", h["tee_a"]), ("funnel", f0), ("loop", la), ("", la + ll), ("T1", 260), ("cup", h["cup_a"]), ("T2", 300), ("", L)]  # noqa
+    marks = [("tee", h["tee_a"]), ("funnel", f0), ("loop", la), ("", la + ll), ("T1", 245), ("T2", 295), ("cup", h["cup_a"]), ("", L)]  # noqa
     for (n1, a1), (n2, a2) in zip(marks, marks[1:]):
         o.append(dim(X(a1), Y(W / 2 + rt) + 12 * s, X(a2), Y(W / 2 + rt) + 12 * s, f"{a2-a1:.0f}", 12, INK2, size=11))
     o.append(dim(X(0), Y(W / 2 + rt) + 12 * s, X(h["tee_a"]), Y(W / 2 + rt) + 12 * s, f"{h['tee_a']}", 12, INK2, size=11))
@@ -176,14 +179,14 @@ def sheet():
         t(50, 52, "Hole 3, Loop: round 3 (17 Dec): a painted New York street, a loop, and two plywood taxis across the road", 26, INK, "start", "bold"),
         t(50, 82, "Settled: street, painted wood, PETG loop ≈ 42, lane 61 × 332, medium. Claude's proposal: the taxis' places and the cup. cm.", 14, INK2),
         t(50, 104, "Taxis: side profiles in 2 × 12 mm plywood, 30 × 10, each touching one rail (no gaps that trap). The ball out of the loop always hits T1's felt face and dies; "
-                   "the cup waits in the gap between T1 and T2.", 14, INK2),
+                   "the cup is at the very end, behind both taxis.", 14, INK2),
     ]
     body += top_view(170, 240, 4.0)
     body.append(t(50, 770, "The loop from the side (1.75× the scale of the plan above)", 17, INK, "start", "bold"))
     body += side_view(60, 1180, 7.0)
     body += [
-        t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then an S-shaped putt round T1's "
-                    "end into the gap, or a bank off T2. Par 3, medium. No hole-in-one.", 13, INK2),
+        t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then putt 2 past T1's end into the gap, "
+                    "and putt 3 past T2's end to the cup at the far end. Par 3, medium. A 2 needs a lucky ≈ 41° bank off the left rail; no hole-in-one.", 13, INK2),
         t(50, 1255, "Details: holes/03-loop/working-sheet.md. Change a number in tools/make_hole03_sheet.py and re-run.", 13, INK3),
     ]
     return wrap_svg(w, H, "Hole 3 Loop: round 3", body), w, H
