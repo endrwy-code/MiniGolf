@@ -14,7 +14,11 @@
 <circle cx="145.2" cy="413.0" r="11.7" fill="#222" stroke="none" stroke-width="1"/>
 <circle cx="183.0" cy="413.0" r="11.7" fill="#222" stroke="none" stroke-width="1"/>
 <circle cx="220.8" cy="413.0" r="11.7" fill="#222" stroke="none" stroke-width="1"/>
-<line x1="162.0" y1="266.0" x2="162.0" y2="182.0" stroke="#2b2f36" stroke-width="3.4"/>
+<polygon points="120.0,413.0 136.8,413.0 120.0,438.2" fill="#7a4a24"/>
+<polygon points="153.6,413.0 174.6,413.0 164.1,438.2" fill="#7a4a24"/>
+<polygon points="191.4,413.0 212.4,413.0 201.9,438.2" fill="#7a4a24"/>
+<polygon points="229.2,413.0 246.0,413.0 246.0,438.2" fill="#7a4a24"/>
+<line x1="162.0" y1="266.0" x2="162.0" y2="190.4" stroke="#2b2f36" stroke-width="3.4"/>
 <line x1="191.4" y1="215.60000000000002" x2="216.60000000000002" y2="240.8" stroke="#7a4a24" stroke-width="3.4"/>
 <polygon points="241.8,186.2 288.0,140.0 241.8,140.0" fill="#7a4a24"/>
 <circle cx="183.0" cy="602.0" r="4.5" fill="#fff" stroke="#333" stroke-width="1.2"/>

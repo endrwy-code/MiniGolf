@@ -319,7 +319,12 @@ def hole6():
     f.b.append(f'<line x1="{f.X(0)}" y1="{f.Y(-66)}" x2="{f.X(60)}" y2="{f.Y(-66)}" stroke="#a8743f" stroke-width="2"/>')
     for u in (12, 30, 48):
         f.circle(u, 4, 11.1, "#222")
-    f.b.append(f'<line x1="{f.X(20)}" y1="{f.Y(-66)}" x2="{f.X(20)}" y2="{f.Y(-106)}" stroke="#2b2f36" stroke-width="{1.6*S:.1f}"/>')
+    from make_hole06_build import wedges as h6_wedges          # the four play fixes (17 Dec): funnel wedges, the wall 36
+    from make_hole06_sheets import R4 as h6_R4
+    for tri in h6_wedges():
+        f.b.append(f'<polygon points="{" ".join(P(*q) for q in tri)}" fill="#7a4a24"/>')
+    wx0, wy0, wx1, wy1 = h6_R4["wall"]
+    f.b.append(f'<line x1="{f.X(wx0)}" y1="{f.Y(wy0 - 126)}" x2="{f.X(wx1)}" y2="{f.Y(wy1 - 126)}" stroke="#2b2f36" stroke-width="{1.6*S:.1f}"/>')
     f.b.append(f'<line x1="{f.X(34)}" y1="{f.Y(-90)}" x2="{f.X(46)}" y2="{f.Y(-78)}" stroke="#7a4a24" stroke-width="{1.6*S:.1f}"/>')
     f.b.append(f'<polygon points="{P(58, 22)} {P(80, 0)} {P(58, 0)}" fill="#7a4a24"/>')
     f.tee(30, 220 - 126)
