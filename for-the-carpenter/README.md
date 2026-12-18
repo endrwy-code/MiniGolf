@@ -1,5 +1,9 @@
 # For the carpenter: the plywood order and every cut (16–17 Dec)
 
+**Rev 08 proposal for holes 1–8** · [21-page cutter PDF](cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf). Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `cutter-sheets.pdf`. Rev 08's sizes are in mm. Hole 8's build sheets alone: [`holes/08-midnight-pinball/`](../holes/08-midnight-pinball/README.md).
+
+## Earlier reference for holes 1–7
+
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**
 
 **Proposal (17 Dec), waiting for the team's OK: cut holes 1–7 as one combined order,** `combined-order.md`, `combined-cutting-A.png` and `combined-cutting-B.png` (made by `tools/make_combined_cut_list.py`). Every hole's pieces are nested together, so one hole's spare holds another's parts: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60, instead of the 18 + 2 (S$450.82) below,** in two batches: A (holes 1, 2, 5 and 6: 9 × 12 mm + the 3.6 mm sheets) first, B (holes 3, 4 and 7: 6 × 12 mm) after hole 3's loop test. It has the same pieces as the per-hole diagrams; the hole 1 band is cut in four pieces instead of three, and hole 6's 3.6 mm false floor and the small offcut parts are now planned on the sheets. Label every piece hole·part (for example 2·E3) as it comes off the saw, and keep every offcut. The shop cuts the strips and every piece 25 cm or longer; the small pieces come as labelled strips, cut at home. The per-hole diagrams below stay the build reference: they show which pieces make each hole.

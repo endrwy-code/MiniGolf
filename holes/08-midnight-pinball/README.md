@@ -1,0 +1,34 @@
+# Hole 8 — Midnight Pinball
+
+**Chosen 18 Dec 2026.** The concept is approved. Rev 08 provides proposed positions and cuts. Physical testing and release to the shop remain open.
+
+Putt between four colourful fixed PVC bumpers, choose the centre ramp or a flat lane on either side, then negotiate four more bumpers to reach the cup. Four triangular wedges on the rails redirect shots into play. Count every stroke. All eight bumpers score alike.
+
+Use navy rails, yellow edging, lightning graphics and a New York skyline backboard carrying the Midnight Pinball name.
+
+## Prototype dimensions in cm
+
+- Level turf lane 240 × 80, built in two 120 sections. Start with 12 mm plywood, 8 mm turf and rails 10 above the turf.
+- Eight 11 diameter bumpers standing 15 above the turf. Colours are decorative.
+- Removable centre ramp 60 × 24, rise 5. Keep both transitions flush and the crest smooth. This leaves 28 on each side before obstacles.
+- Four wedges, two per side, approximately 20 along the rail × 10 inward × 8 high. Round the tips.
+
+## Before cutting
+
+Mock up both groups of four. The earlier flat Pinball Run positions conflict with the new ramp. Check putter access, slow rolls and firm shots over the ramp and down both sides. Confirm the ramp can be secured across the module joint and removed for transport. Check for trapped or airborne balls.
+
+## Rev 08 workshop package
+
+[Four workshop drawings](Midnight-Pinball-Rev08.pdf) · [Top view](layout.png) · [Full cutter order](../../for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf)
+
+All drawing measurements are in mm. B7 and B8 are two independent 2440 × 1220 × 12 sheets. Add them once. Allow S$47.48 for plywood at the reference prices. The frame measures 2424 × 824 outside before the removable sign. Each half measures 1212 × 824 outside.
+
+1. Verify actual sheet thickness, squareness, usable size, 4 mm kerf and 8 mm finished turf. Use the formulas on B8 if thickness differs.
+2. Cut six rectangles from B7 and 21 pieces from B8, including the workshop blanks. Retain the E1 trim. Leave cup and mounting holes undrilled.
+3. Build the two frames and clamp their joint level. Dry-fit turf and removable obstacles. Check screw and rib clearances from underneath. Keep people off the deck.
+4. Test both bypasses and the central ramp with slow and firm putts. Check putter access, trapped balls, flush transitions and cap retention before drilling or trimming turf.
+5. Fit the removable graphics panel. Label each half. Remove the posts, ramp, sign and turf before splitting the frame.
+
+Allow for continuous turf with trimming margin, 1500 of 110 OD PVC, soft cup liner, 630 × 240 × 1.5 flexible polycarbonate, compatible adhesives, removable tape, fixings, edge sealer and graphics. Confirm bore, bend rating and actual stock before shaping.
+
+Detail, the checks made on Rev 08 and the answers log: [`working-sheet.md`](working-sheet.md).

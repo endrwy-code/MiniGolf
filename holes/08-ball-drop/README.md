@@ -1,3 +1,5 @@
+> Superseded on 18 Dec by [Midnight Pinball](../08-midnight-pinball/README.md).
+
 # Hole 8: The Ball Drop (an idea)
 
 **Status: an idea, 17 Dec. Nothing decided.** The deck's hole 8 was "Sand" (blue foam and sand, `docs/team-deck.md` §4). The team member asked for a fresh idea that brings a new element; Claude's answer is below. Drawing: `look.png` (from `tools/make_hole08_look.py`).
