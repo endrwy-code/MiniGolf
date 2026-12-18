@@ -211,3 +211,10 @@ No blockers: every length and height checks, the front rails close the platform 
 - Putting direction: [Karlsen, *Performance in golf putting*, doctoral thesis](https://www.golf.se:443/globalassets/klubb-och-anlaggning/spelarutveckling/forskning/performance-in-golf-putting_doctoral-thesis_jon-karlsen.pdf) (scratch players' direction variability: 0.92° from aim, 0.54° from the stroke).
 - Carpet drag 0.6 m/s², ball traps at about 24 mm, cups: doc 14, doc 13 §5.3 and `docs/design-rules.md`. Prices: hole 1 §4 and §7.3.
 - Read 16 Dec through web-search summaries; the pages themselves weren't opened.
+
+## 7. Round 2 (18 Dec): no river, one width, bridge width (PROPOSAL)
+
+- **Asked (team member):** the water isn't needed, just more bridge; the hole is too wide to stand beside, so make the whole hole one width; is 20 cm narrow enough while staying medium?
+- **Claude's check:** the river is only a catch. Replace it with two 12 mm side boards (180 × 20.8) between platforms that are both 82.4 wide, so the hole is one 362.4 × 82.4 box. Reach to the bridge's centre line is ≈ 41.
+- **Width:** 20 cm averages ≈ 3.9 strokes at ±3° aim, which is hard. 25 cm averages ≈ 3.4, which is medium. The scores use 2/p − 1 + 1.6, where p is the share that stays on and 1.6 is the strokes to finish from the goal platform (an estimate).
+- **Not decided:** awaiting the round 2 answers in the README. The cut list is unchanged until then.

@@ -4,6 +4,47 @@
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
+## Round 2 PROPOSAL (18 Dec, not decided): drop the river, one width, and how wide the bridge should be
+
+**The team member:**
+- the water isn't needed, the bridge is the point;
+- the hole is too wide (130), so you can't reach a ball on the bridge without stepping on the river;
+- make it thinner so the whole hole is one width and nobody stands on it;
+- is the 20 cm bridge narrow enough, without being too hard? Every hole should be medium.
+
+**Claude's verdict on the river: right.** The 130 wide river only exists to catch balls. Something has to catch them, though, or a ball that falls off rolls across the room.
+- **Proposal: one width, 82.4 outside, all the way.**
+  - The tee platform is already 82.4.
+  - The goal platform narrows from 102.4 to 82.4.
+  - Between them, two 12 mm side boards, 180 × 20.8 tall, carry the platforms' rails straight on. So the hole is one 362.4 × 82.4 box with rails all round.
+  - The bridge stands on the floor down the middle, as now.
+  - A ball that falls off drops 10.8 onto the floor inside the side boards. The rule stays the same: +1, and replay.
+- **What that buys:**
+  - you stand on the room floor, and a ball on the bridge is ≈ 41 from the side, inside the 60 reach, so "played where it lies" works without stepping on anything;
+  - it saves the 180 × 130 felt and the second roll of lawn edging;
+  - the hole is 0.5 m narrower.
+- **The floor between the boards:** leave it bare, or lay a dark strip of felt (180 × 80) so it reads as "the drop". Optional.
+- **Wood:** the two side boards are new, and the goal platform shrinks. Probably still 2 sheets, but **not checked yet:** Claude redraws the cut list once this is OK'd.
+
+**Is 20 cm the right width? Partly: it's on the hard side of medium.** These are estimates from the 17 Dec table, using the same aim spread (party guests ±3–4°, a guess) and hole 1's rule (a fall costs 2 strokes):
+
+| Bridge | Tee before the bridge | Stays on (±3° / ±4°) | Average score (±3° / ±4°) |
+|---|---|---|---|
+| **20 (now)** | 40 | 61% / 48% | ≈ 3.9 / 4.7: hard |
+| 20 | 10 | 68% / 55% | ≈ 3.5 / 4.2 |
+| **25 (Claude's pick)** | 40 | 72% / 58% | ≈ 3.4 / 4.0: medium |
+| 30 | 40 | 81% / 67% | ≈ 3.1 / 3.6: easy-medium |
+
+- **Claude's recommendation: go back to 25 wide.** It's still a narrow bridge (6 balls), but about 3 in 4 first putts stay on.
+- **Or keep 20 and move the tee forward to 10 before the bridge.** That's about as hard as 25.
+- **The aim spread is a guess, so test it (5 minutes, before batch B is cut):** two lines of masking tape 2.2 m long, a tee mark 40 before them, and 5–10 non-golfers. Try 20 and then 25. Aim for about 70% staying on.
+
+**Questions:**
+1. OK one width (82.4) with side boards instead of the river?
+2. Bare floor or a dark felt strip between the boards?
+3. Bridge 25 wide, or 20 with the tee moved forward? Or run the tape test first?
+4. "More of the bridge": did you mean a longer bridge (say 200, with shorter platforms), or only less water?
+
 ## The reading (round 1)
 
 - **The shot:** putt from "Brooklyn", a tee platform, across a narrow level bridge with no rails to "Manhattan", the goal platform. Line is everything.

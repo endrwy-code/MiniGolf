@@ -73,3 +73,12 @@ The subway car fixes both. The check is in `README.md`.
 - **Room:** 362.4 × 62.4, with about 1 m to stand on each long side and 0.5 at each end: ≈ 4.4 × 2.6 ≈ 11.5 m², inside the ≈ 19–21 m² a hole (`venue/`). As long as hole 7 (362); thin, so it can run along a wall. Wall tops at 35, below knee height.
 - **3D prints at 1:5:** a real seat is ≈ 45 wide a person, so 9 here: seat covers of 3 seats (27 long) fit the 30 × 32 bed. A real pole is ≈ 4 thick (8 mm at scale); ours are 20 mm, 2.5× too thick, on purpose, for play and strength. A 1:5 standing passenger would be ≈ 34 tall, taller than the walls, as in a real car. Each hole keeps its own scale (design rules: "life-sized" means in proportion to the hole).
 - **Play:** the golf ball (4.3) is ≈ 21 cm at 1:5, a beach ball in the car: unavoidable, and toy-like rather than wrong. Aisle 42 is narrower than most lanes (hole 6: 60) but wider than hole 7's bridge (20): a precision hole. 360 long, par 3, ≈ 3 min a group of four (estimate).
+
+### Round 4 (18 Dec): passengers as obstacles (PROPOSAL)
+
+- **Asked (team member):** "it's a bit too easy because the poles are obstacles but they're thin". The idea: 3D-print people sitting, holding the handrail or pole, walking and standing.
+- **Claude's check:** right; see the README for the reasons, what was missed and the questions.
+- **The geometry:** `tools/make_hole04_people.py` sweeps the aisle and lists the free gaps at every station. Result: 11–14 cm gates, one closed 2 cm slot (pole 165 and S2's knees), and no 2.5–10.5 cm ball traps.
+- **Figure sizes at 1:5:** standing 30 tall (true 1:5 is 34, more than the printer's 32.5); seated ≈ 22 above the car floor; feet and footprint ≈ 7 × 8; the case 10 × 4 × 13.
+- **Hours:** 4 × 4–6 h + 2 × 3–4 h + 5–7 h ≈ 27–39 h (estimate, not sliced).
+- **Not decided:** awaiting the round 4 answers.

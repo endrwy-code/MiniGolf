@@ -2,6 +2,36 @@
 
 **Status: settled (17 Dec, the team member: "sure").** `plan.png` (plan, side, end-on with a player, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22): cut it. Seat covers 3D-printed (team: "so it has some texture"). Artwork: the team makes it with ChatGPT and Canva from `print-artwork.md` (prompts, panel sizes, print shops near Paya Lebar). No touching rule (team: "nah"). Next: the artwork panels (the team sends ChatGPT images; Claude lays out print-ready panels).
 
+## Round 4 PROPOSAL (18 Dec, not decided): passengers as obstacles
+
+**The team member:** the poles are thin, so it's too easy; print people sitting, holding the poles, walking and standing.
+
+**Claude's verdict: right.**
+- **Why it's too easy:** a 2 cm pole hardly blocks anything. Every pole leaves a gap of 20–29 cm on one side, which is 5–7 balls wide, so a player can walk the ball up the open side.
+- **People fix that.** A rider holding a pole turns a 2 cm obstacle into a 10 cm one. Seated legs narrow the aisle from the side. People are also the most "subway" thing you could add, and they'll show in photos.
+- **What was missed:**
+  1. **The ball only meets the bottom 4.3 cm:** feet, legs and bags. So that's the part that has to be designed.
+  2. **Gaps between feet trap balls** (design rules: about 24 mm). So feet go together, seated legs are solid down to the floor and touch the seat front, and there are no slots of 3–10 cm anywhere.
+  3. **Printer time:** 7 figures take ≈ 27–39 h (estimate). That's a big share of the ≈ 50–130 h left.
+  4. **Height:** a true 1:5 adult is 34 tall, and the printer stops at 32.5. So make them 30 tall. Nobody will notice.
+  5. **Durability:** putters will knock them. Print in PETG with 3 walls, put M4 screws up through the car floor into the feet, and clip each rider's hand round their pole.
+
+**The proposal** (`people-proposal.png`, made by `tools/make_hole04_people.py`):
+- **Seven figures:**
+  - three riders holding the poles at 75, 110 and 200;
+  - one person standing in the doorway at 240;
+  - two seated, one with knees out at 75 and a manspreader at 165, who shuts the gap beside that pole;
+  - one walker with a wheelie case at 140.
+- **Gates:** every gate is either 11–14 cm or closed (2 cm). Each gate is a "pick a side" choice, and there's no straight route.
+- **How hard (estimate):** par 3 stays. A typical score goes from ≈ 2.5–3 to ≈ 3–3.5, which is medium.
+- **Set the positions in the play test, before anything is printed:** put cans or boxes where the figures will go, play it, move them, and only then print and screw them down. The poles don't move.
+- **The touching rule** was declined on 17 Dec ("nah"). Balls will now come to rest against feet more often, but a ball can always be putted forward or sideways. Keep "as it lies"?
+
+**Questions:**
+1. Seven figures, or start with four (the three pole riders and the manspreader, ≈ 15–22 h)?
+2. Are the printer-hours OK, or should the riders be simple low-detail "commuter" figures in one or two colours, which are faster to print and read well from above?
+3. Is "as it lies" still OK with people in the car?
+
 ## Round 3: the drawing (Claude's proposal from the round 2 answers)
 
 - **Size, proportionate (the team member asked):** a real car is about 6 : 1 (R160 18.35 × 2.98 m, R142 15.65 × 2.68 m, Wikipedia, checked 17 Dec). So **60 wide × 360 long inside, 6 : 1, about 1:5.** Round 2's 70 × 250–300 was squashed (4 : 1).
