@@ -2,7 +2,7 @@
 """Measurements-only plans (top and side views), in the style of hole 1's plan-simple.png.
 
 Usage:  python3 tools/make_simple_plans.py
-Writes: holes/NN-*/plan-simple.svg and .png for holes 2, 3, 4, 5 and 7.
+Writes: holes/NN-*/plan-simple.svg and .png for holes 2, 3, 4, 5, 6, 7 and 8 (hole 8 reads its sizes from make_hole08_build.py).
 
 Every size is copied from the hole's README.md (the settled design, 16-17 Dec), in cm.
 These are slide drawings: the full plans (plan.png, build.png) stay the source for building.
@@ -363,8 +363,57 @@ def hole6():
     return f.svg("Hole 6, measurements only")
 
 
+# ---------------------------------------------------------------- hole 8, Midnight Pinball (Rev 08, 18 Dec)
+def hole8():
+    import make_hole08_build as M
+    P, T = M.P8, M.T
+    L, Wd = M.OUT_L, M.OUT_W                     # 242.4 x 82.4 outside; y here from the centre line
+    f = Frame("Hole 8  ·  cm", L, Wd, 3.6, 35)
+    c = lambda y: y - 40                         # Rev 08's y (from the top rail) to the centre line
+    xo = lambda x: x + T                         # Rev 08's x (from the tee-end panel's inside) to outside
+    f.rect(0, -Wd / 2, L, Wd / 2, M.NAVY)
+    f.rect(T, -40, L - T, 40, GRASS)
+    x0, x1, y0, y1 = P["ramp"]
+    f.rect(xo(x0), c(y0), xo(x1), c(y1), "#bcd3f2", "#5b7fb5")
+    for xc, yr in P["wedges"]:
+        sg = 1 if yr == 0 else -1
+        pts = [(xo(xc - 10), c(yr)), (xo(xc + 10), c(yr)), (xo(xc), c(yr + sg * 10))]
+        f.b.append(f'<polygon points="{" ".join(f"{f.X(a):.1f},{f.Y(b):.1f}" for a, b in pts)}" fill="{M.YELLOW}" stroke="#b88f00"/>')
+    for i, (bx, by) in enumerate(P["bumpers"]):
+        f.circle(xo(bx), c(by), 11, M.BUMPER_COLS[i], INK, 1)
+    f.b.append(f'<line x1="{f.X(xo(120)):.1f}" y1="{f.Y(-41.2) - 4:.1f}" x2="{f.X(xo(120)):.1f}" y2="{f.Y(41.2) + 4:.1f}" stroke="{INK}" stroke-dasharray="5 4"/>')
+    f.tee(xo(20))
+    f.cup(xo(220))
+    f.overall()
+    f.chain([0, xo(20), xo(x0), xo(120), xo(x1), xo(220), L], 41.2)
+    xr = f.X(xo(x0)) + 30
+    f.b.append(dim(xr, f.Y(c(y1)), xr, f.Y(c(y0)), "24", 13, INK, size=13))
+    f.b.append(t(f.X(xo(120)), f.Y(0) + 5, "ramp 60 × 24", 13, INK, "middle", "bold"))
+    xl = f.X(0) - 26
+    f.b.append(dim(xl, f.Y(40), xl, f.Y(-40), "80", 14, INK2, size=14))
+    # side, along the centre line
+    f.floor()
+    f.srect(0, 0, L, M.P8["rail_h"], "#e9edf5", M.NAVY)
+    f.srect(T, M.DECK, L - T, M.SURF, GRASS)
+    f.srect(T, 0, L - T, M.DECK, PALE_WOOD, "#a88b5c")
+    pts = [(xo(x0 + (x1 - x0) * k / 40), M.ramp_top(x0 + (x1 - x0) * k / 40)) for k in range(41)]
+    d = f"M{f.X(xo(x0)):.1f},{f.Z(M.SURF):.1f} " + " ".join(f"L{f.X(a):.1f},{f.Z(z):.1f}" for a, z in pts) + " Z"
+    f.b.append(f'<path d="{d}" fill="#bcd3f2" stroke="#5b7fb5"/>')
+    for i, (bx, by) in enumerate(P["bumpers"]):
+        f.srect(xo(bx) - 5.5, M.SURF, xo(bx) + 5.5, M.SURF + 15, M.BUMPER_COLS[i], "none", 1, 'opacity="0.35"')
+    f.srect(L, 0, L + 1.2, 30, M.NAVY_D)
+    xv = f.X(0) - 26
+    f.b.append(dim(xv, f.Z(0), xv, f.Z(10), "10", 13, INK2, size=13, side=-1))
+    f.b.append(dim(xv, f.Z(10), xv, f.Z(20), "10", 13, INK2, size=13, side=-1))
+    f.b.append(dim(f.X(xo(120)) + 10, f.Z(10), f.X(xo(120)) + 10, f.Z(15), "5", -11, INK, size=12))
+    xo2 = f.X(L) + 40
+    f.b.append(dim(xo2, f.Z(0), xo2, f.Z(30), "30", 16, INK, size=15, side=-1))
+    return f.svg("Hole 8, measurements only")
+
+
 if __name__ == "__main__":
     for fn, folder in ((hole2, "02-bike-wheels"), (hole3, "03-loop"), (hole4, "04-subway-car"),
-                       (hole5, "05-arcade-board"), (hole6, "06-pipes"), (hole7, "07-bridge")):
+                       (hole5, "05-arcade-board"), (hole6, "06-pipes"), (hole7, "07-bridge"),
+                       (hole8, "08-midnight-pinball")):
         svg, w, h = fn()
         render(svg, w, h, os.path.join(ROOT, "holes", folder, "plan-simple"))

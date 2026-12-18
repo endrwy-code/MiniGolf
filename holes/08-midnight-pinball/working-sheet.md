@@ -7,7 +7,8 @@ The short design is in `README.md`. This file keeps where Rev 08 came from, the 
 - 17 Dec: hole 8 was "Sand" in the deck, then Claude's "Ball Drop" idea (`../08-ball-drop/`). Neither was taken.
 - 18 Dec: the team chose Midnight Pinball, drawn up in a separate session as a "Rev 08" handoff: this README, four build sheets (`Midnight-Pinball-Rev08.pdf`, same as pages 18–21 of the full order), four PNGs and a 21-page cutter PDF for holes 1–8 (`for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf`).
 - An earlier flat "Pinball Run" layout and its drilling plan came before the ramp. They're obsolete and not in the repo. Don't use them.
-- There's no `tools/make_hole08_*.py` yet. The PDFs and PNGs were made outside the repo's tools, and `tools/make_combined_cut_list.py` and `make_cutter_sheets.py` still describe the 15 + 2 order for holes 1–7. If sizes change after the mock-up, the drawings must be redone by hand or a tool written.
+- The Rev 08 PDFs and its four PNGs (`B7.png`, `B8.png`, `layout.png`, `workshop.png`) were made outside the repo's tools. `tools/make_combined_cut_list.py` and `make_cutter_sheets.py` still describe the 15 + 2 order for holes 1–7.
+- 18 Dec, round 1 drawings in the house style (cm): `tools/make_hole08_build.py` (plan, build, cutting) and `tools/make_hole08_pinball_look.py` (look), sizes in `P8`. It asserts the Rev 08 numbers on every run. If sizes change after the mock-up, the Rev 08 PDFs must be redrawn by hand; the tool redraws only the cm drawings.
 
 ## Checks made on Rev 08 (18 Dec, Claude, on paper only)
 
@@ -28,6 +29,21 @@ All in mm. Nothing below has been tested physically.
 | PVC | 8 × 158 + 80 = 1344 + saw cuts, within 1500 ✓. Posts stand on the deck: 158 − 8 = 150 above the turf ✓ |
 | Money | 17 × 23.74 + 2 × 11.75 = 427.08; hole 8 alone 2 × 23.74 = 47.48 ✓ |
 | Rest of the order | 21-page PDF's notes on holes 2 (1218 vs 1218.5), 3 (608/584 vs 608.5/584.5) and 6·4F on A1 match `for-the-carpenter/combined-order.md` ✓. Sheet IDs B7/B8 are new (the order stops at B6) ✓ |
+
+## Round 1: Claude's reading, for the team to correct (18 Dec)
+
+How it plays, as Claude reads Rev 08 (`plan.png` §3):
+
+- A 2 m putt down the middle of a level lane 240 × 80. Eight fixed bumpers, four on each side of a removable hump ramp, punish a miss. The ramp tests pace. The two side lanes beside it, 28 wide, are the safe way round, past a wedge and two bumpers each.
+- No moving parts, no bonus scoring: every stroke counts, as on every other hole.
+
+Questions:
+
+1. **The straight line is open.** From the tee, every putt from −1.8° to +2.4° off the cup line misses all eight bumpers, and the cup itself needs ±1.5°. A putt aimed at the cup never meets a bumper, so a good straight putt over the ramp can hole in one, and the bumpers only catch misses. Is that the intent (a line-and-pace test like hole 7), or should a bumper sit on the centre line, for example just after the ramp, so every route has to beat one?
+2. **Firm putts will hop.** The ball needs about 0.8 m/s at the ramp's foot to get over, and leaves the skin above about 1.9 m/s at the crest (crest radius 36.5 cm; estimates without the grass's drag). Is a hop acceptable, or should the ramp be longer and gentler (for example 80 long: same height, crest radius ≈ 65)? The mock-up decides.
+3. **The sign** stands on the floor, 30 high, so the skyline shows only 10 above the rails. Is that enough, or should it be taller on its own feet?
+4. **Where it goes:** the deck puts hole 8 in the External Meeting Room, which isn't measured, and which has the refreshments. Still there?
+5. **Grass:** one piece at least 242 × 82, or a seam (where)? Garden Group listed only 1 × 2 m pieces.
 
 ## Still open (physical)
 

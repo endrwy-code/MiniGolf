@@ -44,7 +44,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood in batch A |
 | 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; wood in batch A; build and test the pipe box first |
 | 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`) |
-| 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; positions held until a full-size mock-up | 🟡 Rev 08 proposal: B7 + B8, 2 × 12 mm, S$47.48 | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Verify Rev 08 against stock and a full-size mock-up |
+| 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | 🟡 Rev 08 proposal: B7 + B8, 2 × 12 mm, S$47.48 | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 5 questions, then the full-size mock-up |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
@@ -182,7 +182,11 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
 - **4 Subway Car (settled 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Settled 17 Dec: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm; seat covers 3D-printed; printed vinyl from the team's ChatGPT artwork.
-- **8 [Midnight Pinball](holes/08-midnight-pinball/README.md)** was chosen on 18 Dec. Use standard stroke scoring.
+- **8 [Midnight Pinball](holes/08-midnight-pinball/README.md) (242.4 × 82.4; 2 × 12 mm, S$47.48; chosen 18 Dec):**
+  - a level 240 × 80 lane in two bolted halves, grass 10 above the floor, rails 10 above that;
+  - eight fixed 110 mm uPVC bumpers, a removable hump ramp (60 × 24, 5 high) in the middle with 28 wide side routes, four yellow wedges on the rails;
+  - navy, yellow, lightning bolts and a skyline sign; every stroke counts;
+  - drawings in cm like the other holes (`look.png`, `plan.png`, `build.png`, `hole-08-cutting.png`); five round 1 questions in its `working-sheet.md`. The big one: a putt aimed at the cup misses every bumper.
 - **9 Hoops** remains an idea in the team deck.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)

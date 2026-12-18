@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1560" viewBox="0 0 2000 1560" font-family="Helvetica, Arial, sans-serif"><title>Hole 8: how it's built</title><rect width="2000" height="1560" fill="#ffffff"/>
+<text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 8, Midnight Pinball: how it's built (cm)</text>
+<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Two halves, each a plywood box 121.2 × 82.4 outside: a 12 mm deck on five 8 cm ribs, side rails and an end panel standing on the floor. Grass top 10; rails 20.</text>
+<text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Bolted at the joint for play, split for transport. The bumpers, wedges, ramp, sign and grass all come off first.</text>
+<text x="40.0" y="150.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above, grass off (deck shown pale; ribs and bolts underneath dashed)</text>
+<rect x="104.5" y="204.5" width="1115.0" height="379.0" fill="#1f3a6e" stroke="#14264a" stroke-width="1" />
+<rect x="110.0" y="210.0" width="1104.0" height="368.0" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="110.0" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="112.8" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >0.6</text>
+<rect x="245.2" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="248.0" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >30</text>
+<rect x="383.2" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="386.0" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >60</text>
+<rect x="539.6" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="542.4" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >94</text>
+<rect x="656.5" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="662.0" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="797.2" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="800.0" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >150</text>
+<rect x="939.8" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="942.6" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >181</text>
+<rect x="1050.2" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1053.0" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >205</text>
+<rect x="1208.5" y="210.0" width="5.5" height="368.0" fill="none" stroke="#a8875a" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1211.2" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >239.4</text>
+<text x="662.0" y="599.5" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >119.4 | 120.6</text>
+<text x="96.5" y="599.5" font-size="10" fill="#8a91a0" text-anchor="end" font-weight="normal" >ribs at x</text>
+<line x1="662.0" y1="190.7" x2="662.0" y2="597.3" stroke="#1d2433" stroke-width="1.6"/>
+<circle cx="662.0" cy="256.0" r="4" fill="#1d2433"/>
+<circle cx="662.0" cy="394.0" r="4" fill="#1d2433"/>
+<circle cx="662.0" cy="532.0" r="4" fill="#1d2433"/>
+<text x="654.0" y="260.0" font-size="11" fill="#1d2433" text-anchor="end" font-weight="normal" >3 × M6 × 40 through both joint ribs</text>
+<rect x="524.0" y="338.8" width="276.0" height="110.4" fill="none" stroke="#5b7fb5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="524.0" y="338.8" width="276.0" height="5.5" fill="#bcd3f2" stroke="#5b7fb5" stroke-width="0.6" opacity="0.6"/>
+<rect x="524.0" y="373.8" width="276.0" height="5.5" fill="#bcd3f2" stroke="#5b7fb5" stroke-width="0.6" opacity="0.6"/>
+<rect x="524.0" y="408.7" width="276.0" height="5.5" fill="#bcd3f2" stroke="#5b7fb5" stroke-width="0.6" opacity="0.6"/>
+<rect x="524.0" y="443.7" width="276.0" height="5.5" fill="#bcd3f2" stroke="#5b7fb5" stroke-width="0.6" opacity="0.6"/>
+<rect x="602.2" y="379.3" width="27.6" height="29.4" fill="#a8875a" stroke="#1d2433" stroke-width="0.8" />
+<rect x="694.2" y="379.3" width="27.6" height="29.4" fill="#a8875a" stroke="#1d2433" stroke-width="0.8" />
+<text x="528.0" y="332.8" font-size="11" fill="#5b7fb5" text-anchor="start" font-weight="normal" >ramp footprint: four formers; two pads on the deck locate it</text>
+<circle cx="312.4" cy="325.0" r="25.3" fill="none" stroke="#e8463c" stroke-width="2.4"/>
+<circle cx="312.4" cy="313.5" r="1.8" fill="#1d2433"/>
+<circle cx="312.4" cy="336.5" r="1.8" fill="#1d2433"/>
+<circle cx="353.8" cy="486.0" r="25.3" fill="none" stroke="#f28c28" stroke-width="2.4"/>
+<circle cx="353.8" cy="474.5" r="1.8" fill="#1d2433"/>
+<circle cx="353.8" cy="497.5" r="1.8" fill="#1d2433"/>
+<circle cx="441.2" cy="281.3" r="25.3" fill="none" stroke="#2fa8e0" stroke-width="2.4"/>
+<circle cx="441.2" cy="269.8" r="1.8" fill="#1d2433"/>
+<circle cx="441.2" cy="292.8" r="1.8" fill="#1d2433"/>
+<circle cx="473.4" cy="449.2" r="25.3" fill="none" stroke="#9b59d0" stroke-width="2.4"/>
+<circle cx="473.4" cy="437.7" r="1.8" fill="#1d2433"/>
+<circle cx="473.4" cy="460.7" r="1.8" fill="#1d2433"/>
+<circle cx="850.6" cy="338.8" r="25.3" fill="none" stroke="#e8463c" stroke-width="2.4"/>
+<circle cx="850.6" cy="327.3" r="1.8" fill="#1d2433"/>
+<circle cx="850.6" cy="350.3" r="1.8" fill="#1d2433"/>
+<circle cx="882.8" cy="506.7" r="25.3" fill="none" stroke="#f28c28" stroke-width="2.4"/>
+<circle cx="882.8" cy="495.2" r="1.8" fill="#1d2433"/>
+<circle cx="882.8" cy="518.2" r="1.8" fill="#1d2433"/>
+<circle cx="970.2" cy="302.0" r="25.3" fill="none" stroke="#2fa8e0" stroke-width="2.4"/>
+<circle cx="970.2" cy="290.5" r="1.8" fill="#1d2433"/>
+<circle cx="970.2" cy="313.5" r="1.8" fill="#1d2433"/>
+<circle cx="1011.6" cy="463.0" r="25.3" fill="none" stroke="#9b59d0" stroke-width="2.4"/>
+<circle cx="1011.6" cy="451.5" r="1.8" fill="#1d2433"/>
+<circle cx="1011.6" cy="474.5" r="1.8" fill="#1d2433"/>
+<polygon points="202.0,210.0 294.0,210.0 248.0,256.0" fill="#f5c518" stroke="#b88f00" stroke-width="1" opacity="0.8"/>
+<polygon points="777.0,210.0 869.0,210.0 823.0,256.0" fill="#f5c518" stroke="#b88f00" stroke-width="1" opacity="0.8"/>
+<polygon points="455.0,578.0 547.0,578.0 501.0,532.0" fill="#f5c518" stroke="#b88f00" stroke-width="1" opacity="0.8"/>
+<polygon points="1030.0,578.0 1122.0,578.0 1076.0,532.0" fill="#f5c518" stroke="#b88f00" stroke-width="1" opacity="0.8"/>
+<circle cx="1122.0" cy="394.0" r="25.5" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+<text x="1122.0" y="398.0" font-size="11" fill="#1d2433" text-anchor="middle" font-weight="normal" >⌀11.1</text>
+<text x="312.4" y="572.0" font-size="11" fill="#4a5263" text-anchor="middle" font-weight="normal" >each post: two screws up through the deck, ±2.5 from its centre</text>
+<line x1="104.5" y1="182.5" x2="662.0" y2="182.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="104.5" y1="177.5" x2="104.5" y2="187.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="662.0" y1="177.5" x2="662.0" y2="187.5" stroke="#4a5263" stroke-width="1.2"/>
+<text x="383.2" y="172.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 383.2 172.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">121.2 (tee half)</text>
+<line x1="662.0" y1="182.5" x2="1219.5" y2="182.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="662.0" y1="177.5" x2="662.0" y2="187.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1219.5" y1="177.5" x2="1219.5" y2="187.5" stroke="#4a5263" stroke-width="1.2"/>
+<text x="940.8" y="172.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 940.8 172.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">121.2 (cup half)</text>
+<line x1="1247.5" y1="204.5" x2="1247.5" y2="583.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1252.5" y1="204.5" x2="1242.5" y2="204.5" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1252.5" y1="583.5" x2="1242.5" y2="583.5" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1259.5" y="394.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1259.5 394.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">82.4</text>
+<text x="40.0" y="668.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >2. Cut across the lane at the ramp's crest, looking toward the cup</text>
+<line x1="145.6" y1="960.0" x2="790.4" y2="960.0" stroke="#1d2433" stroke-width="2"/>
+<rect x="212.6" y="836.0" width="7.4" height="124.0" fill="#1f3a6e" stroke="#14264a" stroke-width="1" />
+<rect x="716.0" y="836.0" width="7.4" height="124.0" fill="#1f3a6e" stroke="#14264a" stroke-width="1" />
+<rect x="212.6" y="833.0" width="7.4" height="3.0" fill="#f5c518" stroke="#b88f00" stroke-width="0.6" />
+<rect x="716.0" y="833.0" width="7.4" height="3.0" fill="#f5c518" stroke="#b88f00" stroke-width="0.6" />
+<rect x="220.0" y="910.4" width="496.0" height="49.6" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<text x="468.0" y="939.2" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >joint rib 80 × 8 (bolted to its twin)</text>
+<rect x="220.0" y="903.0" width="496.0" height="7.4" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="220.0" y="898.0" width="173.6" height="5.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="0.6" />
+<rect x="542.4" y="898.0" width="173.6" height="5.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="0.6" />
+<rect x="393.6" y="867.9" width="7.4" height="35.0" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="440.7" y="867.9" width="7.4" height="35.0" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="487.8" y="867.9" width="7.4" height="35.0" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="535.0" y="867.9" width="7.4" height="35.0" fill="#e9d6b4" stroke="#a8875a" stroke-width="1" />
+<rect x="393.6" y="866.0" width="148.8" height="2.0" fill="#5b7fb5" stroke="#5b7fb5" stroke-width="0.5" />
+<rect x="448.2" y="888.1" width="39.7" height="14.9" fill="#a8875a" stroke="#1d2433" stroke-width="0.8" />
+<rect x="359.5" y="805.0" width="68.2" height="98.0" fill="#e8463c" stroke="#8a91a0" stroke-width="0.8" opacity="0.35"/>
+<rect x="585.8" y="805.0" width="68.2" height="98.0" fill="#f28c28" stroke="#8a91a0" stroke-width="0.8" opacity="0.35"/>
+<circle cx="306.8" cy="884.8" r="13.2" fill="#fff" stroke="#1d2433" stroke-width="1.3"/>
+<circle cx="629.2" cy="884.8" r="13.2" fill="#fff" stroke="#1d2433" stroke-width="1.3"/>
+<circle cx="468.0" cy="853.8" r="13.2" fill="#fff" stroke="#1d2433" stroke-width="1.3"/>
+<line x1="220.0" y1="984.0" x2="393.6" y2="984.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="220.0" y1="979.0" x2="220.0" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="393.6" y1="979.0" x2="393.6" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="306.8" y="996.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 306.8 996.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">28</text>
+<line x1="393.6" y1="984.0" x2="542.4" y2="984.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="393.6" y1="979.0" x2="393.6" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="542.4" y1="979.0" x2="542.4" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="468.0" y="996.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 468.0 996.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">ramp 24</text>
+<line x1="542.4" y1="984.0" x2="716.0" y2="984.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="542.4" y1="979.0" x2="542.4" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="716.0" y1="979.0" x2="716.0" y2="989.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="629.2" y="996.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 629.2 996.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">28</text>
+<line x1="182.6" y1="960.0" x2="182.6" y2="910.4" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="177.6" y1="960.0" x2="187.6" y2="960.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="177.6" y1="910.4" x2="187.6" y2="910.4" stroke="#4a5263" stroke-width="1.2"/>
+<text x="169.6" y="935.2" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 169.6 935.2)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">8</text>
+<line x1="182.6" y1="910.4" x2="182.6" y2="903.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="177.6" y1="910.4" x2="187.6" y2="910.4" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="177.6" y1="903.0" x2="187.6" y2="903.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="169.6" y="906.7" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 169.6 906.7)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">1.2</text>
+<line x1="148.6" y1="960.0" x2="148.6" y2="898.0" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="143.6" y1="960.0" x2="153.6" y2="960.0" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="143.6" y1="898.0" x2="153.6" y2="898.0" stroke="#1d2433" stroke-width="1.2"/>
+<text x="135.6" y="929.0" font-size="12" fill="#1d2433" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 135.6 929.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">10</text>
+<line x1="148.6" y1="898.0" x2="148.6" y2="836.0" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="143.6" y1="898.0" x2="153.6" y2="898.0" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="143.6" y1="836.0" x2="153.6" y2="836.0" stroke="#1d2433" stroke-width="1.2"/>
+<text x="135.6" y="867.0" font-size="12" fill="#1d2433" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 135.6 867.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">10</text>
+<line x1="749.4" y1="903.0" x2="749.4" y2="867.0" stroke="#5b7fb5" stroke-width="1.2"/>
+<line x1="744.4" y1="903.0" x2="754.4" y2="903.0" stroke="#5b7fb5" stroke-width="1.2"/>
+<line x1="744.4" y1="867.0" x2="754.4" y2="867.0" stroke="#5b7fb5" stroke-width="1.2"/>
+<text x="737.4" y="885.0" font-size="11" fill="#5b7fb5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 737.4 885.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">5.8</text>
+<text x="468.0" y="827.9" font-size="11" fill="#5b7fb5" text-anchor="middle" font-weight="normal" >1.5 mm polycarbonate skin on four formers</text>
+<text x="1000.0" y="700.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >3. The ramp's formers: height above the deck (cm)</text>
+<text x="1150.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >0</text>
+<text x="1150.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >0.65</text>
+<text x="1212.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >5</text>
+<text x="1212.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >0.98</text>
+<text x="1274.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >10</text>
+<text x="1274.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >1.90</text>
+<text x="1336.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >15</text>
+<text x="1336.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >3.15</text>
+<text x="1398.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >20</text>
+<text x="1398.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >4.40</text>
+<text x="1460.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >25</text>
+<text x="1460.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >5.32</text>
+<text x="1522.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="middle" font-weight="normal" >30</text>
+<text x="1522.0" y="752.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >5.65</text>
+<text x="1000.0" y="730.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >from the end</text>
+<text x="1000.0" y="752.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >height</text>
+<text x="1000.0" y="778.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Mirror after 30 (the crest); 60 long. Same numbers as Rev 08's workshop page, in cm.</text>
+<rect x="1040.0" y="820.0" width="480.0" height="240.0" fill="none" stroke="#8a91a0" stroke-width="0.8" stroke-dasharray="4 3"/>
+<path d="M1040.0,1060.0 L1040.0,1034.0 L1048.0,1033.5 L1056.0,1031.8 L1064.0,1029.1 L1072.0,1025.4 L1080.0,1020.6 L1088.0,1014.9 L1096.0,1008.3 L1104.0,1000.9 L1112.0,992.8 L1120.0,984.0 L1128.0,974.7 L1136.0,964.9 L1144.0,954.8 L1152.0,944.5 L1160.0,934.0 L1168.0,923.5 L1176.0,913.2 L1184.0,903.1 L1192.0,893.3 L1200.0,884.0 L1208.0,875.2 L1216.0,867.1 L1224.0,859.7 L1232.0,853.1 L1240.0,847.4 L1248.0,842.6 L1256.0,838.9 L1264.0,836.2 L1272.0,834.5 L1280.0,834.0 L1288.0,834.5 L1296.0,836.2 L1304.0,838.9 L1312.0,842.6 L1320.0,847.4 L1328.0,853.1 L1336.0,859.7 L1344.0,867.1 L1352.0,875.2 L1360.0,884.0 L1368.0,893.3 L1376.0,903.1 L1384.0,913.2 L1392.0,923.5 L1400.0,934.0 L1408.0,944.5 L1416.0,954.8 L1424.0,964.9 L1432.0,974.7 L1440.0,984.0 L1448.0,992.8 L1456.0,1000.9 L1464.0,1008.3 L1472.0,1014.9 L1480.0,1020.6 L1488.0,1025.4 L1496.0,1029.1 L1504.0,1031.8 L1512.0,1033.5 L1520.0,1034.0 L1520.0,1060.0 Z" fill="#e9d6b4" stroke="#a8875a" stroke-width="1.2"/>
+<line x1="1040.0" y1="1060.0" x2="1040.0" y2="1034.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1120.0" y1="1060.0" x2="1120.0" y2="984.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1200.0" y1="1060.0" x2="1200.0" y2="884.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1280.0" y1="1060.0" x2="1280.0" y2="834.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1360.0" y1="1060.0" x2="1360.0" y2="884.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1440.0" y1="1060.0" x2="1440.0" y2="984.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1520.0" y1="1060.0" x2="1520.0" y2="1034.0" stroke="#a8875a" stroke-width="0.6"/>
+<line x1="1040.0" y1="1078.0" x2="1520.0" y2="1078.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1040.0" y1="1073.0" x2="1040.0" y2="1083.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1520.0" y1="1073.0" x2="1520.0" y2="1083.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1280.0" y="1090.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1280.0 1090.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">60</text>
+<text x="1280.0" y="810.0" font-size="11" fill="#8a91a0" text-anchor="middle" font-weight="normal" >one former in its 60 × 6 blank (dashed); heights drawn ×5 to read</text>
+<text x="40.0" y="1080.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Building it (Rev 08's workshop pages, in cm)</text>
+<text x="40.0" y="1110.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Measure first: the plywood's thickness t and the finished grass g. Ends and sign = 80 + 2t; ribs = 10 − t − g. Rev 08 assumes t 1.2, g 0.8.</text>
+<text x="40.0" y="1132.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Shop: sheets B7 and B8 (for-the-carpenter/hole-08-cutting.png), all rectangles. No holes at the shop. Keep E1's 10 cm trim for the ramp pads.</text>
+<text x="40.0" y="1154.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Each half: glue and screw the deck onto five ribs (four 3.5 × 35 screws a rib at y 6, 28, 52, 74), the side rails onto the rib ends,</text>
+<text x="40.0" y="1176.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   and the end panel onto the outer rib (five 3.5 × 20). The joint end has no panel: its rib sits flush with the deck edge.</text>
+<text x="40.0" y="1198.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Clamp the two halves level, drill both joint ribs together at y 10, 40, 70, 4 above the floor: three M6 × 40 bolts, washers, locknuts.</text>
+<text x="40.0" y="1220.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Mock-up before any hole: grass loose, bumpers as offcut pipe, the ramp taped. Play slow, firm and side-route putts (the plan sheet's checks).</text>
+<text x="40.0" y="1242.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Then: the 11.1 cup bore (try it in scrap first), the turf cut-outs, the posts (two discs glued in the bottom, a cap on top, two screws</text>
+<text x="40.0" y="1264.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   up through the deck), the wedges (seven triangles glued, tip rounded, two 4 × 40 screws through the rail) and the ramp (pads glued on the deck).</text>
+<text x="40.0" y="1286.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Cup: 8 of pipe in the bore on a disc, a 0.3 soft pad: 6.5 deep (design rules: 6–6.8).</text>
+<text x="40.0" y="1308.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. Paint: navy rails, a yellow top edge, lightning bolts. The sign bolts outside the cup end with two removable bolts.</text>
+<text x="40.0" y="1330.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Transport: posts, wedges, ramp, sign and grass off; unbolt; two halves 121.2 × 82.4 × 20, about the size of hole 2's modules.</text>
+<text x="40.0" y="1376.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 2 sheets of 12 mm, B7 and B8 (S$47.48), added once to the holes 1–7 order. Cutting: for-the-carpenter/hole-08-cutting.png.</text>
+<text x="40.0" y="1540.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's drawing of the Rev 08 package (18 Dec); for the team to check. Heights above the floor. Nothing tested.</text>
+</svg>

@@ -3,7 +3,7 @@
 Usage:  python3 tools/make_cut_list.py
 Writes: for-the-carpenter/all-holes.svg and .png
 The diagrams come from tools/make_yard_sheets.py (hole 1), tools/make_hole02_sheets.py (hole 2), tools/make_hole04_build.py (hole 4),
-tools/make_hole05_build.py (hole 5), tools/make_hole06_build.py (hole 6) and tools/make_hole07_build.py (hole 7): change a size
+tools/make_hole05_build.py (hole 5), tools/make_hole06_build.py (hole 6), tools/make_hole07_build.py (hole 7) and tools/make_hole08_build.py (hole 8): change a size
 there, re-run those and then this. The text version is for-the-carpenter/README.md; keep the two in step.
 PNGs need node and Playwright (pre-installed in cloud sessions).
 """
@@ -17,6 +17,7 @@ import make_hole04_build as H4M       # noqa: E402
 import make_hole05_build as H5M       # noqa: E402
 import make_hole06_build as H6M       # noqa: E402
 import make_hole07_build as H7M       # noqa: E402
+import make_hole08_build as H8M       # noqa: E402
 
 from make_yard_sheets import ROOT, INK, INK2, EST, PRICES, t, render, wrap_svg  # noqa: E402
 
@@ -33,6 +34,8 @@ HOLES = [
      H6M.cutting_sheet, "p6"),
     ("Hole 7, the Bridge", "build OK'd 17 Dec, bridge 20 wide: cut it", len(H7M.pack()), 0,
      H7M.cutting_sheet, "p7"),
+    ("Hole 8, Midnight Pinball", "chosen 18 Dec, Rev 08 sheets B7 + B8: cut after the full-size mock-up", len(H8M.pack()), 0,
+     H8M.cutting_sheet, "p8"),
 ]
 
 

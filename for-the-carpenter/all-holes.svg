@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="11149" viewBox="0 0 1920 11149" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="11149" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="12289" viewBox="0 0 1920 12289" font-family="Helvetica, Arial, sans-serif"><title>Plywood cut list, all holes</title><rect width="1920" height="12289" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="28" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood cut list: every hole so far (16 Dec). All sizes in cm</text>
-<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 18 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$450.82 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
+<text x="40.0" y="84.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy: 20 sheets of 12 mm and 2 of 3.6 mm plywood, each 122 × 244 cm: S$498.30 incl. GST at Sing Mah Hup Kee's prices (1078 Eunos Ave 6).</text>
 <text x="40.0" y="108.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop makes the straight cuts (squares, strips, pieces across the sheet). At home: the island circle, the diagonals, arcs, short trims and the cup holes. Saw cuts allow 0.3–0.4 cm.</text>
 <text x="40.0" y="140.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 1, Statue of Liberty: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 16 Dec: cut it.</text>
 <text x="40.0" y="164.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 2, Bike wheels: 4 × 12 mm (S$94.96); settled 16 Dec: cut it (measure the wheels before cutting the slots).</text>
@@ -9,8 +9,9 @@
 <text x="40.0" y="236.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 5, the Arcade Board: 2 × 12 mm + 1 × 3.6 mm (S$59.23); settled 17 Dec: cut it.</text>
 <text x="40.0" y="260.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 6, Pipes: 3 × 12 mm (S$71.22); build OK'd 17 Dec, with the four play fixes: cut it.</text>
 <text x="40.0" y="284.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >• Hole 7, the Bridge: 2 × 12 mm (S$47.48); build OK'd 17 Dec, bridge 20 wide: cut it.</text>
-<line x1="30" y1="332" x2="1329" y2="332" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="338" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
+<text x="40.0" y="308.0" font-size="15" fill="#b0552e" text-anchor="start" font-weight="normal" >• Hole 8, Midnight Pinball: 2 × 12 mm (S$47.48); chosen 18 Dec, Rev 08 sheets B7 + B8: cut after the full-size mock-up.</text>
+<line x1="30" y1="356" x2="1329" y2="356" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="362" xmlns="http://www.w3.org/2000/svg" width="1309" height="1699" viewBox="0 0 1309 1699" font-family="Helvetica, Arial, sans-serif"><title>Hole 1 cutting diagram</title><rect width="1309" height="1699" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1, version 2 with the ramp fix: plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Three 4 × 8 ft sheets (122 × 244 cm). Saw cuts allow 0.3 cm. Hatched = spare for the next holes. Ask the shop to make the long straight cuts; curves are cut at home with a jigsaw.</text>
 <text x="60.0" y="116.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 1 · sheet A: 12 mm plywood, 122 × 244 cm (S$23.74 incl. GST)</text>
@@ -125,8 +126,8 @@
 <text x="913.6" y="1282.6" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >other holes.</text>
 </svg>
 
-<line x1="30" y1="2061" x2="1369" y2="2061" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="2067" xmlns="http://www.w3.org/2000/svg" width="1349" height="2209" viewBox="0 0 1349 2209" font-family="Helvetica, Arial, sans-serif"><title>Hole 2 cutting diagram</title><rect width="1349" height="2209" fill="#ffffff"/>
+<line x1="30" y1="2085" x2="1369" y2="2085" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="2091" xmlns="http://www.w3.org/2000/svg" width="1349" height="2209" viewBox="0 0 1349 2209" font-family="Helvetica, Arial, sans-serif"><title>Hole 2 cutting diagram</title><rect width="1349" height="2209" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 2, version 3 (10 cm deck, wheels through slots): plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Four 12 mm sheets (122 × 244 cm), S$94.96 at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. Hatched or white = spare. Settled 16 Dec: cut it.</text>
 <text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half and one half of D into 8.8 cm strips. Short trims, slots and the cup hole are done at home.</text>
@@ -342,8 +343,8 @@
 <text x="913.6" y="1846.4" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >drops between them onto the floor.</text>
 </svg>
 
-<line x1="30" y1="4300" x2="1399" y2="4300" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="4306" xmlns="http://www.w3.org/2000/svg" width="1379" height="1189" viewBox="0 0 1379 1189" font-family="Helvetica, Arial, sans-serif"><title>Hole 3 cutting diagram</title><rect width="1379" height="1189" fill="#ffffff"/>
+<line x1="30" y1="4324" x2="1399" y2="4324" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="4330" xmlns="http://www.w3.org/2000/svg" width="1379" height="1189" viewBox="0 0 1379 1189" font-family="Helvetica, Arial, sans-serif"><title>Hole 3 cutting diagram</title><rect width="1379" height="1189" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 3, Loop: plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Two 12 mm sheets (122 × 244 cm), S$47.48 at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. Hatched or white = spare. Settled 17 Dec: cut it.</text>
 <text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: rip sheet A down the middle and cross-cut the two tops; rip sheet B into six 8.8 strips and four 10 strips, then cut each strip at the module length. The notch, cup hole, taxis and trims are done at home.</text>
@@ -469,8 +470,8 @@
 <text x="913.6" y="945.8" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >the spare strip.</text>
 </svg>
 
-<line x1="30" y1="5519" x2="1612" y2="5519" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="5525" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 4 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
+<line x1="30" y1="5543" x2="1612" y2="5543" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="5549" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 4 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 4, the Subway Car: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood, 122 × 244 (S$71.22 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#b0552e" text-anchor="start" font-weight="normal" >Settled 17 Dec: cut it. Every part is a rectangle. At home: the cup hole and the 6 pole holes (20 mm).</text>
@@ -754,8 +755,8 @@
 <text x="822.0" y="650.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Non-slip underlay under the modules</text>
 </svg>
 
-<line x1="30" y1="7053" x2="1920" y2="7053" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="7059" xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420" font-family="Helvetica, Arial, sans-serif"><title>Hole 5 cutting</title><rect width="1900" height="1420" fill="#ffffff"/>
+<line x1="30" y1="7077" x2="1920" y2="7077" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="7083" xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420" font-family="Helvetica, Arial, sans-serif"><title>Hole 5 cutting</title><rect width="1900" height="1420" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 5, the Arcade Board: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Three sheets of 122 × 244: two of 12 mm and one of 3.6 mm (S$59.23 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); cut the diagonal, the curves, 1A's notch and the holes at home. Measure the car: the longest pieces are 151 cm.</text>
@@ -949,8 +950,8 @@
 <text x="822.0" y="1066.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Optional: warm-white LED string; suction-cup ball pick-ups</text>
 </svg>
 
-<line x1="30" y1="8503" x2="1612" y2="8503" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="8509" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
+<line x1="30" y1="8527" x2="1612" y2="8527" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="8533" xmlns="http://www.w3.org/2000/svg" width="1592" height="1504" viewBox="0 0 1592 1504" font-family="Helvetica, Arial, sans-serif"><title>Hole 6 cutting</title><rect width="1592" height="1504" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 6, Pipes (round 4): cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >3 sheets of 12 mm plywood, 122 × 244 (S$71.22 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle. At home: the corner off 5E, the bevel (5C) and bank (7C) trimmed to fit, the mouths (4B), the arches (4C) and the cup hole (6C).</text>
@@ -1186,8 +1187,8 @@
 <text x="822.0" y="930.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint for the box and its lid (the names come later); non-slip underlay under the modules</text>
 </svg>
 
-<line x1="30" y1="10037" x2="1572" y2="10037" stroke="#4a5263" stroke-width="3"/>
-<svg x="0" y="10043" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
+<line x1="30" y1="10061" x2="1572" y2="10061" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="10067" xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >2 sheets of 12 mm plywood, 122 × 244 (S$47.48 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
 <text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). The bridge parts are 180 long: keep them whole.</text>
@@ -1323,6 +1324,135 @@
 <text x="822.0" y="573.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Metallic grey paint for the bridge; stone grey for the towers</text>
 <text x="822.0" y="592.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4 small angle brackets, 30 mm screws, PVA glue; non-slip underlay under the platforms</text>
 <text x="822.0" y="611.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Two printed towers (about 16–24 h, 1.5–2 kg, estimate); cord and two battery LED strings</text>
+</svg>
+
+<line x1="30" y1="11177" x2="1612" y2="11177" stroke="#4a5263" stroke-width="3"/>
+<svg x="0" y="11183" xmlns="http://www.w3.org/2000/svg" width="1592" height="1086" viewBox="0 0 1592 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 8 cutting</title><rect width="1592" height="1086" fill="#ffffff"/>
+<text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 8, Midnight Pinball: cutting diagram and parts (cm)</text>
+<text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >2 sheets of 12 mm plywood, 122 × 244 (S$47.48 at Sing Mah Hup Kee's prices), called B7 and B8 in the Rev 08 order. Saw allowance 0.4 between parts.</text>
+<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Laid out exactly as Rev 08's pages 18–19 (in mm there). Every part is a rectangle; F, W and P are blanks shaped at home after the mock-up.</text>
+<text x="40.0" y="158.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 8 · 12 mm sheet B7 · decks and side rails</text>
+<rect x="40.0" y="170.0" width="732.0" height="366.0" fill="#f3f3f3" stroke="#1d2433" stroke-width="1.4" stroke-dasharray="0"/>
+<rect x="40.0" y="170.0" width="360.0" height="240.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="294.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >D1 deck 120 × 80</text>
+<rect x="401.2" y="170.0" width="360.0" height="240.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="581.2" y="294.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >D2 deck 120 × 80</text>
+<rect x="40.0" y="411.2" width="360.0" height="60.0" fill="#c9d3ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="445.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >S1 side rail 120 × 20</text>
+<rect x="401.2" y="411.2" width="360.0" height="60.0" fill="#c9d3ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="581.2" y="445.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >S2 side rail 120 × 20</text>
+<rect x="40.0" y="472.4" width="360.0" height="60.0" fill="#c9d3ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="220.0" y="506.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >S3 side rail 120 × 20</text>
+<rect x="401.2" y="472.4" width="360.0" height="60.0" fill="#c9d3ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="581.2" y="506.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >S4 side rail 120 × 20</text>
+<text x="40.0" y="576.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 8 · 12 mm sheet B8 · ends, sign, ribs and blanks</text>
+<rect x="40.0" y="588.0" width="732.0" height="366.0" fill="#f3f3f3" stroke="#1d2433" stroke-width="1.4" stroke-dasharray="0"/>
+<rect x="40.0" y="588.0" width="247.2" height="90.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="163.6" y="637.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >N sign 82.4 × 30</text>
+<rect x="288.4" y="588.0" width="247.2" height="90.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="412.0" y="637.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >E1 end 82.4 × 30 → 20</text>
+<rect x="536.8" y="588.0" width="180.0" height="90.0" fill="#bcd3f2" stroke="#1d2433" stroke-width="0.9" />
+<text x="626.8" y="637.0" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >F ramp 60 × 30</text>
+<rect x="40.0" y="679.2" width="247.2" height="60.0" fill="#e3efd9" stroke="#1d2433" stroke-width="0.9" />
+<text x="163.6" y="713.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >E2 end 82.4 × 20</text>
+<rect x="288.4" y="679.2" width="222.0" height="60.0" fill="#fde9a8" stroke="#1d2433" stroke-width="0.9" />
+<text x="399.4" y="713.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W1 wedge blank 74 × 20</text>
+<rect x="511.6" y="679.2" width="222.0" height="60.0" fill="#fde9a8" stroke="#1d2433" stroke-width="0.9" />
+<text x="622.6" y="713.2" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W2 wedge blank 74 × 20</text>
+<rect x="40.0" y="740.4" width="222.0" height="60.0" fill="#fde9a8" stroke="#1d2433" stroke-width="0.9" />
+<text x="151.0" y="774.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W3 wedge blank 74 × 20</text>
+<rect x="263.2" y="740.4" width="222.0" height="60.0" fill="#fde9a8" stroke="#1d2433" stroke-width="0.9" />
+<text x="374.2" y="774.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >W4 wedge blank 74 × 20</text>
+<rect x="486.4" y="740.4" width="174.0" height="60.0" fill="#f4d9c6" stroke="#1d2433" stroke-width="0.9" />
+<text x="573.4" y="774.4" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >P3 plugs 58 × 20 → 11</text>
+<rect x="40.0" y="801.6" width="345.0" height="33.0" fill="#f4d9c6" stroke="#1d2433" stroke-width="0.9" />
+<text x="212.5" y="822.1" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >P1 plug blank 115 × 11</text>
+<rect x="386.2" y="801.6" width="345.0" height="33.0" fill="#f4d9c6" stroke="#1d2433" stroke-width="0.9" />
+<text x="558.7" y="822.1" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >P2 plug blank 115 × 11</text>
+<rect x="40.0" y="835.8" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="160.0" y="851.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R1 rib 80 × 8</text>
+<rect x="281.2" y="835.8" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="401.2" y="851.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R2 rib 80 × 8</text>
+<rect x="522.4" y="835.8" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="642.4" y="851.8" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R3 rib 80 × 8</text>
+<rect x="40.0" y="861.0" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="160.0" y="877.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R4 rib 80 × 8</text>
+<rect x="281.2" y="861.0" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="401.2" y="877.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R5 rib 80 × 8</text>
+<rect x="522.4" y="861.0" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="642.4" y="877.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R6 rib 80 × 8</text>
+<rect x="40.0" y="886.2" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="160.0" y="902.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R7 rib 80 × 8</text>
+<rect x="281.2" y="886.2" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="401.2" y="902.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R8 rib 80 × 8</text>
+<rect x="522.4" y="886.2" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="642.4" y="902.2" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R9 rib 80 × 8</text>
+<rect x="40.0" y="911.4" width="240.0" height="24.0" fill="#e4e7ea" stroke="#1d2433" stroke-width="0.9" />
+<text x="160.0" y="927.4" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >R10 rib 80 × 8</text>
+<text x="538.0" y="927.4" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >offcut 163.6 × 8: keep</text>
+<text x="748.0" y="768.0" font-size="10" fill="#8a91a0" text-anchor="middle" font-weight="normal" >keep</text>
+<text x="822.0" y="160.0" font-size="20" fill="#1d2433" text-anchor="start" font-weight="bold" >Parts (all 12 mm; mark each 8·ID)</text>
+<text x="822.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >ID</text>
+<text x="892.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Part</text>
+<text x="1102.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Size</text>
+<text x="1202.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Qty</text>
+<text x="1242.0" y="188.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="bold" >Note</text>
+<text x="822.0" y="215.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >D1–D2</text>
+<text x="892.0" y="215.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >decks (tee half, cup half)</text>
+<text x="1102.0" y="215.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >120 × 80</text>
+<text x="1202.0" y="215.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1242.0" y="215.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >a matched pair; mark the joint edges; no holes at the shop</text>
+<text x="822.0" y="236.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S1–S4</text>
+<text x="892.0" y="236.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >side rails</text>
+<text x="1102.0" y="236.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >120 × 20</text>
+<text x="1202.0" y="236.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1242.0" y="236.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >stand on the floor outside the deck: 10 above the grass</text>
+<text x="822.0" y="257.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >E1–E2</text>
+<text x="892.0" y="257.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >end panels</text>
+<text x="1102.0" y="257.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >82.4 × 20</text>
+<text x="1202.0" y="257.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1242.0" y="257.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >cover the deck and both rails' ends; E1 ripped from 30, keep the trim</text>
+<text x="822.0" y="278.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >N</text>
+<text x="892.0" y="278.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >skyline sign</text>
+<text x="1102.0" y="278.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >82.4 × 30</text>
+<text x="1202.0" y="278.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="278.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >outside the cup end, two removable bolts; skyline cut at home</text>
+<text x="822.0" y="299.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >R1–R10</text>
+<text x="892.0" y="299.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ribs</text>
+<text x="1102.0" y="299.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >80 × 8</text>
+<text x="1202.0" y="299.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >10</text>
+<text x="1242.0" y="299.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >five a half; at x 0.6, 30, 60, 94, 119.4 | 120.6, 150, 181, 205, 239.4</text>
+<text x="822.0" y="320.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >F</text>
+<text x="892.0" y="320.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ramp blank</text>
+<text x="1102.0" y="320.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >60 × 30</text>
+<text x="1202.0" y="320.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="320.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >home: four 60 × 6 formers, shaped to the profile</text>
+<text x="822.0" y="341.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >W1–W4</text>
+<text x="892.0" y="341.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >wedge blanks</text>
+<text x="1102.0" y="341.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >74 × 20</text>
+<text x="1202.0" y="341.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >4</text>
+<text x="1242.0" y="341.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >home: seven 10 × 20 each → 28 triangles → 4 wedges of 7</text>
+<text x="822.0" y="362.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >P1–P2</text>
+<text x="892.0" y="362.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >plug blanks</text>
+<text x="1102.0" y="362.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >115 × 11</text>
+<text x="1202.0" y="362.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1242.0" y="362.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >home: ten 11 × 11 squares each</text>
+<text x="822.0" y="383.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >P3</text>
+<text x="892.0" y="383.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >plug blank</text>
+<text x="1102.0" y="383.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >58 × 11</text>
+<text x="1202.0" y="383.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1242.0" y="383.0" font-size="11.5" fill="#8a91a0" text-anchor="start" font-weight="normal" >ripped from 20; home: five squares → 25 discs in all</text>
+<text x="822.0" y="417.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Before the shop cuts</text>
+<text x="822.0" y="439.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >B7 needs 240.8 × 121.2 usable after squaring. Measure the sheet's thickness: if it isn't 1.2,</text>
+<text x="822.0" y="458.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >ends and sign become 80 + 2t and ribs 10 − t − grass (Rev 08's formula)</text>
+<text x="822.0" y="477.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >If 8 cm is below the shop's narrowest rip, take the last 39.4 panel home whole</text>
+<text x="822.0" y="516.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Also needed (not plywood)</text>
+<text x="822.0" y="538.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >≈ 150 of 110 mm uPVC: eight 15.8 posts and an 8 cup sleeve (from the course's 5.8 m length)</text>
+<text x="822.0" y="557.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >One piece of 8 mm grass ≥ 242 × 82 (1 × 2 m pieces are too short: ask for a roll cut)</text>
+<text x="822.0" y="576.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Flexible polycarbonate 63 × 24 × 0.15 for the ramp's skin; check it bends to a 36.5 radius cold</text>
+<text x="822.0" y="595.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3 × M6 × 40 bolts, washers, locknuts; 3.5 × 35, 3.5 × 30, 3.5 × 20 and 4 × 40 screws; PVA; PVC-to-wood glue</text>
+<text x="822.0" y="614.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >A 0.3 soft pad for the cup; a 111 mm hole saw (shared); edge sealer</text>
+<text x="822.0" y="633.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Paint: navy, yellow, four bright bumper colours; the skyline sign's graphics; removable tape</text>
 </svg>
 
 </svg>

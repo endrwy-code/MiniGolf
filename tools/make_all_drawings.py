@@ -36,12 +36,15 @@ DRAWINGS = [
     ("7 Bridge", "How it's built", "holes/07-bridge/build.png", "Settled; build OK'd 17 Dec"),
     ("7 Bridge", "Round 1 plan (deck now painted plywood, 20 wide)", "holes/07-bridge/plan.png", "Settled 17 Dec"),
     ("7 Bridge", "Cutting diagram", "for-the-carpenter/hole-07-cutting.png", "Cut now (bridge 20 wide)"),
-    ("8 The Ball Drop", "The idea", "holes/08-ball-drop/look.png", "An idea, 17 Dec: not chosen"),
+    ("8 Midnight Pinball", "How it looks", "holes/08-midnight-pinball/look.png", "Chosen 18 Dec (Rev 08); mock-up first"),
+    ("8 Midnight Pinball", "How it plays", "holes/08-midnight-pinball/plan.png", "Chosen 18 Dec (Rev 08); mock-up first"),
+    ("8 Midnight Pinball", "How it's built", "holes/08-midnight-pinball/build.png", "Chosen 18 Dec (Rev 08); mock-up first"),
+    ("8 Midnight Pinball", "Cutting diagram (B7, B8)", "for-the-carpenter/hole-08-cutting.png", "Cut after the mock-up"),
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
 COMBINED = ("for-the-carpenter/combined-cutting-A.png", "for-the-carpenter/combined-cutting-B.png")   # tall: split by combined_pages()
-NOT_STARTED = "The 8th hole isn't chosen yet (hole 8's Ball Drop is an idea; hole 9 isn't started)."
+NOT_STARTED = "Hole 8 is Midnight Pinball (chosen 18 Dec); hole 9 isn't started."
 OUT = os.path.join(ROOT, "docs", "all-drawings.pdf")
 
 
@@ -82,7 +85,7 @@ def main():
     today = datetime.date.today().strftime("%-d %b %Y")
     rows = "".join(f"<tr><td>{i + 2}</td><td>{e[0]}</td><td>{e[1]}</td><td>{e[3]}</td></tr>" for i, e in enumerate(DRAWINGS))
     pages = [f"""<section class="cover"><h1>Countdown party mini golf: every drawing</h1>
-<p class="sub">Compiled {today} from <code>main</code>. Holes 1–7, ideas for 8 and 10, the floor plan and the combined wood order. {NOT_STARTED}
+<p class="sub">Compiled {today} from <code>main</code>. Holes 1–8, the idea for 10, the floor plan and the combined wood order. {NOT_STARTED}
 Sizes in cm. Check each hole's status before cutting: only "cut now" holes are ready.</p>
 <table><tr><th>Page</th><th>Hole</th><th>Drawing</th><th>Status</th></tr>{rows}</table></section>"""]
     for i, e in enumerate(DRAWINGS):

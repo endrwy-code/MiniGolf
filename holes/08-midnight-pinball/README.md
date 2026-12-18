@@ -17,6 +17,16 @@ Use navy rails, yellow edging, lightning graphics and a New York skyline backboa
 
 Mock up both groups of four. The earlier flat Pinball Run positions conflict with the new ramp. Check putter access, slow rolls and firm shots over the ramp and down both sides. Confirm the ramp can be secured across the module joint and removed for transport. Check for trapped or airborne balls.
 
+## Drawings (18 Dec, in cm, as for holes 1–7)
+
+- `look.png`: how it looks, from behind the tee, and the four home-made parts.
+- `plan.png`: how it plays: the routes, the bumper table, a cut along the centre line, and Claude's reading with its open questions.
+- `build.png`: how it's built: the frame without grass, a cut across the ramp, the formers' heights, the steps.
+- `plan-simple.png`: measurements only.
+- Cutting: `for-the-carpenter/hole-08-cutting.png`: B7 and B8 exactly as Rev 08 lays them out.
+
+All are made by `tools/make_hole08_build.py` and `tools/make_hole08_pinball_look.py` from the numbers at the top of the first. Change a size there and re-run both, then `tools/make_cut_list.py`. Rev 08's own mm drawings below stay the shop's copy. If a size changes, redraw them too: the tool doesn't make the PDFs.
+
 ## Rev 08 workshop package
 
 [Four workshop drawings](Midnight-Pinball-Rev08.pdf) · [Top view](layout.png) · [Full cutter order](../../for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf)

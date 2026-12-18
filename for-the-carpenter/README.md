@@ -157,6 +157,15 @@ Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm,
 - **At home:** the 111 mm cup hole in G1, 55 from its front edge on the centre line.
 - **Sheet 1** is filled to 121.2 of its 122 cm height: measure the real sheets first.
 
+## Hole 8, Midnight Pinball: chosen 18 Dec; cut after the mock-up
+
+Two sheets of 12 mm, **B7 and B8**, S$47.48, drawn in cm in `hole-08-cutting.png` exactly as Rev 08's pages 18–19 lay them out (in mm there).
+
+- **B7:** two decks 120 × 80 and four side rails 120 × 20.
+- **B8:** two end panels 82.4 × 20 (E1 ripped from 30: keep the trim), the sign 82.4 × 30, ten ribs 80 × 8, and blanks for the ramp (60 × 30), wedges (4 × 74 × 20) and post plugs (115 × 11 ×2, 58 × 11).
+
+Every part is a rectangle; nothing is drilled at the shop. Measure the plywood first: if it isn't 1.2, the ends and sign become 80 + 2t and the ribs 10 − t − grass. How it's built: `holes/08-midnight-pinball/build.png`.
+
 ## Bought with the wood (same trip if possible)
 
 - **Hole 1:**
