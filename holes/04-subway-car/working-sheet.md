@@ -82,3 +82,4 @@ The subway car fixes both. The check is in `README.md`.
 - **Figure sizes at 1:5:** standing 30 tall (true 1:5 is 34, more than the printer's 32.5); seated ≈ 22 above the car floor; feet and footprint ≈ 7 × 8; the case 10 × 4 × 13.
 - **Hours:** 4 × 4–6 h + 2 × 3–4 h + 5–7 h ≈ 27–39 h (estimate, not sliced).
 - **Not decided:** awaiting the round 4 answers.
+- **18 Dec, applied** (the team member: "update all the plans with what we have discussed"): the seven passengers are drawn into `plan.png` and `plan-simple.png`. No wood change. The ball is confirmed as 42.7 mm (Decathlon), and the gaps were checked for it. The figure count, the printer-hours and "as it lies" are still open, but they don't block cutting.

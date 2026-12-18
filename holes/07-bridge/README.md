@@ -1,10 +1,10 @@
 # Hole 7: Bridge
 
-**Status: settled (17 Dec): design and build OK'd by the team member. Bridge narrowed to 20 cm (17 Dec);** the cut list is redrawn to match. Decided: a level bridge with no walls (falling off is the miss), the Brooklyn Bridge, painted plywood (no metal sheet), 20 cm wide (no tape test needed), printed towers, hole 1's water rule, rectangular platforms, below hole 1. The cut list is ready: 2 sheets of 12 mm, S$47.48.
+**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and the new cutter PDF is Rev 09. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
-## Round 2 PROPOSAL (18 Dec, not decided): drop the river, one width, and how wide the bridge should be
+## Round 2 (18 Dec, applied): drop the river, one width, and how wide the bridge should be
 
 **The team member:**
 - the water isn't needed, the bridge is the point;
@@ -24,7 +24,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
   - it saves the 180 × 130 felt and the second roll of lawn edging;
   - the hole is 0.5 m narrower.
 - **The floor between the boards:** leave it bare, or lay a dark strip of felt (180 × 80) so it reads as "the drop". Optional.
-- **Wood:** the two side boards are new, and the goal platform shrinks. Probably still 2 sheets, but **not checked yet:** Claude redraws the cut list once this is OK'd.
+- **Wood (checked 18 Dec):** the two side boards are new and the goal platform shrinks. It's still 2 sheets of 12 mm, laid out by hand in `hole-07-cutting.png`. The combined order is still 17 + 2 sheets (Rev 09).
 
 **Is 20 cm the right width? Partly: it's on the hard side of medium.** These are estimates from the 17 Dec table, using the same aim spread (party guests ±3–4°, a guess) and hole 1's rule (a fall costs 2 strokes):
 
@@ -39,11 +39,11 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 - **Or keep 20 and move the tee forward to 10 before the bridge.** That's about as hard as 25.
 - **The aim spread is a guess, so test it (5 minutes, before batch B is cut):** two lines of masking tape 2.2 m long, a tee mark 40 before them, and 5–10 non-golfers. Try 20 and then 25. Aim for about 70% staying on.
 
-**Questions:**
-1. OK one width (82.4) with side boards instead of the river?
-2. Bare floor or a dark felt strip between the boards?
+**Applied 18 Dec** (the team member: "update all the plans with what we have discussed"):
+1. One width (82.4) with side boards: **done.**
+2. The floor between the boards: **drawn bare;** a dark felt strip 180 × 80 is optional.
 3. ~~Bridge 25 wide, or 20 with the tee moved forward?~~ **Answered 18 Dec: keep 20** (team member: "20cm is good, since a golf ball is 37mm"). Claude's correction: a golf ball is 42.67 mm across, the rules' minimum. Ball size also doesn't change whether it falls: the ball stays on while its centre is over the deck. The decision stands anyway: 20 plays hard rather than medium (≈ 3.9 average, an estimate). If the play test says it's too hard, the fix needs no recut: move the tee to 10 before the bridge.
-4. "More of the bridge": did you mean a longer bridge (say 200, with shorter platforms), or only less water?
+4. "More of the bridge": **kept at 180.** Say so if you meant a longer bridge.
 
 ## The reading (round 1)
 

@@ -1,6 +1,6 @@
 # For the carpenter: the plywood order and every cut (16–17 Dec)
 
-**Rev 08 proposal for holes 1–8** · [21-page cutter PDF](cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf). Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `cutter-sheets.pdf`. Rev 08's sizes are in mm. Hole 8's build sheets alone: [`holes/08-midnight-pinball/`](../holes/08-midnight-pinball/README.md).
+**Rev 09 for holes 1–8 (18 Dec)** · [22-page cutter PDF](cutter-sheets/MiniGolf-1-8-Cutter-Rev09.pdf): Rev 08 with **B1–B6 replaced** after hole 7 changed (no river, one width, side boards S1); page 2 says what changed. **Use Rev 09, not Rev 08.** Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `cutter-sheets.pdf`. Its sizes are in mm. Hole 8's build sheets alone: [`holes/08-midnight-pinball/`](../holes/08-midnight-pinball/README.md).
 
 **The whole order, colour-coded by hole (18 Dec):** [`colour-coded-order.png`](colour-coded-order.png) shows all 19 sheets, every piece in its hole's colour (teal 1 · green 2 · red 3 · blue 4 · orange 5 · yellow 6 · purple 7 · pink 8), with how many pieces each hole has: [`colour-coded-order.md`](colour-coded-order.md). The same colours are now on `combined-cutting-A/B.png` and the cutter sheets. **Buy 17 × 12 mm + 2 × 3.6 mm (one an uncut spare), S$427.08; no other thickness.** 341 parts in 12 mm and 14 in 3.6 mm; 278 pieces off the saw.
 
@@ -147,17 +147,18 @@ Diagram: `hole-06-cutting.png`. Build: `holes/06-pipes/build.png`. **All 12 mm, 
 - **The parts** (cm): tee deck 1A sides 121.2 × 34.8 (2), 1B back rail 60 × 34.8, 1C top 60 × 120, 1D ribs 60 × 22.8 (3); box 4A sides 70 × 37 (2), 4B front 60 × 37, 4C far wall 60 × 37, 4D floor 60 × 67.8, 4E lid 62.4 × 70, 4G stop board 21.5 × 12; green 5A 95 × 20.8, 5B 30 × 20.8, 5C bevel 45 × 20.8 (trim), 5D 63.8 × 20.8, 5E top 125 × 60, 5F ribs 60 × 8.8 (4), 5G rib 58.8 × 8.8, 6A sides 126.2 × 20.8 (2), 6B end rail 60 × 20.8, 6C top 125 × 60, 6D ribs 60 × 8.8 (4); 7A wall 36 × 10.8, 7B kicker 17 × 10.8, 7C bank 31.1 × 10.8. From offcuts: cleats and cradles (4F), the bank's back (7D, 22 × 10.8), and the funnel wedges: 7E, 8 triangles 10 wide × 12 deep, and 7F, 8 right triangles 8 × 12 (4 layers glued into each of 4 wedges, 4.8 tall; screwed to the box's front wall, 4B).
 - **At home:** the 30 × 30 corner off 5E, trim 5C and 7C to fit, three 111 mm mouths in 4B (bottoms at 24), the far wall's three arches 14 × 10 (from 10.8 up), and the 111 mm cup hole in 6C.
 
-## Hole 7, Bridge: OK'd 17 Dec; bridge 20 wide
+## Hole 7, Bridge: bridge 20 wide; no river, one width 82.4 (18 Dec)
 
-The bridge is 20 wide (team member, 17 Dec); the sizes below are for that width.
+The bridge is 20 wide (team member, 17 and 18 Dec). Since 18 Dec there's no river: the whole hole is 82.4 wide, and two side boards S1 run between the platforms. The sizes below are for that.
 
 Diagram: `hole-07-cutting.png`. Build: `holes/07-bridge/build.png`. **All 12 mm, every part a rectangle.**
 
 - **Tee platform (Brooklyn):** T1 top 70 × 80; T2 side rails 71.2 × 20.8 (2); T3 back rail 80 × 20.8; T4 ribs 80 × 8.8 (3); T5 front rails 22 × 10.8 (2).
-- **Goal platform (Manhattan):** G1 top 110 × 100; G2 side rails 111.2 × 20.8 (2); G3 back rail 100 × 20.8; G4 ribs 100 × 8.8 (4); G5 front rails 32 × 10.8 (2).
-- **Bridge (20 wide, 17 Dec):** D1 deck 180 × 20 (one piece); D2 ribs 180 × 9.6 (2); D3 spacers 17.6 × 9.6 (3). Front rails: T5 22 × 10.8 (2), G5 32 × 10.8 (2). **Cut the bridge ribs last,** to the measured grass top less the deck (plywood sold as 12 mm is often 11.5).
+- **Goal platform (Manhattan):** G1 top 110 × 80; G2 side rails 111.2 × 20.8 (2); G3 back rail 80 × 20.8; G4 ribs 80 × 8.8 (4); G5 front rails 22 × 10.8 (2).
+- **Side boards (18 Dec):** S1 180 × 20.8 (2): they stand on the floor between the platforms, in line with their side rails, and catch a ball that falls off the bridge.
+- **Bridge (20 wide, 17 Dec):** D1 deck 180 × 20 (one piece); D2 ribs 180 × 9.6 (2); D3 spacers 17.6 × 9.6 (3). Front rails: T5 22 × 10.8 (2), G5 22 × 10.8 (2). **Cut the bridge ribs last,** to the measured grass top less the deck (plywood sold as 12 mm is often 11.5).
 - **At home:** the 111 mm cup hole in G1, 55 from its front edge on the centre line.
-- **Sheet 1** is filled to 121.2 of its 122 cm height: measure the real sheets first.
+- **Two sheets, laid out by hand** (`hole-07-cutting.png`): sheet 1 is filled to 121.6 of its 122 height, so measure the real sheets first. In the combined order the pieces sit on B2–B6.
 
 ## Hole 8, Midnight Pinball: chosen 18 Dec; cut after the mock-up
 
@@ -200,6 +201,6 @@ Every part is a rectangle; nothing is drilled at the shop. Measure the plywood f
 - **Hole 7:**
   - 10 cm of 110 mm uPVC and a 4.4 cm foam pad (the cup);
   - one 1 × 2 m piece of 8 mm grass (the goal needs the roll's full 1 m width: check it);
-  - blue felt 180 × 130 and floor tape; about 4.4 m of 10 cm lawn edging. Hole 1's ring takes ≈ 4.5 m once its ramp opening is left out, so one 10 m roll probably does both: lay hole 1 first and measure (if short, edge the river's straight sides with 12 mm strips from the spare);
-  - 4 L-brackets for the bridge ends, metallic grey and stone grey paint, cord, two battery LED strings.
+  - no felt and no lawn edging since 18 Dec (optional: a dark felt strip 180 × 80 between the side boards);
+  - 12 L-brackets (4 for the bridge ends, 8 for the side boards), metallic grey and stone grey paint, cord, two battery LED strings.
 - **Shared:** the 111 mm hole saw (holes 1, 2, 5, 6 and 7).

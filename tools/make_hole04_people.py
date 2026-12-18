@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hole 4, the Subway Car, round 4 PROPOSAL (18 Dec, not decided): 3D-printed passengers as obstacles.
+"""Hole 4, the Subway Car, round 4 (18 Dec): 3D-printed passengers as obstacles.
 
 The team member (18 Dec): the six 20 mm poles are too thin, so the hole is too easy. Add printed people: sitting,
 holding a pole, walking, standing. Claude's proposal: seven figures at about 1:5, placed so every gate is either
@@ -73,7 +73,7 @@ def sheet():
     W, H = int(OX + B["L"] * S + 60), int(OY + B["W"] * S + 360)
     X = lambda x: OX + x * S
     Y = lambda y: OY + (B["W"] / 2 - y) * S   # + y (left of the tee) drawn at the top
-    body = [t(30, 40, "Hole 4 Subway Car: passengers as obstacles (round 4 PROPOSAL, 18 Dec, not decided)", 22, INK, weight="bold"),
+    body = [t(30, 40, "Hole 4 Subway Car: passengers as obstacles (round 4, 18 Dec; positions set in the play test)", 22, INK, weight="bold"),
             t(30, 66, "Seen from above, tee on the left. Orange: what the ball meets (feet, legs, case), the size a ball sees. "
                       "Dashed: the figure above, seen from the top.", 14, INK2),
             t(30, 86, "Every gap is closed or 11 cm or more (a ball is 4.3). Positions are a starting point: try them with "

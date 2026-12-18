@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_yard_sheets import ROOT, INK, INK2, INK3, GRASS, GRASS_D, WATER, WATER_D, PRICES, t, dim, render, wrap_svg  # noqa
 from make_hole07_sheet import H7  # noqa: E402
 
-DECK_C, STONE_C, RAIL = "#9aa3ad", "#c9bfae", "#a8743f"
+DECK_C, STONE_C, RAIL, DROP_C = "#9aa3ad", "#c9bfae", "#a8743f", "#6b7380"
 cm = lambda m: round(m * 100, 1)
 
 # ------------------------------------------------------------------ the design (cm) --------------------------
@@ -26,11 +26,11 @@ B7 = {
     "rail": 10,                     # rails 10 above the grass (design rules)
     "tee_l": cm(H7["tee_len"]), "tee_w": cm(H7["tee_w"]),       # 70 x 80 inside
     "span": cm(H7["span"]), "deck_w": cm(H7["deck_w"]),         # 180 x 25, painted plywood, no rails
-    "goal_l": cm(H7["goal_len"]), "goal_w": cm(H7["goal_w"]),   # 110 x 100 inside
+    "goal_l": cm(H7["goal_len"]), "goal_w": cm(H7["goal_w"]),   # 110 x 80 inside (80 since 18 Dec: one width)
     "cup_after": cm(H7["cup_after"]),                           # 55 past the bridge's end
     "pier": cm(H7["pier"]),         # 8: each tower's outer pier stands beside the deck, on the platform
     "tw_d": cm(H7["tw_d"]),         # 12: tower depth along the hole
-    "river_w": cm(H7["river_w"]),   # 130: blue felt on the floor
+    "river_w": cm(H7["river_w"]),   # 80: the drop between the two side boards (no river since 18 Dec)
     "cup_pipe": 10, "cup_pad": 4.4,  # 10 cm of 110 mm uPVC on the floor, 4.4 foam: 10.8 - 4.4 = 6.4 deep below the grass
     "goal_ribs": (0.6, 30, 80, 109.4),   # rib centres from the goal's front edge: the cup (49.5–60.5) sits between 30 and 80
     "kerf": 0.4,
@@ -47,7 +47,7 @@ def parts():
     """(id, part, length, width, qty, note). All 12 mm, all rectangles."""
     T, b = B["t"], B
     ft = (b["tee_w"] - b["deck_w"]) / 2 - b["pier"]       # 19.5: tee front rail, from the tower's pier to the side rail
-    fg = (b["goal_w"] - b["deck_w"]) / 2 - b["pier"]      # 29.5
+    fg = (b["goal_w"] - b["deck_w"]) / 2 - b["pier"]      # 22 (one width since 18 Dec)
     return [
         ("T1", "tee platform top", b["tee_l"], b["tee_w"], 1, "8 mm grass on it"),
         ("T2", "tee side rails", b["tee_l"] + T, b["side_h"], 2, "stand on the floor; 10 above the grass"),
@@ -62,39 +62,50 @@ def parts():
         ("D1", "bridge deck", b["span"], b["deck_w"], 1, "painted metallic grey; one piece, no joint"),
         ("D2", "bridge ribs", b["span"], b["deck_rib_h"], 2, "under its two edges, flush with them"),
         ("D3", "bridge spacers", b["deck_w"] - 2 * T, b["deck_rib_h"], 3, "between the ribs: keep it square"),
+        ("S1", "drop side boards", b["span"], b["side_h"], 2, "in line with the platform rails"),
     ]
 
 
 def pack():
-    """First-fit shelves on 244 x 122 sheets, biggest parts first. Returns [[(id, label, x, y, w, h)], ...]."""
-    k = B["kerf"]
-    pieces = []
-    for pid, name, L, Wd, q, _ in parts():
-        a, b_ = max(L, Wd), min(L, Wd)
-        pieces += [(pid, f"{a:g} × {b_:g}", a, b_)] * q
-    pieces.sort(key=lambda p: (-p[3], -p[2]))
-    sheets = []
-    for pid, lab, w, h in pieces:
-        done = False
-        for sh in sheets:
-            for shelf in sh["shelves"]:
-                y, hh, xu = shelf
-                if h <= hh + 1e-6 and xu + w <= 244 + 1e-6:
-                    sh["items"].append((pid, lab, xu, y, w, h))
-                    shelf[2] = xu + w + k
-                    done = True
-                    break
-            if done:
-                break
-            used = sum(s[1] + k for s in sh["shelves"])
-            if used + h <= 122 + 1e-6:
-                sh["shelves"].append([used, h, w + k])
-                sh["items"].append((pid, lab, 0, used, w, h))
-                done = True
-                break
-        if not done:
-            sheets.append({"shelves": [[0, h, w + k]], "items": [(pid, lab, 0, 0, w, h)]})
-    return [s["items"] for s in sheets]
+    """Two 244 x 122 sheets, laid out by hand (18 Dec: the shelf packer needed 3 once the side boards came in).
+    Returns [[(id, label, x, y, w, h)], ...]; 0.4 saw allowance between parts. Checked against parts() below."""
+    b, k = B, B["kerf"]
+    lab = lambda w, h: f"{max(w, h):g} × {min(w, h):g}"
+    rib = (b["tee_w"], b["rib_h"])
+    s1 = [("G1", b["goal_l"], b["goal_w"], 0, 0), ("T1", b["tee_l"], b["tee_w"], b["goal_l"] + k, 0)]
+    x = b["goal_l"] + k + b["tee_l"] + k
+    for i, pid in enumerate(("T4", "T4", "T4", "G4", "G4", "G4")):
+        s1.append((pid, rib[1], rib[0], x + i * (rib[1] + k), 0))               # ribs stood on end beside the tops
+    y = b["goal_w"] + k
+    s1 += [("D1", b["span"], b["deck_w"], 0, y), ("S1", b["span"], b["side_h"], 0, y + b["deck_w"] + k)]
+    fl, fh = (b["tee_w"] - b["deck_w"]) / 2 - b["pier"], b["front_rail_h"]
+    xr = b["span"] + k
+    for i, pid in enumerate(("T5", "T5", "G5", "G5")):
+        s1.append((pid, fl, fh, xr + (i % 2) * (fl + k), y + (i // 2) * (fh + k)))
+    sw = b["deck_w"] - 2 * b["t"]
+    for i in range(3):
+        s1.append(("D3", sw, b["deck_rib_h"], xr + i * (sw + k), y + 2 * (fh + k)))
+    s2 = [("S1", b["span"], b["side_h"], 0, 0)]
+    y = b["side_h"] + k
+    for i in range(2):
+        s2.append(("D2", b["span"], b["deck_rib_h"], 0, y + i * (b["deck_rib_h"] + k)))
+    y += 2 * (b["deck_rib_h"] + k)
+    gl, tl = b["goal_l"] + b["t"], b["tee_l"] + b["t"]
+    for i in range(2):
+        s2 += [("G2", gl, b["side_h"], 0, y), ("T2", tl, b["side_h"], gl + k, y)]
+        y += b["side_h"] + k
+    s2 += [("T3", b["tee_w"], b["side_h"], 0, y), ("G3", b["goal_w"], b["side_h"], b["tee_w"] + k, y)]
+    y += b["side_h"] + k
+    s2.append(("G4", b["goal_w"], b["rib_h"], 0, y))
+    sheets = [[(pid, lab(w, h), x, y, w, h) for pid, w, h, x, y in sh] for sh in (s1, s2)]
+    for sh in sheets:                                    # inside the sheet, no overlaps
+        for i, (_, _, x, y, w, h) in enumerate(sh):
+            assert x + w <= 244 + 1e-6 and y + h <= 122 + 1e-6, (x, y, w, h)
+            for (_, _, x2, y2, w2, h2) in sh[i + 1:]:
+                assert x + w + k <= x2 + 1e-6 or x2 + w2 + k <= x + 1e-6 or y + h + k <= y2 + 1e-6 or y2 + h2 + k <= y + 1e-6
+    from collections import Counter
+    assert Counter(p[0] for sh in sheets for p in sh) == Counter({pid: q for pid, _, _, _, q, _ in parts()})
+    return sheets
 
 
 def areas():
@@ -118,16 +129,16 @@ def build_sheet():
     Y = lambda y: oy + y * S
     out = [t(40, 50, "Hole 7, the Bridge: how it's built (cm)", 30, INK, weight="bold"),
            t(40, 82, "As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 20 wide, "
-                     "printed towers, hole 1's water rule, rectangular platforms.", 16, INK2),
+                     "printed towers, rectangular platforms; 18 Dec: no river, one width 82.4 end to end, side boards catch a ball that falls (+1, replay).", 16, INK2),
            t(40, 106, f"Three pieces, all 12 mm plywood: the tee platform (Brooklyn), the bridge, the goal platform (Manhattan). "
                       f"Platforms {b['top']} high with 8 mm grass ({b['surf']}); the bridge's painted top is level with the grass.", 16, INK2),
            t(40, 132, "1. From above", 18, INK, weight="bold")]
     hw, rw = b["deck_w"] / 2, b["river_w"] / 2
     # river and edging
-    out.append(rect(X(x_d0), Y(-rw), b["span"] * S, b["river_w"] * S, WATER, WATER_D, 1))
-    for yy in (-rw, rw):
-        out.append(f'<line x1="{X(x_d0):.1f}" y1="{Y(yy):.1f}" x2="{X(x_d1):.1f}" y2="{Y(yy):.1f}" stroke="{GRASS_D}" stroke-width="4"/>')
-    out.append(t(X(x_d0 + 30), Y(rw) - 10, "East River: blue felt on the floor; lawn edging 10 high along both sides", 12, WATER_D))
+    out.append(rect(X(x_d0), Y(-rw), b["span"] * S, b["river_w"] * S, DROP_C, INK2, 1))
+    for yy in (-rw - T, rw):
+        out.append(rect(X(x_d0), Y(yy), b["span"] * S, T * S, RAIL, RAIL, 1))
+    out.append(t(X(x_d0 + 30), Y(rw) - 10, f"the drop: the floor, between two side boards S1 ({b['span']:g} × {b['side_h']:g}) in line with the platform rails", 12, INK))
     # platforms
     for x0, l, w_, name in ((T, b["tee_l"], b["tee_w"], "Brooklyn: tee platform"), (x_d1, b["goal_l"], b["goal_w"], "Manhattan: goal platform")):
         out.append(rect(X(x0 - (T if x0 == T else 0)), Y(-w_ / 2 - T), (l + T) * S, (w_ + 2 * T) * S, RAIL, RAIL, 1))
@@ -188,21 +199,21 @@ def build_sheet():
         "   Before the top goes on: screw the front rails (standing on the top's front edge) and the towers' bases up through the top. Then glue and screw",
         "   the top onto the ribs (pre-drill, 30 mm screws). Print threaded inserts into the towers' bases: people will lean on them.",
         f"3. Bridge: one 180 piece, no joint: two ribs ({b['deck_rib_h']:g}) under its edges and three spacers; its top level with the grass top ({b['surf']:g}).",
-        "   Fix each end with two L-brackets on the ribs' outer (river) faces, screwed to the platform's front rib, painted to match. No step, no gap.",
+        "   Fix each end with two L-brackets on the ribs' outer faces, screwed to the platform's front rib, painted to match. No step, no gap.",
         "4. Paint the bridge top metallic grey (two coats, sand lightly between) and the ribs' outsides as the steel truss.",
         "5. Grass: glue its edge at both bridge ends and trim it flush with the plywood, so no frayed edge lifts or turns the ball.",
         f"6. Cup: {b['cup_pipe']} cm of 110 mm uPVC on the floor under the hole, a {b['cup_pad']:g} cm foam pad inside: 6.4 deep below the grass.",
-        "7. River: blue felt taped to the floor, 180 × 130; lawn edging 10 high along both sides with short returns, weighted, light tape on top.",
+        f"7. Side boards S1 ({b['span']:g} × {b['side_h']:g}): stand on the floor between the platforms, flush with their side rails; two L-brackets at each end, outside. Floor bare (dark felt optional).",
         "8. SET-UP: level the bridge across its width at three points with a spirit level, shim under the ribs, then roll balls down the centre line.",
         "   A 0.5° tilt drifts a ball about 10 cm over the crossing: off the edge of a 20 cm deck.",
-        f"9. Transport: the bridge is {b['span']:g} × {b['deck_w']:g} × 10.8: an MPV or a car with the seats folded. Optional: the tape test at 20 (§3.2) to see it's not too hard.",
+        f"9. Transport: the bridge is {b['span']:g} × {b['deck_w']:g} × 10.8: an MPV or a car with the seats folded. The ball: 42.7 mm (the team's, checked 18 Dec).",
     ]
     for i, n_ in enumerate(notes):
         out.append(t(40, ny + 30 + i * 22, n_, 13.5, INK2))
     out.append(t(40, ny + 30 + len(notes) * 22 + 24,
                  f"Plywood: {len(sheets)} sheets of 12 mm (S${len(sheets) * PRICES['12']:.2f}); the parts use {nsh:.2f} sheets' worth. "
                  "Cutting: for-the-carpenter/hole-07-cutting.png.", 14, INK, weight="bold"))
-    out.append(t(40, Hd - 20, "Claude's build from the round 1 answers; for the team to check. Heights above the floor.", 12, INK3))
+    out.append(t(40, Hd - 20, "Claude's build from the answers of 17–18 Dec; for the team to check. Heights above the floor.", 12, INK3))
     return wrap_svg(Wd, Hd, "Hole 7: how it's built", out), Wd, Hd
 
 
@@ -217,7 +228,7 @@ def cutting_sheet():
                    f"Saw allowance {B['kerf']} between parts.", 16, INK2),
          t(40, 114, "Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). "
                     "The bridge parts are 180 long: keep them whole.", 16, INK2)]
-    cols = {"T": "#e3efd9", "G": "#d9e6f2", "D": "#e4e7ea"}
+    cols = {"T": "#e3efd9", "G": "#d9e6f2", "D": "#e4e7ea", "S": "#f2e3d0"}
     y0 = 140
     for i, items in enumerate(sheets):
         b.append(t(40, y0 + 18, f"12 mm sheet {i + 1}", 17, INK, weight="bold"))
@@ -246,10 +257,10 @@ def cutting_sheet():
     ty += 40
     b.append(t(tx, ty, "Also needed (not plywood)", 15, INK, weight="bold"))
     hw = ["10 cm of 110 mm uPVC (the cup sleeve) and a 4.4 cm foam pad; 111 mm hole saw (shared)",
-          "One 1 × 2 m piece of 8 mm grass: goal 110 × 100 and tee 80 × 70 both come out of it",
-          "Blue felt 180 × 130; about 4.4 m of 10 cm lawn edging",
+          "One 1 × 2 m piece of 8 mm grass: goal 110 × 80 and tee 80 × 70 both come out of it",
+          "No felt and no lawn edging (18 Dec); optional: a dark felt strip 180 × 80 between the side boards",
           "Metallic grey paint for the bridge; stone grey for the towers",
-          "4 small angle brackets, 30 mm screws, PVA glue; non-slip underlay under the platforms",
+          "12 small angle brackets (bridge 4, side boards 8), 30 mm screws, PVA glue; non-slip underlay under the platforms",
           "Two printed towers (about 16–24 h, 1.5–2 kg, estimate); cord and two battery LED strings"]
     for i, h_ in enumerate(hw):
         b.append(t(tx, ty + 22 + i * 19, h_, 13, INK2))

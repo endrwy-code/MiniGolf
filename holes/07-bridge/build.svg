@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1400" viewBox="0 0 1900 1400" font-family="Helvetica, Arial, sans-serif"><title>Hole 7: how it's built</title><rect width="1900" height="1400" fill="#ffffff"/>
 <text x="40.0" y="50.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: how it's built (cm)</text>
-<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 20 wide, printed towers, hole 1's water rule, rectangular platforms.</text>
+<text x="40.0" y="82.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >As the team member chose on 17 Dec: a level Brooklyn Bridge with no walls, painted plywood, 20 wide, printed towers, rectangular platforms; 18 Dec: no river, one width 82.4 end to end, side boards catch a ball that falls (+1, replay).</text>
 <text x="40.0" y="106.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Three pieces, all 12 mm plywood: the tee platform (Brooklyn), the bridge, the goal platform (Manhattan). Platforms 10.0 high with 8 mm grass (10.8); the bridge's painted top is level with the grass.</text>
 <text x="40.0" y="132.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >1. From above</text>
-<rect x="352.1" y="189.0" width="612.0" height="442.0" fill="#7fb8e6" stroke="#2f6fa8" stroke-width="1" />
-<line x1="352.1" y1="189.0" x2="964.1" y2="189.0" stroke="#3f7f32" stroke-width="4"/>
-<line x1="352.1" y1="631.0" x2="964.1" y2="631.0" stroke="#3f7f32" stroke-width="4"/>
-<text x="454.1" y="621.0" font-size="12" fill="#2f6fa8" text-anchor="start" font-weight="normal" >East River: blue felt on the floor; lawn edging 10 high along both sides</text>
+<rect x="352.1" y="274.0" width="612.0" height="272.0" fill="#6b7380" stroke="#4a5263" stroke-width="1" />
+<rect x="352.1" y="269.9" width="612.0" height="4.1" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="352.1" y="546.0" width="612.0" height="4.1" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<text x="454.1" y="536.0" font-size="12" fill="#1d2433" text-anchor="start" font-weight="normal" >the drop: the floor, between two side boards S1 (180 × 20.8) in line with the platform rails</text>
 <rect x="110.0" y="269.9" width="242.1" height="280.2" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="114.1" y="274.0" width="238.0" height="272.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" />
 <text x="233.1" y="296.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Brooklyn: tee platform</text>
-<rect x="964.1" y="235.9" width="378.1" height="348.2" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
-<rect x="964.1" y="240.0" width="374.0" height="340.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" />
-<text x="1151.1" y="262.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Manhattan: goal platform</text>
+<rect x="964.1" y="269.9" width="378.1" height="280.2" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="964.1" y="274.0" width="374.0" height="272.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1" />
+<text x="1151.1" y="296.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Manhattan: goal platform</text>
 <rect x="348.0" y="274.0" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="311.3" y="348.8" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
 <rect x="348.0" y="471.2" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="311.3" y="444.0" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
 <rect x="311.3" y="348.8" width="40.8" height="122.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
-<rect x="964.1" y="240.0" width="4.1" height="108.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="964.1" y="274.0" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="964.1" y="348.8" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
-<rect x="964.1" y="471.2" width="4.1" height="108.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
+<rect x="964.1" y="471.2" width="4.1" height="74.8" fill="#a8743f" stroke="#a8743f" stroke-width="1" />
 <rect x="964.1" y="444.0" width="40.8" height="27.2" fill="#c9bfae" stroke="#4a5263" stroke-width="1" />
 <rect x="964.1" y="348.8" width="40.8" height="122.4" fill="none" stroke="#4a5263" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="331.7" y="340.8" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >tower (printed)</text>
@@ -30,31 +30,31 @@
 <text x="216.1" y="436.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >tee</text>
 <circle cx="1151.1" cy="410.0" r="18.9" fill="#111" stroke="#fff" stroke-width="2"/>
 <text x="1151.1" y="450.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >cup</text>
-<line x1="110.0" y1="147.0" x2="1342.2" y2="147.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="110.0" y1="142.0" x2="110.0" y2="152.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1342.2" y1="142.0" x2="1342.2" y2="152.0" stroke="#4a5263" stroke-width="1.2"/>
-<text x="726.1" y="135.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 726.1 135.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">362.4 overall</text>
-<line x1="110.0" y1="171.0" x2="352.1" y2="171.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="110.0" y1="166.0" x2="110.0" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="352.1" y1="166.0" x2="352.1" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="231.0" y="161.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 231.0 161.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">71.2</text>
-<line x1="352.1" y1="171.0" x2="964.1" y2="171.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="352.1" y1="166.0" x2="352.1" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="964.1" y1="166.0" x2="964.1" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="658.1" y="161.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 658.1 161.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">180</text>
-<line x1="964.1" y1="171.0" x2="1342.2" y2="171.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="964.1" y1="166.0" x2="964.1" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<line x1="1342.2" y1="166.0" x2="1342.2" y2="176.0" stroke="#8a91a0" stroke-width="1.2"/>
-<text x="1153.1" y="161.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1153.1 161.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">111.2</text>
-<line x1="1368.2" y1="235.9" x2="1368.2" y2="584.1" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1373.2" y1="235.9" x2="1363.2" y2="235.9" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1373.2" y1="584.1" x2="1363.2" y2="584.1" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1354.2" y="410.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1354.2 410.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">102.4</text>
+<line x1="110.0" y1="232.0" x2="1342.2" y2="232.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="110.0" y1="227.0" x2="110.0" y2="237.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1342.2" y1="227.0" x2="1342.2" y2="237.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="726.1" y="220.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 726.1 220.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">362.4 overall</text>
+<line x1="110.0" y1="256.0" x2="352.1" y2="256.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="110.0" y1="251.0" x2="110.0" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="352.1" y1="251.0" x2="352.1" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="231.0" y="246.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 231.0 246.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">71.2</text>
+<line x1="352.1" y1="256.0" x2="964.1" y2="256.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="352.1" y1="251.0" x2="352.1" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="964.1" y1="251.0" x2="964.1" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="658.1" y="246.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 658.1 246.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">180</text>
+<line x1="964.1" y1="256.0" x2="1342.2" y2="256.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="964.1" y1="251.0" x2="964.1" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<line x1="1342.2" y1="251.0" x2="1342.2" y2="261.0" stroke="#8a91a0" stroke-width="1.2"/>
+<text x="1153.1" y="246.0" font-size="11" fill="#8a91a0" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 1153.1 246.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">111.2</text>
+<line x1="1368.2" y1="269.9" x2="1368.2" y2="550.1" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1373.2" y1="269.9" x2="1363.2" y2="269.9" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1373.2" y1="550.1" x2="1363.2" y2="550.1" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1354.2" y="410.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1354.2 410.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">82.4</text>
 <line x1="84.0" y1="269.9" x2="84.0" y2="550.1" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="89.0" y1="269.9" x2="79.0" y2="269.9" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="89.0" y1="550.1" x2="79.0" y2="550.1" stroke="#4a5263" stroke-width="1.2"/>
 <text x="98.0" y="410.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 98.0 410.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">82.4</text>
-<text x="1151.1" y="606.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >cup 55 past the bridge, on the centre line</text>
+<text x="1151.1" y="572.0" font-size="12" fill="#4a5263" text-anchor="middle" font-weight="normal" >cup 55 past the bridge, on the centre line</text>
 <text x="40.0" y="660.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >2. From the side (true scale), near rails removed</text>
 <line x1="76.0" y1="890.0" x2="1376.2" y2="890.0" stroke="#1d2433" stroke-width="2"/>
 <rect x="114.1" y="856.0" width="238.0" height="34.0" fill="#efe3cd" stroke="#a8743f" stroke-width="1" />
@@ -78,14 +78,14 @@
 <text x="40.0" y="1056.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Before the top goes on: screw the front rails (standing on the top's front edge) and the towers' bases up through the top. Then glue and screw</text>
 <text x="40.0" y="1078.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top onto the ribs (pre-drill, 30 mm screws). Print threaded inserts into the towers' bases: people will lean on them.</text>
 <text x="40.0" y="1100.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Bridge: one 180 piece, no joint: two ribs (9.6) under its edges and three spacers; its top level with the grass top (10.8).</text>
-<text x="40.0" y="1122.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Fix each end with two L-brackets on the ribs' outer (river) faces, screwed to the platform's front rib, painted to match. No step, no gap.</text>
+<text x="40.0" y="1122.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   Fix each end with two L-brackets on the ribs' outer faces, screwed to the platform's front rib, painted to match. No step, no gap.</text>
 <text x="40.0" y="1144.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Paint the bridge top metallic grey (two coats, sand lightly between) and the ribs' outsides as the steel truss.</text>
 <text x="40.0" y="1166.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Grass: glue its edge at both bridge ends and trim it flush with the plywood, so no frayed edge lifts or turns the ball.</text>
 <text x="40.0" y="1188.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Cup: 10 cm of 110 mm uPVC on the floor under the hole, a 4.4 cm foam pad inside: 6.4 deep below the grass.</text>
-<text x="40.0" y="1210.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. River: blue felt taped to the floor, 180 × 130; lawn edging 10 high along both sides with short returns, weighted, light tape on top.</text>
+<text x="40.0" y="1210.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >7. Side boards S1 (180 × 20.8): stand on the floor between the platforms, flush with their side rails; two L-brackets at each end, outside. Floor bare (dark felt optional).</text>
 <text x="40.0" y="1232.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8. SET-UP: level the bridge across its width at three points with a spirit level, shim under the ribs, then roll balls down the centre line.</text>
 <text x="40.0" y="1254.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   A 0.5° tilt drifts a ball about 10 cm over the crossing: off the edge of a 20 cm deck.</text>
-<text x="40.0" y="1276.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Transport: the bridge is 180 × 20 × 10.8: an MPV or a car with the seats folded. Optional: the tape test at 20 (§3.2) to see it's not too hard.</text>
-<text x="40.0" y="1322.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 2 sheets of 12 mm (S$47.48); the parts use 1.42 sheets' worth. Cutting: for-the-carpenter/hole-07-cutting.png.</text>
-<text x="40.0" y="1380.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from the round 1 answers; for the team to check. Heights above the floor.</text>
+<text x="40.0" y="1276.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >9. Transport: the bridge is 180 × 20 × 10.8: an MPV or a car with the seats folded. The ball: 42.7 mm (the team's, checked 18 Dec).</text>
+<text x="40.0" y="1322.0" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >Plywood: 2 sheets of 12 mm (S$47.48); the parts use 1.55 sheets' worth. Cutting: for-the-carpenter/hole-07-cutting.png.</text>
+<text x="40.0" y="1380.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's build from the answers of 17–18 Dec; for the team to check. Heights above the floor.</text>
 </svg>

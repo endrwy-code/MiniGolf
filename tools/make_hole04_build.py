@@ -168,7 +168,8 @@ def plan_sheet():
            t(40, 82, "The team member's idea (17 Dec): an open-top NYC subway car seen from above, played from outside. Both walls low; "
                      "cup at the far end by the cab; printed floor; print, don't paint, the detail.", 16, INK2),
            t(40, 106, f"Claude's round 3 drawing, settled: {b['W']:g} × {L:g} inside (6 : 1, like a real car, about 1:5), "
-                      f"three modules of 120, a slalom of {len(b['poles'])} poles. OK'd by the team member, 17 Dec.", 16, EST),
+                      f"three modules of 120, a slalom of {len(b['poles'])} poles. OK'd by the team member, 17 Dec. "
+                      "18 Dec: + 7 printed passengers (orange; holes/04-subway-car/people-proposal.png).", 16, EST),
            t(40, 140, "1. From above", 18, INK, weight="bold")]
     # body (walls)
     out.append(rect(X(-T), Y(hw + T), (L + 2 * T) * S, (b["W"] + 2 * T) * S, BODY_C, INK, 1.4))
@@ -206,6 +207,10 @@ def plan_sheet():
     out.append(t(X(L), Y(-hw - T) + 30, "cab end ▸", 13, INK, "end", "bold"))
     out.append(t(X(-T), Y(-hw - T) + 30, "◂ tee end", 13, INK, "start", "bold"))
     # poles
+    from make_hole04_people import CAST          # the 3D-printed passengers (18 Dec): their ball-height footprints
+    for fid, kind, x0, x1, y0, y1, _ in CAST:
+        out.append(rect(X(x0), Y(y1), (x1 - x0) * S, (y1 - y0) * S, "#7a4fa0" if kind == "walk" else "#e07a3f", INK, 1))
+        out.append(t(X((x0 + x1) / 2), Y((y0 + y1) / 2) + 4, fid, 10, "#fff", "middle", "bold"))
     for x, y in b["poles"]:
         out.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="{max(3, b["pole_d"] / 2 * S):.1f}" fill="{POLE_C}" stroke="{INK}" stroke-width="1.5"/>')
         out.append(t(X(x), Y(y) - 9, f"{x:g}", 10, INK2, "middle"))

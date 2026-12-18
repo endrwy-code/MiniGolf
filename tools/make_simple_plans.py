@@ -187,6 +187,9 @@ def hole4():
         f.b.append(f'<line x1="{f.X(j)}" y1="{f.Y(-half)}" x2="{f.X(j)}" y2="{f.Y(half)}" stroke="#fff" '
                    f'stroke-opacity="0.7" stroke-dasharray="5 4"/>')
     poles = [(75, 0), (110, 9), (165, 9), (200, -9), (250, 9), (290, 0)]
+    from make_hole04_people import CAST                     # the passengers (18 Dec): what the ball meets; build y is + left
+    for _, kind, x0, x1, y0, y1, _ in CAST:
+        f.rect(x0, -y1, x1, -y0, "#7a4fa0" if kind == "walk" else "#e07a3f", "#333")
     for px, py in poles:
         f.circle(px, py, 2.6, "#e9ebee", "#333", 1.2)
     f.tee(22)
@@ -258,16 +261,16 @@ def hole5():
 
 # ---------------------------------------------------------------- hole 7, bridge
 def hole7():
-    L, Wd = 362.4, 130.0
+    L, Wd = 362.4, 82.4                                    # one width end to end (18 Dec: no river)
     f = Frame("Hole 7  ·  cm", L, Wd, 2.6, 60)
     d0, d1 = 71.2, 251.2
-    f.rect(d0, -65, d1, 65, WATER)
+    f.rect(d0, -40, d1, 40, "#7a828e")                     # the drop: the floor between the side boards
     for s in (-1, 1):
-        f.rect(d0, s * 65 - 0.8, d1, s * 65 + 0.8, GRASS_D)
+        f.rect(d0, 40 if s > 0 else -41.2, d1, 41.2 if s > 0 else -40, "#9b6b3a")
     f.rect(0, -41.2, d0, 41.2, "#9b6b3a")
     f.rect(1.2, -40, d0, 40, GRASS)
-    f.rect(d1, -51.2, L, 51.2, "#9b6b3a")
-    f.rect(d1, -50, L - 1.2, 50, GRASS)
+    f.rect(d1, -41.2, L, 41.2, "#9b6b3a")
+    f.rect(d1, -40, L - 1.2, 40, GRASS)
     f.rect(d0, -10, d1, 10, "#9aa0ab", "#4a5263")
     for x0 in (d0 - 12, d1):
         for s in (-1, 1):
@@ -275,7 +278,7 @@ def hole7():
     f.tee(30)
     f.cup(d1 + 55)
     f.overall()
-    f.chain([0, d0, d1, L], 65)
+    f.chain([0, d0, d1, L], 41.2)
     f.b.append(dim(f.X(d0 + 22), f.Y(-10), f.X(d0 + 22), f.Y(10), "20", -13, INK, size=13, side=1))
     f.b.append(dim(f.X(d1), f.Y(14), f.X(d1 + 55), f.Y(14), "55", 12, INK, size=13))
     xl = f.X(0) - 26
@@ -286,7 +289,7 @@ def hole7():
     f.srect(0, 10, d0, 10.8, GRASS)
     f.srect(d1, 0, L, 10, PALE_WOOD, "#a88b5c")
     f.srect(d1, 10, L, 10.8, GRASS)
-    f.srect(d0, 0, d1, 0.4, WATER_D)
+    f.srect(d0, 0, d1, 20.8, "#f3e6d3", "#b08a5a")           # far side board S1 (behind the bridge)
     f.srect(d0, 1.2, d1, 10.8, "#d7dbe1", "#8b9099")
     for x0 in (d0 - 12, d1):
         f.srect(x0, 10.8, x0 + 12, 56.8, "#c8bfae", "#8b8270")

@@ -8,13 +8,13 @@ Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. S
 |---|---|---|---|---|---|
 | teal | 1 Statue of Liberty | 16 | 4 | 19 | A4, A5, A6, A7, A8, A9, A10 |
 | green | 2 Bike wheels | 46 | – | 43 | A1, A2, A3, A5, A6, A7, A8, A9 |
-| red | 3 Loop | 30 | – | 29 | B1, B2, B3, B5, B6 |
+| red | 3 Loop | 30 | – | 29 | B1, B2, B3, B4, B5, B6 |
 | blue | 4 Subway Car | 95 | – | 57 | B1, B2, B3, B4, B5, B6 |
 | orange | 5 Arcade Board | 44 | 8 | 33 | A1, A3, A5, A7, A8, A9, A10 |
 | yellow | 6 Pipes | 58 | 2 | 48 | A1, A2, A4, A5, A7, A8, A9, A10 |
-| purple | 7 Bridge | 25 | – | 22 | B2, B3, B4, B5, B6 |
+| purple | 7 Bridge | 27 | – | 23 | B2, B3, B4, B5, B6 |
 | pink | 8 Midnight Pinball | 27 | – | 27 | B7, B8 |
-| | **All eight holes** | **341** | **14** | **278** | **17 × 12 mm + 2 × 3.6 mm** |
+| | **All eight holes** | **343** | **14** | **279** | **17 × 12 mm + 2 × 3.6 mm** |
 
 | Sheet | Thickness | Batch | Holes on it | Pieces |
 |---|---|---|---|---|
@@ -30,11 +30,11 @@ Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. S
 | A10 | 3.6 mm | A | 1 (teal), 5 (orange), 6 (yellow) | 14 |
 | spare | 3.6 mm | A | spare, uncut | 0 |
 | B1 | 12 mm | B | 3 (red), 4 (blue) | 10 |
-| B2 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 13 |
-| B3 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 15 |
-| B4 | 12 mm | B | 4 (blue), 7 (purple) | 11 |
-| B5 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 31 |
-| B6 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 28 |
+| B2 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 16 |
+| B3 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 11 |
+| B4 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 36 |
+| B5 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 13 |
+| B6 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 23 |
 | B7 | 12 mm | B | 8 (pink) | 6 |
 | B8 | 12 mm | B | 8 (pink) | 21 |
 

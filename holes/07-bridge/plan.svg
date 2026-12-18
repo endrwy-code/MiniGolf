@@ -1,22 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1265" viewBox="0 0 1350 1265" font-family="Helvetica, Arial, sans-serif"><title>Hole 7, the bridge: round 1</title><rect width="1350" height="1265" fill="#ffffff"/>
-<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the bridge, round 1: Claude's reading of the slide, for you to correct (16 Dec)</text>
-<text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Putt from Brooklyn across a narrow bridge with no walls to the cup in Manhattan. Off line, the ball drops into the East River. To scale; sizes in cm; a proposal, not a decision.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1265" viewBox="0 0 1350 1265" font-family="Helvetica, Arial, sans-serif"><title>Hole 7, the bridge: the plan</title><rect width="1350" height="1265" fill="#ffffff"/>
+<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the bridge: the plan (round 2, 18 Dec: no river, one width 82.4, bridge 20)</text>
+<text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Putt from Brooklyn across a narrow bridge with no walls to the cup in Manhattan. Off line, the ball drops 10.8 to the floor between the side boards: +1, replay. To scale; sizes in cm.</text>
 <text x="40.0" y="128.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >From above</text>
-<rect x="295.0" y="167.5" width="450.0" height="325.0" fill="#7fb8e6"/>
-<path d="M315.0,192.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<path d="M315.0,247.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<path d="M315.0,302.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<path d="M315.0,357.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<path d="M315.0,412.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<path d="M315.0,467.5 q25.0,-6 50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0 t50.0,0" fill="none" stroke="#a9d2f2" stroke-width="1.2"/>
-<line x1="295.0" y1="167.5" x2="745.0" y2="167.5" stroke="#333" stroke-width="3"/>
-<line x1="295.0" y1="230.0" x2="295.0" y2="167.5" stroke="#333" stroke-width="3"/>
-<line x1="745.0" y1="205.0" x2="745.0" y2="167.5" stroke="#333" stroke-width="3"/>
-<line x1="295.0" y1="492.5" x2="745.0" y2="492.5" stroke="#333" stroke-width="3"/>
-<line x1="295.0" y1="430.0" x2="295.0" y2="492.5" stroke="#333" stroke-width="3"/>
-<line x1="745.0" y1="455.0" x2="745.0" y2="492.5" stroke="#333" stroke-width="3"/>
+<rect x="295.0" y="230.0" width="450.0" height="200.0" fill="#6b7380"/>
+<line x1="295.0" y1="230.0" x2="745.0" y2="230.0" stroke="#333" stroke-width="3.0"/>
+<line x1="295.0" y1="230.0" x2="295.0" y2="230.0" stroke="#333" stroke-width="3.0"/>
+<line x1="745.0" y1="230.0" x2="745.0" y2="230.0" stroke="#333" stroke-width="3.0"/>
+<line x1="295.0" y1="430.0" x2="745.0" y2="430.0" stroke="#333" stroke-width="3.0"/>
+<line x1="295.0" y1="430.0" x2="295.0" y2="430.0" stroke="#333" stroke-width="3.0"/>
+<line x1="745.0" y1="430.0" x2="745.0" y2="430.0" stroke="#333" stroke-width="3.0"/>
 <rect x="120" y="230.0" width="175.0" height="200.0" fill="#6fb35a"/>
-<rect x="745.0" y="205.0" width="275.0" height="250.0" fill="#6fb35a"/>
+<rect x="745.0" y="230.0" width="275.0" height="200.0" fill="#6fb35a"/>
 <rect x="295.0" y="305.0" width="450.0" height="50.0" fill="#aeb6bf" stroke="#6b7480" stroke-width="1.5"/>
 <line x1="345.0" y1="308.0" x2="345.0" y2="352.0" stroke="#c9d0d7" stroke-width="1"/>
 <line x1="395.0" y1="308.0" x2="395.0" y2="352.0" stroke="#c9d0d7" stroke-width="1"/>
@@ -29,13 +23,13 @@
 <line x1="120" y1="230.0" x2="120" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
 <line x1="120" y1="230.0" x2="295.0" y2="230.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
 <line x1="295.0" y1="285.0" x2="295.0" y2="230.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
-<line x1="745.0" y1="205.0" x2="1020.0" y2="205.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
-<line x1="745.0" y1="285.0" x2="745.0" y2="205.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
+<line x1="745.0" y1="230.0" x2="1020.0" y2="230.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
+<line x1="745.0" y1="285.0" x2="745.0" y2="230.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
 <line x1="120" y1="430.0" x2="295.0" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
 <line x1="295.0" y1="375.0" x2="295.0" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
-<line x1="745.0" y1="455.0" x2="1020.0" y2="455.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
-<line x1="745.0" y1="375.0" x2="745.0" y2="455.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
-<line x1="1020.0" y1="205.0" x2="1020.0" y2="455.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
+<line x1="745.0" y1="430.0" x2="1020.0" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
+<line x1="745.0" y1="375.0" x2="745.0" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
+<line x1="1020.0" y1="230.0" x2="1020.0" y2="430.0" stroke="#d9b98c" stroke-width="4" stroke-linecap="square"/>
 <rect x="265.0" y="285.0" width="30.0" height="19.999999999999996" fill="#c8bfae" stroke="#7d7466" stroke-width="1.5"/>
 <rect x="265.0" y="355.0" width="30.0" height="19.999999999999996" fill="#c8bfae" stroke="#7d7466" stroke-width="1.5"/>
 <rect x="265.0" y="285.0" width="30.0" height="90.0" fill="none" stroke="#7d7466" stroke-width="1.2" stroke-dasharray="4 3"/>
@@ -52,39 +46,39 @@
 <line x1="195.0" y1="330" x2="745.0" y2="355.0" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="6 4"/>
 <line x1="203.0" y1="330" x2="864.5" y2="330" stroke="white" stroke-width="2" stroke-dasharray="2 6" opacity="0.9"/>
 <text x="203.5" y="218.0" font-size="13" fill="#3f7f32" text-anchor="middle" font-weight="bold" >BROOKLYN (tee)</text>
-<text x="882.5" y="193.0" font-size="13" fill="#3f7f32" text-anchor="middle" font-weight="bold" >MANHATTAN (cup)</text>
+<text x="882.5" y="218.0" font-size="13" fill="#3f7f32" text-anchor="middle" font-weight="bold" >MANHATTAN (cup)</text>
 <text x="195.0" y="354.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee</text>
 <text x="882.5" y="360.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="normal" >cup</text>
-<text x="520.0" y="189.5" font-size="12" fill="#2f6fa8" text-anchor="middle" font-weight="bold" >EAST RIVER: blue felt on the floor, 10 below the deck</text>
-<text x="520.0" y="480.5" font-size="12" fill="#2f6fa8" text-anchor="middle" font-weight="normal" >outer edging 10 high (as hole 1); a ball in the river: +1, replay</text>
-<text x="520.0" y="395.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >deck: smooth metal on plywood, NO rails</text>
+<text x="520.0" y="252.0" font-size="12" fill="#3b424d" text-anchor="middle" font-weight="bold" >THE DROP: the floor, 10.8 below the deck (dark felt optional)</text>
+<text x="520.0" y="418.0" font-size="12" fill="#3b424d" text-anchor="middle" font-weight="normal" >side boards 12 mm, 20.8 tall, in line with the platform rails; a ball down here: +1, replay</text>
+<text x="520.0" y="395.0" font-size="12" fill="#1d2433" text-anchor="middle" font-weight="bold" >deck: painted plywood, NO rails</text>
 <text x="739.0" y="271.0" font-size="11" fill="#c0392b" text-anchor="end" font-weight="normal" >red dashes: the widest line that stays on the deck, ±2.6°</text>
 <text x="285.0" y="452.0" font-size="11" fill="#7d7466" text-anchor="end" font-weight="normal" >towers stand on the platforms;</text>
 <text x="285.0" y="466.0" font-size="11" fill="#7d7466" text-anchor="end" font-weight="normal" >middle pier dashed: above the ball</text>
-<line x1="120.0" y1="532.5" x2="295.0" y2="532.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="120.0" y1="527.5" x2="120.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="295.0" y1="527.5" x2="295.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<text x="207.5" y="546.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 207.5 546.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">70</text>
-<line x1="295.0" y1="532.5" x2="745.0" y2="532.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="295.0" y1="527.5" x2="295.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="745.0" y1="527.5" x2="745.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<text x="520.0" y="546.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 520.0 546.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">bridge 180</text>
-<line x1="745.0" y1="532.5" x2="1020.0" y2="532.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="745.0" y1="527.5" x2="745.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1020.0" y1="527.5" x2="1020.0" y2="537.5" stroke="#4a5263" stroke-width="1.2"/>
-<text x="882.5" y="546.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 882.5 546.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">110</text>
-<line x1="120.0" y1="566.5" x2="1020.0" y2="566.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="120.0" y1="561.5" x2="120.0" y2="571.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1020.0" y1="561.5" x2="1020.0" y2="571.5" stroke="#4a5263" stroke-width="1.2"/>
-<text x="570.0" y="580.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 570.0 580.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">overall ≈ 360 × 132</text>
-<line x1="1054.0" y1="205.0" x2="1054.0" y2="455.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1059.0" y1="205.0" x2="1049.0" y2="205.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1059.0" y1="455.0" x2="1049.0" y2="455.0" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1068.0" y="330.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1068.0 330.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">100</text>
-<line x1="1100.0" y1="167.5" x2="1100.0" y2="492.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1105.0" y1="167.5" x2="1095.0" y2="167.5" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="1105.0" y1="492.5" x2="1095.0" y2="492.5" stroke="#4a5263" stroke-width="1.2"/>
-<text x="1114.0" y="330.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1114.0 330.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">river 130</text>
+<line x1="120.0" y1="470.0" x2="295.0" y2="470.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="120.0" y1="465.0" x2="120.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="295.0" y1="465.0" x2="295.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="207.5" y="484.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 207.5 484.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">70</text>
+<line x1="295.0" y1="470.0" x2="745.0" y2="470.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="295.0" y1="465.0" x2="295.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="745.0" y1="465.0" x2="745.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="520.0" y="484.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 520.0 484.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">bridge 180</text>
+<line x1="745.0" y1="470.0" x2="1020.0" y2="470.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="745.0" y1="465.0" x2="745.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1020.0" y1="465.0" x2="1020.0" y2="475.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="882.5" y="484.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 882.5 484.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">110</text>
+<line x1="120.0" y1="504.0" x2="1020.0" y2="504.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="120.0" y1="499.0" x2="120.0" y2="509.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1020.0" y1="499.0" x2="1020.0" y2="509.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="570.0" y="518.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 570.0 518.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">overall ≈ 360 × 82</text>
+<line x1="1054.0" y1="230.0" x2="1054.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1059.0" y1="230.0" x2="1049.0" y2="230.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1059.0" y1="430.0" x2="1049.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1068.0" y="330.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1068.0 330.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">80</text>
+<line x1="1100.0" y1="230.0" x2="1100.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1105.0" y1="230.0" x2="1095.0" y2="230.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="1105.0" y1="430.0" x2="1095.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="1114.0" y="330.0" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 1114.0 330.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">drop 80</text>
 <line x1="86.0" y1="230.0" x2="86.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="91.0" y1="230.0" x2="81.0" y2="230.0" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="91.0" y1="430.0" x2="81.0" y2="430.0" stroke="#4a5263" stroke-width="1.2"/>
@@ -104,7 +98,7 @@
 <text x="40.0" y="635.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >From the side</text>
 <line x1="95.0" y1="800" x2="1045.0" y2="800" stroke="#1d2433" stroke-width="2"/>
 <text x="95.0" y="818.0" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >floor</text>
-<rect x="295.0" y="798.5" width="450.0" height="1.5" fill="#2f6fa8"/>
+<rect x="295.0" y="798.5" width="450.0" height="1.5" fill="#3b424d"/>
 <rect x="295.0" y="775.0" width="450.0" height="25.0" fill="none" stroke="#666" stroke-dasharray="4 4"/>
 <rect x="120" y="775.0" width="175.0" height="25.0" fill="#d9b98c" stroke="#a8875a"/>
 <rect x="120" y="773.0" width="175.0" height="2.0" fill="#6fb35a"/>
@@ -182,15 +176,15 @@
 <text x="787.0" y="715.5" font-size="12" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 787.0 715.5)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">46</text>
 <text x="833.0" y="719.5" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >tower above the deck</text>
 <text x="882.5" y="818.0" font-size="11" fill="#4a5263" text-anchor="middle" font-weight="normal" >cup sleeve 6.4 deep</text>
-<text x="301.0" y="818.0" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >metal top flush with the grass top; deck sides painted as a truss</text>
+<text x="301.0" y="818.0" font-size="11" fill="#4a5263" text-anchor="start" font-weight="normal" >painted top flush with the grass top; deck sides painted as a truss</text>
 <text x="40.0" y="866.8" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Cut across the bridge, looking at the Manhattan tower</text>
 <line x1="40.80000000000001" y1="1135" x2="559.2" y2="1135" stroke="#1d2433" stroke-width="2"/>
-<rect x="66.0" y="1132.12" width="468.0" height="2.88" fill="#2f6fa8"/>
-<rect x="66.0" y="1099.0" width="4" height="36.0" fill="#333"/>
-<rect x="530.0" y="1099.0" width="4" height="36.0" fill="#333"/>
-<rect x="120.0" y="1096.12" width="360.0" height="38.88" fill="#d9b98c" opacity="0.45" stroke="#a8875a"/>
-<rect x="120.0" y="1060.12" width="4" height="36.0" fill="#d9b98c" opacity="0.7"/>
-<rect x="476.0" y="1060.12" width="4" height="36.0" fill="#d9b98c" opacity="0.7"/>
+<rect x="156.0" y="1132.12" width="288.0" height="2.88" fill="#3b424d"/>
+<rect x="156.0" y="1099.0" width="4" height="36.0" fill="#333"/>
+<rect x="440.0" y="1099.0" width="4" height="36.0" fill="#333"/>
+<rect x="156.0" y="1096.12" width="288.0" height="38.88" fill="#d9b98c" opacity="0.45" stroke="#a8875a"/>
+<rect x="156.0" y="1060.12" width="4" height="36.0" fill="#d9b98c" opacity="0.7"/>
+<rect x="440.0" y="1060.12" width="4" height="36.0" fill="#d9b98c" opacity="0.7"/>
 <path d="M235.2,1096.12 L235.2,930.52 L364.8,930.52 L364.8,1096.12 Z M264.0,1096.12 L264.0,997.1026859021798 A27.0,27.0 0 0 1 277.5,973.72 A27.0,27.0 0 0 1 291.0,997.1026859021798 L291.0,1074.52 L309.0,1074.52 L309.0,997.1026859021798 A27.0,27.0 0 0 1 322.5,973.72 A27.0,27.0 0 0 1 336.0,997.1026859021798 L336.0,1096.12 Z" fill="#c8bfae" fill-rule="evenodd" stroke="#7d7466" stroke-width="2"/>
 <rect x="229.2" y="922.52" width="141.6" height="10" fill="#b3a993" stroke="#7d7466"/>
 <line x1="235.2" y1="952.12" x2="264.0" y2="952.12" stroke="#a39a86"/>
@@ -214,10 +208,10 @@
 <line x1="264.0" y1="1156.0" x2="264.0" y2="1166.0" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="336.0" y1="1156.0" x2="336.0" y2="1166.0" stroke="#4a5263" stroke-width="1.2"/>
 <text x="300.0" y="1175.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 300.0 1175.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">deck 20</text>
-<line x1="66.0" y1="1193.0" x2="534.0" y2="1193.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="66.0" y1="1188.0" x2="66.0" y2="1198.0" stroke="#4a5263" stroke-width="1.2"/>
-<line x1="534.0" y1="1188.0" x2="534.0" y2="1198.0" stroke="#4a5263" stroke-width="1.2"/>
-<text x="300.0" y="1207.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 300.0 1207.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">river 130</text>
+<line x1="156.0" y1="1193.0" x2="444.0" y2="1193.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="156.0" y1="1188.0" x2="156.0" y2="1198.0" stroke="#4a5263" stroke-width="1.2"/>
+<line x1="444.0" y1="1188.0" x2="444.0" y2="1198.0" stroke="#4a5263" stroke-width="1.2"/>
+<text x="300.0" y="1207.0" font-size="11" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 300.0 1207.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">drop 80</text>
 <line x1="235.2" y1="904.5" x2="364.8" y2="904.5" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="235.2" y1="899.5" x2="235.2" y2="909.5" stroke="#4a5263" stroke-width="1.2"/>
 <line x1="364.8" y1="899.5" x2="364.8" y2="909.5" stroke="#4a5263" stroke-width="1.2"/>
@@ -235,22 +229,23 @@
 <line x1="413.8" y1="1074.5" x2="423.8" y2="1074.5" stroke="#4a5263" stroke-width="1.2"/>
 <text x="408.8" y="1085.3" font-size="10" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 408.8 1085.3)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">6</text>
 <line x1="310.8" y1="1076.52" x2="408.0" y2="1076.52" stroke="#8a91a0" stroke-dasharray="2 3"/>
-<text x="382.8" y="1023.4" font-size="11" fill="#2f6fa8" text-anchor="start" font-weight="normal" >off the edge, the ball</text>
-<text x="382.8" y="1038.4" font-size="11" fill="#2f6fa8" text-anchor="start" font-weight="normal" >drops 10 into the river</text>
-<text x="610.0" y="911.8" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >How Claude reads the slide (correct anything)</text>
+<text x="382.8" y="1023.4" font-size="11" fill="#3b424d" text-anchor="start" font-weight="normal" >off the edge, the ball</text>
+<text x="382.8" y="1038.4" font-size="11" fill="#3b424d" text-anchor="start" font-weight="normal" >drops 10.8 to the floor</text>
+<text x="610.0" y="911.8" font-size="14" fill="#1d2433" text-anchor="start" font-weight="bold" >The hole as decided (17–18 Dec)</text>
 <text x="610.0" y="937.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• The shot is about LINE, not pace: stay on a narrow bridge with no walls.</text>
 <text x="610.0" y="958.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Deck 20 wide: the line that stays on is ±2.6° from the tee.</text>
-<text x="624.0" y="979.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >20 wide ±2.6°, 30 wide ±3.9°, 40 wide ±5.2°. A tape test on the floor picks it.</text>
-<text x="610.0" y="1000.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Pace is easy: the cup is like a 1.3–1.6 m putt on flat carpet (estimate),</text>
-<text x="624.0" y="1021.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >because a smooth metal deck hardly slows the ball.</text>
-<text x="610.0" y="1042.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Water: the same rule as hole 1, +1 stroke and replay from where you played.</text>
-<text x="610.0" y="1063.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Brooklyn Bridge, not Golden Gate: the Golden Gate is in San Francisco.</text>
-<text x="610.0" y="1084.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• The towers in proportion to the deck, from the real bridge's sizes:</text>
-<text x="624.0" y="1105.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >36 wide, 46 above the deck; two pointed arches 8 wide.</text>
-<text x="624.0" y="1126.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The real middle pier stands on the roadway; ours stops 6 above it.</text>
-<text x="610.0" y="1147.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Everything else reuses hole 1: plywood boxes 10 high, 12 mm tops,</text>
-<text x="624.0" y="1168.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8 mm grass, blue felt water, lawn edging, a sleeved cup.</text>
-<text x="610.0" y="1189.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Strings tie to a rod 8 above the deck: tied to the deck edge, they'd be rails.</text>
-<text x="610.0" y="1210.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• No backstays: the real cables run on to anchors on land; here they would</text>
-<text x="624.0" y="1231.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >cross the tee, so they end at the towers.</text>
+<text x="624.0" y="979.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >20 wide ±2.6°, 30 wide ±3.9°, 40 wide ±5.2°. Team, 18 Dec: keep 20 (plays hard).</text>
+<text x="610.0" y="1000.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• One width, 82.4 outside, end to end: players stand on the room floor,</text>
+<text x="624.0" y="1021.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >and a ball on the bridge is ≈ 41 from the side (reach ≈ 60).</text>
+<text x="610.0" y="1042.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Ball: 42.7 mm (the team's Decathlon balls, checked 18 Dec).</text>
+<text x="610.0" y="1063.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Off the bridge: +1 stroke and replay from where you played (hole 1's rule).</text>
+<text x="610.0" y="1084.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Brooklyn Bridge, not Golden Gate: the Golden Gate is in San Francisco.</text>
+<text x="610.0" y="1105.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• The towers in proportion to the deck, from the real bridge's sizes:</text>
+<text x="624.0" y="1126.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >36 wide, 46 above the deck; two pointed arches 8 wide.</text>
+<text x="624.0" y="1147.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >The real middle pier stands on the roadway; ours stops 6 above it.</text>
+<text x="610.0" y="1168.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Everything else reuses hole 1: plywood boxes 10 high, 12 mm tops,</text>
+<text x="624.0" y="1189.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >8 mm grass, two side boards, a sleeved cup.</text>
+<text x="610.0" y="1210.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• Strings tie to a rod 8 above the deck: tied to the deck edge, they'd be rails.</text>
+<text x="610.0" y="1231.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >• No backstays: the real cables run on to anchors on land; here they would</text>
+<text x="624.0" y="1252.8" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >cross the tee, so they end at the towers.</text>
 </svg>

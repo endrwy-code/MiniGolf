@@ -1,8 +1,8 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: settled (17 Dec, the team member: "sure").** `plan.png` (plan, side, end-on with a player, build notes); cutting `for-the-carpenter/hole-04-cutting.png` (3 × 12 mm, S$71.22): cut it. Seat covers 3D-printed (team: "so it has some texture"). Artwork: the team makes it with ChatGPT and Canva from `print-artwork.md` (prompts, panel sizes, print shops near Paya Lebar). No touching rule (team: "nah"). Next: the artwork panels (the team sends ChatGPT images; Claude lays out print-ready panels).
+**Status: settled (17 Dec); passengers added 18 Dec.** Seven 3D-printed passengers make the slalom harder (`people-proposal.png`, drawn into `plan.png` and `plan-simple.png`). The positions are a starting point: set them in the play test with cans or boxes, then print the figures and screw them down. The wood doesn't change (3 × 12 mm, S$71.22, `for-the-carpenter/hole-04-cutting.png`). Seat covers are 3D-printed. The artwork comes from the team's ChatGPT and Canva work (`print-artwork.md`). The ball is 42.7 mm: every gap is either closed or 11 cm or more.
 
-## Round 4 PROPOSAL (18 Dec, not decided): passengers as obstacles
+## Round 4 (18 Dec, applied): passengers as obstacles
 
 **The team member:** the poles are thin, so it's too easy; print people sitting, holding the poles, walking and standing.
 
@@ -27,7 +27,7 @@
 - **Set the positions in the play test, before anything is printed:** put cans or boxes where the figures will go, play it, move them, and only then print and screw them down. The poles don't move.
 - **The touching rule** was declined on 17 Dec ("nah"). Balls will now come to rest against feet more often, but a ball can always be putted forward or sideways. Keep "as it lies"?
 
-**Questions:**
+**Still open (they don't block the wood):**
 1. Seven figures, or start with four (the three pole riders and the manspreader, ≈ 15–22 h)?
 2. Are the printer-hours OK, or should the riders be simple low-detail "commuter" figures in one or two colours, which are faster to print and read well from above?
 3. Is "as it lies" still OK with people in the car?

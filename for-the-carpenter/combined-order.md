@@ -14,9 +14,9 @@ Made by `tools/make_combined_cut_list.py` from each hole's own tool. Pictures: `
 - **Batch A, holes 1, 2, 5, 6:** 9 × 12 mm + 2 × 3.6 mm (A10 and the spare), S$237.16. Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec).
 - **Batch B, holes 3, 4, 7:** 6 × 12 mm, S$142.44. Cut second, once hole 3's loop has passed its test; the 8th hole joins this batch when it has a cut list.
 - **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. Packed in two groups it still takes 15 sheets, so the holes built first come first, and hole 3's wood can wait for its loop test. The 8th hole joins batch B once it has a cut list (about one more sheet with batch B's spare, estimate).
-- **Why 15 and not fewer:** the pieces add up to 13.9 sheets of 12 mm by area, and the saw cuts between them take about another quarter of a sheet (each cut is 0.4 wide), so 14 sheets can't hold them: 15 is the minimum (checked by an independent review, 17 Dec).
+- **Why 15 and not fewer:** the pieces add up to 14.0 sheets of 12 mm by area, and the saw cuts between them take about another quarter of a sheet (each cut is 0.4 wide), so 14 sheets can't hold them: 15 is the minimum (checked by an independent review, 17 Dec).
 - **Why each hole wasted wood on its own:** every hole's parts end part-way into its last sheet (hole 1's second sheet is 55% spare, hole 2's fourth half spare, holes 3 and 7 a third to a half). Nested together, those gaps take other holes' pieces.
-- **What's left over:** the dashed rectangles on the pictures, about 1.1 sheets in all, most of it on each batch's last sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.
+- **What's left over:** the dashed rectangles on the pictures, about 1.0 sheets in all, most of it on each batch's last sheet. Keep every piece over about 10 × 30: the 8th hole, signs and fixes come from it.
 - **3.6 mm:** one sheet carries hole 5's two skins and six box bottoms, hole 1's band and hole 6's false floor. The band is cut in four pieces (122, 122, 41.6, 41.6; it needs 314) instead of three, so it fits. **Buy a second 3.6 mm sheet anyway (S$11.75):** that one sheet holds two holes' one-piece skins, so a mis-cut or a band that won't bend would otherwise mean another trip to Eunos; unused, it makes the hole signs.
 
 ## How to cut it
@@ -24,7 +24,7 @@ Made by `tools/make_combined_cut_list.py` from each hole's own tool. Pictures: `
 1. **Measure one sheet first** (length, width, thickness). Plywood sold as 12 mm is often 11–11.5. The plan leaves 0.5 spare along every strip and 0.4 across the sheet, so sheets down to 243.5 × 121.6 work. The exceptions are by design: hole 2's tops, and the rails and ribs cut across the full sheet beside them (121.85 long, the sheet's width less the saw cut), and the island's 122 square. On a narrower sheet they just come out a few mm shorter: trim each of hole 2's modules' rails and ribs to its own top at assembly.
 2. **Grain (the island band):** on most sheets the face grain runs along the 244 length. The band pieces (3.6 mm, C1–C4) are drawn standing across the sheet, so their grain runs up the band's 10 cm height: that way 3.6 mm plywood is several times more flexible round the island's 60 radius (APA's minimum radii for 6 mm plywood are about 60 cm across the grain and 150 along it; scaled to 3.6 mm, about 35 and 85, estimate; the source's wording of which way is "across" wasn't checked). At 0.30% surface strain it should bend either way: **the test decides.** Before cutting the rest, bend band piece C1 (122 long) until its ends are about 102 apart with its middle 28.5 out from the line between them: that's the island's 60 radius. If it cracks, or the sheet's grain runs the short way, cut the band along the sheet instead, on the spare 3.6 mm sheet: two 10 strips the full 244 long (244 + 70 of band).
 3. **Label as you cut, and keep every offcut:** write hole·part (for example 2·E3, 6·4B) on every piece in pencil as it comes off the saw, and keep one pile (or bag, for small pieces) per hole; tick each piece off in the table at the end. The hole's own cutting diagram and README say where each part goes. Ask the shop not to bin any offcut: small parts of several holes sit among them.
-4. **Shop or home:** about 425 saw cuts in all. The shop makes about 339: the rips, and every piece 25 cm or longer. Small pieces of one kind come off as one labelled strip (4·P×7 = a strip of 7 pole feet, 8 × 58.4; 5·3A×4 = 4 cup-box sides), and the odd small piece left at a strip's end goes home with it; cutting them apart is about 86 cuts at home with a hand or mitre saw. Many panel-saw shops won't cut pieces under about 15 cm anyway. Ask the price per cut.
+4. **Shop or home:** about 430 saw cuts in all. The shop makes about 341: the rips, and every piece 25 cm or longer. Small pieces of one kind come off as one labelled strip (4·P×7 = a strip of 7 pole feet, 8 × 58.4; 5·3A×4 = 4 cup-box sides), and the odd small piece left at a strip's end goes home with it; cutting them apart is about 89 cuts at home with a hand or mitre saw. Many panel-saw shops won't cut pieces under about 15 cm anyway. Ask the price per cut.
 5. **At home, as before:** circles (island, discs), diagonals (ramp walls and ribs, hole 5's side boards), arches (hole 5's sign, hole 6's far wall), curves (hole 5's formers), slots (hole 2's wheels, after measuring them), notches and every cup hole.
 
 ## The cutting list, sheet by sheet
@@ -113,16 +113,16 @@ Cut second, once hole 3's loop has passed its test; the 8th hole joins this batc
 ### Sheet B1 · 12 mm · holes 3, 4 · 96% used
 
 - Rip into strips 60.9 | 60, from the top edge.
-- Strip 1, **60.9 wide**: cross-cut 173.2 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 → 3·A1 173.2 × 60.9 · 4·R 60 × 8.8 ×7
+- Strip 1, **60.9 wide**: cross-cut 173.2 | 10 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 → 3·A1 173.2 × 60.9 · 3·FW1 48 × 10 · 4·R 60 × 8.8 ×6
 - Strip 2, **60 wide**: cross-cut 120 | 120 → 4·F 120 × 60 ×2
-- Spare: 6 × 60.9
 
 ### Sheet B2 · 12 mm · holes 3, 4, 7 · 95% used
 
-- Rip into strips 60.9 | 60, from the top edge.
-- Strip 1, **60.9 wide**: cross-cut 159.2 | 80 → 3·A2 159.2 × 60.9 · (80 block → 7·T3 80 × 20.8; 7·T2 71.2 × 20.8; 7·T4 80 × 8.8 ×2)
-- Strip 2, **60 wide**: cross-cut 120 | 35 | 8.8 | 8.8 | 8.8 | 35 | 8.8 | 8.8 → 4·F 120 × 60 · 4·E 60 × 35 · 4·R 60 × 8.8 ×2 · 3·EC3 58.5 × 8.8 · 4·E 60 × 35 · 4·R 60 × 8.8 ×2
-- Spare: 6.8 × 60
+- Rip into strips 80 | 9 | 10 | 20.8, from the top edge.
+- Strip 1, **80 wide**: cross-cut 110 | 8.8 | 8.8 | 70 | 20.8 | 20.8 → 7·G1 110 × 80 · 7·T4 80 × 8.8 · 7·G4 80 × 8.8 · 7·T1 80 × 70 · 7·T3 80 × 20.8 · 7·G3 80 × 20.8
+- Strip 2, **9 wide**: cross-cut 65 | 58.5 | 95 → 4·S2 65 × 9 · 3·EC1 58.5 × 8.8 · 4·S3 95 × 9; **home:** the rest of the strip from 219.7 on, uncut, labelled: 4·S1 17.5 × 9
+- Strip 3, **10 wide**: cross-cut 30 | 173.2 | 30 → 3·TX3 30 × 10 · 3·R1 173.2 × 10 · 3·TX1 30 × 10
+- Strip 4, **20.8 wide**: cross-cut 180 | 60 → 7·S1 180 × 20.8 · (60 block → 4·R 60 × 8.8 ×2)
 
 ### Sheet B3 · 12 mm · holes 3, 4, 7 · 94% used
 
@@ -130,47 +130,45 @@ Cut second, once hole 3's loop has passed its test; the 8th hole joins this batc
 - Strip 1, **35 wide**: cross-cut 121.2 | 121.2 → 4·W1 121.2 × 35 ×2
 - Strip 2, **35 wide**: cross-cut 121.2 | 121.2 → 4·W1 121.2 × 35 ×2
 - Strip 3, **35 wide**: cross-cut 120 | 120 → 4·W2 120 × 35 ×2
-- Strip 4, **10.8 wide**: cross-cut 44.4 | 32 | 32 | 51.2 | 48 → 7·T5×2 44.4 × 10.8 · 7·G5 32 × 10.8 ×2 · 4·D2×4 51.2 × 10 · 3·FW1 48 × 10; **home:** the rest of the strip from 209.6 on, uncut, labelled: 4·CD 10.5 × 10.5
-- Strip 5, **4 wide**: cross-cut 27 | 27 | 27 → 3·CL2 27 × 4 · 3·CL3 27 × 4 · 3·CL4 27 × 4
-- Spare: 161.8 × 4
+- Strip 4, **10.8 wide**: cross-cut 44.4 | 173.2 → 7·T5×2 44.4 × 10.8 · 3·R2 173.2 × 10; **home:** the rest of the strip from 218.4 on, uncut, labelled: 4·CD 10.5 × 10.5
+- Strip 5, **4 wide**: cross-cut 27 | 27 → 3·CL3 27 × 4 · 3·CL4 27 × 4
+- Spare: 189.2 × 4
 
-### Sheet B4 · 12 mm · holes 4, 7 · 93% used
+### Sheet B4 · 12 mm · holes 3, 4, 7 · 92% used
 
-- Rip into strips 100 | 20.8, from the top edge.
-- Strip 1, **100 wide**: cross-cut 110 | 20.8 | 8.8 | 70 | 20.8 | 9 → 7·G1 110 × 100 · 7·G3 100 × 20.8 · 4·S3f 95 × 8.8 · (70 block → 7·T1 80 × 70; 4·S2f 65 × 8.8; 4·S2 65 × 9) · (20.8 block → 7·T2 71.2 × 20.8; 4·S1 17.5 × 9) · 4·S3 95 × 9
+- Rip into strips 9.6 | 9.6 | 8.8 | 8.8 | 8.8 | 9 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8, from the top edge.
+- Strip 1, **9.6 wide**: cross-cut 180 | 53.6 → 7·D2 180 × 9.6 · 7·D3×3 53.6 × 9.6
+- Strip 2, **9.6 wide**: cross-cut 180 | 53.3 → 7·D2 180 × 9.6 · 4·S1×3 53.3 × 9
+- Strip 3, **8.8 wide**: cross-cut 173.2 | 65 → 3·B1 173.2 × 8.8 · 4·S2f 65 × 8.8
+- Strip 4, **8.8 wide**: cross-cut 173.2 | 65 → 3·B2 173.2 × 8.8 · 4·S2f 65 × 8.8
+- Strip 5, **8.8 wide**: cross-cut 173.2 | 65 → 3·B3 173.2 × 8.8 · 4·S2f 65 × 8.8
+- Strip 6, **9 wide**: cross-cut 65 | 65 | 65 | 27 → 4·S2 65 × 9 ×3 · (27 block → 3·CL1 27 × 4; 3·CL2 27 × 4)
+- Strip 7, **8.8 wide**: cross-cut 159.2 | 80 → 3·B4 159.2 × 8.8 · 7·T4 80 × 8.8
+- Strip 8, **8.8 wide**: cross-cut 159.2 | 80 → 3·B5 159.2 × 8.8 · 7·T4 80 × 8.8
+- Strip 9, **8.8 wide**: cross-cut 159.2 | 80 → 3·B6 159.2 × 8.8 · 7·G4 80 × 8.8
+- Strip 10, **8.8 wide**: cross-cut 95 | 95 | 40.4 → 4·S3f 95 × 8.8 ×2 · 3·SP1–SP2 40.4 × 8.8
+- Strip 11, **8.8 wide**: cross-cut 80 | 80 | 65 → 7·G4 80 × 8.8 ×2 · 4·S2f 65 × 8.8; **home:** the rest of the strip from 226.2 on, uncut, labelled: 4·P×2 16.4 × 8
+- Strip 12, **8.8 wide**: cross-cut 65 | 65 | 65 | 35.4 → 4·S2f 65 × 8.8 ×3 · 4·S1f×2 35.4 × 8.8
+- Strip 13, **8.8 wide**: cross-cut 65 | 60 | 60 | 53.3 → 4·S2f 65 × 8.8 · 4·R 60 × 8.8 ×2 · 4·S1f×3 53.3 × 8.8
+
+### Sheet B5 · 12 mm · holes 3, 4, 7 · 86% used
+
+- Rip into strips 60.9 | 60, from the top edge.
+- Strip 1, **60.9 wide**: cross-cut 159.2 | 8.8 | 8.8 | 8.8 | 8 → 3·A2 159.2 × 60.9 · 4·R 60 × 8.8 · 3·EC4 58.5 × 8.8 · 4·S1f×3 53.3 × 8.8 · 4·P×7 58.4 × 8
+- Strip 2, **60 wide**: cross-cut 120 | 8 | 35 | 35 | 10.8 | 10 | 10 | 10 → 4·F 120 × 60 · 4·P×7 58.4 × 8 · 4·E 60 × 35 ×2 · 7·G5×2 44.4 × 10.8 · 3·FW2 54 × 10 · 4·D2×4 51.2 × 10 ×2
+- Spare: 48.4 × 60.9
+
+### Sheet B6 · 12 mm · holes 3, 4, 7 · 85% used
+
+- Rip into strips 20.8 | 20.8 | 20.8 | 20 | 10 | 10 | 10, from the top edge.
+- Strip 1, **20.8 wide**: cross-cut 180 | 58.4 → 7·S1 180 × 20.8 · (58.4 block → 4·P×7 58.4 × 8 ×2)
 - Strip 2, **20.8 wide**: cross-cut 111.2 | 111.2 → 7·G2 111.2 × 20.8 ×2
-- Spare: 20.8 × 20.8, 20.8 × 19
-
-### Sheet B5 · 12 mm · holes 3, 4, 7 · 91% used
-
-- Rip into strips 20 | 10 | 10 | 10 | 10 | 10 | 9.6 | 9.6 | 9 | 8.8 | 8.8, from the top edge.
-- Strip 1, **20 wide**: cross-cut 180 | 58.5 → 7·D1 180 × 20 · (58.5 block → 3·EC1 58.5 × 8.8; 3·EC2 58.5 × 8.8)
-- Strip 2, **10 wide**: cross-cut 173.2 | 58.5 → 3·R1 173.2 × 10 · 3·ER1 58.5 × 10
-- Strip 3, **10 wide**: cross-cut 173.2 | 58.5 → 3·R2 173.2 × 10 · 3·ER2 58.5 × 10
-- Strip 4, **10 wide**: cross-cut 159.2 | 54 | 25 → 3·R3 159.2 × 10 · 3·FW2 54 × 10 · 4·D1 25 × 10
-- Strip 5, **10 wide**: cross-cut 159.2 | 51.2 | 30 → 3·R4 159.2 × 10 · 4·D2×4 51.2 × 10 · 3·TX1 30 × 10
-- Strip 6, **10 wide**: cross-cut 30 | 30 | 30 | 25 | 25 | 25 | 65 → 3·TX2 30 × 10 · 3·TX3 30 × 10 · 3·TX4 30 × 10 · 4·D1 25 × 10 ×3 · 4·S2 65 × 9
-- Strip 7, **9.6 wide**: cross-cut 180 | 53.3 → 7·D2 180 × 9.6 · 4·S1×3 53.3 × 9
-- Strip 8, **9.6 wide**: cross-cut 180 | 53.6 → 7·D2 180 × 9.6 · 7·D3×3 53.6 × 9.6
-- Strip 9, **9 wide**: cross-cut 95 | 65 | 65 → 4·S3 95 × 9 · 4·S2 65 × 9 ×2
-- Strip 10, **8.8 wide**: cross-cut 173.2 | 65 → 3·B1 173.2 × 8.8 · 4·S2f 65 × 8.8
-- Strip 11, **8.8 wide**: cross-cut 173.2 | 65 → 3·B2 173.2 × 8.8 · 4·S2f 65 × 8.8
-- Spare: 244 × 1.8
-
-### Sheet B6 · 12 mm · holes 3, 4, 7 · 66% used
-
-- Rip into strips 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8, from the top edge.
-- Strip 1, **8.8 wide**: cross-cut 173.2 | 65 → 3·B3 173.2 × 8.8 · 4·S2f 65 × 8.8
-- Strip 2, **8.8 wide**: cross-cut 159.2 | 80 → 3·B4 159.2 × 8.8 · 7·T4 80 × 8.8
-- Strip 3, **8.8 wide**: cross-cut 159.2 | 65 → 3·B5 159.2 × 8.8 · 4·S2f 65 × 8.8
-- Strip 4, **8.8 wide**: cross-cut 159.2 | 65 → 3·B6 159.2 × 8.8 · 4·S2f 65 × 8.8
-- Strip 5, **8.8 wide**: cross-cut 100 | 100 | 40.4 → 7·G4 100 × 8.8 ×2 · 3·SP1–SP2 40.4 × 8.8
-- Strip 6, **8.8 wide**: cross-cut 100 | 100 | 35.4 → 7·G4 100 × 8.8 ×2 · 4·S1f×2 35.4 × 8.8
-- Strip 7, **8.8 wide**: cross-cut 95 | 95 → 4·S3f 95 × 8.8 ×2
-- Strip 8, **8.8 wide**: cross-cut 95 | 65 | 65 → 4·S3f 95 × 8.8 · 4·S2f 65 × 8.8 ×2
-- Strip 9, **8.8 wide**: cross-cut 58.5 | 53.3 | 53.3 | 58.4 → 3·EC4 58.5 × 8.8 · 4·S1f×3 53.3 × 8.8 ×2 · 4·P×7 58.4 × 8
-- Strip 10, **8 wide**: cross-cut 58.4 | 58.4 | 58.4 | 27 → 4·P×7 58.4 × 8 ×3 · 3·CL1 27 × 4; **home:** the rest of the strip from 203.8 on, uncut, labelled: 4·P×2 16.4 × 8
-- Spare: 244 × 30.8, 53.2 × 8.8
+- Strip 3, **20.8 wide**: cross-cut 71.2 | 71.2 | 95 → 7·T2 71.2 × 20.8 ×2 · (95 block → 4·S3f 95 × 8.8 ×2)
+- Strip 4, **20 wide**: cross-cut 180 | 58.5 → 7·D1 180 × 20 · (58.5 block → 3·EC2 58.5 × 8.8; 3·EC3 58.5 × 8.8)
+- Strip 5, **10 wide**: cross-cut 159.2 | 58.5 | 25 → 3·R3 159.2 × 10 · 3·ER1 58.5 × 10 · 4·D1 25 × 10
+- Strip 6, **10 wide**: cross-cut 159.2 | 58.5 | 25 → 3·R4 159.2 × 10 · 3·ER2 58.5 × 10 · 4·D1 25 × 10
+- Strip 7, **10 wide**: cross-cut 30 | 30 | 25 | 25 | 95 → 3·TX2 30 × 10 · 3·TX4 30 × 10 · 4·D1 25 × 10 ×2 · 4·S3 95 × 9
+- Spare: 244 × 6.8, 20.8 × 20.8, 37 × 10
 
 ## Every piece: what it does and where it goes
 
@@ -221,37 +219,37 @@ Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A =
 | ✓ | Part | Size | Qty | mm | What it does, where it goes | Sheet |
 |---|---|---|---|---|---|---|
 | ☐ | 3·A1 module 1 top (tee end) | 173.2 × 60.9 | 1 | 12 | Module 1's top: the road from the tee to the loop, with the 23 × 27 notch for the loop's base at the joint end | B1 |
-| ☐ | 3·A2 module 2 top (cup end) | 159.2 × 60.9 | 1 | 12 | Module 2's top: the road from the loop to the end, the notch's other half and the cup hole | B2 |
-| ☐ | 3·TX1–TX4 taxi blank | 30 × 10 | 4 | 12 | Taxi blank: glued in pairs (2.4 thick) and cut into the two taxi profiles at home; T1 (felt face) stops the ball after the loop (a blank: shaped at home) | B5 |
-| ☐ | 3·B1–B3 rib, module 1 | 173.2 × 8.8 | 3 | 12 | Rib under a top (edges and middle). The middle ones are trimmed 2.4 short to fit between the end caps | B5, B6 |
+| ☐ | 3·A2 module 2 top (cup end) | 159.2 × 60.9 | 1 | 12 | Module 2's top: the road from the loop to the end, the notch's other half and the cup hole | B5 |
+| ☐ | 3·TX1–TX4 taxi blank | 30 × 10 | 4 | 12 | Taxi blank: glued in pairs (2.4 thick) and cut into the two taxi profiles at home; T1 (felt face) stops the ball after the loop (a blank: shaped at home) | B2, B6 |
+| ☐ | 3·B1–B3 rib, module 1 | 173.2 × 8.8 | 3 | 12 | Rib under a top (edges and middle). The middle ones are trimmed 2.4 short to fit between the end caps | B4 |
 | ☐ | 3·EC1–EC4 end cap | 58.5 × 8.8 | 4 | 12 | End cap: across both ends and both sides of the joint, between the edge ribs | B2, B5, B6 |
-| ☐ | 3·B4–B6 rib, module 2 | 159.2 × 8.8 | 3 | 12 | Rib under a top (edges and middle). The middle ones are trimmed 2.4 short to fit between the end caps | B6 |
-| ☐ | 3·SP1–SP2 splice plate | 20 × 8.8 | 2 | 12 | Splice plate: across the joint, outside the rails | B6 |
-| ☐ | 3·R1–R2 side rail, module 1 | 173.2 × 10 | 2 | 12 | Side rail: on the long edges of each top | B5 |
-| ☐ | 3·ER1–ER2 end rail (trim to 58.45) | 58.5 × 10 | 2 | 12 | End rail, trimmed to 58.45: across the tee end and the far end | B5 |
-| ☐ | 3·R3–R4 side rail, module 2 | 159.2 × 10 | 2 | 12 | Side rail: on the long edges of each top | B5 |
-| ☐ | 3·FW1 funnel wall ≈ 48 | 48 × 10 | 1 | 12 | Funnel wall (≈ 48 and ≈ 54): the two angled walls that steer the ball into the loop's mouth; ends cut to the angle at home (a blank: shaped at home) | B3 |
+| ☐ | 3·B4–B6 rib, module 2 | 159.2 × 8.8 | 3 | 12 | Rib under a top (edges and middle). The middle ones are trimmed 2.4 short to fit between the end caps | B4 |
+| ☐ | 3·SP1–SP2 splice plate | 20 × 8.8 | 2 | 12 | Splice plate: across the joint, outside the rails | B4 |
+| ☐ | 3·R1–R2 side rail, module 1 | 173.2 × 10 | 2 | 12 | Side rail: on the long edges of each top | B2, B3 |
+| ☐ | 3·ER1–ER2 end rail (trim to 58.45) | 58.5 × 10 | 2 | 12 | End rail, trimmed to 58.45: across the tee end and the far end | B6 |
+| ☐ | 3·R3–R4 side rail, module 2 | 159.2 × 10 | 2 | 12 | Side rail: on the long edges of each top | B6 |
+| ☐ | 3·FW1 funnel wall ≈ 48 | 48 × 10 | 1 | 12 | Funnel wall (≈ 48 and ≈ 54): the two angled walls that steer the ball into the loop's mouth; ends cut to the angle at home (a blank: shaped at home) | B1 |
 | ☐ | 3·FW2 funnel wall ≈ 54 | 54 × 10 | 1 | 12 | Funnel wall (≈ 48 and ≈ 54): the two angled walls that steer the ball into the loop's mouth; ends cut to the angle at home (a blank: shaped at home) | B5 |
-| ☐ | 3·CL1–CL4 cleat under the notch | 27 × 4 | 4 | 12 | Cleat under the notch's edges: the loop's printed base halves rest on them, flush with the road | B3, B6 |
+| ☐ | 3·CL1–CL4 cleat under the notch | 27 × 4 | 4 | 12 | Cleat under the notch's edges: the loop's printed base halves rest on them, flush with the road | B3, B4 |
 
 ### Hole 4, Subway Car
 
 | ✓ | Part | Size | Qty | mm | What it does, where it goes | Sheet |
 |---|---|---|---|---|---|---|
-| ☐ | 4·F floor decks | 120 × 60 | 3 | 12 | Car floor deck, one per module: printed floor vinyl on top; the cup hole in module 3 | B1, B2 |
+| ☐ | 4·F floor decks | 120 × 60 | 3 | 12 | Car floor deck, one per module: printed floor vinyl on top; the cup hole in module 3 | B1, B5 |
 | ☐ | 4·W1 side walls, end modules | 121.2 × 35 | 4 | 12 | Side wall of an end module: stands on the room floor, 25 above the car floor, overlapping the end wall | B3 |
 | ☐ | 4·W2 side walls, middle module | 120 × 35 | 2 | 12 | Side wall of the middle module | B3 |
-| ☐ | 4·E end walls (tee end, cab end) | 60 × 35 | 2 | 12 | End wall (tee end and cab end), between the side walls | B2 |
-| ☐ | 4·R ribs | 60 × 8.8 | 11 | 12 | Rib across the car under each floor deck (4, 3 and 4 per module) | B1, B2 |
-| ☐ | 4·S1 seat block, 17.5 long | 17.5 × 9 | 4 | 12 | Seat top, 17.5 long: printed seat covers go on it | B4, B5 |
-| ☐ | 4·S1f seat front + back, 17.5 long | 17.5 × 8.8 | 8 | 12 | Seat front or back, 17.5 long: under the seat top; the front is the rail | B6 |
-| ☐ | 4·S2 seat block, 65 long | 65 × 9 | 4 | 12 | Seat top, 65 long | B4, B5 |
-| ☐ | 4·S2f seat front + back, 65 long | 65 × 8.8 | 8 | 12 | Seat front or back, 65 long | B4, B5, B6 |
-| ☐ | 4·S3 seat block, 95 long | 95 × 9 | 2 | 12 | Seat top, 95 long | B4, B5 |
+| ☐ | 4·E end walls (tee end, cab end) | 60 × 35 | 2 | 12 | End wall (tee end and cab end), between the side walls | B5 |
+| ☐ | 4·R ribs | 60 × 8.8 | 11 | 12 | Rib across the car under each floor deck (4, 3 and 4 per module) | B1, B2, B4, B5 |
+| ☐ | 4·S1 seat block, 17.5 long | 17.5 × 9 | 4 | 12 | Seat top, 17.5 long: printed seat covers go on it | B2, B4 |
+| ☐ | 4·S1f seat front + back, 17.5 long | 17.5 × 8.8 | 8 | 12 | Seat front or back, 17.5 long: under the seat top; the front is the rail | B4, B5 |
+| ☐ | 4·S2 seat block, 65 long | 65 × 9 | 4 | 12 | Seat top, 65 long | B2, B4 |
+| ☐ | 4·S2f seat front + back, 65 long | 65 × 8.8 | 8 | 12 | Seat front or back, 65 long | B4 |
+| ☐ | 4·S3 seat block, 95 long | 95 × 9 | 2 | 12 | Seat top, 95 long | B2, B6 |
 | ☐ | 4·S3f seat front + back, 95 long | 95 × 8.8 | 4 | 12 | Seat front or back, 95 long | B4, B6 |
-| ☐ | 4·D1 door boards (rail across a door) | 25 × 10 | 4 | 12 | Door board: closes a door gap in line with the seat fronts (door printed behind) | B5 |
-| ☐ | 4·D2 door boards, split at a joint | 12.5 × 10 | 8 | 12 | Half door board: the same at the two doors that sit on a module joint | B3, B5 |
-| ☐ | 4·P pole feet (5 layers each) | 8 × 8 | 30 | 12 | Pole foot: 5 layers glued under the deck round each pole, a 20 mm hole through; holds the aluminium pole upright | B6 |
+| ☐ | 4·D1 door boards (rail across a door) | 25 × 10 | 4 | 12 | Door board: closes a door gap in line with the seat fronts (door printed behind) | B6 |
+| ☐ | 4·D2 door boards, split at a joint | 12.5 × 10 | 8 | 12 | Half door board: the same at the two doors that sit on a module joint | B5 |
+| ☐ | 4·P pole feet (5 layers each) | 8 × 8 | 30 | 12 | Pole foot: 5 layers glued under the deck round each pole, a 20 mm hole through; holds the aluminium pole upright | B4, B5, B6 |
 | ☐ | 4·CD cup disc (⌀≈10.3) | 10.5 × 10.5 | 1 | 12 | Disc in the bottom of the cup sleeve (with 1.3 foam on it) (small: from any offcut) | B3 |
 
 ### Hole 5, Arcade Board
@@ -316,16 +314,17 @@ Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A =
 
 | ✓ | Part | Size | Qty | mm | What it does, where it goes | Sheet |
 |---|---|---|---|---|---|---|
-| ☐ | 7·T1 tee platform top | 80 × 70 | 1 | 12 | Tee platform top (Brooklyn): grass on it | B4 |
-| ☐ | 7·T2 tee side rails | 71.2 × 20.8 | 2 | 12 | Tee side rail: stands on the floor, 10 above the grass | B2, B4 |
+| ☐ | 7·T1 tee platform top | 80 × 70 | 1 | 12 | Tee platform top (Brooklyn): grass on it | B2 |
+| ☐ | 7·T2 tee side rails | 71.2 × 20.8 | 2 | 12 | Tee side rail: stands on the floor, 10 above the grass | B6 |
 | ☐ | 7·T3 tee back rail | 80 × 20.8 | 1 | 12 | Tee back rail | B2 |
-| ☐ | 7·T4 tee ribs | 80 × 8.8 | 3 | 12 | Tee rib | B2, B6 |
+| ☐ | 7·T4 tee ribs | 80 × 8.8 | 3 | 12 | Tee rib | B2, B4 |
 | ☐ | 7·T5 tee front rails | 22 × 10.8 | 2 | 12 | Tee front rail: on the top, from the tower to the side rail | B3 |
-| ☐ | 7·G1 goal platform top | 110 × 100 | 1 | 12 | Goal platform top (Manhattan): the cup 55 from its front edge | B4 |
-| ☐ | 7·G2 goal side rails | 111.2 × 20.8 | 2 | 12 | Goal side rail: stands on the floor | B4 |
-| ☐ | 7·G3 goal back rail | 100 × 20.8 | 1 | 12 | Goal back rail | B4 |
-| ☐ | 7·G4 goal ribs | 100 × 8.8 | 4 | 12 | Goal rib (clear of the cup) | B6 |
-| ☐ | 7·G5 goal front rails | 32 × 10.8 | 2 | 12 | Goal front rail: on the top, from the tower to the side rail | B3 |
-| ☐ | 7·D1 bridge deck | 180 × 20 | 1 | 12 | Bridge deck, 180 × 20, one piece: painted metallic grey; level with the grass | B5 |
-| ☐ | 7·D2 bridge ribs | 180 × 9.6 | 2 | 12 | Bridge rib under each edge: cut last, to the measured grass top less the deck | B5 |
-| ☐ | 7·D3 bridge spacers | 17.6 × 9.6 | 3 | 12 | Bridge spacer between the ribs: keeps it square | B5 |
+| ☐ | 7·G1 goal platform top | 110 × 80 | 1 | 12 | Goal platform top (Manhattan): the cup 55 from its front edge | B2 |
+| ☐ | 7·G2 goal side rails | 111.2 × 20.8 | 2 | 12 | Goal side rail: stands on the floor | B6 |
+| ☐ | 7·G3 goal back rail | 80 × 20.8 | 1 | 12 | Goal back rail | B2 |
+| ☐ | 7·G4 goal ribs | 80 × 8.8 | 4 | 12 | Goal rib (clear of the cup) | B2, B4 |
+| ☐ | 7·G5 goal front rails | 22 × 10.8 | 2 | 12 | Goal front rail: on the top, from the tower to the side rail | B5 |
+| ☐ | 7·D1 bridge deck | 180 × 20 | 1 | 12 | Bridge deck, 180 × 20, one piece: painted metallic grey; level with the grass | B6 |
+| ☐ | 7·D2 bridge ribs | 180 × 9.6 | 2 | 12 | Bridge rib under each edge: cut last, to the measured grass top less the deck | B4 |
+| ☐ | 7·D3 bridge spacers | 17.6 × 9.6 | 3 | 12 | Bridge spacer between the ribs: keeps it square | B4 |
+| ☐ | 7·S1 drop side boards | 180 × 20.8 | 2 | 12 |  | B2, B6 |

@@ -127,11 +127,11 @@ def look():
                    "All plywood: the towers are drawn as the no-printer option (two 12 mm faces).", 16, INK2)]
     b.append(f'<rect x="30" y="110" width="1240" height="1100" rx="10" fill="#f6f7f9" stroke="#dde1e8"/>')
     # floor river and edging
-    b.append(poly(c, [(X0, -RW, 0), (X1, -RW, 0), (X1, RW, 0), (X0, RW, 0)], WATER, WATER_D, 1))
-    for i in range(1, 6):
+    b.append(poly(c, [(X0, -RW, 0), (X1, -RW, 0), (X1, RW, 0), (X0, RW, 0)], "#7a828e", "#4a5263", 1))
+    for i in range(0):
         yy = -RW + 2 * RW * i / 6
         b.append(f'<polyline points="{" ".join(f"{u:.1f},{v:.1f}" for u, v in c.pts([(X0 + 10, yy, 0.1), (X1 - 10, yy + 3, 0.1)]))}" fill="none" stroke="#a9d1f0" stroke-width="1.5" stroke-dasharray="14 10"/>')
-    b += box(c, X0, X1, RW, RW + 1, 0, 10, "#4f8a3c", GRASS_D, GRASS_D)        # far edging
+    b += box(c, X0, X1, RW, RW + 1.2, 0, B["side_h"], "#c9955a", "#8a5a2b", "#8a5a2b")   # far side board S1
     # far platform (goal), its tower
     b += platform(c, X1, XG, B["goal_w"] / 2, X1, "near")
     cx_ = X1 + B["cup_after"]
@@ -165,7 +165,7 @@ def look():
     # near platform (tee) and its tower
     b += platform(c, 0, X0, B["tee_w"] / 2, X0, "far")
     b += tower(c, X0 - TD, X0)
-    b += box(c, X0, X1, -RW - 1, -RW, 0, 10, "#4f8a3c", GRASS_D, GRASS_D)     # near edging
+    b += box(c, X0, X1, -RW - 1.2, -RW, 0, B["side_h"], "#c9955a", "#8a5a2b", "#8a5a2b")   # near side board S1
     tx = T + H7["tee_x"] * 100
     u, v = c.p((tx, 0, SU + 2.1))
     b.append(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="7" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
@@ -175,7 +175,7 @@ def look():
         ((X0 + 60, -HW, 5), (-10, 50), f"the bridge: a {B['span']:g} × {B['deck_w']:g} deck on two ribs standing on the floor; paint the ribs as the truss"),
         ((X0 - TD / 2, -TW, SU + TH), (-50, -30), "a tower: two 12 mm plywood faces with pointed arches, 10 cm spacer blocks between"),
         ((X0 + 90, -HW - 4, SU + 15), (40, -60), "cables: cord tower top to tower top; strings down to a taut cord 8 above the bridge"),
-        ((X0 + 140, -RW + 20, 0), (50, 40), "the river: blue felt taped to the floor, lawn edging 10 high along both sides"),
+        ((X0 + 140, -RW + 20, 0), (50, 40), f"no river (18 Dec): the floor between two side boards {B['span']:g} × {B['side_h']:g}, in line with the rails; one width 82.4"),
         ((XG - 30, 30, SU), (40, -30), "goal platform with the cup, 55 past the bridge; rails 10 above the grass"),
     ]
     for i, (P, (dx, dy), _) in enumerate(marks):
@@ -230,8 +230,8 @@ def look():
         "   front rails and towers screwed up through the top,",
         "   then the top on the ribs; grass glued, edges flush.",
         "2. Bridge: deck on its two ribs and three spacers; paint.",
-        "3. Set up: felt and edging down, bridge between the",
-        "   platforms, level it across its width (shims), L-brackets.",
+        "3. Set up: bridge between the platforms, side boards",
+        "   either side, level the bridge across (shims), L-brackets.",
         "4. Cables, strings and the cord; LED strings last.",
     ]
     for i, s_ in enumerate(order):

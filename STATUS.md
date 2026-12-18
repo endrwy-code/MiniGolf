@@ -1,6 +1,6 @@
 # STATUS: the source of truth (updated Fri 18 Dec 2026)
 
-**Rev 08 proposal for holes 1–8** · [21-page cutter PDF](for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf). Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `for-the-carpenter/cutter-sheets/cutter-sheets.pdf`. Rev 08's sizes are in mm. **Colour-coded (18 Dec):** [`for-the-carpenter/colour-coded-order.png`](for-the-carpenter/colour-coded-order.png), one colour per hole (teal 1 · green 2 · red 3 · blue 4 · orange 5 · yellow 6 · purple 7 · pink 8); counts in `colour-coded-order.md`.
+**Rev 09 for holes 1–8 (18 Dec)** · [22-page cutter PDF](for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev09.pdf): Rev 08 with **B1–B6 replaced** after hole 7 changed (no river, one width, side boards S1); page 2 says what changed. **Use Rev 09, not Rev 08.** Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `for-the-carpenter/cutter-sheets/cutter-sheets.pdf`. Its sizes are in mm. **Colour-coded (18 Dec):** [`for-the-carpenter/colour-coded-order.png`](for-the-carpenter/colour-coded-order.png), one colour per hole (teal 1 · green 2 · red 3 · blue 4 · orange 5 · yellow 6 · purple 7 · pink 8); counts in `colour-coded-order.md`.
 
 Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't.** Both team members' Claude sessions read it from `main` and push every change straight back (`CLAUDE.md`, Git). Each hole's details are in its folder's `README.md`.
 
@@ -40,10 +40,10 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Wood in batch A of the combined order; start the statue print |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; wood in batch A |
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop (by Mon 21: batch B, holes 3, 4 and 7, waits for it) |
-| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B. **18 Dec proposal:** 7 printed passengers as obstacles (`people-proposal.png`), 4 questions |
+| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B (no wood change). **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): find models, print one to time it, set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood in batch A |
 | 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; wood in batch A; build and test the pipe box first |
-| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`). **18 Dec proposal:** drop the river, one width 82.4 with side boards; bridge stays 20 (team, 18 Dec; plays hard, fallback: tee 10 before the bridge); 3 questions, cut list on hold until answered |
+| 7 | Bridge | ✅ 18 Dec: level, no walls, Brooklyn Bridge 180 × 20, painted plywood, printed towers; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 2 × 12 mm, S$47.48 (redrawn 18 Dec, Rev 09) | ⬜ | ⬜ grass, uPVC (no felt or edging now) | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B (Rev 09); towers printed or plywood (`look.png`). Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
 | 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | 🟡 Rev 08 proposal: B7 + B8, 2 × 12 mm, S$47.48 | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 5 questions, then the full-size mock-up |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
@@ -63,7 +63,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ✅ | Choose hole 8 — Midnight Pinball | | Fri 18 |
-| ⬜ | Answer hole 4's round 4 (passengers) and hole 7's round 2 (no river, one width; the width is answered: 20) in their READMEs. Hole 7's must be answered before batch B is cut | | Sat 19 |
+| ✅ | Hole 4's passengers and hole 7's no-river, one-width bridge (20 wide): applied 18 Dec, all drawings and the cut list redrawn (Rev 09) | | |
 | ⬜ | Confirm holes 9 and 10 are dropped (or keep one as a ninth) | | Mon 21 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ⬜ | Hole 8 full-size mock-up before B7/B8 are cut: bumper and wedge positions, ramp, putter reach, slow and firm putts, trapped balls (`holes/08-midnight-pinball/README.md`) | | Mon 21 |
@@ -121,7 +121,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Who builds, where (a workshop?), on which days, and with whose tools | | Fri 18 |
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
-| ⬜ | Transport: a van or small lorry for the volume (several m³: hole 2's four 122 × 122 × 20 modules, the 122 × 122 island, hole 5's 151 × 82 × 38 ramp box, hole 4's three car modules); the longest pieces are hole 7's bridge (180 × 20 × 11) and hole 3's module 1 (173 × 61 × 20). Check The Yard's doors and lift for the 122 × 122 modules. The plywood itself is the merchant's delivery | | Mon 28 |
+| ⬜ | Transport: a van or small lorry for the volume (several m³: hole 2's four 122 × 122 × 20 modules, the 122 × 122 island, hole 5's 151 × 82 × 38 ramp box, hole 4's three car modules); the longest pieces are hole 7's bridge (180 × 20 × 11) and side boards (180 × 20.8) and hole 3's module 1 (173 × 61 × 20). Check The Yard's doors and lift for the 122 × 122 modules. The plywood itself is the merchant's delivery | | Mon 28 |
 
 ## Printer hours (all estimates)
 
@@ -134,8 +134,8 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | 7 | Two towers | 16–24 | ⬜ design settled; model them |
 | 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
 | 4 | Seat covers (≈ 18 pieces) + 6 pole flanges and caps | 17–22 | ⬜ settled 17 Dec; model them |
-| 4 | Passengers, 7 figures (proposal 18 Dec, not decided; not in the total) | 27–39 | ⬜ answer round 4 first |
-| **Planned so far** | | **≈ 68–101** (hole 3's taxis are plywood now, not printed) | Leaves ≈ 50–130 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
+| 4 | Passengers, 7 figures (18 Dec; start with 4 if hours run short) | 27–39 | ⬜ find models; print one and time it |
+| **Planned so far** | | **≈ 95–140** with hole 4's passengers (hole 3's taxis are plywood now, not printed) | Leaves ≈ 10–105 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
 
 ## Money
 
@@ -178,12 +178,12 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
   - crossing routes drop the ball at three exits round the corner: middle mouth toward the cup (best), left mouth past a wall but kicked left, right mouth behind the wall (costs about a stroke);
   - four play fixes (17 Dec): wedges funnel the ball into the mouths, the wall is 36 so the way out is 9.5, the wall, kicker and bank are fixed only after the test, the drop is checked in the pipe test;
   - the worst mouth costs about two strokes (the bank's back also blocks the cup); a sloped bank back would make it one (not decided).
-- **7 Bridge (362.4 × 130; settled and build OK'd 17 Dec):**
+- **7 Bridge (362.4 × 82.4; settled 17 Dec, no river 18 Dec):**
   - putt from a tee platform across a level Brooklyn Bridge, 180 × 20 cm, painted plywood, no rails, to a goal platform;
-  - fall off into the "river" (blue felt): +1, replay;
+  - no river (18 Dec): the hole is one width, 82.4, and two side boards catch a ball that falls: +1, replay;
   - printed towers 46 cm above the deck; level the bridge at set-up.
 - **10 Quarter pipe (≈ 302 × 122; round 1, a proposal):** a grass lane with a quarter pipe up one side and a giant hand in the way: thread the gap, or ride the wall round it.
-- **4 Subway Car (settled 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Settled 17 Dec: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm; seat covers 3D-printed; printed vinyl from the team's ChatGPT artwork.
+- **4 Subway Car (settled 17 Dec; replaces Broadway):** an open-top NYC subway car seen from above, seats along the sides and poles down the middle, played by reaching in from outside. Decided 17 Dec: low walls, cup at the far end, printed floor, sharing hole 6's subway theme is fine. Settled 17 Dec: 60 × 360 inside (6 : 1 like a real car), three modules, six poles, 3 × 12 mm; seat covers 3D-printed; printed vinyl from the team's ChatGPT artwork. 18 Dec: 7 printed passengers as obstacles (the poles alone were too easy).
 - **8 [Midnight Pinball](holes/08-midnight-pinball/README.md) (242.4 × 82.4; 2 × 12 mm, S$47.48; chosen 18 Dec):**
   - a level 240 × 80 lane in two bolted halves, grass 10 above the floor, rails 10 above that;
   - eight fixed 110 mm uPVC bumpers, a removable hump ramp (60 × 24, 5 high) in the middle with 28 wide side routes, four yellow wedges on the rails;
