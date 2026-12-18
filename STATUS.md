@@ -48,7 +48,9 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
-**In numbers:** 7 of 10 designs settled (hole 8 chosen, waiting on its mock-up), 7 cut lists ready plus hole 8's Rev 08 proposal, 0 holes built, S$0 spent.
+**In numbers:** 7 of 10 designs settled (hole 8 chosen, waiting on its mock-up), 7 cut lists ready plus hole 8's Rev 08 proposal, 0 holes built, S$140 spent (grass).
+
+**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow 4: fine). Can cut the cup holes but not curves easily. Cuts everything by **Thu 24 Dec**, and may also build. The wood order is settled. **Grass:** 7 rolls bought (≈ 14.0 m²). By Claude's check that's ≈ 3–4 rolls short, and the pile height must be measured (the heights assume 8 mm).
 
 **Hole 8 is Midnight Pinball.** With holes 1–8 chosen, the deck's eight-hole plan has 9 and 10 dropping; the team still has to confirm that (or keep one as a ninth).
 - Hole 9 repeats hole 5's "aim at a target for a score".
@@ -82,6 +84,10 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | | Task | Who | By |
 |---|---|---|---|
+| ⬜ | **Measure the grass's pile height** (a ruler pushed down to the backing). The heights assume 8 mm: send the number before the cutter rips the rails and ribs | | Sat 19 |
+| ⬜ | Grass: about 3–4 more rolls (hole 8, hole 6, hole 2's 4th module); best sizes 150 × 199 and 148 × 126 or 130 | | Sat 19 |
+| ⬜ | No curves: OK Claude's straight-line versions (hole 1 octagon island, hole 5 faceted formers and gable sign, hole 3 polygon taxis, hole 6 square arches), then tell the cutter | | Sat 19 |
+| ⬜ | Give the cutter the hole positions (cups, poles, mouths) and finished sizes for every piece he cuts | | Sat 19 |
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | **Proposal (17 Dec), to OK: one combined wood order for holes 1–7,** all nested together: **15 × 12 mm + 2 × 3.6 mm (one a spare), S$379.60** instead of 18 + 2 (S$450.82) cut hole by hole (`for-the-carpenter/combined-order.md`). Cut in two batches at no extra cost: **A, holes 1, 2, 5, 6: 9 × 12 mm + the 3.6 mm sheets, cut first; B, holes 3, 4, 7: 6 × 12 mm, cut after hole 3's loop test**. Delivered to the cutter (≈ 310–380 kg, estimate). Hole 8 (Rev 08, 18 Dec) adds B7 + B8, 2 × 12 mm, S$47.48: 17 + 2, S$427.08 in all (banner at the top) | | Fri 18 |
@@ -147,6 +153,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
 | Printed vinyl, hole 4 (≈ 8 m²) | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
+| Grass: 7 rolls from Happiness Initiative, one of each size (148 × 126, 130 × 108, 170 × 147 odd shape, 148 × 118, 150 × 199, 148 × 130, 148 × 108), S$20 a roll (reported 18 Dec) | 140 | 140 |
 | Everything else: Claude's rough all-in for 8 holes is ≈ S$2,060–3,960 (mostly estimates; `docs/review-2026-12-17.md` §7) | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |
 
