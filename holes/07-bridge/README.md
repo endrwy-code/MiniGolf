@@ -42,7 +42,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 **Questions:**
 1. OK one width (82.4) with side boards instead of the river?
 2. Bare floor or a dark felt strip between the boards?
-3. Bridge 25 wide, or 20 with the tee moved forward? Or run the tape test first?
+3. ~~Bridge 25 wide, or 20 with the tee moved forward?~~ **Answered 18 Dec: keep 20** (team member: "20cm is good, since a golf ball is 37mm"). Claude's correction: a golf ball is 42.67 mm across, the rules' minimum. Ball size also doesn't change whether it falls: the ball stays on while its centre is over the deck. The decision stands anyway: 20 plays hard rather than medium (≈ 3.9 average, an estimate). If the play test says it's too hard, the fix needs no recut: move the tee to 10 before the bridge.
 4. "More of the bridge": did you mean a longer bridge (say 200, with shorter platforms), or only less water?
 
 ## The reading (round 1)

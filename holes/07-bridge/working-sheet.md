@@ -218,3 +218,7 @@ No blockers: every length and height checks, the front rails close the platform 
 - **Claude's check:** the river is only a catch. Replace it with two 12 mm side boards (180 × 20.8) between platforms that are both 82.4 wide, so the hole is one 362.4 × 82.4 box. Reach to the bridge's centre line is ≈ 41.
 - **Width:** 20 cm averages ≈ 3.9 strokes at ±3° aim, which is hard. 25 cm averages ≈ 3.4, which is medium. The scores use 2/p − 1 + 1.6, where p is the share that stays on and 1.6 is the strokes to finish from the goal platform (an estimate).
 - **Not decided:** awaiting the round 2 answers in the README. The cut list is unchanged until then.
+
+| Date | Q | Answer | Result |
+|---|---|---|---|
+| 18 Dec | Round 2 Q3, the bridge's width | "20cm is good, since a golf ball is 37mm" | **Keep 20** (team member). Corrected: a ball is 42.67 mm and its size doesn't change falling off (the centre must stay over the deck). Fallback: move the tee to 10 before the bridge, with no recut. The cut list already has 20 |

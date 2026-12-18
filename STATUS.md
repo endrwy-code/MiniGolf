@@ -43,7 +43,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B. **18 Dec proposal:** 7 printed passengers as obstacles (`people-proposal.png`), 4 questions |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood in batch A |
 | 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; wood in batch A; build and test the pipe box first |
-| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`). **18 Dec proposal:** drop the river, one width 82.4 with side boards; bridge back to 25 (20 is hard); 4 questions, cut list on hold until answered |
+| 7 | Bridge | ✅ 17 Dec, build OK'd: level, no walls, Brooklyn Bridge, painted plywood, 20 wide (17 Dec), printed towers, hole 1's water rule | ✅ 2 × 12 mm, S$47.48 | ⬜ | ⬜ grass, felt, edging, uPVC | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`). **18 Dec proposal:** drop the river, one width 82.4 with side boards; bridge stays 20 (team, 18 Dec; plays hard, fallback: tee 10 before the bridge); 3 questions, cut list on hold until answered |
 | 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | 🟡 Rev 08 proposal: B7 + B8, 2 × 12 mm, S$47.48 | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 5 questions, then the full-size mock-up |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
@@ -63,7 +63,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ✅ | Choose hole 8 — Midnight Pinball | | Fri 18 |
-| ⬜ | Answer hole 4's round 4 (passengers) and hole 7's round 2 (no river, one width, bridge 20 or 25) in their READMEs. Hole 7's must be answered before batch B is cut | | Sat 19 |
+| ⬜ | Answer hole 4's round 4 (passengers) and hole 7's round 2 (no river, one width; the width is answered: 20) in their READMEs. Hole 7's must be answered before batch B is cut | | Sat 19 |
 | ⬜ | Confirm holes 9 and 10 are dropped (or keep one as a ninth) | | Mon 21 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ⬜ | Hole 8 full-size mock-up before B7/B8 are cut: bumper and wedge positions, ramp, putter reach, slow and firm putts, trapped balls (`holes/08-midnight-pinball/README.md`) | | Mon 21 |
