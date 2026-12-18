@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and the new cutter PDF is Rev 09. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
+**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and the new cutter PDF is Rev 10. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -24,7 +24,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
   - it saves the 180 × 130 felt and the second roll of lawn edging;
   - the hole is 0.5 m narrower.
 - **The floor between the boards:** leave it bare, or lay a dark strip of felt (180 × 80) so it reads as "the drop". Optional.
-- **Wood (checked 18 Dec):** the two side boards are new and the goal platform shrinks. It's still 2 sheets of 12 mm, laid out by hand in `hole-07-cutting.png`. The combined order is still 17 + 2 sheets (Rev 09).
+- **Wood (checked 18 Dec):** the two side boards are new and the goal platform shrinks. It's still 2 sheets of 12 mm, laid out by hand in `hole-07-cutting.png`. The combined order is still 17 + 2 sheets (Rev 10).
 
 **Is 20 cm the right width? Partly: it's on the hard side of medium.** These are estimates from the 17 Dec table, using the same aim spread (party guests ±3–4°, a guess) and hole 1's rule (a fall costs 2 strokes):
 
