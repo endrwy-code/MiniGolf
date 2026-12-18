@@ -2,6 +2,8 @@
 
 **Rev 08 proposal for holes 1–8** · [21-page cutter PDF](cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf). Add B7 and B8 once to the original 1–7 order. Total 17 × 12 mm and 2 × 3.6 mm including one thin spare, S$427.08 plywood only. Measure stock and test the prototype before release. The earlier 15 + 2 proposal covers holes 1–7 only. **Print one PDF for the cutter, never both:** sheets A1–B6 appear in both this PDF and `cutter-sheets.pdf`. Rev 08's sizes are in mm. Hole 8's build sheets alone: [`holes/08-midnight-pinball/`](../holes/08-midnight-pinball/README.md).
 
+**The whole order, colour-coded by hole (18 Dec):** [`colour-coded-order.png`](colour-coded-order.png) shows all 19 sheets, every piece in its hole's colour (teal 1 · green 2 · red 3 · blue 4 · orange 5 · yellow 6 · purple 7 · pink 8), with how many pieces each hole has: [`colour-coded-order.md`](colour-coded-order.md). The same colours are now on `combined-cutting-A/B.png` and the cutter sheets. **Buy 17 × 12 mm + 2 × 3.6 mm (one an uncut spare), S$427.08; no other thickness.** 341 parts in 12 mm and 14 in 3.6 mm; 278 pieces off the saw.
+
 ## Earlier reference for holes 1–7
 
 All sizes in cm. This folder is what you hand the cutter or carpenter. **Only cut a hole whose status says so.**

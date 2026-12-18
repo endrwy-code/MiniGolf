@@ -42,9 +42,12 @@ HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
 BATCHES = (("A", (1, 2, 5, 6), "Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec)"),
            ("B", (3, 4, 7), "Cut second, once hole 3's loop has passed its test; the 8th hole joins this batch when it has a cut list"))
 HOLE_NAME = {1: "Statue of Liberty", 2: "Bike wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board",
-             6: "Pipes", 7: "Bridge"}
-HOLE_FILL = {1: "#f3d9b1", 2: "#cfe8c4", 3: "#d9dce2", 4: "#cddbf2", 5: "#f4cdc8", 6: "#f6e5a6", 7: "#ddd1ef"}
-HOLE_EDGE = {1: "#a8793c", 2: "#4f8a3f", 3: "#6b7280", 4: "#4a6fa8", 5: "#b5534a", 6: "#a8892a", 7: "#7a5fa8"}
+             6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
+# One colour per hole, on every cutting drawing (18 Dec): eight clearly different hues, light enough for black labels.
+# Paint the same colour on each piece's edge (or a sticker) as it comes off the saw, and sort into one pile per colour.
+HOLE_FILL = {1: "#7fd3c8", 2: "#a9dd8c", 3: "#f59a92", 4: "#93b9f2", 5: "#fbbe72", 6: "#f5e15f", 7: "#c7a8ee", 8: "#f6a6d3"}
+HOLE_EDGE = {1: "#17857a", 2: "#3f8a2a", 3: "#b8322b", 4: "#2f62b0", 5: "#c26a0c", 6: "#9c840c", 7: "#6b3fb0", 8: "#b5357e"}
+HOLE_COLOUR = {1: "teal", 2: "green", 3: "red", 4: "blue", 5: "orange", 6: "yellow", 7: "purple", 8: "pink"}
 
 # ------------------------------------------------------------------ what each piece does and where it goes ------
 # (hole, part id) -> text. Part ids are the ones on each hole's own cutting diagram.

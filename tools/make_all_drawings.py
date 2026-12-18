@@ -40,6 +40,7 @@ DRAWINGS = [
     ("8 Midnight Pinball", "How it plays", "holes/08-midnight-pinball/plan.png", "Chosen 18 Dec (Rev 08); mock-up first"),
     ("8 Midnight Pinball", "How it's built", "holes/08-midnight-pinball/build.png", "Chosen 18 Dec (Rev 08); mock-up first"),
     ("8 Midnight Pinball", "Cutting diagram (B7, B8)", "for-the-carpenter/hole-08-cutting.png", "Cut after the mock-up"),
+    ("Holes 1–8", "The whole plywood order, colour-coded by hole", "for-the-carpenter/colour-coded-order.png", "Proposal 18 Dec, to OK"),
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
