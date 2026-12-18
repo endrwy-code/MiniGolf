@@ -44,7 +44,7 @@ SHAPE = {
     (4, "P"): "⌀21 hole through the centre of each 80 × 80 foot",
     (5, "2A"): "blank: cut on the diagonal into the 2 side boards, 1512 long, 116 → 375 tall (holes/05-arcade-board/plan.png)",
     (5, "2C"): "six SQUARE holes 121 × 121; shapes page",
-    (5, "2D"): "STRAIGHT top: 13 tall at one end, 45 at the other; shapes page",
+    (5, "2D"): "STRAIGHT top: {lo} tall at one end, {hi} at the other; shapes page",
     (5, "2H"): "GABLE top: sides 800, peak 980 in the middle; shapes page",
     (6, "4B"): "three mouths ⌀111; shapes page", (6, "4C"): "three square openings 140 × 100; shapes page",
     (6, "6C"): "cup ⌀111; shapes page", (6, "5E"): "300 × 300 corner off at 45°; shapes page",
@@ -52,6 +52,11 @@ SHAPE = {
     (7, "G1"): "cup ⌀111, 550 from the bridge end, centred",
     (7, "D2"): "rip to the measured grass height (deck top level with the grass top)",
 }
+
+
+import make_hole05_build as H5M                                         # noqa: E402
+_o = H5M.former_offsets()
+SHAPE[(5, "2D")] = SHAPE[(5, "2D")].format(lo=round(_o[0][1] * 10), hi=round(_o[-1][1] * 10))
 
 
 def f(v):
