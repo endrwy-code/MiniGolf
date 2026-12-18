@@ -1,5 +1,7 @@
 # Hole 5: the Arcade Board (the deck's "wooden ramp")
 
+- **18 Dec, no curves:** the flat-to-ramp curve is now a straight ≈ 6° section (straight formers, two gentle 6° bends under the 3.6 mm skin); the sign has a gable top; the deck holes are squares. The cutter cuts everything.
+
 **Status: settled (17 Dec, the team member: "I think hole 5 is ok").** The wood can be cut now. Only who builds it is open.
 
 **History: designed and reviewed; round 2 answered (16–17 Dec).** The team member chose idea B, the Arcade Board, then decided: **hole 5 counts strokes like the rest of the course; its six holes copy the team's reference photo, the top one scores 1, and the harder a hole, the lower its number, up to 6** (this replaces the morning's "points, not strokes"); the name **BOARDWALK ROLL** stays; transport isn't a worry; there's room for both sides open; hole 4's overlap and the join with hole 6 wait. The size is Claude's proposal, and so are the scaling of the photo onto the ramp and the miss rule. An adversarial review found no blockers, and its nine fixes are in. **Two questions are left** (below); the miss rule and the bulbs were decided on 17 Dec.
@@ -25,7 +27,7 @@ The full reasoning (four ideas, the physics, the review) is in `working-sheet.md
 - **A miss** (rolls back, or the gutter, proposal): putt once more, +1. Two misses: write 7.
 - **The model, best case:** going for the 1 is the best plan at every level. Going for it, an average player scores about 4.1 (ace 25%, a 7 38%) and a beginner about 4.8, so hole 5 plays like a par 4. For beginners the 5 is a little easier than the 6, so check those two in the putting test.
 - **Pace:** a group of four takes about 2 minutes.
-- **The look:** a Coney Island boardwalk arcade, with the score painted beside each hole. Red rails, painted planks and an arched striped sign: **"BOARDWALK ROLL"** (the team's OK, 16 Dec).
+- **The look:** a Coney Island boardwalk arcade, with the score painted beside each hole. Red rails, painted planks and a striped sign with a gable (pointed) top (18 Dec, no curves): **"BOARDWALK ROLL"** (the team's OK, 16 Dec).
 
 | Part | Size (cm) |
 |---|---|

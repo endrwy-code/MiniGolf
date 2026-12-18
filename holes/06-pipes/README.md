@@ -1,5 +1,7 @@
 # Hole 6: Pipes
 
+- **18 Dec, no curves:** the far wall's openings over the exits are square, 14 × 10. The cutter cuts the mouths, the openings, the corner and the cup.
+
 **Status: settled. Round 4 OK'd (17 Dec); build OK'd by the team member (17 Dec: "Let's go ahead with our plan, this is what I generally want"). The four play fixes agreed 17 Dec (§9.3, after a second adversarial review).** **The picture: `final.png`.** The box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2 (`round4.png`). Build: `build.png`; cutting: `for-the-carpenter/hole-06-cutting.png` (3 × 12 mm, S$71.22). Round 3's material below is superseded.
 
 ## Round 4 in short

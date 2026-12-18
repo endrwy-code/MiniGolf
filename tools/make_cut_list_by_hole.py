@@ -33,6 +33,8 @@ SHAPE = {
     (1, "A8"): "blank: cut on the diagonal into the 2 ramp walls, 750 long, 112 tall at one end and 200 at the other",
     (1, "A9"): "blank: cut on the diagonal into 2 ramp ribs (right triangles, 750 × 88)",
     (1, "A10"): "blank: cut on the diagonal into 2 ramp ribs (right triangles, 750 × 88); 1 spare",
+    (1, "Bd"): "OCTAGON 141 across the flats (corners 41 off at 45°): fits inside the 160 mm PVC bumper",
+    (4, "CD"): "square 105 × 105: glued across the bottom end of the cup sleeve (it covers the bore)",
     (2, "A1"): "wheel slot W1; shapes page", (2, "A2"): "wheel slot W2; shapes page",
     (2, "B1"): "wheel slots W3, W4; shapes page", (2, "B2"): "cup ⌀111; shapes page",
     (3, "A1"): "notch 230 × 270; shapes page", (3, "A2"): "notch 230 × 270 and cup ⌀111; shapes page",
@@ -72,7 +74,7 @@ def rows():
     """{hole: [(ids, part, th, L, W, qty, note)]}: identical pieces merged."""
     out = OrderedDict((h, OrderedDict()) for h in range(1, 9))
     for p in C.collect():
-        name = re.sub(r"\s*\((square; circle at home|arch at home|top edge at home)\)", "", p["name"])
+        name = re.sub(r"\s*\((square; circle at home|arch at home|top edge at home|octagon|octagons|⌀≈10.3)\)", "", p["name"])
         a, b = max(p["L"], p["W"]), min(p["L"], p["W"])
         key = (re.sub(r"\d+$", "", p["id"]) if p["kind"] == "rect" else p["id"], name, "12", a, b)
         r = out[p["hole"]].setdefault(key, [[], name, "12", a, b, 0, shape(p["hole"], p["id"], name)])

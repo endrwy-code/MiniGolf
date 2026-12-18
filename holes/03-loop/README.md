@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+- **18 Dec, no curves:** the taxis are straight-line shapes (body 30 × 5, cabin 12 long on top with straight slopes). The cutter cuts the notch, the cup and the taxis.
+
 **Status: settled (17 Dec): "this hole is OK".** Cut it (`for-the-carpenter/hole-03-cutting.png`), after measuring the car for the 173 cm module. Before painting, test the paint on an offcut; before the wood, print and test the loop.
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.

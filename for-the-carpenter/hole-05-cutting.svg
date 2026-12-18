@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1420" viewBox="0 0 1900 1420" font-family="Helvetica, Arial, sans-serif"><title>Hole 5 cutting</title><rect width="1900" height="1420" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 5, the Arcade Board: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Three sheets of 122 × 244: two of 12 mm and one of 3.6 mm (S$59.23 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
-<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); cut the diagonal, the curves, 1A's notch and the holes at home. Measure the car: the longest pieces are 151 cm.</text>
+<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); the shop also cuts the diagonal, the straight formers, the gable, 1A's notch and the holes (no curves, 18 Dec). Longest pieces 151 cm.</text>
 <text x="40.0" y="168.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 1</text>
 <rect x="40.0" y="180.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <polygon points="40.0,180.0 367.7,180.0 367.7,420.0 40.0,420.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
@@ -50,8 +50,8 @@
 <text x="322.0" y="795.2" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >2D</text>
 <polygon points="364.0,784.4 445.5,784.4 445.5,797.9 364.0,797.9" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
 <text x="404.7" y="795.2" font-size="10.5" fill="#1d2433" text-anchor="middle" font-weight="normal" >2D</text>
-<polygon points="494.9,598.0 734.9,598.0 734.9,838.0 734.9,838.0 724.9,848.3 714.9,857.0 704.9,864.4 694.9,870.6 684.9,875.9 674.9,880.4 664.9,884.0 654.9,886.9 644.9,889.2 634.9,890.7 624.9,891.7 614.9,892.0 604.9,891.7 594.9,890.7 584.9,889.2 574.9,886.9 564.9,884.0 554.9,880.4 544.9,875.9 534.9,870.6 524.9,864.4 514.9,857.0 504.9,848.3 494.9,838.0 494.9,838.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
-<text x="614.9" y="856.4" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2H sign</text>
+<polygon points="494.9,598.0 734.9,598.0 734.9,838.0 734.9,838.0 724.9,842.5 714.9,847.0 704.9,851.5 694.9,856.0 684.9,860.5 674.9,865.0 664.9,869.5 654.9,874.0 644.9,878.5 634.9,883.0 624.9,887.5 614.9,892.0 604.9,887.5 594.9,883.0 584.9,878.5 574.9,874.0 564.9,869.5 554.9,865.0 544.9,860.5 534.9,856.0 524.9,851.5 514.9,847.0 504.9,842.5 494.9,838.0 494.9,838.0" fill="#e6d2b2" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
+<text x="614.9" y="847.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >2H sign</text>
 <text x="40.0" y="1004.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >3.6 mm sheet</text>
 <rect x="40.0" y="1016.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <polygon points="40.0,1016.0 343.1,1016.0 343.1,1256.0 40.0,1256.0" fill="#f3e3c9" stroke="#1d2433" stroke-width="0.9" stroke-linejoin="round" />
@@ -126,68 +126,67 @@
 <text x="1257.0" y="435.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >on the ribs, between the side boards; the</text>
 <text x="1257.0" y="451.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >six holes go through it</text>
 <text x="822.0" y="472.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2D</text>
-<text x="862.0" y="472.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >curve formers</text>
+<text x="862.0" y="472.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >formers (straight top)</text>
 <text x="1047.0" y="472.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
 <text x="1092.0" y="472.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >27.2 × 4.5</text>
 <text x="1217.0" y="472.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
-<text x="1257.0" y="472.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top edge from the offsets on the plan sheet</text>
-<text x="1257.0" y="488.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >(mark, join with a bent batten, jigsaw);</text>
-<text x="1257.0" y="504.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stand on the floor about 15 apart</text>
-<text x="822.0" y="525.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2F</text>
-<text x="862.0" y="525.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >gutter floor</text>
-<text x="1047.0" y="525.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
-<text x="1092.0" y="525.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >80 × 12</text>
-<text x="1217.0" y="525.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1257.0" y="525.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top 19.5 above the floor, 8 below the ramp's</text>
-<text x="1257.0" y="541.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >edge; felt on top</text>
-<text x="822.0" y="562.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2G</text>
-<text x="862.0" y="562.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >gutter cleats</text>
-<text x="1047.0" y="562.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
-<text x="1092.0" y="562.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12 × 3</text>
-<text x="1217.0" y="562.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
-<text x="1257.0" y="562.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >screwed to the side boards under the gutter</text>
-<text x="1257.0" y="578.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >floor</text>
-<text x="822.0" y="599.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2H</text>
-<text x="862.0" y="599.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >sign</text>
-<text x="1047.0" y="599.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
-<text x="1092.0" y="599.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >98 × 80</text>
-<text x="1217.0" y="599.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1257.0" y="599.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >on the floor between the side boards; arched</text>
-<text x="1257.0" y="615.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top (18 rise), corners rounded</text>
-<text x="822.0" y="636.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2J</text>
-<text x="862.0" y="636.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ramp skin</text>
-<text x="1047.0" y="636.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3.6</text>
-<text x="1092.0" y="636.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >141.7 × 80</text>
-<text x="1217.0" y="636.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1257.0" y="636.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one piece over formers and deck; cut 1 long,</text>
-<text x="1257.0" y="652.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >trim at the gutter edge</text>
-<text x="822.0" y="673.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3A</text>
-<text x="862.0" y="673.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cup box sides</text>
-<text x="1047.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
-<text x="1092.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6 wide, 319 long</text>
-<text x="1217.0" y="673.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >24</text>
-<text x="1257.0" y="673.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >four per hole, cut from two 6 cm strips</text>
-<text x="822.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3B</text>
-<text x="862.0" y="694.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cup box bottoms</text>
-<text x="1047.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3.6</text>
-<text x="1092.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.4, 16.4, 14.2 sq.</text>
-<text x="1217.0" y="694.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
-<text x="1257.0" y="694.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one per box, plus 1 cm foam inside</text>
-<text x="822.0" y="734.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Box side lengths (3A), cut from the strip</text>
-<text x="822.0" y="756.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 1 ⌀11.1 (s 116, y +2): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="775.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀11.1 (s 101, y -15): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="794.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀11.1 (s 89, y +16): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="813.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 4 ⌀11.1 (s 72, y -22): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="832.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 5 ⌀11.1 (s 65, y +29.5): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="851.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 6 ⌀11.1 (s 46, y +5): 2 × 12.1 and 2 × 14.5</text>
-<text x="822.0" y="892.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Hardware (not plywood)</text>
-<text x="822.0" y="914.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wood screws: 30 mm (≈ 100) and 12 mm (≈ 20); panel pins; PVA glue</text>
-<text x="822.0" y="933.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Sign: four 50 mm steel angle brackets, eight M6 × 30 bolts,</text>
-<text x="822.0" y="952.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  washers and nuts (through the side boards and the sign)</text>
-<text x="822.0" y="971.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Joint: two flat mending plates, with 12 mm screws</text>
-<text x="822.0" y="990.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Non-slip rug underlay, about 260 × 85, under the whole hole</text>
-<text x="822.0" y="1009.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Felt for the gutter floor and the sign's face behind it</text>
-<text x="822.0" y="1028.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1 cm EVA foam for the six box bottoms</text>
-<text x="822.0" y="1047.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Red paint, white paint, clear water-based varnish (satin)</text>
-<text x="822.0" y="1066.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Optional: warm-white LED string; suction-cup ball pick-ups</text>
+<text x="1257.0" y="472.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >straight top, low end to high end (one cut);</text>
+<text x="1257.0" y="488.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >stand on the floor about 15 apart</text>
+<text x="822.0" y="509.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2F</text>
+<text x="862.0" y="509.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >gutter floor</text>
+<text x="1047.0" y="509.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
+<text x="1092.0" y="509.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >80 × 12</text>
+<text x="1217.0" y="509.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1257.0" y="509.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top 19.5 above the floor, 8 below the ramp's</text>
+<text x="1257.0" y="525.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >edge; felt on top</text>
+<text x="822.0" y="546.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2G</text>
+<text x="862.0" y="546.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >gutter cleats</text>
+<text x="1047.0" y="546.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
+<text x="1092.0" y="546.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12 × 3</text>
+<text x="1217.0" y="546.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >2</text>
+<text x="1257.0" y="546.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >screwed to the side boards under the gutter</text>
+<text x="1257.0" y="562.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >floor</text>
+<text x="822.0" y="583.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2H</text>
+<text x="862.0" y="583.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >sign</text>
+<text x="1047.0" y="583.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
+<text x="1092.0" y="583.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >98 × 80</text>
+<text x="1217.0" y="583.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1257.0" y="583.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >on the floor between the side boards; gable</text>
+<text x="1257.0" y="599.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >top (18 rise), straight cuts</text>
+<text x="822.0" y="620.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >2J</text>
+<text x="862.0" y="620.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >ramp skin</text>
+<text x="1047.0" y="620.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3.6</text>
+<text x="1092.0" y="620.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >141.7 × 80</text>
+<text x="1217.0" y="620.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
+<text x="1257.0" y="620.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one piece over formers and deck; cut 1 long,</text>
+<text x="1257.0" y="636.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >trim at the gutter edge</text>
+<text x="822.0" y="657.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3A</text>
+<text x="862.0" y="657.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cup box sides</text>
+<text x="1047.0" y="657.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >12</text>
+<text x="1092.0" y="657.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6 wide, 319 long</text>
+<text x="1217.0" y="657.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >24</text>
+<text x="1257.0" y="657.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >four per hole, cut from two 6 cm strips</text>
+<text x="822.0" y="678.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >3B</text>
+<text x="862.0" y="678.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >cup box bottoms</text>
+<text x="1047.0" y="678.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3.6</text>
+<text x="1092.0" y="678.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.4, 16.4, 14.2 sq.</text>
+<text x="1217.0" y="678.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >6</text>
+<text x="1257.0" y="678.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >one per box, plus 1 cm foam inside</text>
+<text x="822.0" y="718.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Box side lengths (3A), cut from the strip</text>
+<text x="822.0" y="740.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 1 ⌀11.1 (s 116, y +2): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="759.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 2 ⌀11.1 (s 101, y -15): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="778.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 3 ⌀11.1 (s 89, y +16): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="797.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 4 ⌀11.1 (s 72, y -22): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="816.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 5 ⌀11.1 (s 65, y +29.5): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="835.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >hole 6 ⌀11.1 (s 46, y +5): 2 × 12.1 and 2 × 14.5</text>
+<text x="822.0" y="876.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Hardware (not plywood)</text>
+<text x="822.0" y="898.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Wood screws: 30 mm (≈ 100) and 12 mm (≈ 20); panel pins; PVA glue</text>
+<text x="822.0" y="917.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Sign: four 50 mm steel angle brackets, eight M6 × 30 bolts,</text>
+<text x="822.0" y="936.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >  washers and nuts (through the side boards and the sign)</text>
+<text x="822.0" y="955.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Joint: two flat mending plates, with 12 mm screws</text>
+<text x="822.0" y="974.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Non-slip rug underlay, about 260 × 85, under the whole hole</text>
+<text x="822.0" y="993.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Felt for the gutter floor and the sign's face behind it</text>
+<text x="822.0" y="1012.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1 cm EVA foam for the six box bottoms</text>
+<text x="822.0" y="1031.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Red paint, white paint, clear water-based varnish (satin)</text>
+<text x="822.0" y="1050.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Optional: warm-white LED string; suction-cup ball pick-ups</text>
 </svg>

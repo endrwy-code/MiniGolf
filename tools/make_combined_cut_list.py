@@ -67,7 +67,7 @@ DOES = {
     (1, "B4"): "Lane side rail, on the base's edge (10 high)",
     (1, "B5"): "Back rail across the tee end",
     (1, "C"): "Island band: bent round the island's edge (glued and stapled, joints on small blocks). Hides the ribs and stops a ball in the water rolling under the island",
-    (1, "Bd"): "Bumper discs: inside the 160 mm PVC bumper, one screwed to the island over the block, one on top for the statue",
+    (1, "Bd"): "Bumper discs, octagons 14.1 across the flats (no curves): inside the 160 mm PVC bumper, one screwed to the island over the block, one on top for the statue",
     (2, "top"): "Module top: the lane's surface, one per module (122 × 121.85). Wheel slots (37 × 6) cut at home after measuring the wheels; the cup hole in module 4",
     (2, "R side"): "Side rail: on top of each module's long edges (two per module)",
     (2, "R end"): "End rail, trimmed to 119.6: across the tee end (module 1) and the far end (module 4)",
@@ -100,7 +100,7 @@ DOES = {
     (4, "D1"): "Door board: closes a door gap in line with the seat fronts (door printed behind)",
     (4, "D2"): "Half door board: the same at the two doors that sit on a module joint",
     (4, "P"): "Pole foot: 5 layers glued under the deck round each pole, a 20 mm hole through; holds the aluminium pole upright",
-    (4, "CD"): "Disc in the bottom of the cup sleeve (with 1.3 foam on it)",
+    (4, "CD"): "Square 10.5 glued across the bottom end of the cup sleeve, covering its bore (1.3 foam on it inside)",
     (5, "1A"): "Run-up base: flat on the floor at the tee end; its last 4 is a tongue under the ramp skin",
     (5, "1B"): "Run-up rail: on the base's edges",
     (5, "1C"): "Back rail at the tee end",
@@ -182,10 +182,10 @@ def collect():
         for (pid, x, y, w, hh, label, shape) in parts:
             if th == "3.6":
                 continue                                   # the band is laid out by hand on the 3.6 mm sheet
-            name = {"island": "island top (square; circle at home)", "walls": "ramp walls blank",
+            name = {"island": "island top (octagon)", "walls": "ramp walls blank",
                     "tri": "ramp ribs blank"}.get(shape, label)
             add(1, pid, name, th, w, hh, 1, "blank" if shape in ("island", "walls", "tri") else "rect")
-    add(1, "Bd", "bumper discs (⌀≈15)", "12", 15.5, 15.5, 2, "offcut")
+    add(1, "Bd", "bumper discs (octagons)", "12", 15.5, 15.5, 2, "offcut")
     # hole 2
     for _, parts in H2M.cut_parts():
         for (pid, x, y, w, hh, label) in parts:
@@ -229,7 +229,7 @@ def collect():
     # hole 4
     for pid, name, L, Wd, q, note in H4M.parts():
         add(4, pid, name, "12", L, Wd, q)
-    add(4, "CD", "cup disc (⌀≈10.3)", "12", 10.5, 10.5, 1, "offcut")
+    add(4, "CD", "cup bottom (square)", "12", 10.5, 10.5, 1, "offcut")
     # hole 5
     g = H5M.G5
     for pid, name, th, L, W, q, note in H5M.parts():

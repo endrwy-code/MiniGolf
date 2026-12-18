@@ -34,7 +34,7 @@ H6 = {
     ],
     "g1_ribs_x": (31, 62, 93, 124.4),   # G1 ribs across leg 2 (centres, x); one more along y = 59.4 under the box edge
     "g2_ribs_x": (125.6, 160, 212, 248.8),  # G2 ribs: clear of the cup (x 184.5–195.5)
-    "arch": (14, 10),     # arches cut in the far wall's lower edge over each exit (review fix 8)
+    "arch": (14, 10),     # square openings in the far wall over each exit (review fix 8; no curves, 18 Dec)
     "cup_pad": 4.4,       # foam pad in the 10 cm cup sleeve: 6.4 deep below the grass
     # the box floor, above the green's plywood: low enough that the low channel (exit 1) lies on it (review 17 Dec)
     "floor_front": 6.6, "floor_back": 0.8,
@@ -89,22 +89,22 @@ def parts():
         ("1C", "tee deck top", W, 120, 1, ""),
         ("1D", "tee deck ribs", W, rib_d, 3, "one at the box end, one middle, one at the back"),
         ("4A", "box side walls", 70, H["box_top"], 2, "the rails along the box"),
-        ("4B", "box front wall (mouths)", W, H["box_top"], 1, "three ⌀11.1 holes, bottoms at 24, at home"),
-        ("4C", "box far wall", W, H["box_top"], 1, "full height; arches 14 wide × 10 tall over the exits, from 10.8 up, at home"),
+        ("4B", "box front wall (mouths)", W, H["box_top"], 1, "three ⌀11.1 holes, bottoms at 24 (the shop)"),
+        ("4C", "box far wall", W, H["box_top"], 1, "full height; square openings 14 wide × 10 tall over the exits, from 10.8 up"),
         ("4D", "box floor", W, round(math.hypot(70 - 2 * T, H["floor_front"] - H["floor_back"]), 1), 1, "between the walls; slopes to the far wall, level with the grass there"),
         ("4E", "box lid", W + 2 * T, 70, 1, "lift-off to test; 4 screws for the night"),
         ("4F", "cleats and cradles", W, 3, 6, "from offcuts (not on the sheets): floor and lid cleats, pipe cradles"),
         ("4G", "stop board", H["stop_len"], 12, 1, "8 inside the right mouth, foam face at 7; from the right wall to 38.5 from the left"),
         ("5A", "green outer side (leg 2)", 125 - c, H["side_g"], 1, "from the corner's bevel to the module joint"),
         ("5B", "green outer side (leg 1)", W - c, H["side_g"], 1, "beside the box's end"),
-        ("5C", "green corner bevel (45°)", 45, H["side_g"], 1, "trim to fit at home (≈ 43.6–44.8)"),
+        ("5C", "green corner bevel (45°)", 45, H["side_g"], 1, "trim to fit at the build (≈ 43.6–44.8)"),
         ("5D", "green inner side", 125 - W - T, H["side_g"], 1, "inside the L, from the box to the joint"),
-        ("5E", "green top (corner)", 125, W, 1, f"cut the {c} × {c} corner off at home"),
+        ("5E", "green top (corner)", 125, W, 1, f"the {c} × {c} corner cut off (the shop)"),
         ("5F", "green ribs (corner)", W, H["green"] - T, 4, "three across, one along under the box edge"),
         ("5G", "green rib at x 31", W - T, H["green"] - T, 1, "stops at the rib along the box edge"),
         ("6A", "green sides (leg 2)", 125 + T, H["side_g"], 2, ""),
         ("6B", "green end rail", W, H["side_g"], 1, "between the sides"),
-        ("6C", "green top (leg 2)", 125, W, 1, "⌀11.1 cup hole at home, 190 along, 30 in"),
+        ("6C", "green top (leg 2)", 125, W, 1, "⌀11.1 cup hole (the shop), 190 along, 30 in"),
         ("6D", "green ribs (leg 2)", W, H["green"] - T, 4, "clear of the cup"),
         ("7A", "the wall", seglen((wx0, wy0), (wx1, wy1)), H["block_h"], 1, "between exits 1 and 2; stands on the grass; screwed up from below after the test"),
         ("7B", "the kicker", seglen((kx0, ky0), (kx1, ky1)), H["block_h"], 1, "45°, turns exit 2 left; on the grass; screwed from below after the test"),
@@ -258,7 +258,7 @@ def build_sheet():
     b.append(f'<line x1="{X3(H["stop_s"]):.1f}" y1="{Z3(dk + 0.5):.1f}" x2="{X3(H["stop_s"]):.1f}" y2="{Z3(dk + 11):.1f}" stroke="#1f6fb2" stroke-width="6"/>')
     b.append(t(X3(10), Z3(dk + 6), "stop board (4G), foam face", 12, "#1f6fb2"))
     b.append(t(X3(73), Z3(bt - 3), "far wall (4C), full height:", 12, INK2))
-    b.append(t(X3(73), Z3(bt - 3) + 15, "arches 14 × 10 at the exits", 12, INK2))
+    b.append(t(X3(73), Z3(bt - 3) + 15, "square openings 14 × 10 at the exits", 12, INK2))
     b.append(t(X3(-3), Z3(dk) - 20, f"mouths, bottoms at {dk}", 12, INK2, "end"))
     pairs, slopes = clearance([r[2:] for r in R4["routes"]])
     gaps = [g for (_, _, g, _) in pairs if g is not None]
@@ -273,12 +273,12 @@ def build_sheet():
     b.append(t(40, ny, "4. Building it", 18, INK, weight="bold"))
     notes = [
         "1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 5E, trim the bevel (5C) and the bank (7C), the three mouths and the cup hole",
-        "   (111 mm hole saw), and the far wall's three arches (jigsaw).",
+        "   (111 mm hole saw), and the far wall's three square openings: the shop cuts them all.",
         f"2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs ({dk - 1.2:g} and {gr - 1.2:g}) between them;",
         "   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). The wall, kicker and bank: taped down first, screwed later (step 8).",
         f"3. Box: walls on the floor, both end walls full height between the sides; the floor between them on cleats, top {gr + H['floor_front']:.1f} at the front, {gr + H['floor_back']:.1f} at the back.",
         "   The low channel (exit 1) lies on the floor all the way; the two upper channels sit on cradles, pinned with cross-battens. Round the left channel's bend;",
-        "   mitre each end to the far wall's arch. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.",
+        "   mitre each end to the far wall's opening. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.",
         f"4. Stop board: 8 inside the right mouth (foam face at 7), {H['stop_len']:g} long from the right wall, on a block; the low channel runs to the front wall, capped there.",
         f"5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a {H['cup_pad']:g} cm foam pad inside (6.4 deep below the grass).",
         "6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Glue the cup sleeve into 6C.",
@@ -310,7 +310,7 @@ def cutting_sheet():
          t(40, 90, f"{n} sheets of 12 mm plywood, 122 × 244 (S${n * PRICES['12']:.2f} at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {H['kerf']} between parts.", 16, INK2),
          t(40, 114, "Every part is a rectangle. At home: the corner off 5E, the bevel (5C) and bank (7C) trimmed to fit, "
-                    "the mouths (4B), the arches (4C) and the cup hole (6C).", 16, INK2)]
+                    "the mouths (4B), the square openings (4C) and the cup hole (6C): the shop cuts them too.", 16, INK2)]
     cols = {"1": "#e3efd9", "4": "#f3e3c9", "5": "#d9e6f2", "6": "#d9e6f2", "7": "#e7ddd0"}
     y0 = 140
     for i, items in enumerate(sheets):
@@ -341,7 +341,7 @@ def cutting_sheet():
     b.append(t(tx, ty, "Also needed (not plywood)", 15, INK, weight="bold"))
     hw = ["110 mm uPVC drainage pipe, about 1.8 m: pieces of about 81 and 74 cut lengthways give the three",
           "  channels (80.6, 73.4, 72.8), plus a 10 cm cup sleeve and spare for the mitres",
-          "111 mm hole saw (shared); a jigsaw for the arches",
+          "Nothing to cut at home: the shop cuts the holes and openings",
           "≈ 2.3 m² of 8 mm grass, carpet tape; foam to fill round the channels (with a 3.6 mm offcut top) and face the stop board",
           "a 4.4 cm foam pad (cup); 30 mm screws, PVA glue; 4 M6 × 50 bolts; 2 mending plates",
           "weights to hold the wall, kicker and bank for the test; spare pipe offcuts (to raise the drop's sides if balls hop out)",

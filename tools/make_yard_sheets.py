@@ -54,8 +54,16 @@ H1 = {
     "ribs_y": (-0.45, -0.15, 0.15, 0.45),                              # ribs run along the hole
 }
 _r = H1["island_d"] / 2
-H1["dock_off"] = (_r**2 - (H1["dock"] / 2) ** 2) ** 0.5               # centre to the dock edge
-H1["island_cx"] = H1["ramp_x1"] + H1["dock_off"]
+H1["dock_off"] = (_r**2 - (H1["dock"] / 2) ** 2) ** 0.5               # the old circle's dock: the ribs were cut to it
+H1["flat"], H1["corner"] = 0.60, 0.30                                  # 18 Dec, no curves: an octagon 120 across its flats,
+H1["island_cx"] = H1["ramp_x1"] + H1["flat"]                           # corners 30 off; the ramp meets a 60 flat
+
+
+def oct_pts(cx, cy=0.0):
+    """The island's octagon (m), centre (cx, cy): 120 across the flats, sides 60 and 42.4."""
+    f, c = H1["flat"], H1["flat"] - H1["corner"]
+    return [(cx - f, cy - c), (cx - c, cy - f), (cx + c, cy - f), (cx + f, cy - c),
+            (cx + f, cy + c), (cx + c, cy + f), (cx - c, cy + f), (cx - f, cy + c)]
 H1["outer_r"] = _r + H1["moat_w"]
 H1["length"] = H1["island_cx"] + H1["outer_r"] + H1["edge_t"]
 H1["width"] = 2 * (H1["outer_r"] + H1["edge_t"])
@@ -185,7 +193,7 @@ def room_plan():
     L, Wd, lw = H1["length"], H1["width"], H1["lane_w"] + 2 * H1["rail_t"]
     b.append(f'<rect x="{X(hx)}" y="{Y(hy - lw/2)}" width="{(H1["island_cx"]-H1["outer_r"]+0.15)*S}" height="{lw*S}" fill="{GRASS}" stroke="{GRASS_D}"/>')
     b.append(f'<circle cx="{X(hx + H1["island_cx"])}" cy="{Y(hy)}" r="{(H1["outer_r"]+H1["edge_t"])*S}" fill="{WATER}" stroke="{WATER_D}"/>')
-    b.append(f'<circle cx="{X(hx + H1["island_cx"])}" cy="{Y(hy)}" r="{H1["island_d"]/2*S}" fill="{GRASS}" stroke="{GRASS_D}"/>')
+    b.append(f'<polygon points="{" ".join(f"{X(hx + x):.1f},{Y(hy + y):.1f}" for x, y in oct_pts(H1["island_cx"]))}" fill="{GRASS}" stroke="{GRASS_D}"/>')
     b.append(t(X(hx + L/2), Y(hy + Wd/2) + 18, f"Hole 1 as sketched: {L:.2f} × {Wd:.2f} m", 13, INK, "middle", "bold"))
     b.append(t(X(hx + L/2), Y(hy + Wd/2) + 34, "position roughly as on the deck; not a layout", 11, INK2, "middle"))
     # legend
@@ -266,7 +274,7 @@ def hole1_sheet():
     Ys = lambda m: SIDEY - m * S
     cx, r_i, r_o = h["island_cx"], h["island_d"] / 2, h["outer_r"]
     half, rt = h["lane_w"] / 2, max(h["rail_t"], 0.016)
-    xd = cx - h["dock_off"]
+    xd = cx - h["flat"]
     cupx = cx + h["cup_at"]
     b = [t(40, 44, "Hole 1, Statue of Liberty, version 2 (round 4): statue in the middle, cup behind her (15 Dec)", 24, INK, weight="bold"),
          t(40, 70, "Putt up the ramp onto Liberty Island, then go round the statue to the cup without falling into the water. "
@@ -290,10 +298,10 @@ def hole1_sheet():
         b.append(f'<line x1="{X(-rt)}" y1="{y0}" x2="{X(h["ramp_x1"])}" y2="{y0}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
     b.append(f'<line x1="{X(-rt/2)}" y1="{Yt(-half-rt)}" x2="{X(-rt/2)}" y2="{Yt(half+rt)}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
     # island with its straight dock
-    b.append(f'<path d="M{X(xd)},{Yt(-h["dock"]/2)} A{r_i*S},{r_i*S} 0 1 1 {X(xd)},{Yt(h["dock"]/2)} Z" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
+    b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Yt(y):.1f}" for x, y in oct_pts(cx))}" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
     for y in h["ribs_y"]:
         L = rib_len(y)
-        x_back = cx + (r_i**2 - y**2) ** 0.5
+        x_back = cx + L / 2                                   # ribs centred under the octagon
         b.append(f'<line x1="{X(x_back - L)}" y1="{Yt(y)}" x2="{X(x_back)}" y2="{Yt(y)}" stroke="#2d5e23" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>')
     b.append(t(X(cx - 0.42), Yt(0.30) + 4, "ribs underneath (dashed)", 11, "#2d5e23"))
     # statue bumper, cup, suggested line
@@ -328,10 +336,10 @@ def hole1_sheet():
     xr = X(cx + r_o + h["edge_t"]) + 175
     b.append(dim(xr, Yt(-r_o - h["edge_t"]), xr, Yt(r_o + h["edge_t"]), f"{cm(h['width'])} overall", 13, INK, side=1))
     yb = Yt(r_o + h["edge_t"]) + 30
-    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, f"island ⌀ {cm(h['island_d'])}", 12, INK2))
+    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, f"island {cm(h['island_d'])} (octagon)", 12, INK2))
     b.append(dim(X(cx + r_i), yb, X(cx + r_o), yb, cm(h["moat_w"]), 12, WATER_D))
     b.append(dim(X(cx), Yt(0.17), X(cupx), Yt(0.17), cm(h["cup_at"]), 10, INK2, size=11))
-    b.append(t(X(xd) + 6, Yt(-h["dock"]/2) + 15, f"straight {cm(h['dock'])} edge", 11, INK2))
+    b.append(t(X(xd) + 6, Yt(-h["dock"]/2) + 15, "60 flat side meets the ramp", 11, INK2))
     # ---- side view ----
     b.append(t(40, SIDEY - 190, "From the side (true scale; dashed = hidden parts)", 17, INK, weight="bold"))
     b.append(f'<line x1="{X(-0.25)}" y1="{Ys(0)}" x2="{X(h["length"]+0.25)}" y2="{Ys(0)}" stroke="{INK}" stroke-width="2"/>')
@@ -368,9 +376,9 @@ def hole1_sheet():
     ny = SIDEY + 75
     b.append(t(40, ny, "How it's built and played", 15, INK, weight="bold"))
     notes = [
-        "Hollow island: a 12 mm top on four 12 mm ribs 8.8 cm tall, and a thin 3.6 mm band round the edge so a ball can't roll in underneath. Nobody stands on it, but a stray foot won't break it.",
+        "Hollow island, an octagon (18 Dec: no curves): a 12 mm top on four 12 mm ribs 8.8 cm tall, and seven flat 3.6 mm skirt faces round the edge so a ball can't roll in underneath. Nobody stands on it.",
         "No tall pedestal: the statue stands on 10 cm of 160 mm PVC pipe, so the ball hits something solid and bounces predictably, not the print.",
-        f"The ramp stands on the floor and butts against the lane base, so there's no step; it rises 8.8 cm (about 6.7°), so a weak putt rolls back. The island is {cm(h['island_d'])} across.",
+        f"The ramp stands on the floor and butts against the lane base, so there's no step; it rises 8.8 cm (about 6.7°), so a weak putt rolls back. The island is an octagon {cm(h['island_d'])} across its flats, corners 30 off.",
         "Water: 1 penalty stroke, replay from where you just played. Reach from outside: at most about 70 cm (a ball beside the statue). Stroke cap still to choose.",
     ]
     for i, n in enumerate(notes):
@@ -391,7 +399,7 @@ def hole1_simple():
     Ys = lambda m: SIDEY - m * S
     cx, r_i, r_o, e = h["island_cx"], h["island_d"] / 2, h["outer_r"], h["edge_t"]
     half, rt = h["lane_w"] / 2, max(h["rail_t"], 0.016)
-    xd, cupx = cx - h["dock_off"], cx + h["cup_at"]
+    xd, cupx = cx - h["flat"], cx + h["cup_at"]
     rx0, rx1, rise, bt, tt = h["ramp_x0"], h["ramp_x1"], h["rise"], h["base_t"], h["top_t"]
     sil = load_outline()
     n = lambda m: f"{m*100:.1f}".rstrip("0").rstrip(".")          # cm, no unit
@@ -411,7 +419,7 @@ def hole1_simple():
         y0 = Yt(sgn * (half + rt / 2))
         b.append(f'<line x1="{X(-rt)}" y1="{y0}" x2="{X(rx1)}" y2="{y0}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
     b.append(f'<line x1="{X(-rt/2)}" y1="{Yt(-half-rt)}" x2="{X(-rt/2)}" y2="{Yt(half+rt)}" stroke="{WOOD}" stroke-width="{rt*S:.1f}"/>')
-    b.append(f'<path d="M{X(xd)},{Yt(-h["dock"]/2)} A{r_i*S},{r_i*S} 0 1 1 {X(xd)},{Yt(h["dock"]/2)} Z" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
+    b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Yt(y):.1f}" for x, y in oct_pts(cx))}" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="2"/>')
     b.append(f'<circle cx="{X(cx)}" cy="{Yt(0)}" r="{h["bump_d"]/2*S}" fill="{STONE}" stroke="#8b8270" stroke-width="2"/>')
     if sil:
         b += statue_top(X(cx), Yt(0), S, sil)
@@ -429,7 +437,7 @@ def hole1_simple():
     b.append(dim(X(h["tee_x"]), yc, X(rx0), yc, n(rx0 - h["tee_x"]), 13, INK2, size=14))
     b.append(dim(X(rx0), yc, X(rx1), yc, n(rx1 - rx0), 13, INK2, size=14))
     yb = Yt(r_o + e) + 26
-    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, "⌀ " + n(h["island_d"]), 13, INK2, size=14))
+    b.append(dim(X(cx - r_i), yb, X(cx + r_i), yb, n(h["island_d"]) + " octagon", 13, INK2, size=14))
     b.append(dim(X(cx + r_i), yb, X(cx + r_o), yb, n(h["moat_w"]), 13, WATER_D, size=14))
     b.append(dim(X(cx), Yt(0.20), X(cupx), Yt(0.20), n(h["cup_at"]), 12, INK, size=13))
     b.append(dim(X(cx - h["bump_d"]/2), Yt(-0.20), X(cx + h["bump_d"]/2), Yt(-0.20), "⌀ " + n(h["bump_d"]), -12, INK, size=13))
@@ -474,7 +482,7 @@ def cut_parts():
     rr = (H1["rise"] - H1["top_t"]) * 100                            # ramp rib height 8.8 (it stands on the floor)
     w0 = (H1["base_t"] + H1["rail_h"]) * 100                         # ramp wall at its foot: 11.2, level with the lane rails
     w1 = (H1["rise"] + H1["rail_h"]) * 100                           # ramp wall at the island: 20
-    a = [("A1", 0, 0, 122, 122, f"island top: ⌀{H1['island_d']*100:.0f} circle with a {H1['dock']*100:.0f} cm straight edge", "island")]
+    a = [("A1", 0, 0, 122, 122, "island top: octagon 120 across the flats", "island")]
     y = 0
     for i, L in enumerate(sorted(rib, reverse=True)):
         a.append((f"A{i+2}", 122 + k, y, L, rw, f"rib {L} × {rw:.1f}", "rect"))
@@ -489,8 +497,10 @@ def cut_parts():
           ("B3", 0, 62.4 + k, 148.8, 10, "side rail 148.8 × 10", "rect"),
           ("B4", 0, 72.4 + 2 * k, 148.8, 10, "side rail 148.8 × 10", "rect"),
           ("B5", 150 + k, 62.4 + k, 62.4, 10, "back rail 62.4 × 10", "rect")]
-    n_band = math.ceil(band_len() * 100 / 122)
-    c = [(f"C{i+1}", i * (10 + k), 0, 10, 122, "band 122 × 10", "rect") for i in range(n_band)]
+    d = round(H1["corner"] * 100 * math.sqrt(2), 1)                    # 42.4: the octagon's diagonal sides
+    c = [(f"SK{i+1}", i * (60 + k), 0, 60, 10, "skirt 60 × 10", "rect") for i in range(3)]          # 18 Dec: flat faces, no band
+    c += [(f"SK{i+4}", 3 * (60 + k) + i * (d + k) if i == 0 else (i - 1) * (d + k), 0 if i == 0 else 10 + k, d, 10, f"skirt {d:g} × 10", "rect")
+          for i in range(4)]
     return [("A", "12 mm", a), ("B", "12 mm", bb), ("C", "3.6 mm", c)], rib, rw, rr, w0, w1
 
 
@@ -502,7 +512,7 @@ def cut_sheets():
     H = int(top0 + 3 * gap + 40)
     b = [t(40, 44, "Hole 1, version 2 with the ramp fix: plywood cutting diagram (all sizes in cm)", 24, INK, weight="bold"),
          t(40, 70, "Three 4 × 8 ft sheets (122 × 244 cm). Saw cuts allow 0.3 cm. Hatched = spare for the next holes. "
-                   "Ask the shop to make the long straight cuts; curves are cut at home with a jigsaw.", 14, INK2)]
+                   "No curves (18 Dec): every cut is straight, and the shop cuts them all.", 14, INK2)]
     for si, (name, thick, parts) in enumerate(sheets):
         ox, oy = 60, top0 + si * gap
         X = lambda v: ox + v * S
@@ -515,14 +525,13 @@ def cut_sheets():
             fill = "#f3e3c6" if thick == "12 mm" else "#f6ecdc"
             b.append(f'<rect x="{X(x):.1f}" y="{Y(y):.1f}" width="{w*S:.1f}" height="{hh*S:.1f}" fill="{fill}" stroke="#8b6b3d" stroke-width="1.2"/>')
             if shape == "island":
-                r = H1["island_d"] / 2 * 100
                 cxp, cyp = x + 61, y + 61
-                d = H1["dock_off"] * 100
-                b.append(f'<path d="M{X(cxp - d):.1f},{Y(cyp - 30):.1f} A{r*S:.1f},{r*S:.1f} 0 1 1 {X(cxp - d):.1f},{Y(cyp + 30):.1f} Z" fill="#fbf4e6" stroke="#8b6b3d" stroke-dasharray="6 4"/>')
+                pts = " ".join(f"{X(cxp + 100 * (px - 0)):.1f},{Y(cyp + 100 * py):.1f}" for px, py in oct_pts(0.0))
+                b.append(f'<polygon points="{pts}" fill="#fbf4e6" stroke="#8b6b3d" stroke-dasharray="6 4"/>')
                 b.append(t(X(cxp), Y(cyp) - 6, pid, 16, INK, "middle", "bold"))
-                b.append(t(X(cxp), Y(cyp) + 14, "island top ⌀120", 13, INK, "middle"))
-                b.append(t(X(cxp), Y(cyp) + 30, "straight 60 cm edge for the ramp", 11, INK2, "middle"))
-                b.append(t(X(cxp), Y(cyp) + 45, "(jigsaw at home)", 11, INK2, "middle"))
+                b.append(t(X(cxp), Y(cyp) + 14, "island top: octagon", 13, INK, "middle"))
+                b.append(t(X(cxp), Y(cyp) + 30, "120 × 120, corners 30 off at 45°", 11, INK2, "middle"))
+                b.append(t(X(cxp), Y(cyp) + 45, "(straight cuts, the shop)", 11, INK2, "middle"))
                 continue
             if shape == "walls":
                 b.append(f'<line x1="{X(x + w0):.1f}" y1="{Y(y):.1f}" x2="{X(x + w1):.1f}" y2="{Y(y + hh):.1f}" stroke="#8b6b3d" stroke-dasharray="5 3"/>')
@@ -542,7 +551,7 @@ def cut_sheets():
         # notes beside each sheet
         nx = X(244) + 24
         if name == "A":
-            lines = ["A1: the island's top. The shop cuts", "the 122 × 122 square; cut the circle", "at home (string compass + jigsaw).",
+            lines = ["A1: the island's top: trim to", "120 × 120, then cut each corner off", "at 45°, 30 along each edge (octagon).",
                      f"A2–A5: ribs, {rw:.1f} tall, cut to", f"{', '.join(str(r) for r in sorted(rib, reverse=True))} long.",
                      "A6: block under the statue.", "A7: the ramp's top (76 × 60).",
                      "A8: two ramp walls, cut on the", f"diagonal ({w0:.1f} → {w1:.0f} tall, 75 long).", "A9–A10: three ramp ribs: right",
@@ -553,8 +562,8 @@ def cut_sheets():
                      "Spare ≈ 55% of the sheet: a", "94 × 62 piece and a 244 × 39", "strip, for the next holes."]
         else:
             n = len(parts)
-            lines = [f"C1–C{n}: band round the island,", f"{band_len()*100:.0f} cm in all, 10 tall.", "Cut across the sheet (bends",
-                     "more easily); test-bend one", "in the shop.", "", "Spare ≈ 85%: signs, flats,", "other holes."]
+            lines = ["SK1–SK7: flat skirt faces round", "the octagon, 10 tall: three 60 long", "and four 42.4 (the diagonals).",
+                     "In the combined order they come", "from the spare 3.6 mm sheet.", "", "Spare: most of the sheet."]
         for i, ln in enumerate(lines):
             b.append(t(nx, Y(0) + 14 + i * 17, ln, 12, INK2))
     return wrap_svg(W, H, "Hole 1 cutting diagram", b), W, H

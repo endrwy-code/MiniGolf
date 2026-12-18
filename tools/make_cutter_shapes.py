@@ -78,7 +78,11 @@ def hole1():
                   f"Strip 1: <b>3 × 600</b> and <b>1 × {diag}</b>. Strip 2: <b>3 × {diag}</b>. All 100 tall.",
                   "They cover the seven sides that aren't the ramp edge. The rest of the spare sheet (≈ 1000 × 2440) stays whole: it still covers a "
                   "replacement for hole 5's ramp skin.",
-                  "Rev 08's band strips C1–C4 (on A10) are no longer needed: keep them as spares."])]
+                  "Rev 08's band strips C1–C4 (on A10) are no longer needed: keep them as spares."]),
+           block("1·Bd bumper discs (12 mm, 2 pieces): OCTAGONS",
+                 svg_piece(155, 155, [(41, 7), (114, 7), (148, 41), (148, 114), (114, 148), (41, 148), (7, 114), (7, 41)], scale=1.0),
+                 ["From a 155 × 155 square: trim to <b>141 × 141</b>, then cut each corner off at 45°, <b>41 along each edge</b>. "
+                  "It fits inside the 160 mm PVC bumper pipe."])]
     return "Hole 1 · Statue of Liberty", out
 
 
@@ -155,6 +159,8 @@ def hole4():
     out.append(block("4·P pole feet (12 mm, 80 × 80, 30 pieces)", svg_piece(80, 80, circles=[(40, 40, POLE)], scale=1.5),
                      [f"A ⌀{POLE} hole through the centre of every one (5 per pole, glued in a stack under the deck).",
                       f"Test-fit {POLE} mm on an offcut with the real 20 mm tube first: snug, not loose."]))
+    out.append(block("4·CD cup bottom (12 mm, 105 × 105)", svg_piece(105, 105, scale=1.2),
+                     ["A plain square: glued across the bottom end of the cup sleeve, it covers the 104 mm bore. No disc to cut."]))
     return "Hole 4 · Subway Car", out
 
 

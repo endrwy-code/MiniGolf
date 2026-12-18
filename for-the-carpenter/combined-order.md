@@ -179,7 +179,7 @@ Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A =
 
 | ✓ | Part | Size | Qty | mm | What it does, where it goes | Sheet |
 |---|---|---|---|---|---|---|
-| ☐ | 1·A1 island top (square; circle at home) | 122 × 122 | 1 | 12 | The island's top: a ⌀120 circle with a straight 60 edge for the ramp, cut at home from the square. Grass on top; the cup hole 35 behind the centre (a blank: shaped at home) | A6 |
+| ☐ | 1·A1 island top (octagon) | 122 × 122 | 1 | 12 | The island's top: a ⌀120 circle with a straight 60 edge for the ramp, cut at home from the square. Grass on top; the cup hole 35 behind the centre (a blank: shaped at home) | A6 |
 | ☐ | 1·A2 rib 110 × 8.8 | 110 × 8.8 | 1 | 12 | Island rib, along the hole 15 off the centre line: holds the top 10 off the floor | A6 |
 | ☐ | 1·A3 rib 110 × 8.8 | 110 × 8.8 | 1 | 12 | Island rib, along the hole 15 off the centre line: holds the top 10 off the floor | A6 |
 | ☐ | 1·A4 rib 79 × 8.8 | 79 × 8.8 | 1 | 12 | Island rib, along the hole 45 off the centre line | A9 |
@@ -193,7 +193,7 @@ Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A =
 | ☐ | 1·B3 side rail 148.8 × 10 | 148.8 × 10 | 1 | 12 | Lane side rail, on the base's edge (10 high) | A9 |
 | ☐ | 1·B4 side rail 148.8 × 10 | 148.8 × 10 | 1 | 12 | Lane side rail, on the base's edge (10 high) | A9 |
 | ☐ | 1·B5 back rail 62.4 × 10 | 62.4 × 10 | 1 | 12 | Back rail across the tee end | A9 |
-| ☐ | 1·Bd bumper discs (⌀≈15) | 15.5 × 15.5 | 2 | 12 | Bumper discs: inside the 160 mm PVC bumper, one screwed to the island over the block, one on top for the statue (small: from any offcut) | A5 |
+| ☐ | 1·Bd bumper discs (octagons) | 15.5 × 15.5 | 2 | 12 | Bumper discs, octagons 14.1 across the flats (no curves): inside the 160 mm PVC bumper, one screwed to the island over the block, one on top for the statue (small: from any offcut) | A5 |
 | ☐ | 1·C1–C2 island band | 122 × 10 | 2 | 3.6 | Island band: bent round the island's edge (glued and stapled, joints on small blocks). Hides the ribs and stops a ball in the water rolling under the island | A10 |
 | ☐ | 1·C3–C4 island band | 41.6 × 10 | 2 | 3.6 | Island band: bent round the island's edge (glued and stapled, joints on small blocks). Hides the ribs and stops a ball in the water rolling under the island | A10 |
 
@@ -250,7 +250,7 @@ Grouped by hole. Qty is pieces to cut; Sheet is where they are in this plan (A =
 | ☐ | 4·D1 door boards (rail across a door) | 25 × 10 | 4 | 12 | Door board: closes a door gap in line with the seat fronts (door printed behind) | B6 |
 | ☐ | 4·D2 door boards, split at a joint | 12.5 × 10 | 8 | 12 | Half door board: the same at the two doors that sit on a module joint | B5 |
 | ☐ | 4·P pole feet (5 layers each) | 8 × 8 | 30 | 12 | Pole foot: 5 layers glued under the deck round each pole, a 20 mm hole through; holds the aluminium pole upright | B4, B5, B6 |
-| ☐ | 4·CD cup disc (⌀≈10.3) | 10.5 × 10.5 | 1 | 12 | Disc in the bottom of the cup sleeve (with 1.3 foam on it) (small: from any offcut) | B3 |
+| ☐ | 4·CD cup bottom (square) | 10.5 × 10.5 | 1 | 12 | Square 10.5 glued across the bottom end of the cup sleeve, covering its bore (1.3 foam on it inside) (small: from any offcut) | B3 |
 
 ### Hole 5, Arcade Board
 

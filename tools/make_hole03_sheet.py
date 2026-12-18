@@ -232,7 +232,7 @@ def cut_sheets():
          t(40, 70, f"Two 12 mm sheets (122 × 244 cm), S${2*price:.2f} at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. "
                    "Hatched or white = spare. Settled 17 Dec: cut it.", 14, INK2),
          t(40, 92, "The shop: rip sheet A down the middle and cross-cut the two tops; rip sheet B into six 8.8 strips and four 10 strips, "
-                   "then cut each strip at the module length. The notch, cup hole, taxis and trims are done at home.", 14, INK2)]
+                   "then cut each strip at the module length. The shop cuts the notch, the cup hole, the straight-line taxis and the trims (no curves, 18 Dec).", 14, INK2)]
     for si, (name, parts) in enumerate(cut_parts()):
         ox, oy = 60, top0 + si * gap
         X = lambda v: ox + v * S
@@ -277,17 +277,17 @@ def cut_sheets():
         if name == "A":
             lines = [f"A1, A2: the deck tops, {h['base_w']:.2f} wide (rip down the middle). Module 1 is", f"{M1:.1f} long (tee end to the joint), module 2",
                      f"{M2:.1f}. Measure the car: they're longer", "than the course's usual 122.", "",
-                     "Notch: half the loop's base opening in each", "top, at the joint; jigsaw at home.",
+                     "Notch: half the loop's base opening in each", "top, at the joint (the shop).",
                      "The printed base halves sit in it, flush.", "",
                      "Cup hole in A2: 111 mm hole saw, centre", f"{h['cup_a']-h['joint_a']:.0f} from the joint edge and {h['base_w']/2+h['cup_c']:.1f} from",
                      "the left edge (as seen from the tee).", "",
-                     "Taxi blanks: four 30 × 10, glued in pairs", "(24 mm thick); taxi shapes cut at home."]
+                     "Taxi blanks: four 30 × 10, glued in pairs", "(24 mm thick); straight-line taxi shapes (the shop)."]
         else:
             lines = ["B1–B3: ribs for module 1, B4–B6 for", "module 2: two at the edges, one down", "the middle (under the notch it carries",
                      "the loop's base).", f"Offcuts: four end caps {h['lane_w']:.2f} × 8.8 (the", "two ends and both sides of the joint),",
                      "and two splice plates 20 × 8.8.", f"Trim the middle ribs 2.4 short ({M1-2.4:.1f}, {M2-2.4:.1f})", "to fit between the caps.", "",
                      "R1–R4: side rails, on top of the long", f"edges. Offcuts: two end rails {h['lane_w']:.2f} × 10",
-                     "and the funnel walls (≈ 48 and ≈ 54,", "ends cut to the angle at home).", "",
+                     "and the funnel walls (≈ 48 and ≈ 54,", "ends cut to the angle by the shop).", "",
                      "Cleats under the notch edges: from", "the spare strip."]
         for i, ln in enumerate(lines):
             b.append(t(nx_, Y(0) + 14 + i * 17, ln, 12, INK2))

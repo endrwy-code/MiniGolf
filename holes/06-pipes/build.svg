@@ -109,7 +109,7 @@
 <line x1="1020.0" y1="757.5" x2="1020.0" y2="705.0" stroke="#1f6fb2" stroke-width="6"/>
 <text x="1030.0" y="730.0" font-size="12" fill="#1f6fb2" text-anchor="start" font-weight="normal" >stop board (4G), foam face</text>
 <text x="1345.0" y="710.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >far wall (4C), full height:</text>
-<text x="1345.0" y="725.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >arches 14 × 10 at the exits</text>
+<text x="1345.0" y="725.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >square openings 14 × 10 at the exits</text>
 <text x="965.0" y="740.0" font-size="12" fill="#4a5263" text-anchor="end" font-weight="normal" >mouths, bottoms at 24</text>
 <line x1="890" y1="911" x2="914" y2="911" stroke="#e8a33a" stroke-width="3.5"/>
 <text x="922.0" y="916.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >exit 2 (left mouth): falls 5° then 26°</text>
@@ -120,12 +120,12 @@
 <text x="890.0" y="983.0" font-size="12.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Where the channels cross they clear by 0.58 (0.5 needed): pin them with cross-battens; test-fit before the lid.</text>
 <text x="40.0" y="1000.0" font-size="18" fill="#1d2433" text-anchor="start" font-weight="bold" >4. Building it</text>
 <text x="40.0" y="1030.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >1. Shop: every part is a rectangle (cutting sheet). At home: the corner off 5E, trim the bevel (5C) and the bank (7C), the three mouths and the cup hole</text>
-<text x="40.0" y="1052.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   (111 mm hole saw), and the far wall's three arches (jigsaw).</text>
+<text x="40.0" y="1052.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   (111 mm hole saw), and the far wall's three square openings: the shop cuts them all.</text>
 <text x="40.0" y="1074.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >2. Decks: hollow boxes as on the other holes. Side boards stand on the floor and are the rails (10 above the grass); ribs (22.8 and 8.8) between them;</text>
 <text x="40.0" y="1096.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   the top on the ribs, glued and screwed (pre-drill, 30 mm screws). The wall, kicker and bank: taped down first, screwed later (step 8).</text>
 <text x="40.0" y="1118.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >3. Box: walls on the floor, both end walls full height between the sides; the floor between them on cleats, top 16.6 at the front, 10.8 at the back.</text>
 <text x="40.0" y="1140.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   The low channel (exit 1) lies on the floor all the way; the two upper channels sit on cradles, pinned with cross-battens. Round the left channel's bend;</text>
-<text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   mitre each end to the far wall's arch. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.</text>
+<text x="40.0" y="1162.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >   mitre each end to the far wall's opening. Fill the voids round the channels with foam under a hard 3.6 mm top that slopes 5° or more toward an exit.</text>
 <text x="40.0" y="1184.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >4. Stop board: 8 inside the right mouth (foam face at 7), 21.5 long from the right wall, on a block; the low channel runs to the front wall, capped there.</text>
 <text x="40.0" y="1206.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >5. Cup: 111 mm hole in 6C; 10 cm of 110 mm uPVC on the floor under it, a 4.4 cm foam pad inside (6.4 deep below the grass).</text>
 <text x="40.0" y="1228.0" font-size="13.5" fill="#4a5263" text-anchor="start" font-weight="normal" >6. Joints: two M6 bolts through touching ribs (D1-box front, G1-G2); mending plates outside the box-G1 joint. Glue the cup sleeve into 6C.</text>
