@@ -1,0 +1,19 @@
+# Runs the repo's fast checks on every push and pull request: links in the live docs, the drawing tools compile,
+# no secrets committed. It catches what a session's own hooks can't see: edits made on GitHub's website and the
+# result of merging both team members' work. A red cross on the commit (and GitHub's email) means look at the log.
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Fast checks
+        run: python3 tools/check.py

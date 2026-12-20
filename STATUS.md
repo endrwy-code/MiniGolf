@@ -6,7 +6,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 **How to keep it current:** when something happens in real life (wood bought, a sheet cut, the statue printed, a hole built, a receipt paid), tell Claude in any session, for example "hole 1 wood bought, S$59". Claude ticks the board, the to-do list and the spend, and pushes to `main`. You can also edit this file on GitHub. **Nothing counts as done until it's ticked here.**
 
-## Countdown: 13 days to go
+## Countdown: 11 days to go
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
@@ -255,5 +255,6 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 | `venue/` | The Yard to scale, and the team's measured sketch |
 | `docs/` | The team's deck (`team-deck.md`), the printer (`printer-h2c.md`), the design rules every hole follows (`design-rules.md`), and the decision log (`project-brief.md`) |
 | `reference/` | Inputs: the deck's slides, photos, the printer's spec sheet, the statue models, Kulnari stills |
-| `tools/` | Scripts that draw every plan and cutting diagram from the numbers at their top |
+| `tools/` | Scripts that draw every plan and cutting diagram from the numbers at their top. `tools/check.py` checks them: `--redraw` re-runs what changed, in order |
+| `.claude/settings.json` | Claude's hooks and deny rules (20 Dec): sessions bring in `main`, redraw stale drawings and push to `main` before finishing; GitHub runs `tools/check.py` on every push |
 | `archive/` | Everything from before the 15 Dec pivot (the factory route, the old auditorium, the old hole numbers). Not current |

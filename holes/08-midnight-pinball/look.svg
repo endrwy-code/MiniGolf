@@ -207,5 +207,5 @@
 <text x="1480.0" y="566.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >navy, yellow windows, the hole's name.</text>
 <text x="1480.0" y="585.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >Two removable bolts to the cup-end panel.</text>
 <text x="1480.0" y="636.0" font-size="13" fill="#8a91a0" text-anchor="start" font-weight="normal" >Every size: plan.png and build.png.</text>
-<text x="40.0" y="1228.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's drawing of the Rev 08 package (18 Dec), from tools/make_hole08_look.py. Graphics are placeholders: no logos.</text>
+<text x="40.0" y="1228.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >Claude's drawing of the Rev 08 package (18 Dec), from tools/make_hole08_pinball_look.py. Graphics are placeholders: no logos.</text>
 </svg>

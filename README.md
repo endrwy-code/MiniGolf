@@ -15,18 +15,18 @@ A DIY indoor mini golf course for a New York countdown party on Thu 31 Dec 2026 
 | [`tools/`](tools/) | Scripts that draw the plans and cutting diagrams |
 | [`archive/`](archive/README.md) | Everything before the 15 Dec pivot (factory route, old auditorium, old hole numbers). Not current |
 
-## Redrawing
+## Redrawing and checking
 
-Every drawing comes from the numbers at the top of its script. Change a number, then re-run the script:
+Every drawing comes from the numbers at the top of its script (`tools/make_*.py`). Change a number, re-run that script, then the ones that combine it:
 
 ```bash
-python3 tools/make_yard_sheets.py      # the room (venue/) and hole 1 (holes/01-…, for-the-carpenter/hole-01-cutting)
-python3 tools/make_hole02_sheets.py    # hole 2
-python3 tools/make_hole05_build.py     # hole 5 (look, plan, cutting); round 1 ideas: make_hole05_sheets.py; odds: hole05_board_sim.py
-python3 tools/make_hole06_sheets.py    # hole 6
-python3 tools/make_hole07_sheet.py     # hole 7
-python3 tools/make_cut_list.py         # for-the-carpenter/all-holes.png (run last)
-python3 tools/make_statue.py           # hole 1's statue print files (needs tools/requirements-3d.txt)
+python3 tools/check.py --redraw         # re-runs every tool changed since main, and the tools that use it, in the right order
+python3 tools/check.py --redraw --all   # re-runs every drawing tool (about 8 minutes)
+python3 tools/check.py                  # fast checks: links, tools compile, no secrets (GitHub runs this on every push)
+python3 tools/make_all_drawings.py      # the printable bundle, docs/all-drawings.pdf (dated, so run it by hand)
+python3 tools/make_statue.py            # hole 1's statue print files (needs tools/requirements-3d.txt)
 ```
 
 PNGs need node and Playwright, which are pre-installed in Claude's cloud sessions.
+
+**Claude's sessions check themselves** (`.claude/settings.json`): at the start and with each message they bring in the other person's pushes to `main`; after each edit a script must still compile and a doc's links must work; and before Claude finishes, any drawing that no longer matches its tool is redrawn, and the work must be committed and on `main`. Claude can't read `.env` files or SSH keys, force-push, delete branches or throw away uncommitted work.
