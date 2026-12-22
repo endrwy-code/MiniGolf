@@ -1,12 +1,12 @@
-# The plywood order, colour-coded by hole (18 Dec)
+# The plywood order, colour-coded by hole (22 Dec)
 
-Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. Sizes in cm.
+Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. Sizes there are in mm, for the cutter.
 
-**Buy 17 sheets of 12 mm and 2 sheets of 3.6 mm (one an uncut spare), each 244 × 122: S$427.08** incl. GST at Sing Mah Hup Kee's prices. No other thickness is needed.
+**Buy 17 sheets of 12 mm and 2 sheets of 3.6 mm (the second gives hole 1's skirt faces; the rest of it is spare), each 244 × 122 cm: S$427.08** incl. GST at Sing Mah Hup Kee's prices. No other thickness is needed.
 
 | Colour | Hole | 12 mm parts | 3.6 mm parts | Pieces off the saw | On sheets |
 |---|---|---|---|---|---|
-| teal | 1 Statue of Liberty | 16 | 4 | 19 | A4, A5, A6, A7, A8, A9, A10 |
+| teal | 1 Statue of Liberty | 16 | 7 | 22 | A4, A5, A6, A7, A8, A9, spare |
 | green | 2 Bike wheels | 46 | – | 43 | A1, A2, A3, A5, A6, A7, A8, A9 |
 | red | 3 Loop | 30 | – | 29 | B1, B2, B3, B4, B5, B6 |
 | blue | 4 Subway Car | 95 | – | 57 | B1, B2, B3, B4, B5, B6 |
@@ -14,7 +14,7 @@ Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. S
 | yellow | 6 Pipes | 58 | 2 | 48 | A1, A2, A4, A5, A7, A8, A9, A10 |
 | purple | 7 Bridge | 27 | – | 23 | B2, B3, B4, B5, B6 |
 | pink | 8 Midnight Pinball | 27 | – | 27 | B7, B8 |
-| | **All eight holes** | **343** | **14** | **279** | **17 × 12 mm + 2 × 3.6 mm** |
+| | **All eight holes** | **343** | **17** | **282** | **17 × 12 mm + 2 × 3.6 mm** |
 
 | Sheet | Thickness | Batch | Holes on it | Pieces |
 |---|---|---|---|---|
@@ -27,8 +27,8 @@ Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. S
 | A7 | 12 mm | A | 1 (teal), 2 (green), 5 (orange), 6 (yellow) | 13 |
 | A8 | 12 mm | A | 1 (teal), 2 (green), 5 (orange), 6 (yellow) | 22 |
 | A9 | 12 mm | A | 1 (teal), 2 (green), 5 (orange), 6 (yellow) | 39 |
-| A10 | 3.6 mm | A | 1 (teal), 5 (orange), 6 (yellow) | 14 |
-| spare | 3.6 mm | A | spare, uncut | 0 |
+| A10 | 3.6 mm | A | 5 (orange), 6 (yellow) | 10 |
+| spare | 3.6 mm | A | 1 (teal) | 7 |
 | B1 | 12 mm | B | 3 (red), 4 (blue) | 10 |
 | B2 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 16 |
 | B3 | 12 mm | B | 3 (red), 4 (blue), 7 (purple) | 11 |
@@ -38,6 +38,6 @@ Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. S
 | B7 | 12 mm | B | 8 (pink) | 6 |
 | B8 | 12 mm | B | 8 (pink) | 21 |
 
-- **Parts** are counted as on each hole's own cut list: a blank (hole 1's island, hole 5's ramp blanks, hole 8's ramp, wedge and plug blanks) is one part and becomes several pieces at home.
-- **Pieces off the saw** is what the shop hands over: small parts of one kind come as one labelled strip, cut apart at home.
+- **Parts** are counted as on each hole's own cut list: a piece that is cut again (hole 1's ramp walls, hole 5's side boards, hole 8's wedges) is one part.
+- **Pieces off the saw** counts a strip of small parts as one: it is cut first, then cut apart.
 - Mark each piece with its hole·part in pencil and a dab of its hole's colour on an edge, then sort into one pile per colour.

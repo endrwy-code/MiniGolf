@@ -55,8 +55,8 @@ def cut_list():
         t(40, 50, "Plywood cut list: every hole so far (16 Dec). All sizes in cm", 28, INK, weight="bold"),
         t(40, 84, f"Buy: {n12} sheets of 12 mm and {n36} of 3.6 mm plywood, each 122 × 244 cm: S${total:.2f} incl. GST at "
                   "Sing Mah Hup Kee's prices (1078 Eunos Ave 6).", 16, INK),
-        t(40, 108, "The shop makes the straight cuts (squares, strips, pieces across the sheet). At home: the island circle, "
-                   "the diagonals, arcs, short trims and the cup holes. Saw cuts allow 0.3–0.4 cm.", 15, INK2),
+        t(40, 108, "The cutter makes every cut, hole and shape (18 Dec): straight lines only, positions in cutter-sheets/shapes-and-holes.pdf. "
+                   "Saw cuts allow 0.3–0.4 cm.", 15, INK2),
     ]
     y = 140
     for i, (name, status, a, b, _, _) in enumerate(HOLES):

@@ -3,7 +3,7 @@
 <text x="40.0" y="78.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec). Batch A: 9 sheets of 12 mm and 2 of 3.6 mm (sheet A10 and a spare), 122 × 244, S$237.16 incl. GST at Sing Mah Hup Kee's prices. Both batches: 15 × 12 mm + 2 × 3.6 mm (one spare), S$379.60, instead of 18 + 2 (S$450.82) cut hole by hole.</text>
 <text x="40.0" y="102.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Every layout is cut with edge-to-edge cuts only: (1) rip the sheet into strips along its length, (2) cross-cut each strip into blocks, (3) rip each block into pieces, (4) trim a short piece. Saw allowance 0.4.</text>
 <text x="40.0" y="124.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Label every piece with its hole·part (e.g. 2·E3) in pencil as it comes off the saw, then sort into one pile per hole. Part ids are the ones on each hole's own cutting diagram. Hatched / dashed = spare, keep it.</text>
-<text x="40.0" y="146.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Circles, diagonals, arches, curves, slots, notches and cup holes are cut at home from the blanks shown. The strip-by-strip list: for-the-carpenter/combined-order.md.</text>
+<text x="40.0" y="146.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The cutter makes every cut, hole and shape (18 Dec, no curves): positions are in cutter-sheets/shapes-and-holes.pdf. The strip-by-strip list: for-the-carpenter/combined-order.md.</text>
 <rect x="40" y="168" width="22" height="16" fill="#7fd3c8" stroke="#17857a"/>
 <text x="68.0" y="181.0" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Hole 1 Statue of Liberty</text>
 <rect x="288.79999999999995" y="168" width="22" height="16" fill="#a9dd8c" stroke="#3f8a2a"/>
@@ -12,7 +12,7 @@
 <text x="516.4" y="181.0" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Hole 5 Arcade Board</text>
 <rect x="696.1999999999999" y="168" width="22" height="16" fill="#f5e15f" stroke="#9c840c"/>
 <text x="724.2" y="181.0" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Hole 6 Pipes</text>
-<text x="40.0" y="212.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Sheets A1–A9: 12 mm.  Sheet A10: 3.6 mm (the island band stays across the grain so it bends round the island).</text>
+<text x="40.0" y="212.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Sheets A1–A9: 12 mm.  Sheet A10: 3.6 mm (band pieces 1·C1–C4 are no longer needed: spares).</text>
 <text x="40.0" y="260.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet A1 · 12 mm · holes 2, 5, 6 · 98% used</text>
 <text x="40.0" y="279.0" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >No rip: cross-cut the sheet into blocks 122 | 80 | 34.8 | 3, left to right</text>
 <defs><pattern id="hzA0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
@@ -362,7 +362,7 @@
 <rect x="812.6" y="2864.7" width="100.6" height="16.7" fill="#fbbe72" stroke="#c26a0c" stroke-width="1.2"/>
 <text x="862.9" y="2876.5" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" >5·2D</text>
 <text x="1012.8" y="2433.6" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet A10 · 3.6 mm · holes 1, 5, 6 · all of it used</text>
-<text x="1012.8" y="2452.6" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Cross-cut at 222.1 | 232.5, then as drawn; band pieces C1–C4 run across the grain</text>
+<text x="1012.8" y="2452.6" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >Cross-cut at 222.1 | 232.5, then as drawn; band pieces C1–C4 are no longer needed: spares</text>
 <defs><pattern id="hzA36" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="1012.8000000000001" y="2463.6000000000004" width="902.8000000000001" height="451.40000000000003" fill="url(#hzA36)" stroke="#1d2433" stroke-width="2"/>
 <rect x="1012.8" y="2463.6" width="524.3" height="296.0" fill="#fbbe72" stroke="#c26a0c" stroke-width="1.2"/>

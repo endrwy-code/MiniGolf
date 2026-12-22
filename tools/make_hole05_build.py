@@ -775,7 +775,7 @@ def cutting_sheet():
     b = [t(40, 56, "Hole 5, the Arcade Board: cutting diagram and parts (cm)", 30, INK, weight="bold"),
          t(40, 90, "Three sheets of 122 × 244: two of 12 mm and one of 3.6 mm (S$59.23 at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {H5['kerf']} between parts.", 16, INK2),
-         t(40, 114, "Ask the shop for every rectangle and strip, including the 2A blank (151.6 × 52) and the 2H blank (80 × 98); "
+         t(40, 114, "Ask the shop for every rectangle and strip, including the 2A blank (151.2 × 52) and the 2H blank (80 × 98); "
                     "the shop also cuts the diagonal, the straight formers, the gable, 1A's notch and the holes (no curves, 18 Dec). Longest pieces 151 cm.", 16, INK2)]
     cols = {"1": "#f3e3c9", "2": "#e6d2b2", "3": "#d9e6f2"}
     y0 = 150

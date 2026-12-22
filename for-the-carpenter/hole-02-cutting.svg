@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1349" height="2209" viewBox="0 0 1349 2209" font-family="Helvetica, Arial, sans-serif"><title>Hole 2 cutting diagram</title><rect width="1349" height="2209" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 2, version 3 (10 cm deck, wheels through slots): plywood cutting diagram (all sizes in cm)</text>
 <text x="40.0" y="70.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Four 12 mm sheets (122 × 244 cm), S$94.96 at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. Hatched or white = spare. Settled 16 Dec: cut it.</text>
-<text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half and one half of D into 8.8 cm strips. Short trims, slots and the cup hole are done at home.</text>
+<text x="40.0" y="92.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half and one half of D into 8.8 cm strips. The cutter also does the short trims, the cup hole and, once the wheels are measured, the slots.</text>
 <text x="60.0" y="136.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet A: 12 mm plywood, 122 × 244 cm (S$23.74 incl. GST)</text>
 <defs><pattern id="h0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="60.0" y="150.0" width="829.6" height="414.8" fill="url(#h0)" stroke="#1d2433" stroke-width="2"/>
@@ -34,7 +34,7 @@
 <text x="913.6" y="266.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >with 10 cm rails on top. Surface 10</text>
 <text x="913.6" y="283.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >above the floor, rails 20.</text>
 <text x="913.6" y="300.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" ></text>
-<text x="913.6" y="317.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Wheel slots, 37 × 6 (jigsaw, at home):</text>
+<text x="913.6" y="317.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Wheel slots, 37 × 6 (the cutter):</text>
 <text x="913.6" y="334.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >dashed. Measure the real wheels first.</text>
 <text x="913.6" y="351.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" ></text>
 <text x="913.6" y="368.0" font-size="12" fill="#4a5263" text-anchor="start" font-weight="normal" >Each module fits a car boot that</text>

@@ -20,6 +20,25 @@ import make_hole08_build as H8M  # noqa: E402
 from make_yard_sheets import ROOT, INK, INK2, INK3, PRICES, t, render, wrap_svg  # noqa: E402
 
 OUT = os.path.join(ROOT, "for-the-carpenter", "colour-coded-order")
+S, COLS, TOP = 2.25, 4, 560                              # px per cm, sheets a row, where the sheets start
+CW, RH = C.SX * S + 46, C.SY * S + 74
+SIZE = (int(40 + COLS * CW), int(TOP + 5 * RH + 40))     # the picture, px (19 sheets: five rows)
+
+
+def boxes(n=19):
+    """((the key table's box, the notes' box), [each sheet's box]) in px on the picture: make_cut_list_by_hole.py cuts it into readable pages."""
+    out = []
+    for i in range(n):
+        r, k = divmod(i, COLS)
+        x, y = 40 + k * CW, TOP + r * RH
+        out.append((x - 6, y - 50, x + C.SX * S + 6, y + C.SY * S + 6))
+    return ((20, 10, 1240, TOP - 55), (1570, 155, SIZE[0] - 10, 365)), out
+
+
+def skirt():
+    """Hole 1's seven flat skirt faces, from the spare 3.6 mm sheet: two strips 10 wide (shapes-and-holes.pdf)."""
+    fs = [(pid, x, y, w, h) for (_, th, ps) in C.Y.cut_parts()[0] if th == "3.6 mm" for (pid, x, y, w, h, *_r) in ps]
+    return [(1, f"1·{pid}", x, y, w, h) for (pid, x, y, w, h) in fs]
 
 
 def sheets():
@@ -34,8 +53,12 @@ def sheets():
             out.append((f"{bn}{i + 1}", "12 mm", bn, items, C.spares(sh)))
         if bn == "A":
             lay = C.layout_36()
-            out.append((f"A{len(shs) + 1}", "3.6 mm", "A", [(h, f"{h}·{pid}", x, y, w, hh) for (h, pid, _, x, y, w, hh) in lay], []))
-            out.append(("spare", "3.6 mm", "A", [], []))
+            band = lambda h, pid: h == 1 and pid[0] == "C"                 # the old bent band: not needed since the octagon (18 Dec)
+            out.append((f"A{len(shs) + 1}", "3.6 mm", "A", [(h, f"{h}·{pid}", x, y, w, hh) for (h, pid, _, x, y, w, hh) in lay if not band(h, pid)],
+                        [(x, y, w, hh) for (h, pid, _, x, y, w, hh) in lay if band(h, pid)]))
+            sk = skirt()
+            yb = max(y + h for (_, _, _, y, _, h) in sk) + C.K
+            out.append(("spare", "3.6 mm", "A", sk, [(0, yb, C.SX, C.SY - yb)]))
     for name, lay in (("B7", H8M.B7_LAYOUT), ("B8", H8M.B8_LAYOUT)):
         out.append((name, "12 mm", "B", [(8, f"8·{pid}", x, y, w, h) for (pid, _, x, y, w, h, _) in lay], []))
     return out, parts
@@ -48,8 +71,9 @@ def counts(shs, parts):
     for p in parts:
         if p["th"] == "12":
             c[p["hole"]]["p12"] += p["q"]
-    for (h, *_r) in C.layout_36():
-        c[h]["p36"] += 1
+    for (_, th, _, items, _) in shs:
+        for (h, *_r) in items if th == "3.6 mm" else ():
+            c[h]["p36"] += 1
     for (_, _, _, _, q, _) in H8M.parts():
         c[8]["p12"] += q
     on = {h: [] for h in range(1, 9)}
@@ -68,17 +92,15 @@ def main():
     n36 = sum(1 for s in shs if s[1] == "3.6 mm")
     cost = n12 * PRICES["12"] + n36 * PRICES["3.6"]
     assert (n12, n36) == (17, 2), (n12, n36)
-    S, cols = 2.25, 4
-    cw, rh = C.SX * S + 46, C.SY * S + 74
-    top = 560
-    rows = math.ceil(len(shs) / cols)
-    W, H = int(40 + cols * cw), int(top + rows * rh + 40)
-    b = [t(40, 52, "The whole plywood order, holes 1–8, colour-coded by hole (18 Dec). Sizes in cm", 30, INK, weight="bold"),
-         t(40, 88, f"Buy {n12} sheets of 12 mm and {n36} of 3.6 mm (one an uncut spare), each 244 × 122: S${cost:.2f} incl. GST at "
+    cols, cw, rh, top = COLS, CW, RH, TOP
+    assert len(shs) == 19 and math.ceil(len(shs) / cols) == 5, len(shs)
+    W, H = SIZE
+    b = [t(40, 52, "The whole plywood order, holes 1–8, colour-coded by hole (22 Dec). Sizes in mm", 30, INK, weight="bold"),
+         t(40, 88, f"Buy {n12} sheets of 12 mm and {n36} of 3.6 mm, each 2440 × 1220: S${cost:.2f} incl. GST at "
                    "Sing Mah Hup Kee's prices. Every piece is filled in its hole's colour.", 17, INK),
-         t(40, 114, "Batch A (holes 1, 2, 5, 6) is cut first; batch B (holes 3, 4, 7) after hole 3's loop test, and B7–B8 (hole 8) after its mock-up. "
-                    "Hatched = spare: keep it.", 15, INK2),
-         t(40, 136, "Same layouts as combined-order.md, the cutter sheets and the Rev 08 PDF (B7, B8). As each piece comes off the saw, "
+         t(40, 114, "CUT NOW: A1–A10 and the skirt faces (holes 1, 2, 5, 6). WAIT for our go-ahead: B1–B6 (holes 3, 4, 7) and B7–B8 (hole 8). "
+                    "Hatched or dashed = spare: keep it.", 15, INK2),
+         t(40, 136, "These layouts are worked out to fit, with 4 mm per cut. As each piece comes off the saw, "
                     "write hole·part on it and put a dab of its colour on an edge.", 15, INK2)]
     # the key and the counts
     y0 = 178
@@ -105,13 +127,14 @@ def main():
     b.append(t(760, y, str(tot["saw12"] + tot["saw36"]), 16, INK, "middle", "bold"))
     b.append(t(900, y, f"{n12} × 12 mm + {n36} × 3.6 mm sheets", 14, INK, weight="bold"))
     nx = 1580
-    notes = ["Parts: as on each hole's own cut list. A blank (the island,",
-             "a ramp blank, hole 8's wedge and plug blanks) is one part;",
-             "it becomes several pieces at home.",
-             "Pieces off the saw: what the shop hands over. Small parts",
-             "of one kind come as one labelled strip, cut apart at home.",
-             "The spare 3.6 mm sheet is for a failed bend on hole 1's",
-             "band or hole 5's skins. No spare 12 mm sheet is bought."]
+    notes = ["Parts: as on the cut list. A piece that is cut again (the ramp",
+             "walls, the side boards, hole 8's wedges) counts as one part.",
+             "Pieces off the saw: small parts of one kind come off as one",
+             "strip first (4·P×7 = seven pole feet), then are cut apart.",
+             "The spare 3.6 mm sheet gives hole 1's seven skirt faces;",
+             "the rest covers a mis-cut skin. The dashed strips on A10 are",
+             "an old part that is no longer needed. No spare 12 mm sheet.",
+             "Where a size here is longer than on the list, trim to the list."]
     b.append(t(nx, y0, "How to read the counts", 14, INK3, weight="bold"))
     for i, s_ in enumerate(notes):
         b.append(t(nx, y0 + 28 + i * 22, s_, 13.5, INK2))
@@ -120,27 +143,23 @@ def main():
         r, k = divmod(i, cols)
         ox, oy = 40 + k * cw, top + r * rh
         hs = sorted({h for (h, *_r) in items})
-        if name == "spare":
-            b.append(t(ox, oy - 30, "Spare · 3.6 mm", 17, INK, weight="bold"))
-            b.append(t(ox, oy - 11, "uncut: keep it whole", 12.5, INK2))
-            b.append(f'<rect x="{ox}" y="{oy}" width="{C.SX * S}" height="{C.SY * S}" fill="#f4f5f7" stroke="{INK}" stroke-width="2" stroke-dasharray="6 4"/>')
-            b.append(t(ox + C.SX * S / 2, oy + C.SY * S / 2 + 5, "spare 3.6 mm sheet, uncut", 14, INK3, "middle"))
-            continue
         used = sum(w * h for (_, _, _, _, w, h) in items) / (C.SX * C.SY) * 100
-        sub = "holes " + ", ".join(map(str, hs)) + f" · {len(items)} pieces · {used:.0f}% used"
-        C.draw_sheet(b, ox, oy, S, f"{name} · {th}" + (" · batch " + bn), sub, items, spare_rects, f"cc{i}")
+        sub = ("hole " if len(hs) == 1 else "holes ") + ", ".join(map(str, hs)) + f" · {len(items)} pieces · {used:.0f}% used"
+        go = "CUT NOW" if all(C.RELEASE[h][0] == "now" for h in hs) else "WAIT"
+        assert len({C.RELEASE[h][0] for h in hs}) == 1, (name, "mixes holes to cut now with holes that wait")
+        head = "3.6 mm spare sheet: the skirt faces" if name == "spare" else f"{name} · {th}"
+        C.draw_sheet(b, ox, oy, S, f"{head} · {go}", sub, items, spare_rects, f"cc{i}", mm=True)
         # a coloured tab per hole on the sheet, so the mix shows at a glance
         for j, h in enumerate(hs):
             b.append(f'<rect x="{ox + C.SX * S - 22 - j * 24:.1f}" y="{oy - 44}" width="20" height="14" rx="2" fill="{C.HOLE_FILL[h]}" '
                      f'stroke="{C.HOLE_EDGE[h]}" stroke-width="1.5"/>')
             b.append(t(ox + C.SX * S - 12 - j * 24, oy - 33, str(h), 10, INK, "middle", "bold"))
-    b.append(t(40, H - 14, "Claude's drawing, from tools/make_colour_order.py (18 Dec). Holes 1–7 are the 17 Dec combined proposal; hole 8 is Rev 08. "
-                           "Not ordered or cut until STATUS.md says so.", 12, INK3))
+    b.append(t(40, H - 14, "From tools/make_colour_order.py (22 Dec).", 12, INK3))
     render(wrap_svg(W, H, "Plywood order, colour-coded", b), W, H, OUT)
     # the markdown table
-    L = ["# The plywood order, colour-coded by hole (18 Dec)", "",
-         "Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. Sizes in cm.", "",
-         f"**Buy {n12} sheets of 12 mm and {n36} sheets of 3.6 mm (one an uncut spare), each 244 × 122: S${cost:.2f}** "
+    L = ["# The plywood order, colour-coded by hole (22 Dec)", "",
+         "Made by `tools/make_colour_order.py`; the picture is `colour-coded-order.png`. Sizes there are in mm, for the cutter.", "",
+         f"**Buy {n12} sheets of 12 mm and {n36} sheets of 3.6 mm (the second gives hole 1's skirt faces; the rest of it is spare), each 244 × 122 cm: S${cost:.2f}** "
          "incl. GST at Sing Mah Hup Kee's prices. No other thickness is needed.", "",
          "| Colour | Hole | 12 mm parts | 3.6 mm parts | Pieces off the saw | On sheets |", "|---|---|---|---|---|---|"]
     for h in range(1, 9):
@@ -151,10 +170,10 @@ def main():
     L += ["", "| Sheet | Thickness | Batch | Holes on it | Pieces |", "|---|---|---|---|---|"]
     for (name, th, bn, items, _) in shs:
         hs = sorted({h for (h, *_r) in items})
-        L.append(f"| {name} | {th} | {bn} | " + (", ".join(f"{h} ({C.HOLE_COLOUR[h]})" for h in hs) or "spare, uncut") + f" | {len(items)} |")
-    L += ["", "- **Parts** are counted as on each hole's own cut list: a blank (hole 1's island, hole 5's ramp blanks, hole 8's ramp, "
-          "wedge and plug blanks) is one part and becomes several pieces at home.",
-          "- **Pieces off the saw** is what the shop hands over: small parts of one kind come as one labelled strip, cut apart at home.",
+        L.append(f"| {name} | {th} | {bn} | " + (", ".join(f"{h} ({C.HOLE_COLOUR[h]})" for h in hs) or "spare") + f" | {len(items)} |")
+    L += ["", "- **Parts** are counted as on each hole's own cut list: a piece that is cut again (hole 1's ramp walls, hole 5's side "
+          "boards, hole 8's wedges) is one part.",
+          "- **Pieces off the saw** counts a strip of small parts as one: it is cut first, then cut apart.",
           "- Mark each piece with its hole·part in pencil and a dab of its hole's colour on an edge, then sort into one pile per colour.", ""]
     open(OUT + ".md", "w").write("\n".join(L))
     print(f"{n12} x 12 mm + {n36} x 3.6 mm, S${cost:.2f}; parts 12 mm {tot['p12']}, 3.6 mm {tot['p36']}; off the saw {tot['saw12'] + tot['saw36']}")

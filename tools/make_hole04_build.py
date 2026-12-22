@@ -35,7 +35,7 @@ B4 = {
     "poles": ((75, 0), (110, -9), (165, -9), (200, 9), (250, -9), (290, 0)),   # (x, y): the slalom (110 at -9 opens one bank line)
     "pole_d": 2.0,               # 20 mm aluminium tube (review: 12 mm dowel snaps, and reads as random, not as gates)
     "ribs": ((0.6, 45, 90, 119.4), (0.6, 60, 119.4), (0.6, 30, 70, 119.4)),   # rib centres in each module
-    "cup_pipe": 9, "cup_pad": 1.3,    # 9 cm of 110 mm uPVC glued in the hole, 1.2 ply disc + 1.3 foam in the bottom: 6.5 deep
+    "cup_pipe": 8.6, "cup_pad": 2.2,  # 8.6 cm of 110 mm uPVC in the hole, 1.2 ply square across its bottom end (9.8 of the 10 there is), 2.2 foam: 6.4 deep (22 Dec; 9 + 1.2 didn't fit)
     "kerf": 0.4,
 }
 B = B4
@@ -275,8 +275,8 @@ def plan_sheet():
         "   and the back boards to the wall every 15 (the seats brace the low walls). Door boards (yellow) run the rail across every door: no pockets. Printed seat covers on top.",
         f"Poles: {len(b['poles'])} × 20 mm aluminium tube, {b['wall_h']:g} long, standing on the room floor through a 20 mm hole in the deck and a 5-layer foot block (6 tall)",
         "   glued and screwed under it: 7.2 of grip. Push-fit, so they come out for transport. Printed base flange (3 mm or less, chamfered) and cap.",
-        f"Cup: {b['cup_pipe']} cm of 110 mm uPVC glued into the 111 mm hole, top flush with the deck, a 12 mm ply disc glued in its bottom, {b['cup_pad']:g} foam on it: 6.5 deep.",
-        "   It hangs 1 off the room floor and travels with module 3. A 1 cm foam or rubber strip, 5 tall, along the cab wall (red) stops overhits bouncing back.",
+        f"Cup: {b['cup_pipe']} cm of 110 mm uPVC glued into the 111 mm hole, top flush with the deck, a 10.5 ply square (CD) glued across its bottom end, {b['cup_pad']:g} foam inside: {b['cup_pipe'] - b['cup_pad']:.1f} deep.",
+        "   It ends 0.2 off the room floor, so measure first; it travels with module 3. A 1 cm foam or rubber strip, 5 tall, along the cab wall (red) stops overhits bouncing back.",
         "Print (vinyl, matte laminate; course rule): car floor (anti-slip floor-graphic laminate), outer walls, inner walls above the seats, both ends.",
         "   About 8 m² in all (estimate). Sand and seal the plywood first; wrap or paint the edges. The floor plays fast: test the pace and the roll on an offcut.",
     ]
@@ -360,7 +360,7 @@ def cutting_sheet():
         b.append(t(tx + 400, ty, note, 12, INK3))
     ty += 40
     b.append(t(tx, ty, "Also needed (not plywood)", 15, INK, weight="bold"))
-    hw = ["9 cm of 110 mm uPVC (cup sleeve), a ply disc and 1.3 cm foam; 111 mm hole saw (shared)",
+    hw = ["8.6 cm of 110 mm uPVC (cup sleeve), the ply square CD and 2.2 cm foam; 111 mm hole saw (shared)",
           f"{len(B['poles'])} × 20 mm aluminium tube, {B['wall_h']:g} long; 20 mm spade or Forstner bit",
           "1 cm foam or rubber strip, 42 × 5, for the cab wall",
           "Printed vinyl, matte laminate, ≈ 8 m² (floor with anti-slip laminate): price not checked",

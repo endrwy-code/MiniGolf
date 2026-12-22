@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The Rev 10 cutter PDF for holes 1-8 (18 Dec): Rev 08 with batch B (B1-B6) replaced after hole 7's change, plus
-the shapes-and-holes pages (no curves; the cutter cuts every hole and shape, nothing is cut at home).
+the shapes-and-holes pages (no curves; the cutter cuts every hole and shape).
 
 Hole 7 changed on 18 Dec (no river: one width 82.4, two side boards S1 180 x 20.8, the goal platform 80 wide), so
 batch B was re-nested by make_combined_cut_list.py and redrawn by make_cutter_sheets.py. Rev 08's other pages are
 unchanged: its cover and A1-A10 (batch A didn't change), and B7, B8 and the hole 8 pages.
+22 Dec: the note page lists that day's corrections and points to MiniGolf-Cut-List-by-Hole.pdf, the one file to hand over.
 
 Usage:  python3 tools/make_combined_cut_list.py && python3 tools/make_cutter_sheets.py && python3 tools/make_cutter_shapes.py \
         && python3 tools/make_rev10_pdf.py
@@ -22,24 +23,26 @@ REV08, NEW, SHAPES, OUT = (os.path.join(D, n) for n in ("MiniGolf-1-8-Cutter-Rev
                                                         "MiniGolf-1-8-Cutter-Rev10.pdf"))
 
 NOTE = """<html><head><meta charset="utf-8"><style>
-body{font-family:Arial,Helvetica,sans-serif;margin:48px;color:#1d2433} h1{font-size:26px;margin:0 0 6px}
-h2{font-size:17px;margin:22px 0 6px} p,li{font-size:13.5px;line-height:1.5} .k{color:#b42318;font-weight:bold}
-table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #c9ced6;padding:4px 8px;text-align:left}
+body{font-family:Arial,Helvetica,sans-serif;margin:44px;color:#1d2433} h1{font-size:25px;margin:0 0 6px}
+h2{font-size:16px;margin:18px 0 4px} p,li{font-size:13px;line-height:1.45} .k{color:#b42318;font-weight:bold} .box{border:2px solid #b42318;padding:8px 10px}
 </style></head><body>
-<h1>MINI GOLF / HOLES 1–8 · REV 10</h1><p><b>Read this page first.</b> Rev 10 = Rev 08 with sheets <b>B1–B6 replaced</b> (18 Dec), plus the <b>shapes and holes</b> pages that follow this one: <b>the cutter cuts every hole and shape too, and there are no curves.</b> Everything else is Rev 08 unchanged: the cover (page 1), A1–A10, B7–B8 and the hole 8 pages.</p>
-<h2>Your saw: 3 mm</h2><p>The layouts allow 4 mm between pieces, so each cut leaves about 1 mm spare. Cut every piece to its written size; don't move the pieces closer together. Measure the sheets first: A1, A2, A3, A5, A6 and A10 need the full 1220 width.</p>
-<h2>No curves (18 Dec)</h2><ul><li>Hole 1: the island top is an octagon (corners off at 45°), with seven flat skirt faces from the spare 3.6 mm sheet. Rev 08's bent band (C1–C4 on A10) isn't used: keep it as spare.</li><li>Hole 5: straight formers, a gable sign, square holes in the deck.</li><li>Hole 3: straight-line taxis. Hole 6: square openings in the far wall.</li><li>Round holes: cups and mouths (111 mm hole saw), hole 4's poles (21 mm).</li></ul>
-<p class="k">Total unchanged: 17 × 12 mm + 2 × 3.6 mm (one spare), S$427.08. Batch B is still 6 sheets.</p>
-<h2>Why B1–B6 changed: hole 7 (the bridge)</h2>
-<ul><li>No river. The whole hole is one width, 824 mm outside, end to end.</li>
-<li><b>New part 7·S1:</b> two side boards, 1800 × 208, between the platforms.</li>
-<li>The goal platform narrows from 1000 to 800 inside: G1 1100 × 800, G3 800 × 208, G4 800 × 88, G5 220 × 108.</li>
-<li>Unchanged: the bridge D1 1800 × 200, D2 1800 × 96 (rip it to the measured grass height, as Rev 08's B5 note says), D3, and the tee platform.</li></ul>
-<h2>The B pages that follow</h2>
-<p>B1–B6 come from the team's tool (<code>tools/make_cutter_sheets.py</code>). They are drawn in the original page style, in mm, with the same marks (hole·part).
-Holes 3 and 4 were re-nested with hole 7, so <b>pieces moved between B1 and B6</b>. Cut from these pages, not Rev 08's B pages.</p>
-<p><b>The spare 3.6 mm sheet is no longer uncut:</b> two 100 mm strips come off it for hole 1's skirt (shapes pages). The rest stays whole.</p>
-<p>Rev 08's cover note on hole 3 (608 / 584) still applies: match those parts to the actual stock.</p>
+<h1>MINI GOLF / HOLES 1–8 · REV 10, corrected 22 Dec</h1>
+<p class="box"><b>Work from MiniGolf-Cut-List-by-Hole.pdf (22 Dec).</b> This file is only the sheet-by-sheet detail behind it: the cutting steps for each sheet. If the two ever differ, the list is right.</p>
+<h2>Cut now, and wait</h2>
+<ul><li><b>Cut now: A1–A10</b> (holes 1, 2, 5, 6) and hole 1's skirt faces from the spare 3.6 mm sheet. Hole 2's wheel slots wait until we've measured the wheels.</li>
+<li class="k">Wait for our go-ahead: B1–B6 (holes 3, 4, 7) and B7–B8 (hole 8), rectangles too.</li></ul>
+<h2>What these pages are</h2>
+<ul><li>Page 1 (the old cover), A1–A10, B7, B8 and the hole 8 pages are from Rev 08. <b>B1–B6 are new</b>, and so are the shapes and holes pages that follow this one. Pieces moved between B1 and B6: don't use Rev 08's B pages.</li>
+<li><b>Where a Rev 08 page says "home" or "we cut it", please cut it too:</b> every shape is on the shapes pages, all straight lines.</li>
+<li>Rev 08's cover calls the second 3.6 mm sheet a spare: two 100 mm strips now come off it for hole 1's skirt. The bent band C1–C4 on A10 isn't needed: leave it as spare.</li></ul>
+<h2>Corrected on 22 Dec</h2>
+<ul><li><b>5·2A side boards (sheet A7):</b> 116 tall at the low end, rising straight to 375 at 1380 along, then level. Not one slope over the whole length.</li>
+<li><b>5·1A run-up base (sheet A5):</b> two corner notches, 40 × 12, at the ramp end.</li>
+<li><b>3·FW1, FW2:</b> about 600 long with square ends, not 480 and 540.</li>
+<li><b>7·D2 and D3:</b> cut last, all five to the one height we give you.</li></ul>
+<h2>Your saw and the sheets</h2>
+<p>The layouts allow 4 mm between pieces and your cut is 3, so each leaves about 1 mm spare. Cut every piece to its written size; don't move the pieces closer together. Measure the sheets first: A1, A2, A3, A5, A6 and A10 need the full 1220 width. Rev 08's cover note on hole 3 (608 / 584) still applies: match those parts to the actual stock.</p>
+<p><b>Total unchanged:</b> 17 × 12 mm + 2 × 3.6 mm, S$427.08.</p>
 </body></html>"""
 
 

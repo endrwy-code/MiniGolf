@@ -46,12 +46,12 @@ def wrap(s, n):
 
 def note_of(pc):
     if pc["kind"] == "strip":
-        each = pc["name"].split("(")[-1].rstrip(")")
-        return f"HOME: cut into {pc['n_in']} ({each} cm)"
+        each = re.sub(r"× ([\d.]+)", lambda m: "× " + mm(float(m.group(1))), pc["name"].split("(")[-1].rstrip(")"))
+        return f"then cut apart: {each}"
     if pc["kind"] == "blank":
-        return "blank: shaped at home"
+        return "square ends, fitted at the build" if pc["key"] == "FW" else "shape: see the shapes pages"
     if pc["kind"] == "offcut":
-        return "small: cut at home"
+        return "small piece"
     return ""
 
 
@@ -103,7 +103,7 @@ def steps_12(sh):
         parts = [f"{mm(sk['w'])} → " + block_text(sk, st["h"]) for sk in shop]
         if home:
             small = C.squash([C.label_of(pc) for sk in home for (pc, *_r) in sk["items"]])
-            parts.append(f"rest from {mm(home[0]['x'])}: DON'T CUT, label, send home ({', '.join(small)})")
+            parts.append(f"rest from {mm(home[0]['x'])}: small pieces, cut last ({', '.join(small)})")
         elif C.SX - st["x_used"] - C.K > 0.5:
             parts.append("rest: offcut")
         lines.append(f"S{j + 1} ({mm(st['h'])}):  " + "  ·  ".join(parts))
@@ -116,7 +116,7 @@ def pieces_12(sh):
     for st in sh.strips:
         for sk in st["stacks"]:
             for (pc, x, y, l, h) in sk["items"]:
-                k = (C.label_of(pc), sz(l, h), note_of(pc) or ("HOME" if C.is_home(sk) else ""))
+                k = (C.label_of(pc), sz(l, h), note_of(pc) or ("small piece" if C.is_home(sk) else ""))
                 rows[k] = rows.get(k, 0) + 1
     return [(lab, s, q, n) for (lab, s, n), q in rows.items()]
 
@@ -140,16 +140,16 @@ def steps_36(lay):
              [f"{mm(skin[2])} | {mm(run[2])} | rest {mm(C.SX - x_run_end - C.K)}"]),
             ("2. Each block:",
              [f"Block 1 ({mm(skin[2])}): rip {mm(skin[3])} → 5·2J ramp skin {sz(skin[2], skin[3])}. "
-              f"From the {mm(C.SY - skin[3] - C.K)} left over: cross-cut 2 × {mm(c3[2])} → 1·C3, 1·C4 band {sz(c3[2], c3[3])}; "
+              f"From the {mm(C.SY - skin[3] - C.K)} left over: cross-cut 2 × {mm(c3[2])} → 1·C3, 1·C4 {sz(c3[2], c3[3])}, not needed: spare; "
               f"then rip {mm(bx[3])} and cross-cut 6 × {mm(bx[2])} → 5·3B box bottoms; the rest → 6·FT {sz(ft[0][2], ft[0][3])}",
               f"Block 2 ({mm(run[2])}): cut at {mm(run[3])} → 5·1D run-up skin {sz(run[2], run[3])}; rest → 6·FT {sz(ft[1][2], ft[1][3])}",
-              f"Block 3 (rest): cross-cut 2 × {mm(c1[2])} → 1·C1, 1·C2 band {sz(c1[2], c1[3])}, ACROSS the grain (they must bend)"])]
+              f"Block 3 (rest): cross-cut 2 × {mm(c1[2])} → 1·C1, 1·C2 {sz(c1[2], c1[3])}, not needed: spare"])]
 
 
 def pieces_36(lay):
     rows = OrderedDict()
     for (h, pid, n, x, y, w, hh) in lay:
-        note = {"C": "across the grain: bends round the island", "FT": "false floor"}.get(pid[0] if pid[0] == "C" else pid, "")
+        note = {"C": "not needed (old band): spare", "FT": "false floor"}.get(pid[0] if pid[0] == "C" else pid, "")
         k = (f"{h}·{pid}", sz(w, hh), note)
         rows[k] = rows.get(k, 0) + 1
     return [(lab, s, q, n) for (lab, s, n), q in rows.items()]
@@ -322,7 +322,7 @@ def cover(batches, lay_name, n12, total):
     b.append(t(40, y, "ORDER", 20, INK, weight="bold"))
     rows = [("Thickness", "Size", "Sheets", "Used for"),
             ("12 mm", "2440 × 1220", f"{n12}", "A1–A9 (batch A) + B1–B6 (batch B)"),
-            ("3.6 mm", "2440 × 1220", "2", f"{lay_name} + 1 spare (in case a skin or band piece is mis-cut)")]
+            ("3.6 mm", "2440 × 1220", "2", f"{lay_name} + the skirt sheet (hole 1's 7 skirt faces; the rest is spare)")]
     y += 30
     for i, r in enumerate(rows):
         for c, v in zip((40, 160, 320, 420), r):
@@ -354,13 +354,11 @@ def cover(batches, lay_name, n12, total):
         "Plywood sold as 12 mm is often 11–11.5 mm. That's fine; no sizes depend on it.",
         "Every cut runs edge to edge (guillotine): 1) rip the sheet into strips along the 2440, 2) cross-cut each strip "
         "into blocks, 3) rip or trim each block into its pieces. Strips S1, S2 … are taken from the top edge as drawn.",
-        "Size = length along the 2440 (grain) × width across it. On 3.6 mm sheet A10 the band pieces 1·C1–C4 must stay "
-        "ACROSS the grain as drawn, so they bend round a curve.",
+        "Size = length along the 2440 (grain) × width across it. On 3.6 mm sheet A10 the strips 1·C1–C4 are no longer needed: spares.",
         "Write the mark (e.g. 2·E3) on every piece in pencil as it comes off the saw.",
         "Keep every offcut, and don't bin small pieces: some parts are cut from them later.",
-        "\"DON'T CUT, send home\" = leave that end of the strip in one piece, labelled; we cut the small pieces ourselves.",
-        "Pieces marked \"blank\" are cut as the rectangle shown; we cut the curves, diagonals, circles and holes at home.",
-        "Strips marked HOME (e.g. 4·P×7) are cut as one strip; we cut it into the small pieces at home.",
+        "A mark like 4·P×7 is one strip holding 7 small pieces: cut the strip first, then cut it apart. The mm sizes are in the parts list.",
+        "Pieces marked \"shape\" are cut as the rectangle shown first; their shapes, holes and positions are on the shapes-and-holes pages.",
     ]
     for n in notes:
         for k, ln in enumerate(wrap(n, 118)):
@@ -412,7 +410,7 @@ def main():
         for c, v in zip((40, 120, 220, 400), (nm, th, ", ".join(map(str, hs)), str(np_))):
             cb.append(t(c, cy, v, 12.5, INK, weight="bold" if c == 40 else "normal"))
         cy += 16.5
-    cb.append(t(40, cy + 10, "+ 1 spare 3.6 mm sheet, uncut.", 12.5, INK))
+    cb.append(t(40, cy + 10, "+ the second 3.6 mm sheet: hole 1's 7 skirt faces (shapes-and-holes pages); the rest is spare.", 12.5, INK))
     pages.append(("00-order", page(cb)))
     pages += [(fn, svg) for (fn, svg, *_r) in order]
     # render: one PNG per page + one PDF

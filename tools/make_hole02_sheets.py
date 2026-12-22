@@ -311,7 +311,7 @@ def cut_sheets():
          t(40, 70, f"Four 12 mm sheets (122 × 244 cm), S${4*price:.2f} at Sing Mah Hup Kee's prices. Saw cuts allow 0.3 cm. "
                    "Hatched or white = spare. Settled 16 Dec: cut it.", 14, INK2),
          t(40, 92, f"The shop: cut every sheet once across the middle (4 cuts), then rip C's left half into 10 cm strips, and C's right half "
-                   f"and one half of D into {H2['rib_h']} cm strips. Short trims, slots and the cup hole are done at home.", 14, INK2)]
+                   f"and one half of D into {H2['rib_h']} cm strips. The cutter also does the short trims, the cup hole and, once the wheels are measured, the slots.", 14, INK2)]
     k0 = KERF
     for si, (name, parts) in enumerate(cut_parts()):
         ox, oy = 60, top0 + si * gap
@@ -357,7 +357,7 @@ def cut_sheets():
             lines = ["A1, A2: the tops of modules 1 and 2.", f"One cut across the middle: each is", f"122 wide × {MOD_L:.1f} along the lane.",
                      "", "Each module is a hollow box:", f"a 12 mm top on four {rh} cm ribs,", "with 10 cm rails on top. Surface 10",
                      "above the floor, rails 20.", "",
-                     f"Wheel slots, {H2['slot_l']} × {H2['slot_w']:.0f} (jigsaw, at home):",
+                     f"Wheel slots, {H2['slot_l']} × {H2['slot_w']:.0f} (the cutter):",
                      "dashed. Measure the real wheels first.", "", "Each module fits a car boot that", "takes 122 cm (measure first)."]
         elif name == "B":
             lines = ["B1, B2: the tops of modules 3 and 4.", "B1 has two slots (W3 and W4).", "", "B2 has the cup: a 111 mm hole saw,",

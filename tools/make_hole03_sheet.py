@@ -287,7 +287,7 @@ def cut_sheets():
                      "the loop's base).", f"Offcuts: four end caps {h['lane_w']:.2f} × 8.8 (the", "two ends and both sides of the joint),",
                      "and two splice plates 20 × 8.8.", f"Trim the middle ribs 2.4 short ({M1-2.4:.1f}, {M2-2.4:.1f})", "to fit between the caps.", "",
                      "R1–R4: side rails, on top of the long", f"edges. Offcuts: two end rails {h['lane_w']:.2f} × 10",
-                     "and the funnel walls (≈ 48 and ≈ 54,", "ends cut to the angle by the shop).", "",
+                     "and the funnel walls (≈ 48 and ≈ 54,", "fitted): cut 60 long, ends square, and", "trim them to the loop at the build.", "",
                      "Cleats under the notch edges: from", "the spare strip."]
         for i, ln in enumerate(lines):
             b.append(t(nx_, Y(0) + 14 + i * 17, ln, 12, INK2))

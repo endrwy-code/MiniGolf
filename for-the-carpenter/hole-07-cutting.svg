@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1552" height="1086" viewBox="0 0 1552 1086" font-family="Helvetica, Arial, sans-serif"><title>Hole 7 cutting</title><rect width="1552" height="1086" fill="#ffffff"/>
 <text x="40.0" y="56.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 7, the Bridge: cutting diagram and parts (cm)</text>
 <text x="40.0" y="90.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >2 sheets of 12 mm plywood, 122 × 244 (S$47.48 at Sing Mah Hup Kee's prices). Saw allowance 0.4 between parts.</text>
-<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). The bridge parts are 180 long: keep them whole.</text>
+<text x="40.0" y="114.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >Every part is a rectangle: the shop can cut them all. The shop also cuts the cup hole in G1 (111 mm hole saw). The bridge parts are 180 long: keep them whole.</text>
 <text x="40.0" y="158.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >12 mm sheet 1</text>
 <rect x="40.0" y="170.0" width="732.0" height="366.0" fill="#fbfbfb" stroke="#1d2433" stroke-width="1.4" />
 <rect x="40.0" y="170.0" width="330.0" height="240.0" fill="#d9e6f2" stroke="#1d2433" stroke-width="0.9" />
@@ -95,7 +95,7 @@
 <text x="862.0" y="314.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >goal platform top</text>
 <text x="1052.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >110 × 80</text>
 <text x="1162.0" y="314.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >1</text>
-<text x="1202.0" y="314.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >⌀11.1 cup hole at home, 55 from the front edge</text>
+<text x="1202.0" y="314.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >⌀11.1 cup hole (the shop), 55 from the front edge</text>
 <text x="822.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >G2</text>
 <text x="862.0" y="334.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >goal side rails</text>
 <text x="1052.0" y="334.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >111.2 × 20.8</text>
@@ -130,7 +130,7 @@
 <text x="862.0" y="454.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >bridge spacers</text>
 <text x="1052.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >17.6 × 9.6</text>
 <text x="1162.0" y="454.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >3</text>
-<text x="1202.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the ribs: keep it square</text>
+<text x="1202.0" y="454.0" font-size="12" fill="#8a91a0" text-anchor="start" font-weight="normal" >between the ribs: keep it square; same height as D2, cut last with it</text>
 <text x="822.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >S1</text>
 <text x="862.0" y="474.0" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal" >drop side boards</text>
 <text x="1052.0" y="474.0" font-size="13" fill="#4a5263" text-anchor="start" font-weight="normal" >180 × 20.8</text>

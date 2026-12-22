@@ -54,14 +54,14 @@ def parts():
         ("T3", "tee back rail", b["tee_w"], b["side_h"], 1, "between the sides"),
         ("T4", "tee ribs", b["tee_w"], b["rib_h"], 3, "front edge, middle, back"),
         ("T5", "tee front rails", ft, b["front_rail_h"], 2, "on the top, from the tower to the side rail"),
-        ("G1", "goal platform top", b["goal_l"], b["goal_w"], 1, "⌀11.1 cup hole at home, 55 from the front edge"),
+        ("G1", "goal platform top", b["goal_l"], b["goal_w"], 1, "⌀11.1 cup hole (the shop), 55 from the front edge"),
         ("G2", "goal side rails", b["goal_l"] + T, b["side_h"], 2, "stand on the floor"),
         ("G3", "goal back rail", b["goal_w"], b["side_h"], 1, "between the sides"),
         ("G4", "goal ribs", b["goal_w"], b["rib_h"], 4, "at 0.6, 30, 80 and 109.4 from the front: clear of the cup"),
         ("G5", "goal front rails", fg, b["front_rail_h"], 2, "on the top, from the tower to the side rail"),
         ("D1", "bridge deck", b["span"], b["deck_w"], 1, "painted metallic grey; one piece, no joint"),
         ("D2", "bridge ribs", b["span"], b["deck_rib_h"], 2, "under its two edges, flush with them"),
-        ("D3", "bridge spacers", b["deck_w"] - 2 * T, b["deck_rib_h"], 3, "between the ribs: keep it square"),
+        ("D3", "bridge spacers", b["deck_w"] - 2 * T, b["deck_rib_h"], 3, "between the ribs: keep it square; same height as D2, cut last with it"),
         ("S1", "drop side boards", b["span"], b["side_h"], 2, "in line with the platform rails"),
     ]
 
@@ -226,7 +226,7 @@ def cutting_sheet():
     b = [t(40, 56, "Hole 7, the Bridge: cutting diagram and parts (cm)", 30, INK, weight="bold"),
          t(40, 90, f"{n} sheets of 12 mm plywood, 122 × 244 (S${n * PRICES['12']:.2f} at Sing Mah Hup Kee's prices). "
                    f"Saw allowance {B['kerf']} between parts.", 16, INK2),
-         t(40, 114, "Every part is a rectangle: the shop can cut them all. At home: the cup hole in G1 (111 mm hole saw). "
+         t(40, 114, "Every part is a rectangle: the shop can cut them all. The shop also cuts the cup hole in G1 (111 mm hole saw). "
                     "The bridge parts are 180 long: keep them whole.", 16, INK2)]
     cols = {"T": "#e3efd9", "G": "#d9e6f2", "D": "#e4e7ea", "S": "#f2e3d0"}
     y0 = 140

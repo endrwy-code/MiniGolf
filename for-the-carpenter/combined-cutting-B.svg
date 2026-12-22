@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1985" height="1950" viewBox="0 0 1985 1950" font-family="Helvetica, Arial, sans-serif"><title>Combined plywood cutting plan, batch B</title><rect width="1985" height="1950" fill="#ffffff"/>
 <text x="40.0" y="46.0" font-size="26" fill="#1d2433" text-anchor="start" font-weight="bold" >Combined plywood order, batch B: holes 3, 4, 7 (Claude's proposal, 17 Dec). Sizes in cm</text>
-<text x="40.0" y="78.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >Cut second, once hole 3's loop has passed its test; the 8th hole joins this batch when it has a cut list. Batch B: 6 sheets of 12 mm, 122 × 244, S$142.44 incl. GST at Sing Mah Hup Kee's prices. Both batches: 15 × 12 mm + 2 × 3.6 mm (one spare), S$379.60, instead of 18 + 2 (S$450.82) cut hole by hole.</text>
+<text x="40.0" y="78.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="normal" >Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and B8, come after its mock-up. Batch B: 6 sheets of 12 mm, 122 × 244, S$142.44 incl. GST at Sing Mah Hup Kee's prices. Both batches: 15 × 12 mm + 2 × 3.6 mm (one spare), S$379.60, instead of 18 + 2 (S$450.82) cut hole by hole.</text>
 <text x="40.0" y="102.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Every layout is cut with edge-to-edge cuts only: (1) rip the sheet into strips along its length, (2) cross-cut each strip into blocks, (3) rip each block into pieces, (4) trim a short piece. Saw allowance 0.4.</text>
 <text x="40.0" y="124.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Label every piece with its hole·part (e.g. 2·E3) in pencil as it comes off the saw, then sort into one pile per hole. Part ids are the ones on each hole's own cutting diagram. Hatched / dashed = spare, keep it.</text>
-<text x="40.0" y="146.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Circles, diagonals, arches, curves, slots, notches and cup holes are cut at home from the blanks shown. The strip-by-strip list: for-the-carpenter/combined-order.md.</text>
+<text x="40.0" y="146.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The cutter makes every cut, hole and shape (18 Dec, no curves): positions are in cutter-sheets/shapes-and-holes.pdf. The strip-by-strip list: for-the-carpenter/combined-order.md.</text>
 <rect x="40" y="168" width="22" height="16" fill="#f59a92" stroke="#b8322b"/>
 <text x="68.0" y="181.0" font-size="13.5" fill="#1d2433" text-anchor="start" font-weight="normal" >Hole 3 Loop</text>
 <rect x="182.2" y="168" width="22" height="16" fill="#93b9f2" stroke="#2f62b0"/>
@@ -17,8 +17,8 @@
 <rect x="40.0" y="290.0" width="640.8" height="225.1" fill="#f59a92" stroke="#b8322b" stroke-width="1.2"/>
 <text x="360.4" y="400.6" font-size="12.5" fill="#1d2433" text-anchor="middle" font-weight="bold" >3·A1</text>
 <text x="360.4" y="414.6" font-size="10.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >173.2 × 60.9</text>
-<rect x="682.3" y="290.0" width="37.0" height="177.6" fill="#f59a92" stroke="#b8322b" stroke-width="1.2"/>
-<text x="700.8" y="381.8" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 700.8 378.8)">3·FW1  48 × 10</text>
+<rect x="682.3" y="290.0" width="37.0" height="225.1" fill="#f59a92" stroke="#b8322b" stroke-width="1.2"/>
+<text x="700.8" y="405.6" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 700.8 402.6)">3·FW1  60.9 × 10</text>
 <rect x="720.8" y="290.0" width="32.6" height="222.0" fill="#93b9f2" stroke="#2f62b0" stroke-width="1.2"/>
 <text x="737.1" y="404.0" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 737.1 401.0)">4·R  60 × 8.8</text>
 <rect x="754.8" y="290.0" width="32.6" height="222.0" fill="#93b9f2" stroke="#2f62b0" stroke-width="1.2"/>
@@ -225,8 +225,8 @@
 <text x="712.3" y="1726.4" font-size="10.5" fill="#4a5263" text-anchor="middle" font-weight="normal" >60 × 35</text>
 <rect x="778.5" y="1603.4" width="40.0" height="164.3" fill="#c7a8ee" stroke="#6b3fb0" stroke-width="1.2"/>
 <text x="798.5" y="1688.6" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 798.5 1685.6)">7·G5×2  44.4 × 10.8</text>
-<rect x="820.0" y="1603.4" width="37.0" height="199.8" fill="#f59a92" stroke="#b8322b" stroke-width="1.2"/>
-<text x="838.5" y="1706.3" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 838.5 1703.3)">3·FW2  54 × 10</text>
+<rect x="820.0" y="1603.4" width="37.0" height="222.0" fill="#f59a92" stroke="#b8322b" stroke-width="1.2"/>
+<text x="838.5" y="1717.4" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 838.5 1714.4)">3·FW2  60 × 10</text>
 <rect x="858.4" y="1603.4" width="37.0" height="189.4" fill="#93b9f2" stroke="#2f62b0" stroke-width="1.2"/>
 <text x="876.9" y="1701.1" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" transform="rotate(-90 876.9 1698.1)">4·D2×4  51.2 × 10</text>
 <rect x="896.9" y="1603.4" width="37.0" height="189.4" fill="#93b9f2" stroke="#2f62b0" stroke-width="1.2"/>
