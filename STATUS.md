@@ -73,7 +73,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Hole 4's passengers and hole 7's no-river, one-width bridge (20 wide): applied 18 Dec, all drawings and the cut list redrawn (Rev 10) | | |
 | ⬜ | Confirm holes 9 and 10 are dropped (or keep one as a ninth) | | Mon 21 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
-| ⬜ | **Holes 3, 4 and 7: keep waiting for the loop test, or let the cutter start 4 and 7 now?** The cutter finishes on Thu 24 Dec. Splitting them from hole 3 costs about one more sheet (S$23.74) and a new layout | | Tue 22 |
+| ⬜ | **Holes 3, 4 and 7: keep waiting for the loop test, or let the cutter start them now?** The cutter finishes on Thu 24 Dec. Claude's pick: release all three on B1–B6 as drawn, no extra wood, holding back only the loop's two notches (3·A1, 3·A2) and 7·D2/D3. The risk: about one sheet (S$23.74) wasted if hole 3 is dropped. Splitting 4 and 7 from hole 3 instead costs about that sheet for certain, and a new layout | | Tue 22 |
 | ⬜ | Hole 8 full-size mock-up before B7/B8 are cut: bumper and wedge positions, ramp, putter reach, slow and firm putts, trapped balls (`holes/08-midnight-pinball/README.md`) | | Mon 21 |
 | ✅ | OK hole 6's build (17 Dec) | | |
 | ✅ | Hole 6: the four play fixes agreed (17 Dec), then corrected by a second review: funnel wedges, wall 36, blocks fixed after the test, the drop checked (no felt) (`holes/06-pipes/final.png`) | | |
