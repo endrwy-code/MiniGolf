@@ -1,5 +1,7 @@
 # Hole 5: the Arcade Board (the deck's "wooden ramp")
 
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 11 pieces (was 52). One 12 mm ramp with six round holes: no skin, formers or cup boxes. A plastic tub under each hole catches the ball. The same 12° slope and hole positions. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+
 - **18 Dec, no curves:** the flat-to-ramp curve is now a straight ≈ 6° section (straight formers, two gentle 6° bends under the 3.6 mm skin); the sign has a gable top; the deck holes are squares. The cutter cuts everything.
 
 **Status: settled (17 Dec, the team member: "I think hole 5 is ok").** The wood can be cut now. Only who builds it is open.

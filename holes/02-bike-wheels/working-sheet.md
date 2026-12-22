@@ -459,3 +459,9 @@ The team member's round 2 answers are in the answers log (section 5). This secti
   - Hup Leong: [togoparts listing](https://www.togoparts.com/bikeshops/bike-shop/16/hup-leong-company) and [Little Steps Asia](https://www.littlestepsasia.com/singapore/shop/shops-for-parents/buy-bicycles-singapore/).
   - Decathlon: [500 Heroboy 16-inch, S$160](https://www.decathlon.sg/p/8391522-112321-heroboy-500-kids-16quote-bike.html), [refurbished 900 Racing 16-inch, S$150](https://www.decathlon.sg/p/refurbished-lightly-used-900-racing-lightboy-16-inch-aluminium-kids-bike-4-6-btwin-1b3e5745-bc28-401f-a4ac-3db835c44294.html), [Decathlon Singapore kids' bikes](https://www.decathlon.sg/c/cycling/kids-cycling/kids-bikes.html). Replacement 16-inch wheels in Europe: [front, silver](https://www.decathlon.ch/en/p/kids-bike-wheel-16-front-silver/201161/c2m8537215), [rear, black](https://www.decathlon.ch/en/p/kids-bike-wheel-16-rear-black/193594/m8406047).
   - [Carousell, 16-inch wheels](https://www.carousell.sg/16-inch-wheels/q/); [Rodalink rims](https://www.rodalink.com/sg/wheels-tire/rim.html).
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–44 across, tyre at most 5.5.** Overall 482.4 × 122.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

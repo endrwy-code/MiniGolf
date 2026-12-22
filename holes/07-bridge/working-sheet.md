@@ -235,3 +235,9 @@ No blockers: every length and height checks, the front rails close the platform 
 - **Fixing:** four 4 × 30 screws up into each outer pier, not threaded inserts.
 - **Checked by computer:** the foot is exactly 36 × 12, the ball passes anywhere across the 20 wide deck, and it clears the middle pier.
 - **Time:** ≈ 32 h and 2.1 kg for both (test slice). With ordinary infill the first version took 49 h; "lightning" infill is what brings it down.
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 20 pieces (was 27). The bridge lies on the cross pieces that hold the side boards, level with both decks, so nothing waits for the grass. It needs grass on the bridge too. The four short front rails are gone. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

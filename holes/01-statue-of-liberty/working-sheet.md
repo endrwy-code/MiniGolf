@@ -577,3 +577,9 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 - The printer: see the sources in `docs/printer-h2c.md`. Statue print times in 8.3 are Claude's estimates; slice the real model to check.
 - Statue models (web search, 15 Dec; licences not yet checked): [MakerWorld, "The Statue of Liberty - High Detail Monument"](https://makerworld.com/models/1868396), [CGTrader, free low-poly Statue of Liberty](https://www.cgtrader.com/free-3d-print-models/art/sculpture/low-poly-statue-of-liberty-09e40fb2-0f48-4d48-b2e3-def18c053c87)
 - Splitting: [Bambu Studio cut tool (wiki)](https://wiki.bambulab.com/en/software/bambu-studio/cut-tool); [forum bug report: connectors missing on oversized models](https://forum.bambulab.com/t/bug-cut-tool-fails-to-generate-connectors-on-oversized-models/263637)
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 15 pieces (was 23). The island sits on a plain frame, 86 square, with no skirt; the ramp rests on two rectangular supports. The statue, felt, grass and cup are the team's. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

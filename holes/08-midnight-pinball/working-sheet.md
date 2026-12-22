@@ -60,3 +60,9 @@ Questions:
 |---|---|---|
 | 18 Dec | Hole 8 is Midnight Pinball. Every stroke counts; all eight bumpers score alike; no golden bonus, pendulum or drop grid. Central ramp or either flat side route | Team member |
 | 18 Dec | Look: navy rails, yellow edges, lightning graphics, removable New York skyline sign at the cup end | Team member |
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 14 pieces (was 27). Only the frame and the cup hole. The bumpers, ramp, wedges and sign are the team's, so the frame no longer waits for the mock-up. Deck top 10 (was 9.2). Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

@@ -1,6 +1,10 @@
 # For the carpenter: the plywood order and every cut
 
-**Give the cutter one file: [`MiniGolf-Cut-List-by-Hole.pdf`](cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf) (22 Dec, issue 2, in mm).** Page 1 says what to cut now, what waits and what changed since 18 Dec; then every piece hole by hole, the shapes and holes, and the sheet layouts. Made by `tools/make_cut_list_by_hole.py`. **Buy 17 × 12 mm + 2 × 3.6 mm, S$427.08; no other thickness:** 343 pieces in 12 mm and 17 in 3.6 mm.
+**Since 22 Dec, use the simple version: [`skeleton/`](skeleton/README.md).** Give the carpenter [`MiniGolf-Carpenter-Copy.pdf`](skeleton/MiniGolf-Carpenter-Copy.pdf): 163 plain pieces, 20 sheets of 12 mm, S$474.80. **Everything below on this page is the earlier, superseded order,** kept for reference. Don't hand it out.
+
+## Superseded: the 360-piece order
+
+**It was one file: [`MiniGolf-Cut-List-by-Hole.pdf`](cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf) (22 Dec, issue 2, in mm).** Page 1 says what to cut now, what waits and what changed since 18 Dec; then every piece hole by hole, the shapes and holes, and the sheet layouts. Made by `tools/make_cut_list_by_hole.py`. **Buy 17 × 12 mm + 2 × 3.6 mm, S$427.08; no other thickness:** 343 pieces in 12 mm and 17 in 3.6 mm.
 
 - **The cutter makes every cut, hole and shape (18 Dec), and there are no curves.** Only three things are trimmed at the build: hole 3's funnel walls, and hole 6's 5C and 7C.
 - **Cut now or wait** is one table, `RELEASE` in `tools/make_combined_cut_list.py`: holes 1–7 are released (22 Dec), hole 8 waits for its mock-up. `HOLD` beside it lists what stays uncut on those sheets: hole 3's loop notch and hole 7's D2 and D3 (keep B4's top two strips whole). Hole 2's wheel slots wait too.

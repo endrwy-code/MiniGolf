@@ -431,3 +431,9 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 - **Joints:** cone pegs line them up (unevenly spaced at the foot, so a quarter can't go on backwards); each piece's track dips 0.3 mm over its last 1 cm, so a joint can only be a hair-wide dip, never a step up.
 - **Checked by computer, not by a real ball:** a 42.7 mm ball fits all the way round, in the middle and against either lip, and through both lanes. A review simulation of a rolling ball got round from ≈ 2.7–2.8 m/s when putted straight; from ≈ 3.2 m/s it also coped with putts up to 6° or 3 cm off line. That matches the plan's ≈ 3.2 m/s. **It's a simulation: the floor test decides.**
 - **Test slice:** ≈ 26 h, 1.4 kg of PETG, 0.6 mm hotend.
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 16 pieces (was 30). Side boards are leg and rail in one. The notch is cut now, and the loop's screws land in two cross pieces, so no cleats. The taxis and funnel boards are the team's. Inside width 60 (was 58.45). Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

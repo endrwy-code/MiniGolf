@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""The simple version (22 Dec): holes 1-8 as bare plywood skeletons, for a carpenter with little time. Sizes in mm.
+
+Usage:  python3 tools/make_skeleton_model.py
+Writes: for-the-carpenter/skeleton/skeleton-parts.json   every piece, its cut size, cut-outs and place in 3D
+        for-the-carpenter/skeleton/skeleton-cut-list.csv the same cut list, for a spreadsheet
+
+Every size lives here; make_skeleton_pack.py draws the manuals from it. The idea is ONE box, used everywhere:
+  * side boards 200 high stand on the floor, so one board is both the leg and the rail (it was a rib, a rail and a plate);
+  * cross pieces 88 high stand on the floor between them, so a load goes straight down to the floor, not into screws;
+  * a 12 mm deck lies on the cross pieces: its top is 100 above the floor and 100 below the rail tops.
+There are no lengthwise ribs, end caps, splice plates, cleats, skins or boxes under the cups.
+
+Axes in every hole: x along the way you play, y to the player's left, z up. All plywood is 12 mm.
+The script fails if two pieces overlap, a deck has no support, a span is over 757, or a cup, slot or wheel hits a cross piece.
+"""
+import csv, json, math, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "for-the-carpenter", "skeleton")
+T, LEG, RAIL = 12, 88, 200          # plywood, cross piece height, side board height
+DECK = LEG + T                      # 100: top of every deck
+MAX_SPAN = 757
+CUP = 111                           # hole saw, as before (a 110 mm pipe offcut makes the cup)
+X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+
+NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes (no pipes)",
+         7: "Bridge", 8: "Midnight Pinball"}
+OLD_COUNT = {1: 23, 2: 46, 3: 30, 4: 95, 5: 52, 6: 60, 7: 27, 8: 27}      # pieces on the 22 Dec cut list (12 + 3.6 mm)
+
+
+def add(a, b, k=1.0):
+    return tuple(p + k * q for p, q in zip(a, b))
+
+
+def cross3(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+class Piece:
+    """A flat board: outline (u, v) from corner o along unit vectors U and V, 12 thick along N = U x V."""
+
+    def __init__(self, hole, box, kind, L, W, o, U, V, outline=None, cuts=(), push=(0, 0, 0), note=""):
+        self.hole, self.box, self.kind, self.L, self.W = hole, box, kind, L, W
+        self.o, self.U, self.V, self.N = o, U, V, cross3(U, V)
+        self.outline = outline or [(0, 0), (L, 0), (L, W), (0, W)]
+        self.cuts, self.push, self.note, self.letter = list(cuts), push, note, "?"
+
+    def at(self, u, v, n=0.0):
+        return tuple(self.o[i] + u * self.U[i] + v * self.V[i] + n * self.N[i] for i in range(3))
+
+    def local(self, p):
+        d = tuple(p[i] - self.o[i] for i in range(3))
+        return tuple(sum(d[i] * A[i] for i in range(3)) for A in (self.U, self.V, self.N))
+
+    def inside(self, p, eps=0.6):
+        u, v, n = self.local(p)
+        if not (eps < n < T - eps) or not in_poly(self.outline, u, v):
+            return False
+        return not any(in_poly(cut_poly(c), u, v) for c in self.cuts)
+
+
+def in_poly(poly, x, y):
+    ok = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            ok = not ok
+    return ok
+
+
+def cut_poly(c, n=40):
+    if c["shape"] == "round":
+        return [(c["u"] + c["d"] / 2 * math.cos(2 * math.pi * i / n), c["v"] + c["d"] / 2 * math.sin(2 * math.pi * i / n))
+                for i in range(n)]
+    u, v, a, b = c["u"], c["v"], c["a"] / 2, c["b"] / 2
+    return [(u - a, v - b), (u + a, v - b), (u + a, v + b), (u - a, v + b)]
+
+
+def hole_(u, v, d=CUP, what="cup"):
+    return dict(shape="round", u=u, v=v, d=d, what=what)
+
+
+def slot(u0, u1, v0, v1, what):
+    return dict(shape="square", u=(u0 + u1) / 2, v=(v0 + v1) / 2, a=u1 - u0, b=v1 - v0, what=what)
+
+
+# ------------------------------------------------------------------ the standard box ----------------------------
+def deck(h, box, x0, L, W, cuts=(), z=DECK, name="Deck"):
+    """W is centred on y = 0. Cuts are given as (u from the tee end, v from the LEFT edge as you play)."""
+    return Piece(h, box, name, L, W, (x0, -W / 2, z - T), X, Y,
+                 cuts=[dict(c, v=W - c["v"]) for c in cuts], push=(0, 0, 330))
+
+
+def crosspiece(h, box, x, W, H=LEG, name="Cross piece", z=0):
+    """Across the lane, standing on the floor; x is its tee-side face."""
+    return Piece(h, box, name, W, H, (x, -W / 2, z), Y, Z)
+
+
+def side(h, box, x0, L, W, s, H=RAIL, name="Side board", outline=None):
+    """s = +1 the player's left, -1 the right. Outside the deck, on the floor."""
+    if s > 0:                                       # N = U x V must point along the thickness: U = -x here
+        return Piece(h, box, name, L, H, (x0 + L, W / 2, 0), (-1, 0, 0), Z, push=(0, 260, 0),
+                     outline=[(L - u, v) for u, v in reversed(outline)] if outline else None)
+    return Piece(h, box, name, L, H, (x0, -W / 2, 0), X, Z, push=(0, -260, 0), outline=outline)
+
+
+def end(h, box, x, W, at_tee, H=RAIL, name="End board", push=230):
+    """Covers the ends of both side boards. x is the face that touches the deck."""
+    return Piece(h, box, name, W + 2 * T, H, (x - T if at_tee else x, -W / 2 - T, 0), Y, Z,
+                 push=(-push if at_tee else push, 0, 0))
+
+
+def std(h, box, x0, L, W, crosses, cuts=(), H=RAIL, z=DECK, side_name="Side board", cross_name="Cross piece", deck_name="Deck"):
+    return [deck(h, box, x0, L, W, cuts, z, deck_name)] + [side(h, box, x0, L, W, s, H, side_name) for s in (1, -1)] + \
+           [crosspiece(h, box, x0 + c, W, z - T, cross_name) for c in crosses]
+
+
+def tilted(h, box, name, L, W, x0, z0, ang, cuts=()):
+    """A ramp: its top face starts at (x0, z0) and rises at ang radians along +x (falls if ang < 0)."""
+    c, s = math.cos(ang), math.sin(ang)
+    return Piece(h, box, name, L, W, (x0 + T * s, -W / 2, z0 - T * c), (c, 0, s), Y,
+                 cuts=[dict(k, v=W - k["v"]) for k in cuts], push=(0, 0, 330))
+
+
+# ------------------------------------------------------------------ the eight holes -----------------------------
+def hole1():
+    h, P = 1, []
+    P += [Piece(h, "Lane", "Lane base", 1500, 624, (0, -312, 0), X, Y),
+          Piece(h, "Lane", "Lane end board", 624, 100, (0, -312, T), Y, Z, push=(-160, 0, 160))]
+    for s in (1, -1):
+        p = side(h, "Lane", 12, 1488, 600, s, 100, "Lane side board")
+        p.o = add(p.o, (0, 0, T))
+        p.push = (0, s * 200, 160)
+        P.append(p)
+    a = math.atan2(88, 750)
+    r = tilted(h, "Ramp", "Ramp", 753, 600, 1500, T, a)
+    P += [r, crosspiece(h, "Ramp", 1500 + 370, 600, 43, "Low ramp support"),
+          crosspiece(h, "Ramp", 1500 + 736, 600, 86, "High ramp support")]
+    P += [side(h, "Ramp", 1500, 750, 600, s, 200, "Ramp side", [(0, 0), (750, 0), (750, 200), (0, 112)]) for s in (1, -1)]
+    x0, c = 2250, 300
+    octo = [(c, 0), (1200 - c, 0), (1200, c), (1200, 1200 - c), (1200 - c, 1200), (c, 1200), (0, 1200 - c), (0, c)]
+    top = deck(h, "Island", x0, 1200, 1200, [hole_(950, 600)], name="Island top")
+    top.outline = octo
+    P.append(top)
+    P += [crosspiece(h, "Island", x0 + d, 836, name="Island cross piece") for d in (170, 594, 1018)]
+    for s in (1, -1):
+        p = side(h, "Island", x0 + 170, 860, 836, s, LEG, "Island long piece")
+        p.push = (0, s * 200, 0)
+        P.append(p)
+    return P
+
+
+def hole2():
+    W = 1200
+    wheel = {1: [slot(1102, 1162, 26, 396, "wheel slot")], 2: [slot(714, 774, 415, 785, "wheel slot")],
+             3: [slot(295, 355, 804, 1174, "wheel slot"), slot(1095, 1155, 26, 396, "wheel slot")], 4: [hole_(738, 600)]}
+    P = []
+    for i in range(1, 5):
+        P += std(2, f"Box {i}", 1200 * (i - 1), 1200, W, (0, 594, 1188), wheel[i], deck_name=f"Deck, box {i}")
+    return P + [end(2, "Box 1", 0, W, True), end(2, "Box 4", 4800, W, False)]
+
+
+def hole3():
+    W, L1, L2 = 600, 1720, 1580
+    n1, n2 = slot(L1 - 230, L1, 165, 435, "loop notch"), slot(0, 230, 165, 435, "loop notch")
+    P = std(3, "Box 1", 0, L1, W, (0, 757, L1 - 206, L1 - 36), [n1], deck_name="Deck, box 1", side_name="Side board, box 1")
+    P += std(3, "Box 2", L1, L2, W, (24, 194, 884, L2 - T), [n2, hole_(1400, 470)], deck_name="Deck, box 2",
+             side_name="Side board, box 2")
+    return P + [end(3, "Box 1", 0, W, True), end(3, "Box 2", L1 + L2, W, False)]
+
+
+def hole4():
+    W, H = 600, 350
+    poles = {1: [(750, 300), (1100, 390)], 2: [(450, 390), (800, 210)], 3: [(100, 390), (500, 300)]}
+    P = []
+    for i in range(1, 4):
+        cuts = [hole_(u, v, 21, "pole hole") for u, v in poles[i]] + ([hole_(900, 300)] if i == 3 else [])
+        x0 = 1200 * (i - 1)
+        P += std(4, f"Box {i}", x0, 1200, W, (0, 594, 1188), cuts, H, side_name="Side wall", deck_name=f"Deck, box {i}")
+        for s in (1, -1):
+            yo = 300 - 90 if s > 0 else -300                       # bench 90 deep against each wall
+            P.append(Piece(4, f"Box {i}", "Bench top", 1200, 90, (x0, yo, DECK + LEG), X, Y, push=(0, 0, 640)))
+            yf = 300 - 90 if s > 0 else -300 + 90 - T
+            P.append(Piece(4, f"Box {i}", "Bench front", 1200, 88, (x0, yf + T, DECK), X, Z, push=(0, 0, 480)))
+    return P + [end(4, "Box 1", 0, W, True, H, "End wall"), end(4, "Box 3", 3600, W, False, H, "End wall")]
+
+
+def hole5():
+    h, W, P = 5, 800, []
+    P += [Piece(h, "Lane", "Lane base", 1180, 824, (0, -412, 0), X, Y),
+          Piece(h, "Lane", "Lane end board", 824, 100, (0, -412, T), Y, Z, push=(-160, 0, 160))]
+    for s in (1, -1):
+        p = side(h, "Lane", 12, 1168, W, s, 100, "Lane side board")
+        p.o = add(p.o, (0, 0, T))
+        p.push = (0, s * 200, 160)
+        P.append(p)
+    a = math.radians(12)
+    cups = [(1160, 380, 1), (1010, 550, 2), (890, 240, 3), (720, 620, 4), (650, 105, 5), (460, 350, 6)]
+    P.append(tilted(h, "Ramp box", "Ramp", 1250, W, 1180, T, a, [hole_(u, v, what=f"hole {n}") for u, v, n in cups]))
+    P += [crosspiece(h, "Ramp box", 1180 + 537, W, 113, "Low ramp support"),
+          crosspiece(h, "Ramp box", 1180 + 1208, W, 256, "High ramp support")]
+    P += [side(h, "Ramp box", 1180, 1360, W, s, 372, "Ramp side", [(0, 0), (1360, 0), (1360, 372), (0, 112)]) for s in (1, -1)]
+    P.append(Piece(h, "Ramp box", "Ball tray", 800, 125, (1180 + 1222 + 125, -400, 180), Y, (-1, 0, 0), push=(60, 0, 420)))
+    P.append(Piece(h, "Ramp box", "Back board", 980, 800, (1180 + 1348 + T, -400, 0), Z, Y, push=(360, 0, 0),
+                   outline=[(0, 0), (800, 0), (980, 400), (800, 800), (0, 800)]))
+    return P
+
+
+def hole6():
+    """x = along the tee leg, then the green turns to the player's RIGHT (-y)."""
+    h, W, P = 6, 600, []
+    P += std(h, "Tee box", 0, 1200, W, (0, 594, 1188), (), 340, 240, "Tee side board", "Tall cross piece")
+    P.append(end(h, "Tee box", 0, W, True, 340, "Tee end board"))
+    bx = "Tunnel box"
+    P += [side(h, bx, 1200, 700, W, s, 370, "Tunnel side") for s in (1, -1)]
+    P.append(Piece(h, bx, "Tunnel front", 600, 370, (1200, -300, 0), Y, Z, push=(-190, 0, 0),
+                   cuts=[hole_(v, 295, what="tunnel mouth") for v in (120, 300, 480)]))
+    a = -math.atan2(136, 688)
+    P += [tilted(h, bx, "Tunnel ramp", 698, W, 1214.4, 236 - 0.5, a)]
+    P += [crosspiece(h, bx, 1212 + 12, W, 219, "High ramp support"), crosspiece(h, bx, 1900 - 16, W, LEG)]
+    P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370), X, Y, push=(0, 0, 640)))
+    # the green: two standard decks lying across; long side along -y. u runs from the corner (y = +300) to the far end.
+    x0 = 1900
+    for i, cuts in ((1, ()), (2, [hole_(700, 300)])):
+        y0 = 300 - 1200 * (i - 1)
+        P.append(Piece(h, f"Green {i}", f"Deck" if i == 1 else "Deck, green 2", 1200, W, (x0 + W, y0, LEG), (0, -1, 0), (-1, 0, 0),
+                       cuts=[dict(c, v=c["v"]) for c in cuts], push=(0, 0, 330)))
+        P[-1].N = (0, 0, 1)
+        for d in (0, 594, 1188):
+            P.append(Piece(h, f"Green {i}", "Cross piece", W, LEG, (x0 + W, y0 - d - T, 0), (-1, 0, 0), Z))
+            P[-1].N = (0, 1, 0)
+        P.append(Piece(h, f"Green {i}", "Side board", 1200, RAIL, (x0 + W, y0 - 1200, 0), Y, Z, push=(260, 0, 0)))
+    P.append(Piece(h, "Green 2", "Side board", 1200, RAIL, (x0 - T, -2100, 0), Y, Z, push=(-260, 0, 0)))
+    P.append(Piece(h, "Green 1", "Short side board", 588, RAIL, (x0 - T, -900, 0), Y, Z, push=(-260, 0, 0)))
+    P.append(Piece(h, "Green 1", "Corner end board", 612, RAIL, (x0 + 612, 300, 0), (-1, 0, 0), Z, push=(0, 260, 0)))
+    P[-1].N = (0, 1, 0)
+    P.append(Piece(h, "Green 2", "End board", 624, RAIL, (x0 - T, -2100 - T, 0), X, Z, push=(0, -260, 0)))
+    P[-1].N = (0, 1, 0)
+    r = math.sqrt(0.5)                                            # the 45 deg corner board, standing on the deck
+    P.append(Piece(h, "Green 1", "Angled board", 424, 100, (x0 + W - 300, 300, DECK), (r, -r, 0), Z, push=(0, 0, 560)))
+    return P
+
+
+def hole7():
+    h, W, P = 7, 800, []
+    P += std(h, "Tee box", 0, 700, W, (0, 688), (), side_name="Tee side board", deck_name="Tee deck")
+    P.append(end(h, "Tee box", 0, W, True))
+    b = std(h, "Bridge box", 700, 1800, W, (0, 594, 1194, 1788), side_name="Long side board")
+    P += [Piece(h, "Bridge box", "Bridge", 1800, 200, (700, -100, LEG), X, Y, push=(0, 0, 330))] + b[1:]
+    P += std(h, "Goal box", 2500, 1100, W, (0, 394, 1088), [hole_(550, 400)], side_name="Goal side board", deck_name="Goal deck")
+    P.append(end(h, "Goal box", 3600, W, False))
+    return P
+
+
+def hole8():
+    P = []
+    for i in (1, 2):
+        P += std(8, f"Box {i}", 1200 * (i - 1), 1200, 800, (0, 594, 1188), [hole_(1000, 400)] if i == 2 else (),
+                 deck_name=f"Deck, box {i}")
+    return P + [end(8, "Box 1", 0, 800, True), end(8, "Box 2", 2400, 800, False)]
+
+
+HOLES = {1: hole1, 2: hole2, 3: hole3, 4: hole4, 5: hole5, 6: hole6, 7: hole7, 8: hole8}
+
+
+# ------------------------------------------------------------------ checks -------------------------------------
+def samples(p):
+    """Points inside the board: a 20 mm grid near the surfaces, enough to catch a 2 mm clash at an edge."""
+    us = [q[0] for q in p.outline]
+    vs = [q[1] for q in p.outline]
+
+    def line(a, b):
+        n = max(2, int((b - a) / 24))
+        return [a + 1.0, b - 1.0] + [a + (b - a) * i / n for i in range(1, n)]
+    for u in line(min(us), max(us)):
+        for v in line(min(vs), max(vs)):
+            if in_poly(p.outline, u, v) and not any(in_poly(cut_poly(c), u, v) for c in p.cuts):
+                for n in (1.0, 6.0, 11.0):
+                    yield p.at(u, v, n)
+
+
+def bbox(p):
+    c = [p.at(u, v, n) for u, v in p.outline for n in (0, T)]
+    return [(min(q[i] for q in c), max(q[i] for q in c)) for i in range(3)]
+
+
+def check(h, P):
+    bad, bb = [], [bbox(p) for p in P]
+    for i, p in enumerate(P):
+        if bb[i][2][0] < -0.5:
+            bad.append(f"{p.kind} goes {bb[i][2][0]:.1f} below the floor")
+        near = [q for j, q in enumerate(P) if j != i and all(bb[i][k][0] < bb[j][k][1] - 0.7 and bb[j][k][0] < bb[i][k][1] - 0.7
+                                                             for k in range(3))]
+        if near:
+            for pt in samples(p):
+                hit = next((q for q in near if q.inside(pt)), None)
+                if hit:
+                    bad.append(f"{p.box} {p.kind} overlaps {hit.box} {hit.kind} near ({pt[0]:.0f}, {pt[1]:.0f}, {pt[2]:.0f})")
+                    break
+    stand = [(p, b) for p, b in zip(P, bb) if b[2][0] < 0.5 and b[2][1] - b[2][0] > 30]
+    for i, p in enumerate(P):
+        if abs(p.N[2]) < 0.9 or bb[i][2][0] < 1 or p.kind in ("Lid", "Ball tray", "Bench top"):
+            continue
+        # what holds it up: standing pieces whose top edge is within 3 of its underside, inside its outline
+        L = p.L
+        at = [] if h != 1 or p.kind != "Island top" else []
+        for q, b in stand:
+            c = tuple((b[k][0] + b[k][1]) / 2 for k in range(2))
+            u, v, n = p.local((c[0], c[1], b[2][1]))
+            long_ = abs(sum(q.U[k] * p.V[k] for k in range(3))) > 0.9
+            if long_ and -13 < u < L + 13 and -4 < n < 1.5:
+                at.append(u)
+        if p.kind == "Ramp":
+            at.append(0)                                         # its low edge lies on the floor
+        at = sorted(at)
+        if not at:
+            bad.append(f"{p.box} {p.kind} has nothing under it")
+            continue
+        spans = [at[0]] + [b - a for a, b in zip(at, at[1:])] + [L - at[-1]]
+        if max(spans[1:-1] or [0]) > MAX_SPAN + 0.5 or spans[0] > 180 or spans[-1] > 190:
+            bad.append(f"{p.box} {p.kind}: supports at {[round(a) for a in at]} of {L}")
+        for c in p.cuts:
+            if c["what"] in ("loop notch",):
+                continue                                          # the printed base rests on, and screws to, those cross pieces
+            half = c["d"] / 2 if c["shape"] == "round" else c["a"] / 2
+            for a in at:
+                if a > 0 and abs(a - c["u"]) < half + T / 2 + 2:
+                    bad.append(f"{p.box} {p.kind}: the {c['what']} at {c['u']} is over the cross piece at {a:.0f}")
+    return bad
+
+
+# ------------------------------------------------------------------ letters: same letter = same piece -----------
+def key(p):
+    return (p.kind, round(p.L), round(p.W), json.dumps(p.cuts, sort_keys=True))
+
+
+def collect():
+    out = {}
+    for h, f in HOLES.items():
+        P = f()
+        order = []
+        for p in sorted(P, key=lambda p: -round(p.L * p.W / 100)):    # A is the biggest piece; ties stay in building order
+            if key(p) not in order:
+                order.append(key(p))
+        for p in P:
+            p.letter = "ABCDEFGHJKLMNPQRSTUVWXYZ"[order.index(key(p))]
+        out[h] = P
+    return out
+
+
+def table(P):
+    """[(letter, kind, qty, L, W, piece)] in letter order; L is the longer side."""
+    rows = {}
+    for p in P:
+        rows.setdefault(p.letter, []).append(p)
+    return [(k, v[0].kind, len(v), max(v[0].L, v[0].W), min(v[0].L, v[0].W), v[0]) for k, v in sorted(rows.items())]
+
+
+SHAPE = {(1, "Island top"): "cut the 4 corners off, 1 cup hole", (1, "Ramp side"): "1 slanted cut", (5, "Ramp side"): "1 slanted cut",
+         (5, "Back board"): "2 slanted cuts (pointed top)"}
+
+
+def shape_text(h, p):
+    if (h, p.kind) in SHAPE:
+        return SHAPE[h, p.kind]
+    n = {}
+    for c in p.cuts:
+        w = "ball hole" if c["what"].startswith("hole ") else c["what"]
+        n[w] = n.get(w, 0) + 1
+    return ", ".join(f"{q} {w}{'s' if q > 1 else ''}" for w, q in n.items())
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    H, bad = collect(), []
+    for h, P in H.items():
+        bad += [f"hole {h}: {b}" for b in check(h, P)]
+    if bad:
+        raise SystemExit("\n".join(bad))
+    js = {"units": "mm", "plywood_thickness": T, "axes": "x = the way you play, y = to the player's left, z = up; origin on the floor "
+          "at the middle of the deck's tee end", "how_to_read": "each piece is a flat board: point(u,v,n) = origin + u*U + v*V + n*N, "
+          "outline in (u,v), n from 0 to 12", "holes": []}
+    with open(os.path.join(OUT, "skeleton-cut-list.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["hole", "name", "letter", "piece", "qty", "length_mm", "width_mm", "thickness_mm", "shape or hole"])
+        for h, P in H.items():
+            for L_, kind, q, a, b, p in table(P):
+                w.writerow([h, NAMES[h], L_, kind, q, a, b, T, shape_text(h, p)])
+    r = lambda t: [round(float(v), 3) for v in t]
+    for h, P in H.items():
+        js["holes"].append({"hole": h, "name": NAMES[h], "pieces": [
+            {"letter": p.letter, "piece": p.kind, "box": p.box, "cut_size": [max(p.L, p.W), min(p.L, p.W)], "origin": r(p.o), "U": r(p.U),
+             "V": r(p.V), "N": r(p.N), "outline": [r(q) for q in p.outline], "cutouts": p.cuts} for p in P]})
+    # one line per piece: readable, and small enough to paste
+    txt = json.dumps(js, indent=None, separators=(",", ":")).replace('{"letter"', '\n {"letter"').replace('{"hole"', '\n{"hole"')
+    open(os.path.join(OUT, "skeleton-parts.json"), "w").write(txt + "\n")
+    tot = 0
+    for h, P in H.items():
+        tot += len(P)
+        print(f"hole {h}: {len(P)} pieces, {len(table(P))} sizes (was {OLD_COUNT[h]})")
+    print("total", tot, "was", sum(OLD_COUNT.values()), "area sheets", round(sum(p.L * p.W for P in H.values() for p in P) / 1220 / 2440, 2))
+
+
+if __name__ == "__main__":
+    main()

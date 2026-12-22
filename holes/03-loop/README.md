@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 16 pieces (was 30). Side boards are leg and rail in one. The notch is cut now, and the loop's screws land in two cross pieces, so no cleats. The taxis and funnel boards are the team's. Inside width 60 (was 58.45). The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+
 - **18 Dec, no curves:** the taxis are straight-line shapes (body 30 × 5, cabin 12 long on top with straight slopes). The cutter cuts the notch, the cup and the taxis.
 
 **Status: settled (17 Dec): "this hole is OK".** **The wood is released to the cutter (22 Dec, team).** Only the 23 × 27 notch in the two module tops waits, until the loop is printed and tested. Before painting, test the paint on an offcut.

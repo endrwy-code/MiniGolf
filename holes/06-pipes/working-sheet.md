@@ -305,3 +305,9 @@ The review checked that the build works; this checks how it plays. Estimates, no
 - Team deck, slides 1 and 9 (15 Dec): `reference/team-deck-2026-12-15/01-floor-plan.jpg`, `09-hole-6-pipes.jpg`.
 - The Yard plan and the door positions (from the team's sketch, approximate): `venue/yard-plan.png`, `tools/make_yard_sheets.py`.
 - Golf ball diameter, at least 42.67 mm: R&A and USGA, Equipment Rules, Part 4.
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

@@ -1,0 +1,70 @@
+hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
+1,Statue of Liberty,A,Island top,1,1200,1200,12,"cut the 4 corners off, 1 cup hole"
+1,Statue of Liberty,B,Lane base,1,1500,624,12,
+1,Statue of Liberty,C,Ramp,1,753,600,12,
+1,Statue of Liberty,D,Ramp side,2,750,200,12,1 slanted cut
+1,Statue of Liberty,E,Lane side board,2,1488,100,12,
+1,Statue of Liberty,F,Island long piece,2,860,88,12,
+1,Statue of Liberty,G,Island cross piece,3,836,88,12,
+1,Statue of Liberty,H,Lane end board,1,624,100,12,
+1,Statue of Liberty,J,High ramp support,1,600,86,12,
+1,Statue of Liberty,K,Low ramp support,1,600,43,12,
+2,Bike Wheels,A,"Deck, box 1",1,1200,1200,12,1 wheel slot
+2,Bike Wheels,B,"Deck, box 2",1,1200,1200,12,1 wheel slot
+2,Bike Wheels,C,"Deck, box 3",1,1200,1200,12,2 wheel slots
+2,Bike Wheels,D,"Deck, box 4",1,1200,1200,12,1 cup
+2,Bike Wheels,E,End board,2,1224,200,12,
+2,Bike Wheels,F,Side board,8,1200,200,12,
+2,Bike Wheels,G,Cross piece,12,1200,88,12,
+3,Loop,A,"Deck, box 1",1,1720,600,12,1 loop notch
+3,Loop,B,"Deck, box 2",1,1580,600,12,"1 loop notch, 1 cup"
+3,Loop,C,"Side board, box 1",2,1720,200,12,
+3,Loop,D,"Side board, box 2",2,1580,200,12,
+3,Loop,E,End board,2,624,200,12,
+3,Loop,F,Cross piece,8,600,88,12,
+4,Subway Car,A,"Deck, box 1",1,1200,600,12,2 pole holes
+4,Subway Car,B,"Deck, box 2",1,1200,600,12,2 pole holes
+4,Subway Car,C,"Deck, box 3",1,1200,600,12,"2 pole holes, 1 cup"
+4,Subway Car,D,Side wall,6,1200,350,12,
+4,Subway Car,E,End wall,2,624,350,12,
+4,Subway Car,F,Bench top,6,1200,90,12,
+4,Subway Car,G,Bench front,6,1200,88,12,
+4,Subway Car,H,Cross piece,9,600,88,12,
+5,Arcade Board,A,Ramp,1,1250,800,12,6 ball holes
+5,Arcade Board,B,Lane base,1,1180,824,12,
+5,Arcade Board,C,Back board,1,980,800,12,2 slanted cuts (pointed top)
+5,Arcade Board,D,Ramp side,2,1360,372,12,1 slanted cut
+5,Arcade Board,E,High ramp support,1,800,256,12,
+5,Arcade Board,F,Lane side board,2,1168,100,12,
+5,Arcade Board,G,Ball tray,1,800,125,12,
+5,Arcade Board,H,Low ramp support,1,800,113,12,
+5,Arcade Board,J,Lane end board,1,824,100,12,
+6,Pipes (no pipes),A,Deck,2,1200,600,12,
+6,Pipes (no pipes),B,"Deck, green 2",1,1200,600,12,1 cup
+6,Pipes (no pipes),C,Lid,1,700,624,12,
+6,Pipes (no pipes),D,Tunnel ramp,1,698,600,12,
+6,Pipes (no pipes),E,Tee side board,2,1200,340,12,
+6,Pipes (no pipes),F,Tunnel side,2,700,370,12,
+6,Pipes (no pipes),G,Side board,3,1200,200,12,
+6,Pipes (no pipes),H,Tunnel front,1,600,370,12,3 tunnel mouths
+6,Pipes (no pipes),J,Tee end board,1,624,340,12,
+6,Pipes (no pipes),K,Tall cross piece,3,600,228,12,
+6,Pipes (no pipes),L,High ramp support,1,600,219,12,
+6,Pipes (no pipes),M,End board,1,624,200,12,
+6,Pipes (no pipes),N,Corner end board,1,612,200,12,
+6,Pipes (no pipes),P,Short side board,1,588,200,12,
+6,Pipes (no pipes),Q,Cross piece,7,600,88,12,
+6,Pipes (no pipes),R,Angled board,1,424,100,12,
+7,Bridge,A,Goal deck,1,1100,800,12,1 cup
+7,Bridge,B,Tee deck,1,800,700,12,
+7,Bridge,C,Bridge,1,1800,200,12,
+7,Bridge,D,Long side board,2,1800,200,12,
+7,Bridge,E,Goal side board,2,1100,200,12,
+7,Bridge,F,End board,2,824,200,12,
+7,Bridge,G,Tee side board,2,700,200,12,
+7,Bridge,H,Cross piece,9,800,88,12,
+8,Midnight Pinball,A,"Deck, box 1",1,1200,800,12,
+8,Midnight Pinball,B,"Deck, box 2",1,1200,800,12,1 cup
+8,Midnight Pinball,C,Side board,4,1200,200,12,
+8,Midnight Pinball,D,End board,2,824,200,12,
+8,Midnight Pinball,E,Cross piece,6,800,88,12,

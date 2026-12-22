@@ -607,3 +607,9 @@ A separate reviewer checked the physics, the parts, the cutting sheets, safety a
 - Carpet drag and the climb formula: doc 14 and `docs/design-rules.md`. Skate ramp prices and the hole 1 shopping list: `holes/01-statue-of-liberty/working-sheet.md` §2.3, §4 and §7.
 - The ball models and the drawings: `tools/make_hole05_sheets.py` (round 1), `tools/hole05_board_sim.py` and `tools/make_hole05_build.py` (round 2). Claude's calculation; not measured.
 - The price of 150 mm drain pipe (overseas listing, for scale only): [Mitre 10, Marley DWV 150 mm × 6 m](https://www.mitre10.co.nz/shop/marley-dwv-pipe-150mm-x-6m-grey/p/300420).
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 11 pieces (was 52). One 12 mm ramp with six round holes: no skin, formers or cup boxes. A plastic tub under each hole catches the ball. The same 12° slope and hole positions. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

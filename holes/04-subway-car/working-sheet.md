@@ -95,3 +95,9 @@ The subway car fixes both. The check is in `README.md`.
 - **Seated:** legs and body are separate pieces, each with a flat bottom, joined by two 8 mm dowels.
 - **Seat covers:** 306 × 67 mm, four seats each; 14 full ones and 4 halves.
 - **Test slice (0.6 mm hotend):** passengers ≈ 16 h, covers ≈ 12 h, caps and flanges ≈ 1 h.
+
+## 22 Dec: the simple version (answers log)
+
+**The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
+
+**What Claude did here:** 32 pieces (was 95). One long bench each side instead of separate seats and door boards; the aisle is still 42. The poles need six wood blocks under the deck, which the team fits. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.

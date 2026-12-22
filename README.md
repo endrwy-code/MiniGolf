@@ -7,7 +7,7 @@ A DIY indoor mini golf course for a New York countdown party on Thu 31 Dec 2026 
 | Folder | What's in it |
 |---|---|
 | [`STATUS.md`](STATUS.md) | The source of truth |
-| [`for-the-carpenter/`](for-the-carpenter/README.md) | The plywood order and every cut list and cutting diagram ([all holes as one picture](for-the-carpenter/all-holes.png)) |
+| [`for-the-carpenter/`](for-the-carpenter/README.md) | **The simple wooden frames to build now: [`skeleton/`](for-the-carpenter/skeleton/README.md)**, a carpenter's copy and a team copy. The rest is the earlier plywood order |
 | [`for-the-printer/`](for-the-printer/README.md) | Every 3D print file, in the order to print them, with settings and how to put them together |
 | [`holes/`](holes/) | One folder per started hole, each with a short `README.md` (the current design), a `working-sheet.md` (the full reasoning and answers) and drawings: [1 Statue of Liberty](holes/01-statue-of-liberty/README.md), [2 Bike wheels](holes/02-bike-wheels/README.md), [5 Arcade Board](holes/05-arcade-board/README.md), [6 Pipes](holes/06-pipes/README.md), [7 Bridge](holes/07-bridge/README.md), [8 Midnight Pinball](holes/08-midnight-pinball/README.md) |
 | [`venue/`](venue/README.md) | The Yard to scale, measured vs estimated |

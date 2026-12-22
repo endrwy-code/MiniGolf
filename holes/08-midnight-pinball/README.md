@@ -1,5 +1,7 @@
 # Hole 8 — Midnight Pinball
 
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 14 pieces (was 27). Only the frame and the cup hole. The bumpers, ramp, wedges and sign are the team's, so the frame no longer waits for the mock-up. Deck top 10 (was 9.2). The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+
 **Chosen 18 Dec 2026.** The concept is approved. Rev 08 provides proposed positions and cuts. Physical testing and release to the shop remain open.
 
 Putt between four colourful fixed PVC bumpers, choose the centre ramp or a flat lane on either side, then negotiate four more bumpers to reach the cup. Four triangular wedges on the rails redirect shots into play. Count every stroke. All eight bumpers score alike.

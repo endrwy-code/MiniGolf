@@ -1,5 +1,7 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 32 pieces (was 95). One long bench each side instead of separate seats and door boards; the aisle is still 42. The poles need six wood blocks under the deck, which the team fits. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+
 **Print files ready (22 Dec):** all seven passengers, the seat covers, and the pole caps and flanges, in [`for-the-printer/hole-04-subway/`](../../for-the-printer/hole-04-subway/preview.png). How to print and fit them: [`for-the-printer/README.md`](../../for-the-printer/README.md).
 - **The passengers are plain, smooth figures** in winter coats, ≈ 28 cm standing. The feet match the footprints the gates were checked against, to within 2.5 mm. ≈ 16 h for all seven (test slice), against the 27–39 h first guessed.
 - **Changed from round 4's notes:** PLA, not PETG (faster); each rider's hand is a closed ring that the pole slides through, not a clip; the feet take ordinary 4 × 30 wood screws, not M4 inserts; the two seated ones are two pieces each.

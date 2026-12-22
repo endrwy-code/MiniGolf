@@ -1,5 +1,7 @@
 # Hole 6: Pipes
 
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+
 - **18 Dec, no curves:** the far wall's openings over the exits are square, 14 × 10. The cutter cuts the mouths, the openings, the corner and the cup.
 
 **Status: settled. Round 4 OK'd (17 Dec); build OK'd by the team member (17 Dec: "Let's go ahead with our plan, this is what I generally want"). The four play fixes agreed 17 Dec (§9.3, after a second adversarial review).** **The picture: `final.png`.** The box goes **before the corner**, with three crossing routes to three exits round the corner and a wall between exits 1 and 2 (`round4.png`). Build: `build.png`; cutting: `for-the-carpenter/hole-06-cutting.png` (3 × 12 mm, S$71.22). Round 3's material below is superseded.
