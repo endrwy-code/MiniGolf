@@ -162,6 +162,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | Modules, and the whole hole | "Two long pieces is good, then this hole is OK" | **Yes: settled.** Two modules (173.2 and 159.2), the seam under the loop. Cut list and diagram: 7.6 |
 | 22 Dec | Claude's correction, the funnel walls | The 48 and 54 blanks could come out short: with the throat at 11 the walls need ≈ 48.2 and 54.2 plus the angled ends | Cut 60 long, square; trimmed at the build. No other piece moved |
 | 22 Dec | Cut the wood before the loop test? | "Release holes 3, 4 and 7" | **Yes** (team member). Only the notch in 3·A1 and 3·A2 waits for the printed loop |
+| 22 Dec | The loop's print files | "Generate the rest of our 3D models" | Made by `tools/make_hole03_print.py`: two base halves and four quarters (section 8). Not printed or tested yet |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
@@ -419,3 +420,14 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
   - **The middle ribs are trimmed 2.4 short** to fit between the end caps.
   - **The taxi blanks:** four 30 × 10, glued in pairs, from sheet A's offcut.
 - **Spare:** about a third of sheet A, and a 26 strip of sheet B.
+
+## 8. The loop's print (22 Dec)
+
+- **The files:** `for-the-printer/hole-03-loop/`, made by `tools/make_hole03_print.py` from the sizes in `H3`. How to print, test and assemble it: `for-the-printer/README.md`.
+- **The pieces:** two base halves (the same part, turned round) and four quarters (two shapes, two of each). Half a turn maps the loop onto itself, so half the shapes do.
+- **The base:** 22.9 × 26.8 × 1.14 each, a little under the 23 × 27 notch and the 12 mm plywood, so it can be shimmed up level but never sticks up. It carries the first and last 30° of the curve.
+- **The lips slope out at 40°** (they were drawn upright). Upright lips would need supports on the playing surface. The ball touches a sloping lip only about 0.5 up, so 2 cm is plenty.
+- **The sideways shift** of 13 happens only above 45°, where the ball is clear of the other lane, and starts and ends gently.
+- **Joints:** cone pegs line them up (unevenly spaced at the foot, so a quarter can't go on backwards); each piece's track dips 0.3 mm over its last 1 cm, so a joint can only be a hair-wide dip, never a step up.
+- **Checked by computer, not by a real ball:** a 42.7 mm ball fits all the way round, in the middle and against either lip, and through both lanes. A review simulation of a rolling ball got round from ≈ 2.7–2.8 m/s when putted straight; from ≈ 3.2 m/s it also coped with putts up to 6° or 3 cm off line. That matches the plan's ≈ 3.2 m/s. **It's a simulation: the floor test decides.**
+- **Test slice:** ≈ 26 h, 1.4 kg of PETG, 0.6 mm hotend.

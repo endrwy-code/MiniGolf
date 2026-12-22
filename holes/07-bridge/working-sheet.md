@@ -224,3 +224,14 @@ No blockers: every length and height checks, the front rails close the platform 
 | 18 Dec | Round 2 Q3, the bridge's width | "20cm is good, since a golf ball is 37mm" | **Keep 20** (team member). Corrected: a ball is 42.67 mm and its size doesn't change falling off (the centre must stay over the deck). Fallback: move the tee to 10 before the bridge, with no recut. The cut list already has 20 |
 | 18 Dec | Round 2 Q1, Q2, Q4 | "update all the plans with what we have discussed" | **Applied:** one width 82.4; side boards S1 180 × 20.8 (2); goal platform 80 wide (G1 110 × 80, G3 and G4 80, G5 22); bare floor between the boards; bridge kept 180 × 20. Redrawn: 2 sheets by hand; combined batch B still 6 sheets (Rev 09 PDF). The ball is 42.7 mm (the team's Decathlon Inesis Distance 100) |
 | 22 Dec | Cut the wood now? | "Release holes 3, 4 and 7" | **Yes** (team member). D2 and D3 wait for the measured grass: they stay as one uncut piece of sheet B4 (about 21 × 244) |
+| 22 Dec | The towers' print files | "Generate the rest of our 3D models" | Made by `tools/make_hole07_print.py` (section 8). ≈ 32 h for both by test slice, not 16–24 |
+
+## 8. The towers' print (22 Dec)
+
+- **The files:** `for-the-printer/hole-07-towers/`, made by `tools/make_hole07_print.py` from `H7` and `B7`.
+- **A tower is five pieces:** two outer piers, the middle pier, and the top in two halves. Three shapes, joined with 8 mm dowels and epoxy.
+- **Plain faces** with a plinth, a band and a cornice. No stone texture: it would only add bumps.
+- **The arches** are a little more pointed than drawn (radius 10.5, not 7.5), so they print without supports. Same width (7.5) and height (34).
+- **Fixing:** four 4 × 30 screws up into each outer pier, not threaded inserts.
+- **Checked by computer:** the foot is exactly 36 × 12, the ball passes anywhere across the 20 wide deck, and it clears the middle pier.
+- **Time:** ≈ 32 h and 2.1 kg for both (test slice). With ordinary infill the first version took 49 h; "lightning" infill is what brings it down.

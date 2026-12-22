@@ -1,0 +1,524 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "seat_covers": {
+  "full": 14,
+  "half": 4
+ },
+ "cast": [
+  {
+   "id": "R1",
+   "what": "holds pole 75"
+  },
+  {
+   "id": "S1",
+   "what": "seated, knees out"
+  },
+  {
+   "id": "R2",
+   "what": "holds pole 110"
+  },
+  {
+   "id": "W1",
+   "what": "walks, wheelie case"
+  },
+  {
+   "id": "S2",
+   "what": "manspreader"
+  },
+  {
+   "id": "R3",
+   "what": "holds pole 200"
+  },
+  {
+   "id": "D1",
+   "what": "stands in the doorway, bag at feet"
+  }
+ ],
+ "plates": [
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-1-pole-caps-and-flanges.3mf",
+   "title": "Hole 4: six pole caps and six flanges",
+   "copies": 1,
+   "plate_mm": [
+    248,
+    155,
+    18
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 20,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 1.1,
+    "grams": 68,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "cap-1": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "cap-2": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "cap-3": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "cap-4": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "cap-5": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "cap-6": {
+     "size_mm": [
+      27.0,
+      27.0,
+      18.0
+     ],
+     "contact_cm2": 2.9,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 5.1,
+     "triangles": 1340
+    },
+    "flange-1": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    },
+    "flange-2": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    },
+    "flange-3": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    },
+    "flange-4": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    },
+    "flange-5": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    },
+    "flange-6": {
+     "size_mm": [
+      56.0,
+      56.0,
+      3.0
+     ],
+     "contact_cm2": 21.2,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 4.9,
+     "triangles": 1152
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-2-riders.3mf",
+   "title": "Hole 4: the three riders who hold the poles",
+   "copies": 1,
+   "plate_mm": [
+    234,
+    113,
+    286
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 4,
+   "slice": {
+    "hours": 4.9,
+    "grams": 284,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "R1": {
+     "size_mm": [
+      70.0,
+      113.2,
+      269.9
+     ],
+     "contact_cm2": 51.5,
+     "overhang_cm2": 0.4,
+     "volume_cm3": 774.4,
+     "triangles": 37960
+    },
+    "R2": {
+     "size_mm": [
+      70.0,
+      113.2,
+      286.4
+     ],
+     "contact_cm2": 51.5,
+     "overhang_cm2": 0.4,
+     "volume_cm3": 787.7,
+     "triangles": 38508
+    },
+    "R3": {
+     "size_mm": [
+      70.0,
+      113.2,
+      271.4
+     ],
+     "contact_cm2": 51.5,
+     "overhang_cm2": 1.6,
+     "volume_cm3": 788.7,
+     "triangles": 38078
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-3-seated.3mf",
+   "title": "Hole 4: the two seated passengers",
+   "copies": 1,
+   "plate_mm": [
+    252,
+    231,
+    181
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 4,
+   "slice": {
+    "hours": 6.8,
+    "grams": 353,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "S2-legs": {
+     "size_mm": [
+      140.0,
+      90.0,
+      104.0
+     ],
+     "contact_cm2": 118.8,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 912.7,
+     "triangles": 18846
+    },
+    "S1-legs": {
+     "size_mm": [
+      100.0,
+      80.0,
+      104.0
+     ],
+     "contact_cm2": 74.3,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 549.5,
+     "triangles": 13024
+    },
+    "S2-body": {
+     "size_mm": [
+      139.9,
+      129.2,
+      167.9
+     ],
+     "contact_cm2": 93.7,
+     "overhang_cm2": 2.2,
+     "volume_cm3": 638.8,
+     "triangles": 49164
+    },
+    "S1-body": {
+     "size_mm": [
+      99.9,
+      129.2,
+      181.4
+     ],
+     "contact_cm2": 91.9,
+     "overhang_cm2": 2.8,
+     "volume_cm3": 644.8,
+     "triangles": 47304
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-4-walker-and-doorway.3mf",
+   "title": "Hole 4: the walker with a case, and the one in the doorway",
+   "copies": 1,
+   "plate_mm": [
+    232,
+    116,
+    283
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 4,
+   "slice": {
+    "hours": 4.5,
+    "grams": 260,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "W1": {
+     "size_mm": [
+      120.0,
+      115.7,
+      283.4
+     ],
+     "contact_cm2": 114.0,
+     "overhang_cm2": 0.3,
+     "volume_cm3": 1438.9,
+     "triangles": 44396
+    },
+    "D1": {
+     "size_mm": [
+      100.0,
+      91.5,
+      271.4
+     ],
+     "contact_cm2": 76.3,
+     "overhang_cm2": 1.5,
+     "volume_cm3": 1010.1,
+     "triangles": 39288
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-5-seat-covers.3mf",
+   "title": "Hole 4: four seat covers (print this plate THREE times)",
+   "copies": 3,
+   "plate_mm": [
+    280,
+    306,
+    4
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 12,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 3.1,
+    "grams": 179,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "seat-cover-1": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    },
+    "seat-cover-2": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    },
+    "seat-cover-3": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    },
+    "seat-cover-4": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-04-subway/hole-04-subway-6-seat-covers-last.3mf",
+   "title": "Hole 4: the last two seat covers and the four half ones",
+   "copies": 1,
+   "plate_mm": [
+    280,
+    306,
+    4
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 12,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 3.1,
+    "grams": 178,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "seat-cover-1": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    },
+    "seat-cover-2": {
+     "size_mm": [
+      67.0,
+      306.0,
+      3.6
+     ],
+     "contact_cm2": 205.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 40.9,
+     "triangles": 5208
+    },
+    "half-cover-1": {
+     "size_mm": [
+      67.0,
+      150.5,
+      3.6
+     ],
+     "contact_cm2": 100.8,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 20.0,
+     "triangles": 2526
+    },
+    "half-cover-2": {
+     "size_mm": [
+      67.0,
+      150.5,
+      3.6
+     ],
+     "contact_cm2": 100.8,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 20.0,
+     "triangles": 2526
+    },
+    "half-cover-3": {
+     "size_mm": [
+      67.0,
+      150.5,
+      3.6
+     ],
+     "contact_cm2": 100.8,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 20.0,
+     "triangles": 2526
+    },
+    "half-cover-4": {
+     "size_mm": [
+      67.0,
+      150.5,
+      3.6
+     ],
+     "contact_cm2": 100.8,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 20.0,
+     "triangles": 2526
+    }
+   }
+  }
+ ]
+}

@@ -4,11 +4,13 @@
     pip install -r tools/requirements-3d.txt
     python3 tools/make_statue.py                 # every model at 45 and 60 cm
     python3 tools/make_statue.py bronze 60       # one model, one size
+    python3 tools/make_statue.py kracken 60      # the one the team prints (smoothed, 22 Dec)
 
 For each model and size it:
   1. scales the figure to the target height (base to flame tip) and removes any pedestal;
   2. rebuilds it as one closed solid (voxelise, close gaps, fill, smooth, marching cubes), because
      downloaded meshes are often several overlapping shells or a scan with holes;
+     The Kracken's model is then smoothed for printing (22 Dec: "too many bumps"): SMOOTH below sets how much;
   3. splits it where a horizontal cut gives one solid section and both halves fit the printer,
      and cuts the flame off above the torch cup so it can be printed in yellow;
   4. adds dowel holes at the split, a pin hole for the flame, and screw pilot holes under the base
@@ -42,9 +44,19 @@ MODELS = {
                    title="Statue Of Liberty Bronze Model", designer="jerryfisher",
                    source="https://sketchfab.com/3d-models/statue-of-liberty-bronze-model-5b9aa58d51624f01b9009b52379bf18a"),
     "kracken": dict(file="kracken-statue-of-liberty.stl", keep_above=78.0,   # keep the pedestal's top tier as a plinth
+                    smooth=True,
                     title="The Statue of Liberty", designer="The Kracken",
                     source="https://www.printables.com/model/31771-the-statue-of-liberty"),
 }
+
+# Smoothing for printing (22 Dec: the print came back "too detailed, too many bumps"). mm on the 60 cm figure; the 45 cm
+# scales with it. Bigger = smoother. The robe can take a lot; the face, crown and hands need less or they melt away.
+SMOOTH = dict(robe=3.6, detail=1.4,
+              # the crown's seven spikes are thin and knobbly in the download, so they're replaced by plain cones
+              crown=(8.0, -10.3, 422.6), crown_n=(0.0, 0.709, 0.705), spike_r=(4.6, 2.6),
+              spikes=((-53.5, -14.4, 427.5), (-45.0, -34.4, 447.5), (-26.8, -48.4, 462.2), (7.2, -55.7, 469.5),
+                      (41.2, -48.4, 462.2), (59.9, -34.4, 447.5), (68.5, -15.1, 426.8)),
+              plinth=19.4)             # the plinth's top, before 0.9 is trimmed off the bottom
 
 # joints, by size: dowel (diameter, hole depth each side, pin length), flame pin, screw pilot holes
 JOINTS = {
@@ -161,6 +173,60 @@ def solidify(m, pitch, close_r=2, sigma=0.8, t_min=3.2):
                               tri_verts=f[:, ::-1].astype(np.uint32)))
     assert man.status() == mf.Error.NoError, man.status()
     return man, solid, lo
+
+
+def smooth_step(a, b, v):
+    u = np.clip((v - a) / (b - a), 0, 1)
+    return u * u * (3 - 2 * u)
+
+
+def smooth_solid(solid, lo, pitch, H):
+    """The solid with its small bumps gone: blurred hard on the robe and lightly on the face, crown and hand, with plain
+    cones for the crown's spikes and a crisp, flat-sided plinth. Works on a distance field, so there are no stair-steps."""
+    k, c = H / 600.0, SMOOTH
+    ax = [((np.arange(n, dtype=np.float32) * pitch + l) / k).astype(np.float32) for n, l in zip(solid.shape, lo)]
+    X, Y, Z = np.meshgrid(*ax, indexing="ij", sparse=True)       # in mm on the 60 cm figure
+    p = pitch / k
+    C, N = np.array(c["crown"]), np.array(c["crown_n"])
+    # take the old spikes off: what a 4.2 mm ball can't reach, near the crown's plane and outside the diadem
+    sl = tuple(slice(int((a - l[0]) / p), int((b - l[0]) / p)) for a, b, l in zip((-57, -62, 415), (75, 0, 476), ax))
+    sub = solid[sl]
+    core = ndimage.distance_transform_edt(~(ndimage.distance_transform_edt(sub) * p > 4.2)) * p <= 4.6
+    dx, dy, dz = X[sl[0]] - C[0], Y[:, sl[1]] - C[1], Z[:, :, sl[2]] - C[2]
+    spikes = ~core & (np.abs(dx * N[0] + dy * N[1] + dz * N[2]) < 6) & (dx ** 2 + dy ** 2 + dz ** 2 > 33 ** 2)
+    f = solid.astype(np.float32)
+    f[sl][spikes] = 0
+    fine = (ndimage.gaussian_filter(f, c["detail"] / p) - 0.5) * (-2.5066 * c["detail"])      # ~ distance in mm, negative inside
+    soft = (ndimage.gaussian_filter(f, c["robe"] / p) - 0.5) * (-2.5066 * c["robe"])
+    del f
+    w = np.maximum(smooth_step(372, 392, Z) * (1 - smooth_step(38, 60, np.abs(X - 6))), smooth_step(468, 490, Z)).astype(np.float32)
+    field = soft + w * (fine - soft)
+    del soft, w
+    for tip in c["spikes"]:                                      # blended in, so there's no hard crease at the root
+        a = C + (np.array(tip) - C) * 0.42
+        d = np.array(tip) - a
+        box_ = tuple(slice(max(0, int((min(q, r) - 12 - l[0]) / p)), int((max(q, r) + 12 - l[0]) / p)) for q, r, l in zip(a, tip, ax))
+        x, y, z = X[box_[0]] - a[0], Y[:, box_[1]] - a[1], Z[:, :, box_[2]] - a[2]
+        t = np.clip((x * d[0] + y * d[1] + z * d[2]) / (d @ d), 0, 1)
+        cone = np.sqrt((x - t * d[0]) ** 2 + (y - t * d[1]) ** 2 + (z - t * d[2]) ** 2) - (c["spike_r"][0] + (c["spike_r"][1] - c["spike_r"][0]) * t)
+        g, kk = field[box_], 2.0
+        h = np.clip(0.5 + 0.5 * (cone - g) / kk, 0, 1)
+        field[box_] = cone * (1 - h) + g * h - kk * h * (1 - h)
+
+    v, t, _, _ = marching_cubes(field, 0.0)
+    v = (v * pitch + lo).astype(np.float32)
+    man = mf.Manifold(mf.Mesh(vert_properties=v, tri_verts=t.astype(np.uint32)))
+    if man.volume() < 0:
+        man = mf.Manifold(mf.Mesh(vert_properties=v, tri_verts=t[:, ::-1].astype(np.uint32)))
+    assert man.status() == mf.Error.NoError, man.status()
+    man = man.simplify(0.05)
+    man = max(man.decompose(), key=lambda q: q.volume())          # drop any crumb the blur cut loose
+    # the plinth: its outline from the lightly smoothed solid, as one straight-sided block
+    ring = max(find_contours(fine[:, :, int((8 - ax[2][0]) / p)], 0.0), key=len) * pitch + lo[:2]
+    foot = mf.CrossSection([ring[::2]], mf.FillRule.EvenOdd).hull().simplify(1.2 * k)
+    top = c["plinth"] * k
+    body = man.trim_by_plane((0, 0, 1), top - 2 * k)
+    return body + foot.extrude(top), field < 0
 
 
 def thin_parts(solid, lo, pitch, limit_mm=3.0):
@@ -437,9 +503,13 @@ def build(name, size):
     os.makedirs(folder, exist_ok=True)
     log(f"== {name} at {size} cm")
     m = normalise(load_source(name), H, spec["keep_above"])
-    pitch = H / 900
-    man, solid, lo = solidify(m, pitch)
-    man = man.simplify(0.15)
+    smooth = spec.get("smooth", False)
+    pitch = H / (720 if smooth else 900)
+    man, solid, lo = solidify(m, pitch, t_min=None if smooth else 3.2)
+    if smooth:
+        man, solid = smooth_solid(solid, lo, pitch, H)
+    else:
+        man = man.simplify(0.15)
     trim = 0.0015 * H                                   # make the underside dead flat
     man = man.trim_by_plane((0, 0, 1), trim).translate((0, 0, -trim))
     H_real = man.bounding_box()[5]
@@ -451,6 +521,21 @@ def build(name, size):
     log(f"   split at {z_split:.0f} mm ({z_split/H_real:.3f}), flame from {z_flame:.0f} mm ({z_flame/H_real:.3f})")
     upper, bottom = man.split_by_plane((0, 0, 1), z_split)
     flame, top = upper.split_by_plane((0, 0, 1), z_flame)
+    tip = None
+    if smooth:
+        # the cut leaves the bottom corner of her tablet sticking out of the bottom piece, fragile and needing a tall support:
+        # it becomes a small glue-on piece, printed upside down beside the top piece
+        dz = 4.0 * H / 600
+        loose = [q for q in bottom.trim_by_plane((0, 0, -1), -(z_split - dz)).decompose() if q.volume() < 0.02 * bottom.volume()]
+        if loose:
+            zc = z_split - dz - 0.05                             # the tip gets everything near it that isn't over the body
+            near = mf.CrossSection.batch_boolean([q.slice(zc).hull().offset(14.0, mf.JoinType.Round) for q in loose], mf.OpType.Add)
+            body = max(bottom.slice(zc).decompose(), key=lambda q: q.area()).offset(0.8, mf.JoinType.Round)
+            zone = (near - body).extrude(dz + 1).translate((0, 0, zc))
+            tip = mf.Manifold.batch_boolean(loose + [bottom ^ zone], mf.OpType.Add)
+            tip = max(tip.decompose(), key=lambda q: q.volume())
+            bottom = bottom - mf.Manifold.batch_boolean([zone] + loose, mf.OpType.Add)
+            bottom = max(bottom.decompose(), key=lambda q: q.volume())
 
     # dowels across the split
     dh = J["dowel_d"] + HOLE_CLEARANCE
@@ -502,7 +587,13 @@ def build(name, size):
         summary["pieces"][pname] = dict(size_mm=[round(x) for x in dims], fits_printer=bool(fits or fits_turned),
                                         bodies=len(pm.decompose()), volume_cm3=round(pm.volume() / 1000),
                                         est_grams=g, est_hours_06=h, triangles=pm.num_tri())
-        write_3mf(os.path.join(folder, f"liberty-{name}-{size}cm-{pname}.3mf"), [(pname, pm.translate((0, 0, -b[2])))],
+        group = [(pname, pm.translate((0, 0, -b[2])))]
+        if pname == "2-top" and tip is not None:
+            flip = tip.rotate((180, 0, 0))
+            tb = flip.bounding_box()
+            group.append(("tablet-tip", flip.translate((b[3] - tb[3], b[1] - 12 - tb[4], -tb[2]))))
+            summary["tablet_tip_mm"] = [round(tb[i + 3] - tb[i]) for i in range(3)]
+        write_3mf(os.path.join(folder, f"liberty-{name}-{size}cm-{pname}.3mf"), group,
                   f"Statue of Liberty, {size} cm, {pname}", spec["designer"])
     write_3mf(os.path.join(folder, f"liberty-{name}-{size}cm-4-pins.3mf"), pins, f"Statue of Liberty, {size} cm, pins", spec["designer"])
     tot_g = sum(p["est_grams"] for p in summary["pieces"].values())
@@ -514,7 +605,7 @@ def build(name, size):
 
     drill_template(os.path.join(folder, "drill-template.pdf"), man, screws, spec, size)
     base = man.slice(3.0).bounds()
-    sil = silhouettes([("statue", [bottom, top]), ("flame", [flame])])
+    sil = silhouettes([("statue", [bottom, top] + ([tip] if tip is not None else [])), ("flame", [flame])])
     sil.update(model=name, size_cm=int(size), height_mm=round(H_real, 1),
                base_mm=[round(base[2] - base[0]), round(base[3] - base[1])],
                note="Outlines in mm, base centred on (0, 0). side: model y across (she faces -y), z up. top: x, y.")
@@ -524,10 +615,13 @@ def build(name, size):
 
     # previews: assembled views, exploded view
     greens = [(111, 168, 152), (96, 156, 140), (240, 190, 60)]
+    if tip is not None:
+        pieces.append(("tablet-tip", tip))
+        greens = greens + [(111, 168, 152)]
     whole, cols = coloured(pieces, greens)
     views = [render(whole, az, 8, H=640, colour=cols) for az in (0, 90, 180, 300)]
     gap = 0.08 * H_real
-    expl = [(n, p.translate((0, 0, gap * k))) for k, (n, p) in enumerate(pieces)]
+    expl = [(n, p.translate((0, 0, gap * (0.5 if n == "tablet-tip" else k)))) for k, (n, p) in enumerate(pieces)]
     ew, ecol = coloured(expl, greens)
     views.append(render(ew, 30, 12, H=640, colour=ecol))
     W = sum(v.width for v in views) + 20 * len(views)

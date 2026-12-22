@@ -1,0 +1,68 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "wheel_mm": {
+  "across": 413.0,
+  "tyre": 54.0,
+  "gap": 5.0,
+  "measured": false
+ },
+ "plates": [
+  {
+   "file": "for-the-printer/hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf",
+   "title": "Hole 2: three wheel fillers (plan sizes: measure the wheels first)",
+   "copies": 1,
+   "plate_mm": [
+    204,
+    28,
+    92
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 15,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 1.9,
+    "grams": 119,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "filler-W1": {
+     "size_mm": [
+      60.0,
+      28.0,
+      92.0
+     ],
+     "contact_cm2": 16.8,
+     "overhang_cm2": 0.9,
+     "volume_cm3": 64.2,
+     "triangles": 932
+    },
+    "filler-W3": {
+     "size_mm": [
+      60.0,
+      28.0,
+      92.0
+     ],
+     "contact_cm2": 16.8,
+     "overhang_cm2": 0.9,
+     "volume_cm3": 64.2,
+     "triangles": 932
+    },
+    "filler-W4": {
+     "size_mm": [
+      60.0,
+      28.0,
+      92.0
+     ],
+     "contact_cm2": 16.8,
+     "overhang_cm2": 0.9,
+     "volume_cm3": 64.2,
+     "triangles": 932
+    }
+   }
+  }
+ ]
+}

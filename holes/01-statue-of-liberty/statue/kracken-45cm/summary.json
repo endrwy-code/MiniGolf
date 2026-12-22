@@ -1,17 +1,17 @@
 {
  "model": "kracken",
  "size_cm": 45,
- "height_mm": 449.1,
- "split_mm": 134.7,
- "flame_from_mm": 419.9,
+ "height_mm": 448.2,
+ "split_mm": 134.4,
+ "flame_from_mm": 417.9,
  "dowels": [
   [
-   5.7,
-   -9.5
+   5.5,
+   -9.9
   ],
   [
-   -30.3,
-   -9.5
+   -30.5,
+   -9.9
   ]
  ],
  "dowel": "6 mm x 31 mm, holes 6.4 mm x 16 mm each side",
@@ -21,62 +21,62 @@
  "pieces": {
   "1-bottom": {
    "size_mm": [
-    116,
     115,
-    135
+    114,
+    134
    ],
    "fits_printer": true,
    "bodies": 1,
-   "volume_cm3": 741,
-   "est_grams": 228,
+   "volume_cm3": 740,
+   "est_grams": 219,
    "est_hours_06": [
-    3.4,
-    5.7
+    3.3,
+    5.5
    ],
-   "triangles": 56210
+   "triangles": 42922
   },
   "2-top": {
    "size_mm": [
-    146,
-    101,
-    285
+    139,
+    97,
+    283
    ],
    "fits_printer": true,
    "bodies": 1,
-   "volume_cm3": 774,
-   "est_grams": 247,
+   "volume_cm3": 775,
+   "est_grams": 235,
    "est_hours_06": [
-    3.7,
-    6.2
+    3.5,
+    5.8
    ],
-   "triangles": 103910
+   "triangles": 108740
   },
   "3-flame": {
    "size_mm": [
-    17,
+    16,
     29,
-    29
+    30
    ],
    "fits_printer": true,
    "bodies": 1,
    "volume_cm3": 4,
    "est_grams": 3,
    "est_hours_06": [
-    0.1,
+    0.0,
     0.1
    ],
-   "triangles": 3212
+   "triangles": 5526
   }
  },
  "total": {
-  "est_grams": 478,
+  "est_grams": 457,
   "est_hours_06": [
-   7.2,
-   12.0
+   6.8,
+   11.4
   ]
  },
  "base_mm": [
-  115,
-  115
+  114,
+  114
  ]
 }

@@ -188,6 +188,7 @@ Checked 15 Dec from listings, not visited. Phone or WhatsApp before going.
 | 15 Dec | 8.5 Q3, the model | Downloaded No. 1 (The Kracken, STL), No. 2 (the bronze scan, USDZ) and a third file of unknown source | Print files made for No. 1 and No. 2 at 45 and 60 cm (8.7); model and size not chosen |
 | 15 Dec | 8.7 Q1, model and size | "I think we do the cleaner one at 60cm" | Yes: The Kracken's model at 60 cm (Claude's reading of "cleaner"; say if it's the bronze). Handoff written for the printer (8.7) |
 | 16 Dec | The hole as a whole | "okay great hole 1 settled" | Yes: version 2 (sections 7–8) is the design. The stroke cap moves to the course-wide questions |
+| 22 Dec | The statue's print files | "Our previous model … was too detailed or there is too many bumps and … needs to be smoothed out" (from the team member printing it) | **Right, and smoothed.** Part of the bumpiness came from Claude's own tool (`statue/README.md`). Same height, plinth and screw holes; ≈ 19 h instead of ≈ 24 h (test slice). Replace the old files |
 
 ## 6. Round 2: the island version (15 Dec)
 

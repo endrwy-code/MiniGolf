@@ -50,7 +50,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | 8 mm artificial grass | ≈ 6 m², plus carpet tape | ≈ 85 at S$13.90/m² |
 | 110 mm uPVC (cup) and a 3.6 cm foam pad | 10 cm | shared |
 | Screws: 100, 40 and 25 mm | a box of each | ≈ 15–25 |
-| Printed fillers (not designed yet) | 3 small | filament |
+| Printed fillers (designed 22 Dec; wait for the real wheels), six 4 × 30 wood screws | 3, ≈ 0.1 kg PLA | filament |
 | Zip ties (if a ball pokes through the spokes) | a pack | ≈ 3 |
 
 ### Hole 3, Loop (draft)
@@ -58,7 +58,8 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | Item | Amount | S$ |
 |---|---|---|
 | Paint: textured grey, yellow, white; clear matt varnish | small tins | ≈ 40–70 |
-| The printed loop (PETG) | ≈ 20–30 printer-hours | filament |
+| The printed loop (PETG) | ≈ 1.4 kg, ≈ 26 printer-hours | ≈ 25–35 (estimate) |
+| For the loop: M4 × 20 bolts, nuts, washers; wood screws | 9 sets; 6 of 4 × 30, 12 of 4 × 20 | ≈ 5–10 (estimate) |
 | Pool noodle (the end stop) | 1 | ≈ 3–5 |
 | Felt (taxi T1's brake) | a small piece | ≈ 3 |
 | 110 mm uPVC (cup), cleats, washers, screws | | shared |
@@ -73,7 +74,8 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 | Foam or rubber strip for the cab wall | 42 × 5, 1 cm | ≈ 3 |
 | M8 bolts, washers, wing nuts | 8 | ≈ 10 |
 | 20 mm spade or Forstner bit (pole holes) | 1 | ≈ 5–15 |
-| Filament: seat covers (≈ 18) and 6 pole flanges and caps | ≈ 17–22 printer-hours | filament |
+| Filament (PLA): 7 passengers, 18 seat covers, 6 pole caps and flanges | ≈ 1.7 kg, ≈ 30 printer-hours | ≈ 27 (estimate) |
+| For the passengers: 4 × 30 wood screws | 14 | shared |
 | Non-slip underlay under the three modules | ≈ 0.6 × 3.6 m | in the shared underlay |
 
 ### Hole 5, Arcade Board (final)
@@ -111,7 +113,8 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 110 mm uPVC (cup) and a 4.4 cm foam pad | 10 cm | shared |
 | L-brackets (4 for the bridge ends, 8 for the side boards) | 12 | ≈ 15 |
 | Paint: metallic grey (bridge), stone grey (towers) | small tins | ≈ 20–30 |
-| Filament for the two towers | ≈ 1.5–2 kg (16–24 printer-hours) | ≈ 25–35 |
+| Filament for the two towers (PLA) | ≈ 2.1 kg (≈ 32 printer-hours) | ≈ 35 |
+| 8 mm wooden dowel (towers 20, seated passengers 4, statue 2, each 39 mm); two-part epoxy | 1.2 m; 1 pack | ≈ 5–12 (estimate) |
 | Cord (the cables) and battery LED strings | 2 strings | ≈ 10–20 |
 
 ### Hole 10, Quarter pipe (estimate: keep or drop still open)
@@ -142,7 +145,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | Non-slip rug underlay | ≈ 3 m² (hole 5, and under other modules) | home shop or Daiso |
 | Carpet tape and floor tape | 2 rolls each | hardware shop |
 | Paint and varnish | red, white, metallic grey, stone grey, (hole 3: textured grey, yellow); ≈ 1 L clear satin varnish | hardware or paint shop |
-| Filament | ≈ 3 kg (statue ≈ 1, towers ≈ 1.5–2) + hole 3's loop and hole 2's fillers | the team's supplier |
+| Filament (test slice, 22 Dec) | **≈ 1.4 kg PETG** (the loop) and **≈ 4.9 kg PLA** (towers 2.1, passengers 0.9, seat covers 0.7, statue 1.0, small parts 0.2); buy a little over. Colours: `for-the-printer/README.md` | the team's supplier |
 | 16-inch wheels | 4 | Shopee (found) |
 | LED strings (battery) | 2–3 | Daiso or Shopee |
 

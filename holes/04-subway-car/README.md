@@ -1,5 +1,10 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+**Print files ready (22 Dec):** all seven passengers, the seat covers, and the pole caps and flanges, in [`for-the-printer/hole-04-subway/`](../../for-the-printer/hole-04-subway/preview.png). How to print and fit them: [`for-the-printer/README.md`](../../for-the-printer/README.md).
+- **The passengers are plain, smooth figures** in winter coats, ≈ 28 cm standing. The feet match the footprints the gates were checked against, to within 2.5 mm. ≈ 16 h for all seven (test slice), against the 27–39 h first guessed.
+- **Changed from round 4's notes:** PLA, not PETG (faster); each rider's hand is a closed ring that the pole slides through, not a clip; the feet take ordinary 4 × 30 wood screws, not M4 inserts; the two seated ones are two pieces each.
+- **The seat covers** are 18 pieces in one shape and its half, ≈ 12 h. They're the first thing to drop if printer time runs out: paint the plywood seats instead.
+
 **Status: settled (17 Dec); passengers added 18 Dec; wood released to the cutter 22 Dec.** Seven 3D-printed passengers make the slalom harder (`people-proposal.png`, drawn into `plan.png` and `plan-simple.png`). The positions are a starting point: set them in the play test with cans or boxes, then print the figures and screw them down. The wood doesn't change (3 × 12 mm, S$71.22, `for-the-carpenter/hole-04-cutting.png`). Seat covers are 3D-printed. The artwork comes from the team's ChatGPT and Canva work (`print-artwork.md`). The ball is 42.7 mm: every gap is either closed or 11 cm or more.
 
 ## Round 4 (18 Dec, applied): passengers as obstacles
@@ -28,8 +33,8 @@
 - **The touching rule** was declined on 17 Dec ("nah"). Balls will now come to rest against feet more often, but a ball can always be putted forward or sideways. Keep "as it lies"?
 
 **Still open (they don't block the wood):**
-1. Seven figures, or start with four (the three pole riders and the manspreader, ≈ 15–22 h)?
-2. Are the printer-hours OK, or should the riders be simple low-detail "commuter" figures in one or two colours, which are faster to print and read well from above?
+1. Seven figures, or start with fewer? All seven now take ≈ 16 h (22 Dec), so Claude suggests all seven.
+2. ~~Simple low-detail figures?~~ Yes (22 Dec): the team member asked for smooth models, so they're plain and one colour each.
 3. Is "as it lies" still OK with people in the car?
 
 ## Round 3: the drawing (Claude's proposal from the round 2 answers)

@@ -52,12 +52,12 @@ Drawing: `plan.png`. Cutting: `for-the-carpenter/hole-02-cutting.png`.
 - **Wheels:** four 16-inch wheels with tyres from the Shopee SG shop the team member found (S$19.90–29.90 each).
   - Ask the seller for front wheels, whether a tube is included, and delivery by 18–20 Dec.
   - When they come, check that a ball can't poke through the spokes at grass level. Zip ties fix it.
-- **Printed fillers:** three small ones (≈ 6 × 4 × 10) between the rail and the tyre of W1, W3 and W4, so a ball can't wedge there. **Not designed yet.**
+- **Printed fillers:** three small ones (≈ 6 × 4 × 10) between the rail and the tyre of W1, W3 and W4, so a ball can't wedge there. **Designed 22 Dec for the plan's wheel size** (`for-the-printer/hole-02-wheels/`: a wedge shaped to the tyre, held by two 4 × 30 screws through the rail). **Don't print it until the real wheels are measured:** give Claude three numbers in cm (the wheel's width across, the tyre's width, and the gap from the rail to the tyre at hub height) and it re-makes the file.
 
 ## Still to do
 
 1. Order the four wheels on Shopee (who, and by when?).
 2. Measure them, then cut the slots (37 × 6 as drawn) and fit the guides.
-3. Design and print the three fillers.
+3. Print the three fillers (≈ 2 h), once the wheels are measured and the file is re-made to fit.
 4. The New York touch (later).
 5. For the whole course, still proposed: a coloured ball for each player in a group, and "a ball knocked by another goes back".

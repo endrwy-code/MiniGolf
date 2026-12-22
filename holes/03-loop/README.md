@@ -6,6 +6,8 @@
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
+**The loop's print files are ready (22 Dec):** [`for-the-printer/hole-03-loop/`](../../for-the-printer/hole-03-loop/preview.png), ≈ 26 h and 1.4 kg of PETG (test slice). How to print, test and assemble it: [`for-the-printer/README.md`](../../for-the-printer/README.md).
+
 ## Decided by the team member (17 Dec)
 
 - **A New York street:** the road is painted wood, not carpet.
@@ -31,7 +33,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Road | Painted plywood: textured grey, a yellow dashed centre line, a white crosswalk at the tee, clear matt varnish |
 | Tee | Centre line, 30 from the back rail |
 | Funnel | 105–150, narrowing to the loop's 11 cm mouth. Both walls are cut 60 long with square ends (22 Dec); mark the angled ends against the real loop and trim them at the build (≈ 48 left, ≈ 54 right) |
-| Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
+| Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the right. Printed in PETG (two base halves and four quarters, 22 Dec), its floor flush with the road. The lips slope out at 40° instead of standing upright, so the quarters print on their sides with no supports and the ball drifts back to the middle |
 | Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 245 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 295 (left rail). 50 apart |
 | Cup | At the very end, behind both taxis: 312 from the back rail, 17 right of centre |
 | End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
@@ -40,7 +42,8 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **Plywood:** 2 × 12 mm, S$47.48. Cutting diagram: `for-the-carpenter/hole-03-cutting.png`; parts list in `for-the-carpenter/README.md`.
 - **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
-- **Printing:** the loop only, ≈ 20–30 printer-hours in PETG. The taxis are plywood.
+- **Printing:** the loop only, ≈ 26 printer-hours in PETG (test slice). The taxis are plywood.
+- **For the loop:** 9 sets of M4 × 20 bolts, nuts and washers; 6 wood screws 4 × 30 and 12 of 4 × 20.
 - **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
 
 ## Still to check

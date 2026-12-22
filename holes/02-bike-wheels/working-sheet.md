@@ -177,6 +177,7 @@ Everything here is Claude's general bike knowledge, not checked against a suppli
 | 16 Dec | R2-6. Car boot and the 6 cm rips | OK; asked what "rip" means | Explained in 8.7 |
 | 16 Dec | R3. Do the wheels need stands? | Asked | No: the slot and the floor hold them, with two guide strips under each slot (8.4) |
 | 16 Dec | Version 3 as a whole (size 122 × 487, 10 cm deck, layout) | "Hole 2 is OK" | **Yes: settled.** Cut it. The coloured-ball and knocked-ball rules (8.2) weren't answered separately, so they stay proposed |
+| 22 Dec | The three fillers (8.4) | "Generate the rest of our 3D models" | Designed to the plan's wheel: 60 × 28 × 92 mm, a wedge following the tyre, two screws through the rail. **Not to be printed until a real wheel is measured** (`tools/make_hole02_print.py` takes the three numbers) |
 
 ## 6. Round 2: the answers and version 2 (16 Dec)
 

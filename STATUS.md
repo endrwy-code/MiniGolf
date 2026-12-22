@@ -5,6 +5,8 @@
 - **If the 18 Dec list already went to the cutter,** page 1's five changes matter, above all hole 5's side boards (2A) and base (1A).
 - Only if the cutter wants the cutting steps for each sheet: [Rev 10, 37 pages](for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev10.pdf).
 
+**For the printer: every print file is ready (22 Dec), in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the bridge towers, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, with no supports. In all ≈ 108 h (test slice), and about 156 h are left before Tuesday's play test, so **start the loop tonight.** Only hole 2's fillers wait, for the real wheels.
+
 **For the builders:** a step-by-step manual for each hole and a sheet of build checks, in [`docs/building-manuals/`](docs/building-manuals/). They have no tool behind them, so they don't follow later changes: where one differs from the hole's `README.md`, the README is right. Known so far: hole 3's funnel walls now come 600 long, and the base notches and cup sizes the manuals ask you to check are settled.
 
 Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't.** Both team members' Claude sessions read it from `main` and push every change straight back (`CLAUDE.md`, Git). Each hole's details are in its folder's `README.md`.
@@ -42,13 +44,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | # | Hole | Design settled | Cut list | Wood bought + cut | Other parts bought | 3D prints | Built | Dressed (paint, glow, sign) | Play-tested | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, 15–25 h | ⬜ | ⬜ | ⬜ | Wood in batch A of the combined order; start the statue print |
-| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers (not designed) | ⬜ | ⬜ | ⬜ | Order the wheels today; wood in batch A |
-| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop 20–30 h + 2 base halves (print and test the loop first) | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop: only its notch in the two module tops (3·A1, 3·A2) waits for it (wood released 22 Dec) |
-| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ seat covers ≈ 15–20 h (decided: printed), pole caps ≈ 2 h | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B (no wood change). **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): find models, print one to time it, set positions in the play test |
+| 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, ≈ 19 h: **files smoothed 22 Dec** | ⬜ | ⬜ | ⬜ | Wood in batch A of the combined order; print the statue straight after hole 3's loop |
+| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers, ≈ 2 h: designed 22 Dec, re-made once the wheels are measured | ⬜ | ⬜ | ⬜ | Order the wheels today; wood in batch A |
+| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop: only its notch in the two module tops (3·A1, 3·A2) waits for it (wood released 22 Dec) |
+| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21); wood in batch B (no wood change). **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood in batch A |
 | 6 | Pipes | ✅ 17 Dec: round 4, its build and the 4 play fixes (`holes/06-pipes/final.png`) | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ uPVC ≈ 1.8 m, grass | – | ⬜ | ⬜ | ⬜ | Buy the 110 mm pipe; wood in batch A; build and test the pipe box first |
-| 7 | Bridge | ✅ 18 Dec: level, no walls, Brooklyn Bridge 180 × 20, painted plywood, printed towers; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 2 × 12 mm, S$47.48 (redrawn 18 Dec) | ⬜ | ⬜ grass, uPVC (no felt or edging now) | ⬜ 2 towers, 16–24 h | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`). Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
+| 7 | Bridge | ✅ 18 Dec: level, no walls, Brooklyn Bridge 180 × 20, painted plywood, printed towers; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 2 × 12 mm, S$47.48 (redrawn 18 Dec) | ⬜ | ⬜ grass, uPVC (no felt or edging now) | ⬜ 2 towers, ≈ 32 h: **files ready 22 Dec** | ⬜ | ⬜ | ⬜ | Wood in batch B; towers printed or plywood (`look.png`). Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
 | 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | 🟡 Rev 08 proposal: B7 + B8, 2 × 12 mm, S$47.48 | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Answer the 5 questions, then the full-size mock-up |
 | 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
@@ -112,10 +114,15 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 | | Task | Who | By |
 |---|---|---|---|
-| ⬜ | Hole 1's statue: start now (`holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | Start Thu 17 |
-| ⬜ | Hole 3's loop (≈ 42, PETG): print it and test it with a ball, then give the cutter the go-ahead for its notch (3·A1, 3·A2) | | Mon 21 |
-| ⬜ | Hole 2's three fillers: design them after measuring the wheels, then print | | Wed 23 |
-| ⬜ | Hole 7's towers (design settled 17 Dec) | | Thu 24 |
+| ✅ | Model every printed part and smooth the statue (22 Dec): `for-the-printer/README.md` | Claude | Tue 22 |
+| ⬜ | Say which hotend the printer has (0.6 mm is what the hours assume; 0.4 mm takes 1.5–1.8 times as long), and which filament is in hand: ≈ 1.4 kg PETG and 4.9 kg PLA are needed | | Tue 22 |
+| ⬜ | 1. Hole 3's loop (≈ 26 h, PETG): print it and test it with a ball | | Start Tue 22 |
+| ⬜ | **Decide: let the cutter cut the loop's notch now?** Claude's suggestion. The printed base is made to fit it (23 × 27 a side), so its size won't change. If the loop fails its test, the two cut-out pieces go back in on the same cleats and the road is whole again | | Wed 23 |
+| ⬜ | 2. Hole 1's statue, the smoothed files (≈ 19 h; `holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | After the loop |
+| ⬜ | 3. Hole 4's pole caps and passengers (≈ 17 h) | | Sat 26 |
+| ⬜ | 4. Hole 7's towers (≈ 32 h) | | Mon 28 |
+| ⬜ | 5. Hole 4's seat covers (≈ 12 h): the first to drop if hours run short | | Mon 28 |
+| ⬜ | Hole 2's three fillers (≈ 2 h): measure a wheel (across, tyre width, gap to the rail at hub height), tell Claude, then print | | When the wheels come |
 
 ### Building
 
@@ -136,19 +143,20 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
 | ⬜ | Transport: a van or small lorry for the volume (several m³: hole 2's four 122 × 122 × 20 modules, the 122 × 122 island, hole 5's 151 × 82 × 38 ramp box, hole 4's three car modules); the longest pieces are hole 7's bridge (180 × 20 × 11) and side boards (180 × 20.8) and hole 3's module 1 (173 × 61 × 20). Check The Yard's doors and lift for the 122 × 122 modules. The plywood itself is the merchant's delivery | | Mon 28 |
 
-## Printer hours (all estimates)
+## Printer hours
 
-About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`).
+Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Studio's slice is the real number. From the evening of 22 Dec to the play test on Tue 29 is ≈ 156 h.
 
 | Hole | Part | Hours | Status |
 |---|---|---|---|
-| 1 | Statue, 60 cm, three pieces plus pins, ≈ 1 kg | 15–25 | ⬜ settled; ready to print |
-| 3 | Loop ≈ 42, 4 quarters + 2 base halves (23 × 27 × 1.2) in PETG, one solid colour, 0.6–1 kg | 20–30 | ⬜ settled; ready to model and print |
-| 7 | Two towers | 16–24 | ⬜ design settled; model them |
-| 2 | Three fillers, about 6 × 4 × 10 | small | ⬜ not designed |
-| 4 | Seat covers (≈ 18 pieces) + 6 pole flanges and caps | 17–22 | ⬜ settled 17 Dec; model them |
-| 4 | Passengers, 7 figures (18 Dec; start with 4 if hours run short) | 27–39 | ⬜ find models; print one and time it |
-| **Planned so far** | | **≈ 95–140** with hole 4's passengers (hole 3's taxis are plywood now, not printed) | Leaves ≈ 10–105 h for the other holes and signs. The H2C is the bottleneck: start the statue now |
+| 3 | Loop ≈ 42, 4 quarters + 2 base halves in PETG, one solid colour, ≈ 1.4 kg | ≈ 26 | ⬜ files ready; print first |
+| 1 | Statue, 60 cm, smoothed, ≈ 1 kg | ≈ 19 | ⬜ files ready |
+| 4 | Pole caps and flanges, 6 of each | ≈ 1 | ⬜ files ready |
+| 4 | Passengers, 7 smooth figures, ≈ 0.9 kg | ≈ 16 | ⬜ files ready |
+| 7 | Two towers, ≈ 2.1 kg | ≈ 32 | ⬜ files ready |
+| 4 | Seat covers, 18 pieces, ≈ 0.7 kg | ≈ 12 | ⬜ files ready; first to drop |
+| 2 | Three fillers | ≈ 2 | ⬜ waits for the real wheels |
+| **In all** | 6.3 kg (1.4 PETG, 4.9 PLA) | **≈ 108** | ≈ 70% of the hours left, Christmas Day included. One failed long plate or a late start costs the towers or the seat covers |
 
 ## Money
 
@@ -253,6 +261,7 @@ About 150–200 printer-hours are realistic before 29 Dec (`docs/printer-h2c.md`
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
 | `for-the-carpenter/` | The plywood order and every cut. **Hand over `cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf` only**; the rest is what it's made from |
+| `for-the-printer/` | Every 3D print file in printing order, with settings, hardware and assembly (22 Dec). The statue's own files stay in `holes/01-statue-of-liberty/statue/` |
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |

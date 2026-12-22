@@ -2,7 +2,9 @@
 
 **For:** the team member printing the statue on the team's Bambu Lab H2C, and their Claude. Load this file into your Claude chat along with the 3MF files.
 
-**From:** Claude (Claude Code) for the team, 15 Dec 2026. A team member checks it before anyone relies on it.
+**From:** Claude (Claude Code) for the team, 15 Dec 2026, updated 22 Dec with the smoothed files. A team member checks it before anyone relies on it.
+
+**New on 22 Dec: these are smoothed files.** You said the first ones were too detailed and bumpy. The robe now has soft, broad folds, the crown's spikes are plain cones, and the little knobs are gone. **Delete the old files, and don't mix old and new pieces:** the cut moved 3 mm.
 
 **Internal:** keep these files and this note within the team.
 
@@ -54,14 +56,14 @@ You're helping a team member slice and print four ready-made files in Bambu Stud
 
 | File | Piece | Size (W × D × H, mm) | Stands on | Filament (estimate) | Time on 0.6 mm (estimate) |
 |---|---|---|---|---|---|
-| `liberty-kracken-60cm-1-bottom.3mf` | Plinth up to the hips: 3 screw pilot holes underneath, 2 dowel holes on top | 168 × 153 × 257 | Her plinth | ≈ 630 g | ≈ 9–16 h |
-| `liberty-kracken-60cm-2-top.3mf` | Hips up to the torch cup, with the tablet, the head and the raised arm: 2 dowel holes underneath, 1 pin hole on top of the torch cup | 194 × 133 × 303 | Its flat cut face | ≈ 350 g | ≈ 5–9 h |
-| `liberty-kracken-60cm-3-flame.3mf` | The flame: a pin hole underneath | 22 × 39 × 39 | Its flat cut face | ≈ 6 g | under 15 min |
+| `liberty-kracken-60cm-1-bottom.3mf` | Plinth up to the hips: 3 screw pilot holes underneath, 2 dowel holes on top | 153 × 153 × 254 | Her plinth | ≈ 570 g | ≈ 10 h |
+| `liberty-kracken-60cm-2-top.3mf` | Two objects. The top: hips up to the torch cup, with the tablet, the head and the raised arm: 2 dowel holes underneath, 1 pin hole on top of the torch cup. And the tablet's bottom corner, a small piece to glue on | 186 × 130 × 303, and 39 × 35 × 12 | Their flat cut faces | ≈ 440 g | ≈ 8.6 h |
+| `liberty-kracken-60cm-3-flame.3mf` | The flame: a pin hole underneath | 21 × 38 × 40 | Its flat cut face | ≈ 6 g | ≈ 20 min |
 | `liberty-kracken-60cm-4-pins.3mf` | 3 dowels, 8 × 39 mm (2 plus a spare), and 2 flame pins, 4 × 13 mm (1 plus a spare) | small | Lying flat (they have a small flat underneath) | a few g | minutes |
 | `drill-template.pdf` | 1:1 A4 template for fixing her to the bumper (section 7) | | | | |
 | `preview.png` | What she should look like, assembled and in pieces | | | | |
 
-**In all:** ≈ 1 kg of filament and ≈ 15–25 h of printing on the 0.6 mm hotend (estimate).
+**In all:** ≈ 1 kg of filament and ≈ 19 h of printing on the 0.6 mm hotend. That's a test slice in PrusaSlicer with H2C-like limits, tree supports on; Bambu Studio's slice is the real number. The first files took 23.7 h the same way.
 
 **Check on import:**
 - Each piece should come in at the sizes in the table.
@@ -84,7 +86,7 @@ You're helping a team member slice and print four ready-made files in Bambu Stud
    | Plate | What goes on it | Filament |
    |---|---|---|
    | 1 | Bottom | Green |
-   | 2 | Top | Green |
+   | 2 | Top, with the tablet's small corner beside it | Green |
    | 3 | Flame and pins together | Flame colour (the pins are hidden, so any colour works) |
 
 3. **Filament:** PLA.
@@ -119,7 +121,7 @@ The team may do this part. It's here so it all stays in one place.
 1. **Dowels:** use the printed pins, or 8 mm wooden dowel from a hardware shop cut to 39 mm. Wood is stronger.
 2. **Glue:**
    - **The cut:** two-part 5-minute epoxy.
-   - **The flame:** superglue.
+   - **The flame, and the tablet's bottom corner:** superglue.
    - **Lining up:** check she's straight from the front and from the side, tape her, and leave her overnight before handling her hard.
 3. **The seam:** it runs through the robe folds. Leave it, or fill it and touch it up with paint.
 4. **Fixing her to the bumper** with `drill-template.pdf`. The bumper's top is a 12 mm plywood disc that fits inside the top of the pipe.

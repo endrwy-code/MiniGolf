@@ -8,6 +8,7 @@ A DIY indoor mini golf course for a New York countdown party on Thu 31 Dec 2026 
 |---|---|
 | [`STATUS.md`](STATUS.md) | The source of truth |
 | [`for-the-carpenter/`](for-the-carpenter/README.md) | The plywood order and every cut list and cutting diagram ([all holes as one picture](for-the-carpenter/all-holes.png)) |
+| [`for-the-printer/`](for-the-printer/README.md) | Every 3D print file, in the order to print them, with settings and how to put them together |
 | [`holes/`](holes/) | One folder per started hole, each with a short `README.md` (the current design), a `working-sheet.md` (the full reasoning and answers) and drawings: [1 Statue of Liberty](holes/01-statue-of-liberty/README.md), [2 Bike wheels](holes/02-bike-wheels/README.md), [5 Arcade Board](holes/05-arcade-board/README.md), [6 Pipes](holes/06-pipes/README.md), [7 Bridge](holes/07-bridge/README.md), [8 Midnight Pinball](holes/08-midnight-pinball/README.md) |
 | [`venue/`](venue/README.md) | The Yard to scale, measured vs estimated |
 | [`docs/`](docs/) | [The team's deck](docs/team-deck.md), [design rules](docs/design-rules.md), [the printer](docs/printer-h2c.md), [the brief and decision log](docs/project-brief.md) |
@@ -25,6 +26,7 @@ python3 tools/check.py --redraw --all   # re-runs every drawing tool (about 8 mi
 python3 tools/check.py                  # fast checks: links, tools compile, no secrets (GitHub runs this on every push)
 python3 tools/make_all_drawings.py      # the printable bundle, docs/all-drawings.pdf (dated, so run it by hand)
 python3 tools/make_statue.py            # hole 1's statue print files (needs tools/requirements-3d.txt)
+python3 tools/make_hole03_print.py      # the other print files: also hole02, hole04 and hole07 (same requirements)
 ```
 
 PNGs need node and Playwright, which are pre-installed in Claude's cloud sessions.

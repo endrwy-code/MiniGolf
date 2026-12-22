@@ -4,6 +4,8 @@
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
+**The towers' print files are ready (22 Dec):** [`for-the-printer/hole-07-towers/`](../../for-the-printer/hole-07-towers/preview.png). Plain smooth stone, five pieces a tower, no supports. **They take ≈ 32 h and 2.1 kg for both (test slice), about twice the first guess,** so they come after the loop, the statue and hole 4's passengers. The bridge plays without them; the plywood towers in `look.png` are the fallback, but their arches are curves, which the cutter doesn't cut.
+
 ## Round 2 (18 Dec, applied): drop the river, one width, and how wide the bridge should be
 
 **The team member:**
@@ -59,7 +61,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 | Goal platform | 110 long × 80 wide, top 10 above the floor, rails 10 high |
 | Cup | ⌀ 10.8, 55 past the end of the bridge, on the centre line |
 | Side boards | Two, 180 × 20.8, 12 mm plywood, standing on the floor in line with the platforms' rails. The floor between them is bare (a dark felt strip 180 × 80 is optional) |
-| Towers | Brooklyn Bridge style, 36 wide × 12 deep × 46 above the deck; two arches 7.5 wide; printed, or plywood (`look.png`) |
+| Towers | Brooklyn Bridge style, 36 wide × 12 deep × 46 above the deck; two arches 7.5 wide; printed, or plywood (`look.png`). The printed arches are a little more pointed than drawn, so they need no supports; the cornice sticks out 0.7 at the top |
 | Cables and lights | String cables, with a battery LED string along each main cable |
 
 Drawing: `plan.png`.

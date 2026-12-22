@@ -11,6 +11,7 @@
 | 17 Dec | Team member | Round 2 answers: floor printed; poles "okay but go for it" (Claude chooses); size: "is it proportionate?" → Claude drew 60 × 360 (6 : 1) in round 3. |
 | 22 Dec | Claude | Correction: the 9 cm cup sleeve plus the 1.2 ply bottom made 10.2, but there's only 10 from the deck's top to the room floor. Now 8.6 + 1.2 = 9.8, with 2.2 foam: 6.4 deep. The wood is unchanged |
 | 22 Dec | Team member | "Release holes 3, 4 and 7": the wood can be cut now, without waiting for hole 3's loop test. Three of the four S1 seat blocks come last, from the piece of sheet B4 kept for hole 7's D2 |
+| 22 Dec | Team member | "Generate the rest of our 3D models", and smooth, not bumpy. Claude made the seven passengers, seat covers, caps and flanges as plain smooth shapes (`tools/make_hole04_print.py`, round 5 below) |
 
 ## Round 1 (17 Dec): Claude's reading and check
 
@@ -85,3 +86,12 @@ The subway car fixes both. The check is in `README.md`.
 - **Hours:** 4 × 4–6 h + 2 × 3–4 h + 5–7 h ≈ 27–39 h (estimate, not sliced).
 - **Not decided:** awaiting the round 4 answers.
 - **18 Dec, applied** (the team member: "update all the plans with what we have discussed"): the seven passengers are drawn into `plan.png` and `plan-simple.png`. No wood change. The ball is confirmed as 42.7 mm (Decathlon), and the gaps were checked for it. The figure count, the printer-hours and "as it lies" are still open, but they don't block cutting.
+
+### Round 5 (22 Dec): the printed parts
+
+- **The files:** `for-the-printer/hole-04-subway/`, made by `tools/make_hole04_print.py`. Footprints come from `CAST` and are checked at ball height against it.
+- **Style:** smooth commuters in long winter coats, because the statue came out too bumpy. Coats and boots are solid to the floor, so no ball can stick between feet. No pointed hats: over a long coat they read as a hood.
+- **Riders:** the hand is a closed ring; the pole slides down through it. Their hand hole is 50 mm from the figure's middle, so place each figure by its pole (that puts it 5 mm from `CAST`'s position, which makes no difference to the gates).
+- **Seated:** legs and body are separate pieces, each with a flat bottom, joined by two 8 mm dowels.
+- **Seat covers:** 306 × 67 mm, four seats each; 14 full ones and 4 halves.
+- **Test slice (0.6 mm hotend):** passengers ≈ 16 h, covers ≈ 12 h, caps and flanges ≈ 1 h.

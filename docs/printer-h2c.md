@@ -41,6 +41,10 @@
 
 ## What it means for the course
 
+- **22 Dec: every print file is made.** They're in [`for-the-printer/`](../for-the-printer/README.md), in the order to print them, with settings and test-sliced hours. Where that page and this note differ, that page is right.
+- **Slicing showed the early guesses were partly wrong.** The towers take ≈ 32 h, not 16–24. The passengers take ≈ 16 h, not 27–39. The statue takes ≈ 19 h.
+- **Each nozzle reaches only 305 of the bed's 330 mm.** So Claude's plates stay within the middle 280 mm, which both should reach.
+
 - **Pieces up to about 30 × 32 × 32 cm in one print** (the sheet's 305 × 320 × 325 mm, less a margin). Anything bigger is printed in pieces with pegs and glued. Design props to split where a seam won't show (a waist, a hem, under a lid).
 - **Keep it in an air-conditioned room.** Bambu rates it for 10–30 °C, and a closed store room in Singapore can go over 30 °C.
 - **Long prints are less of a gamble than on older printers.** It recovers from a power cut, and you can watch a print on the phone app's camera. Still watch the first layers before leaving it overnight.
@@ -48,7 +52,7 @@
   - **Simplest:** print a small part in its own colour as a separate piece and glue it on, like the statue's flame.
   - **With the AMS:** a print can also change colour mid-print with little waste, but every hotend in that print must be the same size.
 - **Use the 0.6 mm hotend for big props.** It runs faster and thicker, so parts are tougher and print quicker, and the detail loss doesn't show at 1–3 m. Keep the 0.4 for small, detailed parts.
-- **Printer-hours are the real limit (Claude's estimate):**
+- **Printer-hours are the real limit (Claude's estimate of 15 Dec; the current figures are in `for-the-printer/`):**
   - **The window:** from 16 Dec to about 29 Dec is 14 days. At up to about 20 hours a day, that's about 280 printer-hours at the very most.
   - **Realistically:** allow for failed prints, plates waiting to be cleared and nobody home. Plan on **about 150–200 printer-hours for the whole course.**
   - **Hole 1's share:** its statue (The Kracken's model at 60 cm, decided 15 Dec) takes about 15–25 h on the 0.6 mm hotend. Those are estimates for the actual print files (`holes/01-statue-of-liberty/statue/`, sheet §8.7); slicing gives the real number.

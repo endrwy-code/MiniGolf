@@ -1,0 +1,142 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "arch_springs_at_mm": 268,
+ "plates": [
+  {
+   "file": "for-the-printer/hole-07-towers/hole-07-towers-1-piers.3mf",
+   "title": "Hole 7 towers: all the piers for both towers",
+   "copies": 1,
+   "plate_mm": [
+    228,
+    249,
+    268
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 4,
+   "slice": {
+    "hours": 14.6,
+    "grams": 953,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "outer-pier-1": {
+     "size_mm": [
+      80.0,
+      120.0,
+      268.0
+     ],
+     "contact_cm2": 95.6,
+     "overhang_cm2": 2.6,
+     "volume_cm3": 2381.9,
+     "triangles": 3168
+    },
+    "outer-pier-2": {
+     "size_mm": [
+      80.0,
+      120.0,
+      268.0
+     ],
+     "contact_cm2": 95.6,
+     "overhang_cm2": 2.6,
+     "volume_cm3": 2381.9,
+     "triangles": 3168
+    },
+    "outer-pier-3": {
+     "size_mm": [
+      80.0,
+      120.0,
+      268.0
+     ],
+     "contact_cm2": 95.6,
+     "overhang_cm2": 2.6,
+     "volume_cm3": 2381.9,
+     "triangles": 3168
+    },
+    "outer-pier-4": {
+     "size_mm": [
+      80.0,
+      120.0,
+      268.0
+     ],
+     "contact_cm2": 95.6,
+     "overhang_cm2": 2.6,
+     "volume_cm3": 2381.9,
+     "triangles": 3168
+    },
+    "middle-pier-1": {
+     "size_mm": [
+      50.0,
+      114.0,
+      200.0
+     ],
+     "contact_cm2": 57.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 1134.7,
+     "triangles": 1564
+    },
+    "middle-pier-2": {
+     "size_mm": [
+      50.0,
+      114.0,
+      200.0
+     ],
+     "contact_cm2": 57.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 1134.7,
+     "triangles": 1564
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-07-towers/hole-07-towers-2-tops.3mf",
+   "title": "Hole 7 towers: the top of one tower (print this plate TWICE)",
+   "copies": 2,
+   "plate_mm": [
+    187,
+    277,
+    200
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 4,
+   "slice": {
+    "hours": 8.7,
+    "grams": 562,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "top-half-1": {
+     "size_mm": [
+      187.0,
+      134.0,
+      200.0
+     ],
+     "contact_cm2": 114.1,
+     "overhang_cm2": 8.7,
+     "volume_cm3": 3666.0,
+     "triangles": 2914
+    },
+    "top-half-2": {
+     "size_mm": [
+      187.0,
+      134.0,
+      200.0
+     ],
+     "contact_cm2": 114.1,
+     "overhang_cm2": 8.7,
+     "volume_cm3": 3666.0,
+     "triangles": 2914
+    }
+   }
+  }
+ ]
+}
