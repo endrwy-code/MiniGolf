@@ -9,6 +9,7 @@
 | 17 Dec | Team member | The touching rule: "nah" (declined; Claude's why: a ball against a wall or pole leaves no room for a backswing). Seat covers printed: agreed. Artwork: Claude gives the prompts; the team may send the ChatGPT images for Claude to lay out. "Then this hole should be OK." |
 | 17 Dec | Team member | Round 3 answers: plan "sure" (settled); the touching rule: "why?"; seat covers 3D-printed "so it has some texture"; artwork via ChatGPT (Claude writes the prompts, `print-artwork.md`), print shops near Paya Lebar; what is floor vinyl printing? |
 | 17 Dec | Team member | Round 2 answers: floor printed; poles "okay but go for it" (Claude chooses); size: "is it proportionate?" → Claude drew 60 × 360 (6 : 1) in round 3. |
+| 22 Dec | Claude | Correction: the 9 cm cup sleeve plus the 1.2 ply bottom made 10.2, but there's only 10 from the deck's top to the room floor. Now 8.6 + 1.2 = 9.8, with 2.2 foam: 6.4 deep. The wood is unchanged |
 
 ## Round 1 (17 Dec): Claude's reading and check
 

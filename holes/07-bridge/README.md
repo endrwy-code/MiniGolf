@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and the new cutter PDF is Rev 10. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
+**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and it waits with hole 3 for the loop test. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -24,7 +24,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
   - it saves the 180 × 130 felt and the second roll of lawn edging;
   - the hole is 0.5 m narrower.
 - **The floor between the boards:** leave it bare, or lay a dark strip of felt (180 × 80) so it reads as "the drop". Optional.
-- **Wood (checked 18 Dec):** the two side boards are new and the goal platform shrinks. It's still 2 sheets of 12 mm, laid out by hand in `hole-07-cutting.png`. The combined order is still 17 + 2 sheets (Rev 10).
+- **Wood (checked 18 Dec):** the two side boards are new and the goal platform shrinks. It's still 2 sheets of 12 mm, laid out by hand in `hole-07-cutting.png`. The combined order is still 17 + 2 sheets.
 
 **Is 20 cm the right width? Partly: it's on the hard side of medium.** These are estimates from the 17 Dec table, using the same aim spread (party guests ±3–4°, a guess) and hole 1's rule (a fall costs 2 strokes):
 
@@ -45,20 +45,20 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 3. ~~Bridge 25 wide, or 20 with the tee moved forward?~~ **Answered 18 Dec: keep 20** (team member: "20cm is good, since a golf ball is 37mm"). Claude's correction: a golf ball is 42.67 mm across, the rules' minimum. Ball size also doesn't change whether it falls: the ball stays on while its centre is over the deck. The decision stands anyway: 20 plays hard rather than medium (≈ 3.9 average, an estimate). If the play test says it's too hard, the fix needs no recut: move the tee to 10 before the bridge.
 4. "More of the bridge": **kept at 180.** Say so if you meant a longer bridge.
 
-## The reading (round 1)
+## The design now
 
 - **The shot:** putt from "Brooklyn", a tee platform, across a narrow level bridge with no rails to "Manhattan", the goal platform. Line is everything.
-- **Falling off:** the ball drops into the "East River" (blue felt on the floor): +1 stroke, and replay from where you played (hole 1's rule).
+- **Falling off:** the ball drops to the floor between the side boards: +1 stroke, and replay from where you played (hole 1's rule).
 - **Why it's good:** it's the opposite of hole 1. Hole 1 tests pace; this tests line.
 
-| Part | Size (cm, a proposal) |
+| Part | Size (cm) |
 |---|---|
-| Overall | ≈ 360 × 132, about hole 1's size. On the deck's plan it's just below hole 1 |
+| Overall | 362.4 × 82.4, one width. On the deck's plan it's just below hole 1 |
 | Tee platform | 70 long × 80 wide, top 10 above the floor, rails 10 high. A hollow plywood box like hole 1's island |
 | Bridge deck | 180 long × **20 wide** (17 Dec), no rails, its top flush with the grass. Painted plywood, metallic grey |
-| Goal platform | 110 long × 100 wide, top 10 above the floor, rails 10 high |
+| Goal platform | 110 long × 80 wide, top 10 above the floor, rails 10 high |
 | Cup | ⌀ 10.8, 55 past the end of the bridge, on the centre line |
-| River | Blue felt, 180 × 130, with 10 cm lawn edging along both sides |
+| Side boards | Two, 180 × 20.8, 12 mm plywood, standing on the floor in line with the platforms' rails. The floor between them is bare (a dark felt strip 180 × 80 is optional) |
 | Towers | Brooklyn Bridge style, 36 wide × 12 deep × 46 above the deck; two arches 7.5 wide; printed, or plywood (`look.png`) |
 | Cables and lights | String cables, with a battery LED string along each main cable |
 
@@ -66,15 +66,15 @@ Drawing: `plan.png`.
 
 ## The build (17 Dec, `working-sheet.md` §6)
 
-- **Three pieces:** the tee platform (71.2 × 82.4 outside), the bridge (180 × 20, one piece, painted metallic grey) and the goal platform (111.2 × 102.4). 362.4 long; the river 130 wide.
+- **Three pieces:** the tee platform (71.2 × 82.4 outside), the bridge (180 × 20, one piece, painted metallic grey) and the goal platform (111.2 × 82.4), with a side board S1 on each side of the bridge. 362.4 long.
 - **Heights:** platform tops 10, grass 10.8, the bridge's top level with the grass at 10.8; rails 20.8.
-- **Plywood:** 2 sheets of 12 mm, S$47.48. **Also:** a 1 × 2 m piece of grass, blue felt 180 × 130, a second roll of lawn edging, the cup sleeve and pad, paint, cord and LED strings.
+- **Plywood:** 2 sheets of 12 mm, S$47.48. **Cut last:** the bridge's ribs D2 and spacers D3, all five to one height, once the grass is measured. **Also:** a 1 × 2 m piece of grass, the cup sleeve and pad, paint, cord and LED strings.
 - **Reviewed:** no blockers; five fixes in the build notes. The big one: **level the bridge across its width at set-up**, since a 0.5° tilt drifts a ball about 10 cm, nearly off the deck.
 
-Drawings: `look.png` (how it looks and how to make it, with a plywood tower), `build.png` (how it's built), `plan.png` (round 1). Cutting: `for-the-carpenter/hole-07-cutting.png`.
+Drawings: `look.png` (how it looks and how to make it, with a plywood tower), `build.png` (how it's built), `plan.png` (from above). Cutting: `for-the-carpenter/hole-07-cutting.png`.
 
 ## Questions (`working-sheet.md` §4)
 
 All eight answered on 17 Dec (`working-sheet.md` §5): also printed towers with the arches above the deck, hole 1's water rule, a ball stopped on the bridge played where it lies, rectangular platforms, placed below hole 1. The bridge was then narrowed to 20 cm, so no tape test is needed before cutting.
 
-**Kept after the review (17 Dec):** a ball stopped on the bridge is played where it lies. It can be 65 cm from the edge, so players may step onto the taped-down felt to reach it.
+**Kept after the review (17 Dec):** a ball stopped on the bridge is played where it lies. Since 18 Dec it's ≈ 41 cm from the side at most, so nobody needs to step inside.

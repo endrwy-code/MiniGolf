@@ -16,10 +16,10 @@ The full reasoning, every round and the answers log are in `working-sheet.md`; s
 
 | Part | Size |
 |---|---|
-| Overall | 359 long × 164 wide |
+| Overall | 367 long × 164 wide (8 longer since the island became an octagon, 18 Dec) |
 | Lane | 60 wide inside the rails, on a 12 mm base flat on the floor. The tee is 30 from the back rail, then 120 flat to the ramp. Rails 10 high |
 | Ramp | 75 long, standing on the floor; it rises 8.8 to the island (≈ 6.7°). Its walls are 11.2 tall at the foot and 20 at the island |
-| Island | **An octagon (18 Dec, no curves):** 120 × 120 with each corner cut off at 45° (30 along each edge), so the sides are 60 and 42.4; the ramp meets a 60 side. Top 10 above the floor (a 12 mm top on 8.8 cm ribs, centred), hollow. Seven flat 3.6 mm skirt faces (three 60 × 10, four 42.4 × 10) round it instead of the bent band. The hole is 8 cm longer (367) |
+| Island | **An octagon (18 Dec, no curves):** 120 × 120 with each corner cut off at 45° (30 along each edge), so the sides are 60 and 42.4; the ramp meets a 60 side. Top 10 above the floor (a 12 mm top on 8.8 cm ribs, centred), hollow. Seven flat 3.6 mm skirt faces (three 60 × 10, four 42.4 × 10) round it instead of the bent band. |
 | Statue | The Kracken's model (CC BY 4.0, credit at the hole), printed 60 cm tall in three pieces on the H2C. It stands on a bumper made from 10 cm of 160 mm PVC pipe; the torch is ≈ 80 above the floor |
 | Cup | ⌀ 10.8, centre 35 behind the statue's centre; a 110 mm uPVC sleeve 6.4 deep |
 | Water | A ring 20 wide at floor level (blue felt), with 10 cm lawn edging round it |

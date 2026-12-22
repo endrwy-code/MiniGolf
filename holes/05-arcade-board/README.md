@@ -32,9 +32,9 @@ The full reasoning (four ideas, the physics, the review) is in `working-sheet.md
 | Part | Size (cm) |
 |---|---|
 | Overall | 253.5 × 82.4, in two modules |
-| Module 1, run-up | 106.2 × 82.4 × 11.6 (its last 4 cm is a tongue under module 2's skin). The tee is 78 from the foot of the ramp |
-| Module 2, ramp box | 151.2 × 82.4 × 37.5, plus the sign (98 tall) |
-| Holes | Rows 45, 75 and 105 up the slope from the foot |
+| Module 1, run-up | 106.2 × 82.4 × 11.6 (its last 4 cm is a tongue under module 2's skin, 80 wide: both corners notched 4 × 1.2). The tee is 78 from the foot of the ramp |
+| Module 2, ramp box | 151.2 × 82.4 × 37.5, plus the sign (98 tall). The side boards are 11.6 tall at the joint, rise straight to 37.5 at 138 along, then run level |
+| Holes | Six, at the places in the table above |
 | Inside width | 80 |
 | Gutter | 12 wide × 8 deep at the top |
 | Space | Sign end against a wall of the HeartTots Room; about 1 m open on both sides and behind the tee |

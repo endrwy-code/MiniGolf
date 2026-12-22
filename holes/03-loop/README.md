@@ -2,7 +2,7 @@
 
 - **18 Dec, no curves:** the taxis are straight-line shapes (body 30 × 5, cabin 12 long on top with straight slopes). The cutter cuts the notch, the cup and the taxis.
 
-**Status: settled (17 Dec): "this hole is OK".** Cut it (`for-the-carpenter/hole-03-cutting.png`), after measuring the car for the 173 cm module. Before painting, test the paint on an offcut; before the wood, print and test the loop.
+**Status: settled (17 Dec): "this hole is OK".** The wood waits for one thing: print the loop and test it first. Then cut it (`for-the-carpenter/hole-03-cutting.png`), after measuring the car for the 173 cm module. Before painting, test the paint on an offcut.
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
@@ -10,7 +10,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **A New York street:** the road is painted wood, not carpet.
 - **A 3D-printed loop** in one solid colour.
-- **Taxis as the New York touch, cut from plywood and standing across the road: "maybe"** (17 Dec).
+- **Taxis as the New York touch, cut from plywood and standing across the road.**
 - **Medium difficulty.**
 - **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
 
@@ -30,7 +30,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 | Deck | 10 high (as holes 1 and 2); rails 10. Two modules, 173 and 159 long, joined under the loop |
 | Road | Painted plywood: textured grey, a yellow dashed centre line, a white crosswalk at the tee, clear matt varnish |
 | Tee | Centre line, 30 from the back rail |
-| Funnel | 105–150, narrowing to the loop's 11 cm mouth |
+| Funnel | 105–150, narrowing to the loop's 11 cm mouth. Both walls are cut 60 long with square ends (22 Dec); mark the angled ends against the real loop and trim them at the build (≈ 48 left, ≈ 54 right) |
 | Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the side. Printed in PETG (4 quarters plus entry and exit), its floor flush with the road |
 | Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 245 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 295 (left rail). 50 apart |
 | Cup | At the very end, behind both taxis: 312 from the back rail, 17 right of centre |
@@ -40,9 +40,7 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 - **Plywood:** 2 × 12 mm, S$47.48. Cutting diagram: `for-the-carpenter/hole-03-cutting.png`; parts list in `for-the-carpenter/README.md`.
 - **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
-- **Printing:** the loop only, ≈ 20–30 printer-hours (the taxis are plywood).
-  - The loop is ≈ 20–30 h in PETG.
-  - The taxis are ≈ 6–9 h each in yellow PLA.
+- **Printing:** the loop only, ≈ 20–30 printer-hours in PETG. The taxis are plywood.
 - **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
 
 ## Before cutting wood
@@ -53,10 +51,4 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 
 ## Open questions
 
-See `working-sheet.md` §6.7:
-1. the sizes;
-2. the taxis' layout;
-3. the paint;
-4. the two long modules;
-5. the loop's colour;
-6. printed or foam taxis.
+None on the design: all were answered on 17 Dec (`working-sheet.md` §5). Left to do: the three checks above.

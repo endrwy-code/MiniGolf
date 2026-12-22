@@ -228,6 +228,7 @@ Things every idea needs. The full list comes once the idea is chosen.
 | 17 Dec | Bulbs on the sign | "No" | **Yes: no bulbs.** The glow strip under the deck still applies |
 | 17 Dec | Layout OK, and who builds | Asked what these meant; Claude explained and sent the drawings | — |
 | 17 Dec | Size and layout | "I think hole 5 is ok" | **Yes: hole 5 settled.** Cut the wood. Who builds is still open |
+| 22 Dec | Claude's correction, the cutter's list | The 18 Dec list gave the side boards as one slope, 11.6 → 37.5 over 151.2: that's 2.3 too low where the gutter starts. It also left out the base's two corner notches | Both fixed on the cutter's list; the design is unchanged |
 
 ## 9. Round 2: the Arcade Board (idea B), designed (16 Dec)
 

@@ -14,7 +14,7 @@ Picture: `reference/team-deck-2026-12-15/04-hole-1-liberty.jpg`. Deck summary: `
 - **The design (the team member's):** the statue stands in the middle of the island on a PVC pipe bumper, and the cup is 35 cm straight behind her (no hole-in-one). You play round her without falling into the water.
 - **Water rule:** 1 penalty stroke, replay from where you just played.
 - **Build:** the island is a hollow plywood box 10 cm high. The ramp stands on the floor, so there's no step where it meets the lane.
-- **Size:** 359 × 164 cm overall. Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
+- **Size:** 359 × 164 cm overall (367 since 18 Dec's octagon island). Plywood: two 12 mm sheets and one 3.6 mm sheet, S$59.23 at Sing Mah Hup Kee's prices. The team member is phoning them.
 - **The statue (decided 15 Dec): The Kracken's model at 60 cm** ("the cleaner one"). It's printed on the team's Bambu Lab H2C in three pieces, and the torch is about 80 cm above the floor. The print files and a handoff for whoever prints it are in `holes/01-statue-of-liberty/statue/` (section 8.7).
 - **Drawings:** `holes/01-statue-of-liberty/plan.png`, the same views with measurements only (`holes/01-statue-of-liberty/plan-simple.png`), and the cutting diagram `for-the-carpenter/hole-01-cutting.png`. All are in cm and made by `tools/make_yard_sheets.py`; the statue is drawn from the chosen model's outline.
 - **Still useful to hear back:** whether Sing Mah Hup Kee cut to the list, the hotend (0.6 or 0.4 mm), and the sliced time and grams for the statue (8.5, 8.7).
@@ -290,7 +290,7 @@ Drawing: `holes/01-statue-of-liberty/plan.png`. Cutting diagram: `for-the-carpen
 
 | Part | Size |
 |---|---|
-| Overall | 359 long × 164 wide |
+| Overall | 359 long × 164 wide (367 since 18 Dec) |
 | Lane | 60 wide inside the rails. Tee 30 from the back rail, then 120 flat to the ramp. Rails 10 above the base |
 | Ramp | 75 long, standing on the floor (no base under it). Its surface starts level with the lane base it butts against and rises 8.8 to the island top (≈ 6.7°). Walls 10 above the ramp surface (11.2 tall at the foot, 20 at the island) |
 | Island | ⌀ 120 circle with a straight 60 cm edge where the ramp meets it. Top 10 above the floor (12 mm top on 8.8 cm ribs). Hollow |

@@ -160,6 +160,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | R3. The bounce-back, and plywood taxis | Challenged Claude's claim that a ball hitting a taxi would bounce back into the loop. "The taxis being out of wood is not the worst idea. Let's do that maybe" | Plywood side-profile taxis across the road: yes, "maybe". Claude's correction and layout: 7 |
 | 17 Dec | R4. The cup | "Make the hole at the very end, behind the 2 taxis" | Yes. Claude moved T2 to 295 to make it playable (7.5) |
 | 17 Dec | Modules, and the whole hole | "Two long pieces is good, then this hole is OK" | **Yes: settled.** Two modules (173.2 and 159.2), the seam under the loop. Cut list and diagram: 7.6 |
+| 22 Dec | Claude's correction, the funnel walls | The 48 and 54 blanks could come out short: with the throat at 11 the walls need ≈ 48.2 and 54.2 plus the angled ends | Cut 60 long, square; trimmed at the build. No other piece moved |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 
