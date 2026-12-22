@@ -1,6 +1,6 @@
 # Hole 7: Bridge
 
-**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and it waits with hole 3 for the loop test. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
+**Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and released to the cutter 22 Dec, with D2 and D3 cut last. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.
 
 The full reasoning is in `working-sheet.md`. This page is the short version.
 
@@ -37,7 +37,7 @@ The full reasoning is in `working-sheet.md`. This page is the short version.
 
 - **Claude's recommendation: go back to 25 wide.** It's still a narrow bridge (6 balls), but about 3 in 4 first putts stay on.
 - **Or keep 20 and move the tee forward to 10 before the bridge.** That's about as hard as 25.
-- **The aim spread is a guess, so test it (5 minutes, before batch B is cut):** two lines of masking tape 2.2 m long, a tee mark 40 before them, and 5–10 non-golfers. Try 20 and then 25. Aim for about 70% staying on.
+- **The aim spread is a guess, so test it (5 minutes; the fallback below needs no recut):** two lines of masking tape 2.2 m long, a tee mark 40 before them, and 5–10 non-golfers. Try 20 and then 25. Aim for about 70% staying on.
 
 **Applied 18 Dec** (the team member: "update all the plans with what we have discussed"):
 1. One width (82.4) with side boards: **done.**

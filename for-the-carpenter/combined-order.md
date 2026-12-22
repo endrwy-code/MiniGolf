@@ -12,8 +12,8 @@ Made by `tools/make_combined_cut_list.py` from each hole's own tool. Pictures: `
 | Weight to carry (≈ 20–25 kg a 12 mm sheet, estimate) | ≈ 370–460 kg | ≈ 306–383 kg |
 
 - **Batch A, holes 1, 2, 5, 6:** 9 × 12 mm + 2 × 3.6 mm (A10 and the spare), S$237.16. Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec).
-- **Batch B, holes 3, 4, 7:** 6 × 12 mm, S$142.44. Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and B8, come after its mock-up.
-- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. Packed in two groups it still takes 15 sheets, so the holes built first come first, and hole 3's wood can wait for its loop test. Hole 8 has its own two sheets, B7 and B8 (Rev 08), cut after its full-size mock-up.
+- **Batch B, holes 3, 4, 7:** 6 × 12 mm, S$142.44. Cut second (released 22 Dec; the loop's two notches and 7·D2, D3 come later). Hole 8's own sheets, B7 and B8, come after its mock-up.
+- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. Packed in two groups it still takes 15 sheets, so the holes built first come first. Both were released on 22 Dec, before hole 3's loop test: only the loop's two notches and hole 7's D2 and D3 wait. Hole 8 has its own two sheets, B7 and B8 (Rev 08), cut after its full-size mock-up.
 - **Why 15 and not fewer:** the pieces add up to 14.0 sheets of 12 mm by area, and the saw cuts between them take about another quarter of a sheet (each cut is 0.4 wide), so 14 sheets can't hold them: 15 is the minimum (checked by an independent review, 17 Dec).
 - **Why each hole wasted wood on its own:** every hole's parts end part-way into its last sheet (hole 1's second sheet is 55% spare, hole 2's fourth half spare, holes 3 and 7 a third to a half). Nested together, those gaps take other holes' pieces.
 - **What's left over:** the dashed rectangles on the pictures, about 1.0 sheets in all, most of it on each batch's last sheet. Keep every piece over about 10 × 30: signs and fixes come from it.
@@ -108,10 +108,11 @@ Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec).
 
 ## Batch B: holes 3, 4, 7
 
-Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and B8, come after its mock-up.
+Cut second (released 22 Dec; the loop's two notches and 7·D2, D3 come later). Hole 8's own sheets, B7 and B8, come after its mock-up.
 
 ### Sheet B1 · 12 mm · holes 3, 4 · 96% used
 
+- **LATER: the loop's notch in 3·A1. Cut the plain rectangle now.**
 - Rip into strips 60.9 | 60, from the top edge.
 - Strip 1, **60.9 wide**: cross-cut 173.2 | 10 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 → 3·A1 173.2 × 60.9 · 3·FW1 60.9 × 10 · 4·R 60 × 8.8 ×6
 - Strip 2, **60 wide**: cross-cut 120 | 120 → 4·F 120 × 60 ×2
@@ -136,7 +137,8 @@ Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and 
 
 ### Sheet B4 · 12 mm · holes 3, 4, 7 · 92% used
 
-- Rip into strips 9.6 | 9.6 | 8.8 | 8.8 | 8.8 | 9 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8, from the top edge.
+- **LATER: S1 and S2 (7·D2, 7·D3, three 4·S1). Rip S3–S13 first, measuring from the bottom edge, and keep the top piece whole.**
+- Rip into strips 9.6 | 9.6 | 8.8 | 8.8 | 8.8 | 9 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8 | 8.8, from the bottom edge up: S13 first, S1 and S2 later.
 - Strip 1, **9.6 wide**: cross-cut 180 | 53.6 → 7·D2 180 × 9.6 · 7·D3×3 53.6 × 9.6
 - Strip 2, **9.6 wide**: cross-cut 180 | 53.3 → 7·D2 180 × 9.6 · 4·S1×3 53.3 × 9
 - Strip 3, **8.8 wide**: cross-cut 173.2 | 65 → 3·B1 173.2 × 8.8 · 4·S2f 65 × 8.8
@@ -153,6 +155,7 @@ Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and 
 
 ### Sheet B5 · 12 mm · holes 3, 4, 7 · 86% used
 
+- **LATER: the loop's notch in 3·A2. Cut the rectangle and its cup hole now.**
 - Rip into strips 60.9 | 60, from the top edge.
 - Strip 1, **60.9 wide**: cross-cut 159.2 | 8.8 | 8.8 | 8.8 | 8 → 3·A2 159.2 × 60.9 · 4·R 60 × 8.8 · 3·EC4 58.5 × 8.8 · 4·S1f×3 53.3 × 8.8 · 4·P×7 58.4 × 8
 - Strip 2, **60 wide**: cross-cut 120 | 8 | 35 | 35 | 10.8 | 10 | 10 | 10 → 4·F 120 × 60 · 4·P×7 58.4 × 8 · 4·E 60 × 35 ×2 · 7·G5×2 44.4 × 10.8 · 3·FW2 60 × 10 · 4·D2×4 51.2 × 10 ×2

@@ -40,13 +40,17 @@ SEED, RUNS = 7, 2500                    # the search is seeded: the same inputs 
 HOLES_IN = (1, 2, 3, 4, 5, 6, 7)
 # Two cutting batches, each nested on its own (the total is still 15 sheets, 17 Dec): the holes built first, then the rest.
 BATCHES = (("A", (1, 2, 5, 6), "Cut first: the holes built first (STATUS: holes 1, 2, 5 and 6 from 22 Dec)"),
-           ("B", (3, 4, 7), "Cut second, once hole 3's loop has passed its test; hole 8's own sheets, B7 and B8, come after its mock-up"))
+           ("B", (3, 4, 7), "Cut second (released 22 Dec; the loop's two notches and 7·D2, D3 come later). Hole 8's own sheets, B7 and B8, come after its mock-up"))
 # What the cutter may cut now, and what waits for the team's go-ahead (STATUS.md's plan). Every cutter page reads this one table:
 # when the team releases a hole, change it here and re-run the tools.
 RELEASE = {1: ("now", ""), 2: ("now", "wheel slots only after the real wheels are measured"), 5: ("now", ""), 6: ("now", ""),
-           3: ("wait", "the loop is tested first"), 4: ("wait", "shares its sheets with hole 3"),
-           7: ("wait", "shares its sheets with hole 3; D2, D3 wait for the grass"),
+           3: ("now", "the loop's notch in A1 and A2 only after the loop is printed"), 4: ("now", ""),
+           7: ("now", "D2 and D3 last, to the height we give you"),
            8: ("wait", "the full-size mock-up comes first: rectangles too")}
+# On sheets cut now, what stays uncut until the team says so (22 Dec, when holes 3, 4 and 7 were released before the loop test):
+HOLD = {"B1": "LATER: the loop's notch in 3·A1. Cut the plain rectangle now.",
+        "B4": "LATER: S1 and S2 (7·D2, 7·D3, three 4·S1). Rip S3–S13 first, measuring from the bottom edge, and keep the top piece whole.",
+        "B5": "LATER: the loop's notch in 3·A2. Cut the rectangle and its cup hole now."}
 HOLE_NAME = {1: "Statue of Liberty", 2: "Bike wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board",
              6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
 # One colour per hole, on every cutting drawing (18 Dec): eight clearly different hues, light enough for black labels.
@@ -506,7 +510,7 @@ def first_cuts(sh):
         sb = [fmt(sk["w"]) for sk in st["stacks"] if not is_home(sk)]
         return ("No rip: cross-cut the sheet into blocks " + " | ".join(sb) + ", left to right"
                 + (" (the rest: small pieces, cut last)" if len(sb) < len(st["stacks"]) else ""))
-    return "Rip into strips " + " | ".join(fmt(st["h"]) for st in sh.strips) + ", from the top edge"
+    return "Rip into strips " + " | ".join(fmt(st["h"]) for st in sh.strips) + (", from the bottom edge up: S13 first, S1 and S2 later" if sh.name == "B4" else ", from the top edge")
 
 
 def squash(items):
@@ -609,6 +613,8 @@ def batch_svg(batch, holes, when, sheets, lay36):
 def sheet_md(sh):
     L = [f"### Sheet {sh.name} · 12 mm · holes {', '.join(str(h) for h in holes_on(sh))} · {used(sh)/(SX*SY)*100:.0f}% used", "",
          f"- {first_cuts(sh)}."]
+    if sh.name in HOLD:
+        L.insert(2, f"- **{HOLD[sh.name]}**")
 
     def block(sk):
         its = [f"{label_of(pc)} {fmt(max(l, h))} × {fmt(min(l, h))}" for (pc, x, y, l, h) in sk["items"]]
@@ -669,8 +675,8 @@ def order_md(parts, batches, lay36, thin_name):
         L.append(f"- **Batch {b}, holes {', '.join(map(str, holes))}:** {len(shs)} × 12 mm{extra}, S${c:.2f}. {when}.")
     L += [
         "- **Why two batches:** each hole's pieces are spread over several sheets, so a hole can only be built once all its sheets are cut. "
-        "Packed in two groups it still takes 15 sheets, so the holes built first come first, and hole 3's wood can wait for its loop "
-        "test. Hole 8 has its own two sheets, B7 and B8 (Rev 08), cut after its full-size mock-up.",
+        "Packed in two groups it still takes 15 sheets, so the holes built first come first. Both were released on 22 Dec, before "
+        "hole 3's loop test: only the loop's two notches and hole 7's D2 and D3 wait. Hole 8 has its own two sheets, B7 and B8 (Rev 08), cut after its full-size mock-up.",
         f"- **Why {n12} and not fewer:** the pieces add up to {area12:.1f} sheets of 12 mm by area, and the saw cuts between them take about "
         "another quarter of a sheet (each cut is 0.4 wide), so 14 sheets can't hold them: 15 is the minimum (checked by an independent "
         "review, 17 Dec).",
@@ -757,6 +763,10 @@ def main():
         for i, sh in enumerate(shs):
             sh.name = f"{b}{i + 1}"
         batches.append((b, holes, when, shs))
+    top2 = {lab for sh in batches[1][3] if sh.name == "B4" for st in sh.strips[:2] for sk in st["stacks"] for (pc, *_r) in sk["items"] for lab in [label_of(pc)]}
+    ds = {(sh.name, i) for sh in batches[1][3] for i, st in enumerate(sh.strips) for sk in st["stacks"] for (pc, *_r) in sk["items"]
+          if label_of(pc).startswith(("7·D2", "7·D3"))}
+    assert ds == {("B4", 0), ("B4", 1)} and {x.split("×")[0] for x in top2} == {"7·D2", "7·D3", "4·S1"}, ("HOLD['B4'] no longer true", ds, top2)
     thin_b = next(b for (b, holes, _, _) in batches if {1, 5, 6} <= set(holes))
     thin_name = f"{thin_b}{len(next(shs for (b, _, _, shs) in batches if b == thin_b)) + 1}"
     for (b, holes, when, shs) in batches:

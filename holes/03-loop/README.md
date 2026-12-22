@@ -2,7 +2,7 @@
 
 - **18 Dec, no curves:** the taxis are straight-line shapes (body 30 × 5, cabin 12 long on top with straight slopes). The cutter cuts the notch, the cup and the taxis.
 
-**Status: settled (17 Dec): "this hole is OK".** The wood waits for one thing: print the loop and test it first. Then cut it (`for-the-carpenter/hole-03-cutting.png`), after measuring the car for the 173 cm module. Before painting, test the paint on an offcut.
+**Status: settled (17 Dec): "this hole is OK".** **The wood is released to the cutter (22 Dec, team).** Only the 23 × 27 notch in the two module tops waits, until the loop is printed and tested. Before painting, test the paint on an offcut.
 
 The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
 
@@ -43,11 +43,11 @@ The full reasoning is in `working-sheet.md`; section 6 is the current design. Dr
 - **Printing:** the loop only, ≈ 20–30 printer-hours in PETG. The taxis are plywood.
 - **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
 
-## Before cutting wood
+## Still to check
 
-1. Print the loop and test it with a real ball: does it get round, how fast does it come out, does it hop at the entry?
+1. Print the loop and test it with a real ball: does it get round, how fast does it come out, does it hop at the entry? Then tell the cutter to cut the notch.
 2. Test the paint on an offcut against carpet.
-3. Measure the car for the 173 cm module.
+3. Transport for the 173 cm module: the van must take hole 7's 180 cm bridge anyway.
 
 ## Open questions
 

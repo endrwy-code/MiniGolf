@@ -98,7 +98,7 @@ def main():
     b = [t(40, 52, "The whole plywood order, holes 1–8, colour-coded by hole (22 Dec). Sizes in mm", 30, INK, weight="bold"),
          t(40, 88, f"Buy {n12} sheets of 12 mm and {n36} of 3.6 mm, each 2440 × 1220: S${cost:.2f} incl. GST at "
                    "Sing Mah Hup Kee's prices. Every piece is filled in its hole's colour.", 17, INK),
-         t(40, 114, "CUT NOW: A1–A10 and the skirt faces (holes 1, 2, 5, 6). WAIT for our go-ahead: B1–B6 (holes 3, 4, 7) and B7–B8 (hole 8). "
+         t(40, 114, "CUT NOW: A1–A10, the skirt faces and B1–B6 (holes 1–7), but keep B4's top two strips in one piece. WAIT for our go-ahead: B7–B8 (hole 8). "
                     "Hatched or dashed = spare: keep it.", 15, INK2),
          t(40, 136, "These layouts are worked out to fit, with 4 mm per cut. As each piece comes off the saw, "
                     "write hole·part on it and put a dab of its colour on an edge.", 15, INK2)]
@@ -146,6 +146,7 @@ def main():
         used = sum(w * h for (_, _, _, _, w, h) in items) / (C.SX * C.SY) * 100
         sub = ("hole " if len(hs) == 1 else "holes ") + ", ".join(map(str, hs)) + f" · {len(items)} pieces · {used:.0f}% used"
         go = "CUT NOW" if all(C.RELEASE[h][0] == "now" for h in hs) else "WAIT"
+        go += {"B1": ", notch later", "B4": ", top 2 strips later", "B5": ", notch later"}.get(name, "") if name in C.HOLD else ""
         assert len({C.RELEASE[h][0] for h in hs}) == 1, (name, "mixes holes to cut now with holes that wait")
         head = "3.6 mm spare sheet: the skirt faces" if name == "spare" else f"{name} · {th}"
         C.draw_sheet(b, ox, oy, S, f"{head} · {go}", sub, items, spare_rects, f"cc{i}", mm=True)

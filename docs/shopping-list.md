@@ -16,7 +16,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | Final (combined order: batch A) |
 | 2 Bike wheels | 4 | – | 94.96 | Final (batch A) |
-| 3 Loop | 2 | – | 47.48 | Final (batch B, after the loop test) |
+| 3 Loop | 2 | – | 47.48 | Final (batch B, released 22 Dec) |
 | 4 Subway Car | 3 | – | 71.22 | Final (batch B) |
 | 5 Arcade Board | 2 | 1 | 59.23 | Final (batch A) |
 | 6 Pipes (round 4) | 3 | – | 71.22 | Final (batch A) |

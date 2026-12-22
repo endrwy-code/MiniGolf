@@ -161,6 +161,7 @@ Drawing: `holes/03-loop/plan.png`. Every size is a proposal.
 | 17 Dec | R4. The cup | "Make the hole at the very end, behind the 2 taxis" | Yes. Claude moved T2 to 295 to make it playable (7.5) |
 | 17 Dec | Modules, and the whole hole | "Two long pieces is good, then this hole is OK" | **Yes: settled.** Two modules (173.2 and 159.2), the seam under the loop. Cut list and diagram: 7.6 |
 | 22 Dec | Claude's correction, the funnel walls | The 48 and 54 blanks could come out short: with the throat at 11 the walls need ≈ 48.2 and 54.2 plus the angled ends | Cut 60 long, square; trimmed at the build. No other piece moved |
+| 22 Dec | Cut the wood before the loop test? | "Release holes 3, 4 and 7" | **Yes** (team member). Only the notch in 3·A1 and 3·A2 waits for the printed loop |
 
 ## 6. Round 2: a painted New York street with taxis (17 Dec)
 

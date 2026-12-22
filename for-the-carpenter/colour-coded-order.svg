@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2420" height="2342" viewBox="0 0 2420 2342" font-family="Helvetica, Arial, sans-serif"><title>Plywood order, colour-coded</title><rect width="2420" height="2342" fill="#ffffff"/>
 <text x="40.0" y="52.0" font-size="30" fill="#1d2433" text-anchor="start" font-weight="bold" >The whole plywood order, holes 1–8, colour-coded by hole (22 Dec). Sizes in mm</text>
 <text x="40.0" y="88.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="normal" >Buy 17 sheets of 12 mm and 2 of 3.6 mm, each 2440 × 1220: S$427.08 incl. GST at Sing Mah Hup Kee's prices. Every piece is filled in its hole's colour.</text>
-<text x="40.0" y="114.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >CUT NOW: A1–A10 and the skirt faces (holes 1, 2, 5, 6). WAIT for our go-ahead: B1–B6 (holes 3, 4, 7) and B7–B8 (hole 8). Hatched or dashed = spare: keep it.</text>
+<text x="40.0" y="114.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >CUT NOW: A1–A10, the skirt faces and B1–B6 (holes 1–7), but keep B4's top two strips in one piece. WAIT for our go-ahead: B7–B8 (hole 8). Hatched or dashed = spare: keep it.</text>
 <text x="40.0" y="136.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >These layouts are worked out to fit, with 4 mm per cut. As each piece comes off the saw, write hole·part on it and put a dab of its colour on an edge.</text>
 <text x="40.0" y="178.0" font-size="14" fill="#8a91a0" text-anchor="start" font-weight="bold" >Colour</text>
 <text x="160.0" y="178.0" font-size="14" fill="#8a91a0" text-anchor="start" font-weight="bold" >Hole</text>
@@ -515,7 +515,7 @@
 <text x="1469.8" y="1294.9" font-size="9" fill="#1d2433" text-anchor="middle" font-weight="normal" >1·SK7</text>
 <rect x="1757.0" y="1213.0" width="20" height="14" rx="2" fill="#7fd3c8" stroke="#17857a" stroke-width="1.5"/>
 <text x="1767.0" y="1224.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >1</text>
-<text x="1825.0" y="1227.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B1 · 12 mm · WAIT</text>
+<text x="1825.0" y="1227.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B1 · 12 mm · CUT NOW, notch later</text>
 <text x="1825.0" y="1246.0" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4 · 10 pieces · 96% used</text>
 <defs><pattern id="cc11" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="1825.0" y="1257.0" width="549.0" height="274.5" fill="url(#cc11)" stroke="#1d2433" stroke-width="2"/>
@@ -546,7 +546,7 @@
 <text x="2362.0" y="1224.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >3</text>
 <rect x="2328.0" y="1213.0" width="20" height="14" rx="2" fill="#93b9f2" stroke="#2f62b0" stroke-width="1.5"/>
 <text x="2338.0" y="1224.0" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >4</text>
-<text x="40.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B2 · 12 mm · WAIT</text>
+<text x="40.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B2 · 12 mm · CUT NOW</text>
 <text x="40.0" y="1594.5" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4, 7 · 16 pieces · 95% used</text>
 <defs><pattern id="cc12" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="40.0" y="1605.5" width="549.0" height="274.5" fill="url(#cc12)" stroke="#1d2433" stroke-width="2"/>
@@ -591,7 +591,7 @@
 <text x="553.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >4</text>
 <rect x="519.0" y="1561.5" width="20" height="14" rx="2" fill="#c7a8ee" stroke="#6b3fb0" stroke-width="1.5"/>
 <text x="529.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >7</text>
-<text x="635.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B3 · 12 mm · WAIT</text>
+<text x="635.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B3 · 12 mm · CUT NOW</text>
 <text x="635.0" y="1594.5" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4, 7 · 11 pieces · 94% used</text>
 <defs><pattern id="cc13" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="635.0" y="1605.5" width="549.0" height="274.5" fill="url(#cc13)" stroke="#1d2433" stroke-width="2"/>
@@ -627,7 +627,7 @@
 <text x="1148.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >4</text>
 <rect x="1114.0" y="1561.5" width="20" height="14" rx="2" fill="#c7a8ee" stroke="#6b3fb0" stroke-width="1.5"/>
 <text x="1124.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >7</text>
-<text x="1230.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B4 · 12 mm · WAIT</text>
+<text x="1230.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B4 · 12 mm · CUT NOW, top 2 strips later</text>
 <text x="1230.0" y="1594.5" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4, 7 · 36 pieces · 92% used</text>
 <defs><pattern id="cc14" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="1230.0" y="1605.5" width="549.0" height="274.5" fill="url(#cc14)" stroke="#1d2433" stroke-width="2"/>
@@ -707,7 +707,7 @@
 <text x="1743.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >4</text>
 <rect x="1709.0" y="1561.5" width="20" height="14" rx="2" fill="#c7a8ee" stroke="#6b3fb0" stroke-width="1.5"/>
 <text x="1719.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >7</text>
-<text x="1825.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B5 · 12 mm · WAIT</text>
+<text x="1825.0" y="1575.5" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B5 · 12 mm · CUT NOW, notch later</text>
 <text x="1825.0" y="1594.5" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4, 7 · 13 pieces · 86% used</text>
 <defs><pattern id="cc15" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="1825.0" y="1605.5" width="549.0" height="274.5" fill="url(#cc15)" stroke="#1d2433" stroke-width="2"/>
@@ -749,7 +749,7 @@
 <text x="2338.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >4</text>
 <rect x="2304.0" y="1561.5" width="20" height="14" rx="2" fill="#c7a8ee" stroke="#6b3fb0" stroke-width="1.5"/>
 <text x="2314.0" y="1572.5" font-size="10" fill="#1d2433" text-anchor="middle" font-weight="bold" >7</text>
-<text x="40.0" y="1924.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B6 · 12 mm · WAIT</text>
+<text x="40.0" y="1924.0" font-size="17" fill="#1d2433" text-anchor="start" font-weight="bold" >B6 · 12 mm · CUT NOW</text>
 <text x="40.0" y="1943.0" font-size="12.5" fill="#4a5263" text-anchor="start" font-weight="normal" >holes 3, 4, 7 · 23 pieces · 85% used</text>
 <defs><pattern id="cc16" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e2e5eb" stroke-width="3"/></pattern></defs>
 <rect x="40.0" y="1954.0" width="549.0" height="274.5" fill="url(#cc16)" stroke="#1d2433" stroke-width="2"/>

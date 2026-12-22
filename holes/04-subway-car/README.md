@@ -1,6 +1,6 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
-**Status: settled (17 Dec); passengers added 18 Dec.** Seven 3D-printed passengers make the slalom harder (`people-proposal.png`, drawn into `plan.png` and `plan-simple.png`). The positions are a starting point: set them in the play test with cans or boxes, then print the figures and screw them down. The wood doesn't change (3 × 12 mm, S$71.22, `for-the-carpenter/hole-04-cutting.png`). Seat covers are 3D-printed. The artwork comes from the team's ChatGPT and Canva work (`print-artwork.md`). The ball is 42.7 mm: every gap is either closed or 11 cm or more.
+**Status: settled (17 Dec); passengers added 18 Dec; wood released to the cutter 22 Dec.** Seven 3D-printed passengers make the slalom harder (`people-proposal.png`, drawn into `plan.png` and `plan-simple.png`). The positions are a starting point: set them in the play test with cans or boxes, then print the figures and screw them down. The wood doesn't change (3 × 12 mm, S$71.22, `for-the-carpenter/hole-04-cutting.png`). Seat covers are 3D-printed. The artwork comes from the team's ChatGPT and Canva work (`print-artwork.md`). The ball is 42.7 mm: every gap is either closed or 11 cm or more.
 
 ## Round 4 (18 Dec, applied): passengers as obstacles
 

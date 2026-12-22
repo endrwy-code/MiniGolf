@@ -93,9 +93,14 @@ def steps_12(sh):
         return steps
     rips = [mm(st["h"]) for st in sh.strips]
     tail = C.SY - sh.y_used - C.K
-    steps.append(("1. RIP the sheet lengthwise into strips (fence from the top edge, in this order):",
-                  [" | ".join(f"S{j + 1} {r}" for j, r in enumerate(rips))
-                   + (f"   (last {mm(tail)} = offcut, keep)" if tail > 0.5 else "")]))
+    if sh.name == "B4":                                 # C.HOLD: S1 and S2 (7·D2, D3) stay in one piece until the grass is measured
+        steps.append(("1. RIP the sheet lengthwise into strips (fence from the BOTTOM edge, in this order):",
+                      [" | ".join(f"S{j + 1} {rips[j]}" for j in range(len(rips) - 1, 1, -1)),
+                       f"Stop there. Keep the top piece (about 210) whole. LATER, at the height we give you: S1 and S2, drawn at {rips[0]}."]))
+    else:
+        steps.append(("1. RIP the sheet lengthwise into strips (fence from the top edge, in this order):",
+                      [" | ".join(f"S{j + 1} {r}" for j, r in enumerate(rips))
+                       + (f"   (last {mm(tail)} = offcut, keep)" if tail > 0.5 else "")]))
     lines = []
     for j, st in enumerate(sh.strips):
         shop = [sk for sk in st["stacks"] if not C.is_home(sk)]
@@ -106,7 +111,7 @@ def steps_12(sh):
             parts.append(f"rest from {mm(home[0]['x'])}: small pieces, cut last ({', '.join(small)})")
         elif C.SX - st["x_used"] - C.K > 0.5:
             parts.append("rest: offcut")
-        lines.append(f"S{j + 1} ({mm(st['h'])}):  " + "  ·  ".join(parts))
+        lines.append(f"S{j + 1} ({mm(st['h'])}):  " + ("LATER: " if sh.name == "B4" and j < 2 else "") + "  ·  ".join(parts))
     steps.append(("2. CROSS-CUT each strip (stop from the left end), then rip / trim each block:", lines))
     return steps
 
@@ -306,7 +311,9 @@ def sheet_page(name, thick, batch, n, total, holes, items, steps, pieces, sh=Non
     header(b, f"SHEET {name}   ·   {thick} PLYWOOD", f"Page {n} of {total}  ·  batch {batch}  ·  1 sheet  ·  "
            "label every piece with its mark in pencil as it comes off the saw", holes)
     b.append(t(40, 132, "Mark = hole·part (e.g. 2·E3). Size = along the 2440 × across it. Hatched = offcut: keep every offcut. "
-                        "Strips S1, S2 … are ripped from the top edge.", 11.5, INK2))
+                        "Strips S1, S2 … count from the top edge.", 11.5, INK2))
+    if name in C.HOLD:
+        b.append(t(40, 150, C.HOLD[name], 12.5, "#b42318", weight="bold"))
     draw(b, items, sh, offcuts, name)
     bottom = text_lists(b, steps, pieces, Y0 + C.SY * S + 92)
     if bottom > PH - 20:
@@ -351,7 +358,7 @@ def cover(batches, lay_name, n12, total):
         "Measure one sheet first. The plan fills 2435 × 1216, so sheets a few mm short are fine. Exceptions that need "
         "the full 1220 width: hole 2's four 1220 × 1218 tops and the 1220 × 1220 island square (1·A1). If the sheets are "
         "under 1219 wide, call us before cutting those.",
-        "Plywood sold as 12 mm is often 11–11.5 mm. That's fine; no sizes depend on it.",
+        "Plywood sold as 12 mm is often 11–11.5 mm. Tell us the real thickness: the height of 7·D2 and D3 depends on it.",
         "Every cut runs edge to edge (guillotine): 1) rip the sheet into strips along the 2440, 2) cross-cut each strip "
         "into blocks, 3) rip or trim each block into its pieces. Strips S1, S2 … are taken from the top edge as drawn.",
         "Size = length along the 2440 (grain) × width across it. On 3.6 mm sheet A10 the strips 1·C1–C4 are no longer needed: spares.",

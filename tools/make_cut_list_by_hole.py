@@ -29,7 +29,7 @@ COLOUR = os.path.join(ROOT, "for-the-carpenter", "colour-coded-order.png")
 NAMES = {1: "Statue of Liberty", 2: "Bike wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes", 7: "Bridge",
          8: "Midnight Pinball"}
 DIAG = round(300 * math.sqrt(2))
-ISSUED = "22 Dec"
+ISSUED = "22 Dec, issue 2"
 SHEETS = {}                              # {hole: "A1, A3 …"}, filled from the layouts
 
 # Final shapes (no curves, 18 Dec): what the finished piece is, where the piece isn't a plain rectangle.
@@ -39,10 +39,11 @@ SHAPE = {
     (1, "A9"): "one diagonal cut: 2 ramp ribs (right triangles); shapes page",
     (1, "A10"): "one diagonal cut: 2 ramp ribs (1 spare); shapes page",
     (1, "Bd"): "OCTAGON 141 across the flats (corners 41 off at 45°): fits inside the 160 mm PVC bumper",
-    (4, "CD"): "plain square (no disc)",
+    (4, "CD"): "plain square (no disc)", (4, "S1"): "3 of the 4 come last, from the piece of B4 kept for 7·D2",
     (2, "A1"): "wheel slot W1: WAIT for the wheels; shapes page", (2, "A2"): "wheel slot W2: WAIT for the wheels; shapes page",
     (2, "B1"): "wheel slots W3, W4: WAIT for the wheels; shapes page", (2, "B2"): "cup ⌀111; shapes page",
-    (3, "A1"): "notch 230 × 270; shapes page", (3, "A2"): "notch 230 × 270 and cup ⌀111; shapes page",
+    (3, "A1"): "notch 230 × 270 LATER, when the loop is printed; shapes page",
+    (3, "A2"): "cup ⌀111 now; notch 230 × 270 LATER, when the loop is printed; shapes page",
     (3, "TX"): "straight-line taxi shape; shapes page",
     (3, "FW"): "cut right across the strip, ends square: we trim them at the build",
     (4, "F"): "pole holes ⌀21 and, in module 3, the cup ⌀111; shapes page",
@@ -57,7 +58,7 @@ SHAPE = {
     (6, "5C"): "plain rectangle: we trim the ends at the build", (6, "7C"): "plain rectangle: we trim the ends at the build",
     (6, "7E"): "TRIANGLES; shapes page", (6, "7F"): "right TRIANGLES; shapes page",
     (7, "G1"): "cup ⌀111, 550 from the bridge end, centred",
-    (7, "D2"): "cut LAST: we give you the height once the grass is measured", (7, "D3"): "cut LAST, to exactly the same height as D2",
+    (7, "D2"): "cut LAST: we give you the height once the grass is measured. Keep B4's top two strips in one piece", (7, "D3"): "cut LAST, to exactly the same height as D2",
     (8, "D"): "a matched pair; no holes", (8, "N"): "a skyline shape, drawn after the mock-up", (8, "F"): "cut into the ramp's formers after the mock-up",
     (8, "W"): "cut into triangles after the mock-up", (8, "P"): "cut into small squares after the mock-up",
 }
@@ -154,12 +155,17 @@ def html(res):
                    f"<td class='n'>{sum(r[5] for r in res[h] if r[2] == '12')}</td>"
                    f"<td class='n'>{sum(r[5] for r in res[h] if r[2] == '3.6') or '–'}</td></tr>"
                    for h in sorted(res, key=lambda h: (cls(h) != "now", h)))
-    b = [f"""<h1>MINI GOLF · CUT LIST BY HOLE (holes 1–8) · {ISSUED} · all sizes in mm</h1>
-<p class="box"><b>This replaces the list dated 18 Dec.</b> If you have cut from that one, please check the five changes below first.</p>
+    b = [f"""<h1>MINI GOLF · CUT LIST BY HOLE · {ISSUED} · all sizes in mm</h1>
+<p class="box"><b>This replaces the lists dated 18 Dec and 22 Dec.</b> New in issue 2: holes 3, 4 and 7 can be cut now. No size has changed since the first 22 Dec list. If you have cut from the 18 Dec one, please check the five changes below first.</p>
 <h3>Cut now, and wait</h3>
 <table><tr><th>Hole</th><th></th><th>When</th><th>On sheets</th><th>12 mm pieces</th><th>3.6 mm pieces</th></tr>{summ}
 <tr class="tot"><td></td><td>All</td><td></td><td></td><td class="n">{n12}</td><td class="n">{n36}</td></tr></table>
 <p><b>WAIT means don't cut any of it yet,</b> rectangles included. We'll tell you when.</p>
+<h3>On the holes you cut now, three things come later</h3>
+<ol><li><b>Hole 2's wheel slots:</b> after we've measured the real wheels. Cut the tops now.</li>
+<li><b>Hole 3's loop notch (3·A1, 3·A2):</b> after the loop is printed and tested. Cut the rectangles and the cup hole now.</li>
+<li><b>Hole 7's D2 and D3:</b> after we've measured the grass. They are the top two strips of sheet B4: rip its other strips first, measuring from the
+opposite long edge, and keep the last piece (about 210 wide) whole.</li></ol>
 <h3>What changed since 18 Dec</h3>
 <ol><li><b>5·2A side boards:</b> not one straight slope. 116 tall at the low end, rising to 375 at 1380 along, then level to the end. If they're already cut
 as a straight 116 → 375, keep them and tell us.</li>

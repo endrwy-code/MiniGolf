@@ -26,7 +26,7 @@ import make_combined_cut_list as C  # noqa: E402  (RELEASE: what may be cut now)
 OUT = os.path.join(ROOT, "for-the-carpenter", "cutter-sheets", "shapes-and-holes.pdf")
 mm = lambda cm: round(cm * 10)
 mf = lambda cm: f"{round(cm * 10, 1):g}"      # keeps a half millimetre, as the cut list does
-ISSUED = "22 Dec"
+ISSUED = "22 Dec, issue 2"
 CUP = 111                                   # hole saw for every cup and mouth (110 mm uPVC sleeve)
 POLE = 21                                   # hole for hole 4's 20 mm aluminium tube (test-fit on an offcut)
 
@@ -151,6 +151,8 @@ def hole3():
             circ = [(mm(ca), mm(cc), CUP)]
             lines = [f"Notch <b>{mm(nd)} × {mm(nw)}</b> at the joint end (the tee-side end), centred across: {mm(y0)} from each long edge.",
                      f"Cup ⌀{CUP}: centre <b>{mm(ca)} from the joint end</b>, <b>{mm(w - cc)} from the right-hand long edge</b> (looking from the tee)."]
+        lines.append("<b>LATER: the notch.</b> The loop is printed and tested first, because its base has to fit here. Cut the rectangle"
+                     + (" and the cup hole" if circ else "") + " now; we tell you when to cut the notch.")
         out.append(block(f"{pid} {name} (12 mm, {mf(L)} × {mf(w)})",
                          svg_piece(mm(L), w * 10, circles=circ, rects=r, edges=("", "→ cup end", "", "tee end"), scale=0.22), lines))
     taxi = [(0, 100), (0, 50), (60, 50), (90, 0), (210, 0), (240, 50), (300, 50), (300, 100)]
@@ -281,7 +283,9 @@ def hole7():
                                block("7·D2 (2 pieces) and 7·D3 (3 pieces): cut last, at the height we give you",
                                      svg_piece(1800, 96, edges=("", "", "", "D2"), scale=0.3) + svg_piece(176, 96, edges=("", "", "", "D3"), scale=0.3),
                                      ["Don't rip these five until we give you <b>one height</b> (about 96): we measure the real grass first.",
-                                      "Rip <b>all five to that same height</b>: if D3 is taller than D2, the bridge rocks on it."])]
+                                      "Rip <b>all five to that same height</b>: if D3 is taller than D2, the bridge rocks on it.",
+                                      "<b>On sheet B4 they are the top two strips.</b> Rip all the other strips first, measuring from the opposite long edge, and keep "
+                                      "what is left (about 210 wide, full length) in one piece. Three of hole 4's S1 come out of it too."])]
 
 
 def page_html(sections):
@@ -294,7 +298,7 @@ def page_html(sections):
             '<p><b>Every shape and hole for you to cut is on these pages.</b> No curves anywhere: every shape is straight lines. '
             f'Round holes are only cups and mouths, all with a <b>{CUP} mm hole saw</b>, and hole 4\'s pole holes (<b>{POLE} mm</b>). '
             'Squares and slots: drill the corners, then cut the straight sides. Red = cut out. Positions are to the <b>centre</b> of a hole.</p>'
-            '<p class="k">Hole 8 isn\'t here: it waits for its full-size mock-up. Holes marked WAIT: please don\'t cut them until we say so.</p>']
+            '<p class="k">Hole 8 isn\'t here: it waits for its full-size mock-up. Lines that say LATER: wait for us, but cut the rest of the piece now.</p>']
     for i, (title, blocks) in enumerate(sections):
         st, why = C.RELEASE[int(title.split()[1])]
         tag = "CUT NOW" + (f" ({why})" if why else "") if st == "now" else f"WAIT for our go-ahead ({why})"

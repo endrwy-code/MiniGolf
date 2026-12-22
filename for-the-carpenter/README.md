@@ -1,11 +1,11 @@
 # For the carpenter: the plywood order and every cut
 
-**Give the cutter one file: [`MiniGolf-Cut-List-by-Hole.pdf`](cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf) (22 Dec, in mm).** Page 1 says what to cut now, what waits and what changed since 18 Dec; then every piece hole by hole, the shapes and holes, and the sheet layouts. Made by `tools/make_cut_list_by_hole.py`. **Buy 17 × 12 mm + 2 × 3.6 mm, S$427.08; no other thickness:** 343 pieces in 12 mm and 17 in 3.6 mm.
+**Give the cutter one file: [`MiniGolf-Cut-List-by-Hole.pdf`](cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf) (22 Dec, issue 2, in mm).** Page 1 says what to cut now, what waits and what changed since 18 Dec; then every piece hole by hole, the shapes and holes, and the sheet layouts. Made by `tools/make_cut_list_by_hole.py`. **Buy 17 × 12 mm + 2 × 3.6 mm, S$427.08; no other thickness:** 343 pieces in 12 mm and 17 in 3.6 mm.
 
 - **The cutter makes every cut, hole and shape (18 Dec), and there are no curves.** Only three things are trimmed at the build: hole 3's funnel walls, and hole 6's 5C and 7C.
-- **Cut now or wait** is one table, `RELEASE` in `tools/make_combined_cut_list.py`: today holes 1, 2, 5 and 6 are released; 3, 4, 7 and 8 wait.
+- **Cut now or wait** is one table, `RELEASE` in `tools/make_combined_cut_list.py`: holes 1–7 are released (22 Dec), hole 8 waits for its mock-up. `HOLD` beside it lists what stays uncut on those sheets: hole 3's loop notch and hole 7's D2 and D3 (keep B4's top two strips whole). Hole 2's wheel slots wait too.
 - **The layouts matter:** the 12 mm pieces fill about 93% of the 17 sheets. Colour-coded pictures: [`colour-coded-order.png`](colour-coded-order.png), counts in [`colour-coded-order.md`](colour-coded-order.md).
-- **Optional, the cutting steps for each sheet:** [Rev 10, 36 pages](cutter-sheets/MiniGolf-1-8-Cutter-Rev10.pdf). Its A sheets, B7 and B8 are Rev 08's pages, so they still say "home" in places; its page 2 corrects that.
+- **Optional, the cutting steps for each sheet:** [Rev 10, 37 pages](cutter-sheets/MiniGolf-1-8-Cutter-Rev10.pdf). Its A sheets, B7 and B8 are Rev 08's pages, so they still say "home" in places; its page 2 corrects that.
 - Hole 8's build sheets alone: [`holes/08-midnight-pinball/`](../holes/08-midnight-pinball/README.md).
 
 ## Earlier reference for holes 1–7
@@ -25,11 +25,11 @@ All sizes in cm. What each hole's pieces are and how they were first laid out, h
 |---|---|---|---|---|
 | 1 Statue of Liberty | 2 | 1 | 59.23 | **Settled.** Combined order: batch A |
 | 2 Bike wheels | 4 | – | 94.96 | **Settled.** Batch A (the slots only after measuring the wheels) |
-| 3 Loop | 2 | – | 47.48 | **Settled 17 Dec.** Cut after the loop test (combined order: batch B). Module tops 173 and 159 long |
-| 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec.** Batch B. Modules 121.2, 120, 121.2 long |
+| 3 Loop | 2 | – | 47.48 | **Settled 17 Dec, released 22 Dec** (batch B); the notch after the loop test. Module tops 173 and 159 long |
+| 4 Subway Car | 3 | – | 71.22 | **Settled 17 Dec, released 22 Dec** (batch B). Modules 121.2, 120, 121.2 long |
 | 5 Arcade Board | 2 | 1 | 59.23 | **Settled 17 Dec.** Batch A |
 | 6 Pipes | 3 | – | 71.22 | **Build OK'd 17 Dec, with the four play fixes.** Batch A (greens 126 long) |
-| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; bridge 20 wide (17 Dec).** Combined order: batch B. Half a sheet spare |
+| 7 Bridge | 2 | – | 47.48 | **Build OK'd 17 Dec; released 22 Dec** (batch B), D2 and D3 last. Half a sheet spare |
 | **Total** | **18** | **2** | **450.82** | |
 
 - **Holes 9 and 10 have no cut list** (see `STATUS.md`).
@@ -89,7 +89,7 @@ Version 3 (16 Dec): whole 16-inch wheels stand on the floor through slots in the
 
 **Shop cuts:** 4 cuts across the middle, 10 rips at 10 cm, and 21 rips at 8.8 cm. Spare: a half sheet, part of another, and one 10 cm strip.
 
-## Hole 3, Loop: settled (batch B, after the loop test)
+## Hole 3, Loop: settled (batch B; the notch after the loop test)
 
 Two modules, each a hollow box: a 60.85-wide top on three 8.8 cm ribs (two at the edges, one down the middle), with 10 cm rails on top. The surface is 10 above the floor. **Module 1 is 173.2 long and module 2 is 159.2,** so the only seam sits under the loop. Measure the car.
 

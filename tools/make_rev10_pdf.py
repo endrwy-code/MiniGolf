@@ -26,11 +26,12 @@ NOTE = """<html><head><meta charset="utf-8"><style>
 body{font-family:Arial,Helvetica,sans-serif;margin:44px;color:#1d2433} h1{font-size:25px;margin:0 0 6px}
 h2{font-size:16px;margin:18px 0 4px} p,li{font-size:13px;line-height:1.45} .k{color:#b42318;font-weight:bold} .box{border:2px solid #b42318;padding:8px 10px}
 </style></head><body>
-<h1>MINI GOLF / HOLES 1–8 · REV 10, corrected 22 Dec</h1>
-<p class="box"><b>Work from MiniGolf-Cut-List-by-Hole.pdf (22 Dec).</b> This file is only the sheet-by-sheet detail behind it: the cutting steps for each sheet. If the two ever differ, the list is right.</p>
+<h1>MINI GOLF / HOLES 1–8 · REV 10, corrected 22 Dec, issue 2</h1>
+<p class="box"><b>Work from MiniGolf-Cut-List-by-Hole.pdf (22 Dec, issue 2).</b> This file is only the sheet-by-sheet detail behind it: the cutting steps for each sheet. If the two ever differ, the list is right.</p>
 <h2>Cut now, and wait</h2>
-<ul><li><b>Cut now: A1–A10</b> (holes 1, 2, 5, 6) and hole 1's skirt faces from the spare 3.6 mm sheet. Hole 2's wheel slots wait until we've measured the wheels.</li>
-<li class="k">Wait for our go-ahead: B1–B6 (holes 3, 4, 7) and B7–B8 (hole 8), rectangles too.</li></ul>
+<ul><li><b>Cut now: A1–A10 and B1–B6</b> (holes 1–7), and hole 1's skirt faces from the spare 3.6 mm sheet.</li>
+<li><b>Later, on those sheets:</b> hole 2's wheel slots, the loop's notch in 3·A1 and 3·A2, and 7·D2 and D3. On B4, rip S3–S13 first, measuring from the bottom edge, and keep S1 and S2 in one piece.</li>
+<li class="k">Wait for our go-ahead: B7–B8 (hole 8), rectangles too.</li></ul>
 <h2>What these pages are</h2>
 <ul><li>Page 1 (the old cover), A1–A10, B7, B8 and the hole 8 pages are from Rev 08. <b>B1–B6 are new</b>, and so are the shapes and holes pages that follow this one. Pieces moved between B1 and B6: don't use Rev 08's B pages.</li>
 <li><b>Where a Rev 08 page says "home" or "we cut it", please cut it too:</b> every shape is on the shapes pages, all straight lines.</li>
