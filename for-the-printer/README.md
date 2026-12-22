@@ -2,7 +2,7 @@
 
 Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Claude: paste this page into the chat with the files). A team member checks it before anyone relies on it.
 
-**One 3MF file is one plate, already laid out.** Everything is smooth and chunky on purpose: no fine detail, and **no supports except on the statue.**
+**One 3MF file is one plate, already laid out.** Everything is smooth and chunky on purpose: no fine detail, and **no supports except on the statue's top piece.**
 
 **Internal:** keep these files within the team.
 
@@ -13,7 +13,7 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 | 1 | [`hole-03-loop/hole-03-loop-1-base.3mf`](hole-03-loop/) | **2×** | PETG | 2 × 6.3 | 2 × 350 | **Start tonight.** The loop must be tested with a ball |
 | 2 | `hole-03-loop/hole-03-loop-2-quarters.3mf` | 1× | PETG | 12.9 | 710 | |
 | 3 | `hole-03-loop/hole-03-loop-3-pins.3mf` | 1× | PETG | 0.1 | 3 | |
-| 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 10 + 8.6 + 0.4 | 1,020 | Smoothed 22 Dec: **delete the old files.** Needs supports: follow its own page |
+| 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 9.2 + 8.6 + 0.4 | 990 | Smoothed 22 Dec: **delete the old files.** Its top piece needs supports: follow its own page |
 | 5 | [`hole-04-subway/hole-04-subway-1-pole-caps-and-flanges.3mf`](hole-04-subway/) | 1× | PLA, grey | 1.1 | 70 | |
 | 6 | `hole-04-subway/hole-04-subway-2-riders.3mf` | 1× | PLA, any | 4.9 | 280 | They make hole 4 hard enough to be fun |
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |
@@ -24,7 +24,7 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 | 12 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 108 h and 6.3 kg** (1.4 kg PETG, 4.9 kg PLA). From tonight (Tue 22 Dec) to Tuesday morning's play test is about 156 h, so the printer has to run about 70% of the time, Christmas Day included. If it falls behind, stop at line 8, then add 9–10.
+**In all: about 107 h and 6.3 kg** (1.4 kg PETG, 4.9 kg PLA). From tonight (Tue 22 Dec) to Tuesday morning's play test is about 156 h, so the printer has to run about 70% of the time, Christmas Day included. If it falls behind, stop at line 8, then add 9–10.
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
@@ -45,6 +45,8 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 - **"Not from Bambu Lab, load geometry only":** say yes. **Convert units?** Say no: the files are in mm.
 - **Don't scale, mirror, or tip anything over.** Each part already lies the way it prints best. If something needs to change, tell Claude: the tool re-makes every matching part.
 - **Whole-plate files** (the four quarters, the piers) lose everything if they fail. Watch the first layers, and use the skip-object button if one part comes loose.
+- **Start the tower piers on a full 1 kg spool:** that plate uses about 950 g. The loop needs two spools of PETG.
+- **"Outside the printable area"?** The plates are centred so that either nozzle should reach, but that's worked out from the spec sheet, not tried. Move the whole plate a few mm; don't rotate or scale it.
 - **Dry the PETG** if it's been open for a while; wet PETG strings and pops.
 
 ## What to buy to put them together
@@ -52,12 +54,14 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 | Item | How many | For |
 |---|---|---|
 | 4 × 30 mm wood screws | ≈ 50 | Loop quarters to base 6 · passengers up through the floor 14 · towers up through the platform 16 · wheel fillers 6 · spares |
-| 4 × 20 mm wood screws | 12 | The loop's base down into the cleats and the middle rib |
+| 4 × 20 mm wood screws | 15 | The loop's base down into the cleats and the middle rib 12 · the statue up through its disc 3 |
 | M4 × 20 bolts, nuts and washers | 9 sets | The loop's three upper joints, 3 each |
 | 8 mm wooden dowel | 1.2 m, cut into 39 mm lengths | Statue 2 · towers 20 · seated passengers 4 |
 | Two-part 5-minute epoxy, and superglue | 1 each | Statue, towers, seated passengers, seat covers |
 
 All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes through the plywood.
+
+**Finding the hidden screw holes** (passengers and towers): stand the part on paper, trace round its foot, and prick the paper through each hole. That's your drilling template.
 
 ## Putting them together
 
@@ -66,13 +70,14 @@ All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes throug
 2. Bolt the four quarters into two pairs (M4 bolts from outside, finger-tight). Each joint's cone pegs line the track up. The quarter with pegs at **both** ends is the lower one, and its foot is the end with the **unevenly** spaced pegs: they only fit the base.
 3. Screw each pair's foot onto its sloping base face (3 screws), then bolt the top joint. Tighten everything once it all lines up.
 4. Run a fingertip along the inside. Every joint has a hair-wide dip on purpose; sand anything that sticks **up.**
-5. Putt a ball in on the **left** lane. It should come out on the **right.** Try soft, firm and hard, 10 each, and say how many get round.
-6. **In the hole, the base goes in first, without the quarters:** with them on, a driver can't reach the screws. Each half sits in its notch on the cleats, two screws down each side and two into the middle rib. If it sits low, shim it up level with the road.
-7. Trim the funnel's plywood walls to meet the lane's 11 cm mouth exactly, so no lip edge sticks out into the ball's way.
+5. Check the joint between the two base halves with a fingertip: the ball starts to climb there, so it must be dead level. Shim the low side.
+6. Putt a ball in on the **left** lane. It should come out on the **right.** Try soft, firm and hard, 10 each, and say how many get round. A simulation says it takes a firm putt, about 3 m/s.
+7. **In the hole, the base goes in first, without the quarters:** with them on, a driver can't reach the screws. Each half sits in its notch on the cleats, two screws down each side and two into the middle rib. If it sits low, shim it up level with the road.
+8. Trim the funnel's plywood walls to meet the lane's 11 cm mouth exactly, so no lip edge sticks out into the ball's way.
 
 **Hole 4, the passengers** (picture: `hole-04-subway/preview.png`)
 1. **Set the positions in the play test before screwing anyone down** (cans or boxes first, or the figures standing loose).
-2. Riders R1–R3 screw down first, then the pole slides down through their hand into the floor. The cap goes on last. Skip the flange on those three poles: the boots cover it.
+2. **Riders R1–R3: the pole first.** Drop it through their hand into its hole in the floor, then mark and screw the feet. The hand has only 1 mm of slack, so a rider screwed down first may miss the hole. The cap goes on last. Skip the flange on those three poles: the boots cover it.
 3. Seated S1 and S2: glue the body to the legs with two dowels. The body rests on the seat cover. If the covers aren't printed, pack 4 mm under it.
 4. Two screws up through the car floor into each figure's feet.
 

@@ -42,8 +42,8 @@
 ## What it means for the course
 
 - **22 Dec: every print file is made.** They're in [`for-the-printer/`](../for-the-printer/README.md), in the order to print them, with settings and test-sliced hours. Where that page and this note differ, that page is right.
-- **Slicing showed the early guesses were partly wrong.** The towers take ≈ 32 h, not 16–24. The passengers take ≈ 16 h, not 27–39. The statue takes ≈ 19 h.
-- **Each nozzle reaches only 305 of the bed's 330 mm.** So Claude's plates stay within the middle 280 mm, which both should reach.
+- **Slicing showed the early guesses were partly wrong.** The towers take ≈ 32 h, not 16–24. The passengers take ≈ 16 h, not 27–39. The statue takes ≈ 18 h.
+- **Each nozzle reaches only 305 of the bed's 330 mm.** So Claude's plates are at most 280 mm wide and centred at x = 175, where both should reach (worked out from the spec sheet, not tried).
 
 - **Pieces up to about 30 × 32 × 32 cm in one print** (the sheet's 305 × 320 × 325 mm, less a margin). Anything bigger is printed in pieces with pegs and glued. Design props to split where a seam won't show (a waist, a hem, under a lid).
 - **Keep it in an air-conditioned room.** Bambu rates it for 10–30 °C, and a closed store room in Singapore can go over 30 °C.

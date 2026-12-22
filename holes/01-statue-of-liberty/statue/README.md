@@ -5,7 +5,7 @@
 - **Part of it was Claude's tool:** it left tiny stair-steps, and small knobs where it had thickened thin spots (the crown's spikes, the elbow, the tablet's corners).
 - **What changed:** soft, broad folds on the robe; lighter smoothing on the face, crown and hand, so she's still recognisable; plain cones for the crown's spikes; a crisp, flat-sided plinth. The bottom corner of her tablet is now a small glue-on piece, so the bottom piece no longer has a fragile sliver that needs a tall support.
 - **What didn't:** her height, plinth, screw holes and dowel sizes. A drilling template printed before still works.
-- **Time:** 18.7 h now against 23.7 h before, sliced the same way (PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Studio's slice is the real number).
+- **Time:** 18.7 h now against 23.7 h before, sliced the same way (PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Studio's slice is the real number). The bottom piece no longer needs supports, which brings it to ≈ 18 h.
 - **Don't mix old and new pieces:** the cut moved 3 mm (254 mm up, was 257). If a piece of the old version is already printed, tell Claude.
 - **Smoother or sharper still?** Change `SMOOTH` at the top of `tools/make_statue.py` and re-run.
 
@@ -31,7 +31,7 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
 | `bronze-45cm` | 449 mm | bottom 119 × 119 × 135 · top 151 × 116 × 299 · flame 20 × 19 × 16 | ≈ 570 g | ≈ 8–14 h |
 | `bronze-60cm` | 599 mm | bottom 187 × 159 × 263 · top 202 × 155 × 315 · flame 27 × 25 × 21 | ≈ 1.2 kg | ≈ 18–29 h |
 | `kracken-45cm` | 449 mm | bottom 115 × 114 × 134 · top 139 × 97 × 283 · flame 16 × 29 × 30 | ≈ 460 g | ≈ 7–11 h |
-| `kracken-60cm` | 598 mm | bottom 153 × 153 × 254 · top 186 × 130 × 303 · flame 21 × 38 × 40 | ≈ 1.0 kg (test slice) | ≈ 19 h (test slice) |
+| `kracken-60cm` | 598 mm | bottom 153 × 153 × 254 · top 186 × 130 × 303 · flame 21 × 38 × 40 | ≈ 1.0 kg (test slice) | ≈ 18 h (test slice) |
 
 **About the numbers:**
 - **The estimates assume:** 2 walls, 10% infill, about 20% extra for supports, and an average flow of 9–15 mm³/s.
@@ -71,7 +71,7 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
    - The flame and the pins are small, so put them on one plate together.
 2. **Hotend:** 0.6 mm if you have one; it's faster and makes tougher parts. 0.4 mm works too.
 3. **Settings,** starting from Bambu's standard profile for that hotend:
-   - **Supports:** on, tree (auto). The raised arm, the tablet, the chin and the crown spikes need them.
+   - **Supports:** on the top piece, tree (auto): the raised arm, the tablet, the chin and the crown spikes need them. The smoothed bottom piece prints without any.
    - **Walls:** 3 on the top piece, so the raised arm is sturdy; 2 elsewhere.
    - **Infill:** 10–15%.
    - **Brim:** on for the top piece, which is tall and stands on a small cut face.

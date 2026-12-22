@@ -30,7 +30,7 @@ Drawings: `plan.png` (top and side views, with notes) and `plan-simple.png` (mea
 
 - **Plywood:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 (cut list in `for-the-carpenter/README.md`).
 - **Also:** grass, lawn edging and blue felt or carpet (`working-sheet.md` §7.4; Garden Group, Kallang Pudding, §4), the PVC bumper, a cup sleeve, two steel mending plates, and screws and glue.
-- **The statue:** the print files and a handoff for whoever prints it are in `statue/` (`statue/HANDOFF-printing-kracken-60cm.md`). That's about 15–25 printer-hours and ≈ 1 kg of filament (estimate).
+- **The statue:** the print files and a handoff for whoever prints it are in `statue/` (`statue/HANDOFF-printing-kracken-60cm.md`). The files were smoothed on 22 Dec, because the first ones were too detailed and bumpy: use only the new ones. That's about 18 printer-hours and ≈ 1 kg of filament (test slice).
 
 ## Left to do
 

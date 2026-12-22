@@ -231,7 +231,8 @@ def sitter(fid, hat, bag):
             d = su(d, cap(X, Y, Z, (s * 26, 42, 6), (s * 33, 40, 54), 17, 10), 6)
             d = su(d, cap(X, Y, Z, (s * 28, 52, 90), (s * 34, 40, 56), 10, 10), 7)
             d = su(d, cap(X, Y, Z, (s * 34, 40, 56), (s * 14, 4, 40), 10, 10), 7)
-        d = su(d, pillow(X, Y, Z, -15, 15, -8, 6, 20, 62, 5), 3) if not bag else d              # a book, or nothing
+        # a book, or a parcel on the lap that the hands rest on
+        d = su(d, pillow(X, Y, Z, -15, 15, -8, 6, 20, 62, 5) if not bag else pillow(X, Y, Z, -27, 27, 0, 36, -30, 50, 7), 3)
         return np.maximum(d, Y - 84)                               # the wall is 90 behind the seat front
     a = solid(legs, (-L / 2 - 4, -w - 4, 0), (L / 2 + 4, 4, h + 4), (-L / 2, L / 2, -w, 0))
     a = a.trim_by_plane((0, 0, -1), -h)
@@ -363,7 +364,7 @@ def preview(folder, standers, s1, s2, side, plates):
         cap_ = {"R1": "R1: headphones, at pole 75", "R2": "R2: beanie, at pole 110", "R3": "R3: beret, at pole 200", "W1": "W1: walking, with a\nwheelie case, at 140", "D1": "D1: beret and shopping bag,\nin the doorway at 250"}[n]
         tiles.append((pk.render(objs, 60, 12, scale=1.35, H=470, W=290, centre=(0, 0, 150)), cap_))
     bench = pk.box(-190, 190, 0, 90, 0, 100)
-    for n, (a, b), t in (("S1", s1, "S1: seated with a book"), ("S2", s2, "S2: the manspreader, backpack\nbetween the feet")):
+    for n, (a, b), t in (("S1", s1, "S1: seated with a book"), ("S2", s2, "S2: the manspreader, a parcel on their\nlap and a backpack between the feet")):
         objs = [(a, col[n]), (b.translate((0, 0, SEAT_TOP)), col[n]), (bench, (222, 206, 170)), (seat_cover(4).translate((-155, 0, 100)), (58, 110, 180))]
         tiles.append((pk.render(objs, 25, 20, scale=1.15, H=470, W=430, centre=(0, 20, 120)), t))
     tiles.append((pk.render([(seat_cover(4), (58, 110, 180))] + [(m.translate((90 + 70 * i, -60, 0)), (120, 126, 134)) for i, m in enumerate((flange(), pole_cap()))], 20, 45, H=300, W=520, scale=1.4), "Seat cover (four seats), pole flange and pole cap"))

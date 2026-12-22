@@ -21,8 +21,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "for-the-printer")
 BED = (330.0, 320.0, 325.0)          # H2C: the whole bed (spec sheet: docs/printer-h2c.md)
-ROOM = (281.0, 312.0, 322.0)         # what a plate may use. Each nozzle reaches 305 of the 330 across; the middle 280 is
-                                     # in reach of either, so it doesn't matter which side the 0.6 mm hotend is on
+ROOM = (281.0, 312.0, 322.0)         # what a plate may use, and
+CENTRE = (175.0, 160.0)              # where its middle goes. Neither nozzle reaches the whole bed; the strip both reach is 300
+                                     # wide (spec sheet), at x = 25 to 325 by Claude's reading (not confirmed for the H2C)
 SCREW_D, SCREW_CLEAR = 3.4, 4.5      # pilot hole for a 4 mm wood screw; clearance hole for the same screw
 mf.set_circular_segments(96)
 
@@ -84,7 +85,7 @@ def write_3mf(path, objects, title, designer="Countdown mini golf team", licence
     meshes = [(n, *arrays(m)) for n, m in objects]
     lo = np.min([v.min(axis=0) for _, v, _ in meshes], axis=0)
     hi = np.max([v.max(axis=0) for _, v, _ in meshes], axis=0)
-    dx, dy = BED[0] / 2 - (lo[0] + hi[0]) / 2, BED[1] / 2 - (lo[1] + hi[1]) / 2
+    dx, dy = CENTRE[0] - (lo[0] + hi[0]) / 2, CENTRE[1] - (lo[1] + hi[1]) / 2
     res, items = [], []
     for oid, (name, v, f) in enumerate(meshes, start=1):
         verts = "".join(f'<vertex x="{a:.3f}" y="{b:.3f}" z="{c:.3f}"/>' for a, b, c in v)
@@ -127,14 +128,14 @@ def contact(man):
 def in_the_air(man, layer=0.3, line=0.62, least=5.0):
     """Layer by layer: patches more than one line's width away from anything below them, as [(height mm, mm2)].
     That's a bridge, or plastic laid on nothing. A single line in the air is only about 0.5 mm wide, so even a few mm2
-    counts; under `least` mm2 prints fine."""
+    counts; under `least` mm2 prints fine if it touches something, and nothing may start in the air on its own."""
     b = man.bounding_box()
     out, below = [], None
     for z in np.arange(b[2] + layer / 2, b[5], layer):
-        cs = man.slice(float(z))
+        cs = man.slice(float(z)).offset(-0.2, mf.JoinType.Round, 2.0, 16).offset(0.2, mf.JoinType.Round, 2.0, 16)     # slivers too thin to print don't count
         if below is not None:
             for p in (cs - below.offset(line, mf.JoinType.Round, 2.0, 16)).decompose():
-                if p.area() > least:
+                if p.area() > least or (p.area() > 0.5 and (p.offset(1.0, mf.JoinType.Round, 2.0, 16) ^ below).area() < 0.01):
                     out.append((round(float(z - b[2]), 1), round(p.area())))
         below = cs
     return out

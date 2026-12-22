@@ -264,8 +264,8 @@
    "supports": false,
    "brim": 4,
    "slice": {
-    "hours": 6.8,
-    "grams": 353,
+    "hours": 6.7,
+    "grams": 352,
     "support_moves": 0,
     "warnings": []
    },
@@ -298,10 +298,10 @@
       129.2,
       167.9
      ],
-     "contact_cm2": 93.7,
-     "overhang_cm2": 2.2,
-     "volume_cm3": 638.8,
-     "triangles": 49164
+     "contact_cm2": 101.0,
+     "overhang_cm2": 1.6,
+     "volume_cm3": 663.9,
+     "triangles": 46290
     },
     "S1-body": {
      "size_mm": [
