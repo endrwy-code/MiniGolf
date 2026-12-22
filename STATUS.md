@@ -1,9 +1,10 @@
 # STATUS: the source of truth (updated Tue 22 Dec 2026)
 
-**DON'T SEND YET: a design check is still running (22 Dec).** **For the carpenter: the simple version (22 Dec), wood only.** Carpenters turned the old plans down as too much work this late, so the team cut them back to the bare wooden shape. **Give them one file: [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf)** (mm, two pages a hole). Ours is [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf), which adds what we fit ourselves. What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
+**For the carpenter: the simple version (22 Dec), wood only.** Carpenters turned the old plans down as too much work this late, so the team cut them back to the bare wooden shape. **Give them one file: [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf)** (mm, two pages a hole). Ours is [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf), which adds what we fit ourselves. What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
 - **163 pieces instead of 360,** one thickness (12 mm), **20 sheets, S$474.80.** Each hole has its own sheets, so different carpenters can take different holes.
 - **Nothing waits any more:** the wheel slots and the loop's notch are cut now, the bridge needs no grass measurement, and hole 8's frame needs no mock-up.
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
+- **Checked by a second reviewer (22 Dec): no blockers;** its fixes are in. On paper only: nothing is built or load-tested.
 - **Hole 6 has no pipes now (team, 22 Dec).** Its play is new and untested.
 - **The manual in GPT-6.3 Astra (team's choice):** the prompt and the files to attach are in [`ASTRA-PROMPT.md`](for-the-carpenter/skeleton/ASTRA-PROMPT.md).
 
@@ -47,7 +48,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | # | Hole | Design settled | Cut list | Wood bought + cut | Other parts bought | 3D prints | Built | Dressed (paint, glow, sign) | Play-tested | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, ≈ 18 h: **files smoothed 22 Dec** | ⬜ | ⬜ | ⬜ | Wood: simple version. Print the statue straight after hole 3's loop |
-| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers, ≈ 2 h: designed 22 Dec, re-made once the wheels are measured | ⬜ | ⬜ | ⬜ | Order the wheels today, to fit the slots: 38–44 across, tyre at most 5.5. Wood: simple version |
+| 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers, ≈ 2 h: designed 22 Dec, re-made once the wheels are measured | ⬜ | ⬜ | ⬜ | Order the wheels today, to fit the slots: 38–42 across, tyre at most 5.5. Wood: simple version |
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop. Wood: simple version, the notch included |
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21). Wood: simple version, plus 6 wood blocks for the poles. **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Six plastic tubs for the ball holes |
@@ -108,7 +109,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
 | ⬜ | One 5.8 m length of 110 mm ("4-inch") uPVC drainage pipe: every hole's cup and hole 6's channels (≈ 2.4 m used). About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
-| ⬜ | For the simple version: about 28 flat steel plates ≈ 10 long with 12 mm screws, 6 plastic tubs (12 across, at most 7 deep), and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
+| ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, 6 plastic tubs (12 across, at most 7 deep), and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 | ⬜ | Hole 4's vinyl: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
 

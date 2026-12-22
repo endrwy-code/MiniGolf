@@ -1,6 +1,6 @@
 # Hole 2: Bike wheels
 
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–44 across, tyre at most 5.5.** Overall 482.4 × 122.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–42 across, tyre at most 5.5.** Overall 482.4 × 122.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
 
 **Status: settled (16 Dec).** The team member OK'd version 3 as it stands: cut it. Measure the real wheels before cutting the slots.
 

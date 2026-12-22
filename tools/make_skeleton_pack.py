@@ -331,8 +331,8 @@ IS = {1: "A flat lane, a ramp and an eight-sided island", 2: "Four square boxes 
 VIEW = {1: dict(), 2: dict(), 3: dict(), 4: dict(el=40), 5: dict(az=-128), 6: dict(az=-140, el=36), 7: dict(), 8: dict()}
 # [Piece name] becomes that piece's letter, looked up in the model, so the words can't drift from the cut list.
 STEPS = {
-    1: ["Lane: screw both [Lane side board] and [Lane end board] on top of the edges of [Lane base], from underneath. Sink the screw heads: this board lies flat on the floor.",
-        "Ramp: stand [Low ramp support] 370 from the low end and [High ramp support] 736 from the low end, between the two sides [Ramp side]. Lay the ramp [Ramp] on them, its low edge on the floor. Screw down.",
+    1: ["Lane: screw both [Lane side board] and [Lane end board] on top of the edges of [Lane base], from underneath: glue, and one screw every 150. Sink the screw heads: this board lies flat on the floor.",
+        "Ramp: stand [Low ramp support] 370 from the low end and [High ramp support] 736 from the low end, between the two sides [Ramp side]. Lay the ramp [Ramp] on them, its low edge on the floor. Screw down, then through the sides into the ends of both supports and the edges of the ramp.",
         "Island: make a frame from two [Island long piece] with three [Island cross piece] between them, one at each end and one in the middle. Centre the top [Island top] on it, so it sticks out 170 on every side. Screw down.",
         "Leave the lane, the ramp and the island as three separate parts."],
     2: ["Make four boxes the standard way: three [Cross piece] under each deck, one [Side board] on each side.",
@@ -344,20 +344,20 @@ STEPS = {
         "Two cross pieces sit close together at each notch, on purpose. They hold a part we fit.",
         "Screw one [End board] across the two outer ends, not at the notches. Leave the two boxes separate, and keep the two pieces you cut out of the notches for us."],
     4: ["Make three boxes the standard way: three [Cross piece] under each deck, one [Side wall] on each side. Decks in order from the tee: [Deck, box 1], [Deck, box 2], [Deck, box 3].",
-        "Benches, one along each wall: stand one [Bench front] on the deck, its outer face 90 from the wall. Lay one [Bench top] on it, against the wall. Screw down into the front, up through the deck into the front, and through the wall into the top.",
+        "Benches, one along each wall: one [Bench front] stands on the deck, its aisle side 90 from the wall. Screw it on from underneath before the deck goes in. Lay one [Bench top] on it, against the wall. Screw down into the front, and through the wall into the top.",
         "Screw one [End wall] across the tee end of the first box and one across the far end of the last.",
         "Leave the three boxes separate."],
-    5: ["Lane: screw both [Lane side board] and [Lane end board] on top of the edges of [Lane base], from underneath, screw heads sunk.",
-        "Ramp: between the two sides [Ramp side], stand [Low ramp support] 537 from the low end and [High ramp support] 1208 from the low end.",
+    5: ["Lane: screw both [Lane side board] and [Lane end board] on top of the edges of [Lane base], from underneath: glue, and one screw every 150, heads sunk.",
+        "Ramp: between the two sides [Ramp side], stand [Low ramp support] 537 from the low end and [High ramp support] 1208 from the low end. Screw through the sides into their ends.",
         "Lay the ramp [Ramp] on them, its low edge on the floor. Screw down, and through the sides into its edges.",
         "Ball tray [Ball tray]: level, behind the top of the ramp, its top face 192 above the floor. Screw through the sides.",
-        "Back board [Back board]: upright between the sides at the far end. Leave the lane and the ramp separate."],
+        "Back board [Back board]: upright between the sides at the far end. Screw through the sides. Leave the lane and the ramp separate."],
     6: ["High box: deck [Deck] on three [Tall cross piece], one [Tee side board] on each side, [Tee end board] across the tee end. The deck's top is 240 up.",
         "Covered ramp: front [Tunnel front] between the two sides [Tunnel side], its holes 295 up. Stand [High ramp support] 12 behind the front, and one [Cross piece] 4 in from the low end. Screw the ramp [Tunnel ramp] on them: 236 high at the front, 100 at the low end. The lid [Lid] just rests on top, no screws.",
-        "Low boxes, the standard way: decks [Deck] and [Deck, green 2] on three [Cross piece] each. [Side board] goes along the outside of both and the inside of the second; [Short side board] inside the first, leaving 600 open for the ramp; [Corner end board] at the corner; [End board] at the far end.",
-        "Stand [Angled board] on the deck at 45° across the corner, touching both sides 300 from the corner. Screw from underneath. Leave the four parts separate."],
+        "Low boxes, the standard way: decks [Deck] and [Deck, green 2] on three [Cross piece] each. [Side board] goes along the outside of both and the inside of the second; [Short side board] inside the first, flush with the end that meets the second box, which leaves 612 open for the ramp: screw it to the last [Cross piece] and into the deck's edge. [Corner end board] at the corner, [End board] at the far end.",
+        "[Angled board] stands on the first low deck at 45° across the corner, touching both sides 300 from the corner. Screw it on from underneath before the deck goes in. Leave the four parts separate."],
     7: ["First box: deck [Tee deck] on two [Cross piece], one [Tee side board] on each side, [End board] across the back.",
-        "Middle: stand four [Cross piece] between the two long sides [Long side board], their near faces 0, 594, 1194 and 1788 along. Lay the bridge [Bridge] down the middle on top of them. The rest stays open.",
+        "Middle: stand four [Cross piece] between the two long sides [Long side board], their near faces 0, 594, 1194 and 1788 along. Lay the bridge [Bridge] down the middle on top, 2 screws into each. Check that both diagonals match. The rest stays open.",
         "Last box: deck [Goal deck] on three [Cross piece], near faces 0, 394 and 1088 from the bridge end, clear of the cup hole. One [Goal side board] on each side, [End board] across the back.",
         "Leave the three parts separate."],
     8: ["Make two boxes the standard way: three [Cross piece] under each deck, one [Side board] on each side.",
@@ -378,8 +378,8 @@ ADD = {
         ("Grass", "lane 60 × 150, ramp 60 × 76, island 120 × 120", "One strip over the lane-to-ramp joint."),
         ("Blue felt and lawn edging", "a ring 20 wide", "On the floor round the island: water, +1."),
         ("Cup", "10 of 110 mm pipe, 3.6 foam", "Stands on the floor in the hole. The same on every hole with a cup."),
-        ("4 flat steel plates", "about 10 long", "Lane to ramp, ramp to island: under the grass.")],
-    2: [("4 bike wheels, 16 inch", "38–44 across, tyre at most 5.5", "Drop through the slots; they stand on the floor. Pack foam strips in the slot until they stand straight."),
+        ("4 flat steel plates", "about 10 long", "Lane to ramp: on the outside of the side boards. Ramp to island: on top, bent to the slope, under the grass.")],
+    2: [("4 bike wheels, 16 inch", "38–42 across, tyre at most 5.5", "Drop through the slots; they stand on the floor. Pack foam strips in the slot until they stand straight."),
         ("3 printed fillers", "as already designed", "Between wheel and rail on wheels 1, 3 and 4. Measure the real wheels before printing."),
         ("Grass", "120 × 480", "Over the slots, with a slit for each wheel."),
         ("Cup; 6 flat steel plates", "", "Plates: outside, one each side of every joint.")],
@@ -393,13 +393,13 @@ ADD = {
         ("7 printed passengers", "", "Set their places in the play test, then screw down."),
         ("Floor and wall vinyl; seat covers", "", "The seat covers are the first to drop if time is short."),
         ("Cup; 4 flat steel plates", "", "")],
-    5: [("6 plastic tubs", "about 12 across, at most 7 deep", "One under each ball hole, taped or stapled to the underside: a takeaway tub works. They replace 30 small box pieces."),
+    5: [("6 plastic tubs", "about 12 across, at most 7 deep, narrower at the bottom", "One under each ball hole, taped or stapled to the underside: a takeaway tub works. They replace 30 small box pieces."),
         ("Scores 1–6, paint, sign lettering", "", "Top hole 1, then 2 to 6 as on hole 5's plan."),
         ("Varnish on the lane and ramp", "", "No thin plywood skin any more: sand the holes' edges and the joint at the ramp's foot."),
         ("Felt in the ball tray; 2 steel plates", "", "")],
     6: [("Grass", "60 × 120, 60 × 70, 60 × 240", "Also on the ramp, running over its low edge, so there is no step up."),
         ("Lid sign", "70 × 62", "The lid lifts off: that's how you fetch a stuck ball."),
-        ("Cup; 6 flat steel plates", "", ""),
+        ("Cup; 5 flat steel plates, 1 angle bracket", "", "The bracket goes in the inside corner, where the green meets the covered ramp."),
         ("Optional: 1 or 2 loose boards", "36 × 10", "If all three tunnels turn out to play the same, stand one on the green and move it until they don't.")],
     7: [("Grass on the bridge too", "20 × 180", "The bridge and both decks are now level wood. If only the decks have grass, the ball meets a step at the goal end."),
         ("2 printed towers", "36 wide, 46 tall", "They stand on the decks at each end of the bridge."),
@@ -726,7 +726,7 @@ def page_method(D, pics):
     D.head("", "Every box goes together the same way", "Learn this once: holes 2, 3, 4, 6, 7 and 8 are all made of this box.")
     x2, w = PW / 2 + 6, PW / 2 - MX - 6
     y0 = PH - 106
-    cap = ["Stand the cross pieces (88 high) on the floor. Screw the side boards (200 high) to their ends, 2 screws each. Everything stands on the floor.",
+    cap = ["Stand the cross pieces (88 high) on the floor: one flush with each end, one in the middle, unless the hole's page gives positions. Screw the side boards (200 high) to their ends, 2 screws each.",
            "Drop the deck in between the sides, onto the cross pieces. Screw down, one screw about every 200.",
            "Screw through each side board into the edge of the deck, one screw about every 300.",
            "Only at the first and last box of a hole: screw an end board across the open end."]
@@ -756,7 +756,7 @@ def page_method(D, pics):
     tx = MX + 270
     D.text(tx, y, "Please note", 12, True)
     yy = y - 17
-    for s in ("Screws 3.5 or 4 × 40. Drill a 2.5 pilot hole first, into the middle of the 12 mm edge. Add wood glue.",
+    for s in ("Screws 3.5 or 4 × 40. Drill 2.5 pilot holes first, through the deck too: near an edge it splits. Aim for the middle of the 12 mm edge. Add wood glue.",
               "Sink every screw head on top of a deck. A ball rolls over it.",
               "Decks must meet level where two boxes join. A 1 mm step is fine, 3 mm is not.",
               "Don't join the boxes to each other: they travel separately. We join them at the venue.",
@@ -829,7 +829,7 @@ def page_team_front(D, H, S):
             "Has anyone already cut from an older list? If so, stop and compare first: most sizes changed.",
             f"Wood: {sh} sheets, S${sh * SHEET_PRICE:.2f} at Sing Mah Hup Kee's 15 Dec price. Mixing all the holes together would need about 16, but then one person has to do the lot.",
             "Tell the carpenter which holes are theirs if you split the work. If time runs out, hole 6 has the most different sizes and hole 8 the fewest.",
-            "Buy hole 2's wheels to fit the slots: 38–44 across, tyre at most 5.5 wide.",
+            "Buy hole 2's wheels to fit the slots: 38–42 across, tyre at most 5.5 wide.",
             "Grass: now about 14.9 m² before any waste (holes 1, 2, 6, 7, 8), about 0.9 more than the last count, because hole 6's ramp and hole 7's bridge take some. At most 14.0 is bought, so the extra rolls on the to-do list are still needed.")),
                    ("On the night before", (
             "Join boxes with flat steel plates, about 10 long, 4 short screws each, on the outside of the side boards. At most 12 mm long screws: longer ones come through.",
