@@ -55,7 +55,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 **In numbers:** 7 of 10 designs settled (hole 8 chosen, waiting on its mock-up), 7 cut lists ready plus hole 8's Rev 08 proposal, 0 holes built, S$140 spent (grass).
 
-**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. The wood order is settled. **Grass:** 7 rolls bought (≈ 14.0 m²). By Claude's check that's ≈ 3–4 rolls short, and the pile height must be measured (the heights assume 8 mm).
+**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. The wood order is settled. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2, 6, 7 and 8 need 14.0 m² before any waste, so it's short by at least 2 rolls (Claude's layout, 22 Dec), and the pile height must be measured (the heights assume 8 mm).
 
 **Hole 8 is Midnight Pinball.** With holes 1–8 chosen, the deck's eight-hole plan has 9 and 10 dropping; the team still has to confirm that (or keep one as a ninth).
 - Hole 9 repeats hole 5's "aim at a target for a score".
@@ -92,7 +92,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ⬜ | **Measure the grass's pile height** (a ruler pushed down to the backing). The heights assume 8 mm. The cutter rips hole 7's D2 and D3 last, to a height that depends on it: send it before Thu 24, when the cutter finishes | | Sat 19 |
-| ⬜ | Grass: about 3–4 more rolls (hole 8, hole 6, hole 2's 4th module); best sizes 150 × 199 and 148 × 126 or 130 | | Sat 19 |
+| ⬜ | Grass: 3 more rolls, 148 × 126 or bigger (≈ S$60). Two is the least that works, with seams across the lanes, and only if the odd 170 × 147 roll holds hole 1's 120 × 120 island: check that first. The same grass and pile as the others | | Wed 23 |
 | ✅ | No curves, and the cutter cuts every hole and shape: Rev 10's shapes-and-holes pages (18 Dec). Holes 1, 3, 5 and 6 redrawn without curves (hole 1 octagon island, 8 cm longer; hole 5 straight formers, gable sign, square deck holes) | | |
 | ⬜ | Give the cutter `MiniGolf-Cut-List-by-Hole.pdf` (22 Dec) and ask: did they cut anything from the 18 Dec list? Also have them test-fit the 21 mm pole hole on an offcut with the real 20 mm tube | | Tue 22 |
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
