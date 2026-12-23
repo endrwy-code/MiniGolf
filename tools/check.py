@@ -23,7 +23,7 @@ TOOLS = os.path.join(ROOT, "tools")
 # tools/requirements-3d.txt, and are slow: re-run them by hand when their hole's sizes change),
 # make_3d_viewer (needs tools/requirements-3d.txt too), make_print_manuals (needs Windows fonts),
 # video_sheets (needs the Kulnari videos), hole05_board_sim (a 3-minute simulation, no drawing) and
-# make_colour_sheet (photographs the 3D viewer) and
+# make_colour_sheet (photographs the 3D viewer), make_poster (needs Blender, about 20 minutes) and
 # make_all_drawings (prints today's date, so it never matches; re-run it by hand before printing the bundle).
 ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole03_sheet", "make_hole04_build", "make_hole04_people",
          "make_hole05_build", "make_hole05_sheets", "make_hole06_sheets", "make_hole06_build", "make_hole07_sheet",
@@ -31,7 +31,7 @@ ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole03_sheet", "make_ho
          "make_hole10_sheet", "make_hole10_template",
          "make_floorplan", "make_combined_cut_list", "make_skeleton_model", "make_skeleton_pack", "make_colour_order", "make_cutter_sheets", "make_cutter_shapes",
          "make_cut_list_by_hole", "make_rev10_pdf", "make_cut_list", "make_simple_plans", "make_all_drawings"]
-NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole07_print", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "hole09_pool_sim", "make_all_drawings", "check", "paint", "make_colour_sheet"}
+NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole07_print", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "hole09_pool_sim", "make_all_drawings", "check", "paint", "make_colour_sheet", "make_poster"}
 # Tools that read other tools' output files rather than importing them: re-run them after those.
 READS_OUTPUT_OF = {"make_rev10_pdf": {"make_combined_cut_list", "make_cutter_sheets", "make_cutter_shapes"},
                    "make_cut_list_by_hole": {"make_combined_cut_list", "make_colour_order", "make_cutter_shapes"}}

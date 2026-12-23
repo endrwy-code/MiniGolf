@@ -280,6 +280,7 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
+| `docs/poster/` | The "Countdown Eight" poster (23 Dec): a studio picture of every hole in today's colours, together and one by one. Rebuild with `tools/make_poster.py` when a hole or colour changes |
 | `docs/colours/` | The team's colours (23 Dec): a picture of every hole, the paint codes, what each goes on and how much to buy. Set in `tools/paint.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
 | Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), a floor plan after the cover; each hole followed by a slide of what else it needs and the general build steps; hole 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$450.82 for holes 1–7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |

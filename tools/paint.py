@@ -2,7 +2,7 @@
 """The course colours (team, 23 Dec): the six Nippon Paint colours they chose, white, bare wood and grass, and what each one goes on.
 
 Every 3D model and team picture takes its colours from here: change a line, then run tools/make_skeleton_pack.py,
-tools/make_3d_viewer.py and tools/make_colour_sheet.py. The hex values were read off the team's pictures of the colour
+tools/make_3d_viewer.py, tools/make_colour_sheet.py and tools/make_poster.py (that one needs Blender). The hex values were read off the team's pictures of the colour
 chart; a screen only comes close to real paint, so check a real chip in the shop.
 """
 PAINT = {                                          # key: (name, code, colour on the chart)

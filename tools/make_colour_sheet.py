@@ -81,7 +81,7 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
 - **Not paint, but the same colours:** {other}.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about {sum(A.values()) / 10:.0f} litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.
-- **To change a colour:** edit `tools/paint.py`, then run `make_skeleton_pack.py`, `make_3d_viewer.py` and `make_colour_sheet.py` (all in `tools/`). This page is written by the last one.
+- **To change a colour:** edit `tools/paint.py`, then run `make_skeleton_pack.py`, `make_3d_viewer.py`, `make_colour_sheet.py` (it writes this page) and `make_poster.py` (the studio pictures in `docs/poster/`; needs Blender), all in `tools/`.
 """
     open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(text)
 
