@@ -77,7 +77,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Choose hole 8 — Midnight Pinball | | Fri 18 |
 | ✅ | Hole 4's passengers and hole 7's no-river, one-width bridge (20 wide): applied 18 Dec, all drawings and the cut list redrawn (Rev 10) | | |
 | ⬜ | Confirm holes 9 (Hoops) and 10 are dropped | | Mon 21 |
-| ⬜ | **The pool table (`holes/09-corner-pocket/`): swap it for hole 6, add it as a ninth, or leave it?** Claude recommends the swap, only if nobody has started cutting hole 6 (23 Dec) | | Wed 23 |
+| ⬜ | **The pool table (`holes/09-corner-pocket/`): swap it for hole 6, add it as a ninth, or leave it?** Claude recommends the swap, only if nobody has started cutting hole 6. The cutter finishes Thu 24 (23 Dec) | | Wed 23 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ✅ | Holes 3, 4 and 7 released to the cutter before the loop test (22 Dec). The risk taken: about one sheet (S$23.74) wasted if hole 3 is dropped | | |
 | ✅ | ~~Give the cutter the three later cuts~~ Not needed: in the simple version nothing waits (22 Dec) | | |
@@ -217,7 +217,7 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
   - drawings in cm like the other holes (`look.png`, `plan.png`, `build.png`, `hole-08-cutting.png`); five round 1 questions in its `working-sheet.md`. The big one: a putt aimed at the cup misses every bumper.
 - **9 Hoops** remains an idea in the team deck.
 - **9 Corner Pocket (a proposal, 23 Dec, not decided; 242.4 × 122.4; 2 × 12 mm, S$47.48):**
-  - a pool table with six pockets, played with a putter: knock any of five numbered balls into any pocket and you're done.
+  - a pool table with six pockets, played with a putter: knock any of five numbered balls into any pocket and you're done; the potted ball goes back on its spot.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
 

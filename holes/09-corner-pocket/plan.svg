@@ -16,8 +16,8 @@
 <circle cx="604.8" cy="172.8" r="22.2" fill="#151515" stroke="none" stroke-width="1"/>
 <circle cx="1056.8" cy="596.8" r="22.2" fill="#151515" stroke="none" stroke-width="1"/>
 <circle cx="1056.8" cy="172.8" r="22.2" fill="#151515" stroke="none" stroke-width="1"/>
-<line x1="364.8" y1="384.8" x2="924.8" y2="212.8" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6"/>
-<line x1="924.8" y1="212.8" x2="1056.8" y2="172.8" stroke="#ffe27a" stroke-width="2.5" stroke-dasharray="9 6"/>
+<line x1="364.8" y1="384.8" x2="528.8" y2="238.8" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6"/>
+<line x1="528.8" y1="238.8" x2="604.8" y2="172.8" stroke="#ffe27a" stroke-width="2.5" stroke-dasharray="9 6"/>
 <line x1="364.8" y1="384.8" x2="528.8" y2="530.8" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6"/>
 <line x1="528.8" y1="530.8" x2="604.8" y2="596.8" stroke="#ffe27a" stroke-width="2.5" stroke-dasharray="9 6"/>
 <circle cx="924.8" cy="212.8" r="8.5" fill="#fff" stroke="#111" stroke-width="1.5"/>
@@ -128,5 +128,5 @@
 <line x1="89.0" y1="739.6" x2="99.0" y2="739.6" stroke="#4a5263" stroke-width="1.2"/>
 <text x="81.0" y="759.6" font-size="13" fill="#4a5263" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.0 81.0 759.6)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">10</text>
 <text x="120.0" y="853.6" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Pockets: 10 of 110 mm pipe standing on the floor in each hole, 3.6 foam in the bottom. Yellow: corner boards 6.2 × 10, so no ball hides behind a pocket.</text>
-<text x="120.0" y="875.6" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Dashed: two of the straight shots. Cross pieces shown in the side view. Play odds are from a model, not a test.</text>
+<text x="120.0" y="875.6" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Dashed: the two easiest shots. Cross pieces shown in the side view. Play odds are from a model, not a test.</text>
 </svg>

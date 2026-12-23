@@ -14,19 +14,20 @@ The short design is in `README.md`. This file keeps the reasoning, the model and
 
 ## 2. The model (`tools/hole09_pool_sim.py`)
 
-An estimate, not a measurement. Its assumptions are at the top of the file; it uses hole 5's spreads for the three kinds of player. 180 players a cell, so the numbers can move by a few tenths. Each player always picks the easiest pot, so real beginners will do worse.
+An estimate, not a measurement. Its assumptions are at the top of the file; it uses hole 5's spreads for the three kinds of player. 400 players a cell, so the numbers can move by about 0.2. Each player always picks the easiest pot, and the model ignores balls that are awkward to reach at a rail, so real scores will be a bit higher.
 
-Average score, groups of four sharing the table, cap 6:
+Average score, groups of four sharing the table, cap 6 (assumed):
 
 | Start | Grass: good / average / beginner | Carpet |
 |---|---|---|
-| Five in a tight pack | 3.2 / 4.0 / 4.8 | 3.0 / 4.0 / 4.8 |
-| **Five on spots (the design)** | **2.1 / 3.0 / 3.9** | **2.1 / 3.1 / 3.9** |
-| Five on spots, closer to the pockets | 2.1 / 2.9 / 3.8 | 2.1 / 3.0 / 3.9 |
-| Seven on spots | 2.1 / 3.0 / 3.9 | 2.1 / 2.8 / 3.8 |
+| **Five on spots, a potted ball goes back (the design)** | **1.6 / 2.7 / 3.9** | **1.6 / 2.5 / 3.6** |
+| Five on spots, a potted ball stays out | 2.2 / 3.0 / 3.9 | 2.1 / 3.1 / 3.9 |
+| Closer to the pockets, goes back | 1.7 / 2.8 / 3.9 | 1.6 / 2.7 / 3.8 |
+| Five in a tight pack, goes back | 3.2 / 3.8 / 4.8 | 3.1 / 3.9 / 4.7 |
 
+- **Why a potted ball goes back:** if it stays out, the first two players take the easy balls. On grass the average player going first scores 2.7 and the one going fourth 3.6. With the balls going back, all four score 2.6–2.8.
 - An earlier run with the 8 ball alone: average player 4.0, and half the beginners reached the cap. Dropped.
-- Grass and carpet play about the same, so choose by looks and price.
+- Balls 3 and 4 are the easy ones (side pockets). 1, 2 and 8 are for show-offs: from 145 away, 1° off with the putter becomes about 35° off.
 
 ## 3. Sizes
 
@@ -41,10 +42,14 @@ Average score, groups of four sharing the table, cap 6:
 
 1. **In or out?** Swap it for hole 6 (Claude's recommendation), add it as a ninth hole, or leave it?
 2. **Has a carpenter started on hole 6?** If so, the swap saves little.
-3. **The rule:** pot any one ball and you're done. OK?
+3. **The rule:** pot any one ball and you're done, and the potted ball goes back on its spot. OK?
 4. **A ball against the near rail:** the putter can't get behind it from outside. You said no to a "move it one putter-head" rule on hole 4. On this hole it matters more; allow it here?
 5. **Look:** orange rails like the photo, or dark wood like an old New York pool hall?
 
-## 5. Answers log
+## 5. Second review (23 Dec, a fresh-context check on paper)
+
+No blockers: the sizes, the cut list and the model hold. Fixed since: a warning about screws near the pockets, marks and screw places for the corner boards, holes exactly 111, the potted ball going back on its spot, the deadline, and the grass saving (only true with carpet).
+
+## 6. Answers log
 
 Nothing yet.

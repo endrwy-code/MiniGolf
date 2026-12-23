@@ -5,7 +5,7 @@ Usage:  python3 tools/make_hole09_pool.py
 Writes: holes/09-corner-pocket/look.png             the finished table and the rules in pictures
         holes/09-corner-pocket/plan.svg and .png    every measurement, in cm
         for-the-carpenter/hole-09-cutting.svg and .png   the sheets, in cm
-        for-the-carpenter/hole-09-carpenter.pdf     two pages in mm, same style as the carpenter's copy
+        for-the-carpenter/hole-09-carpenter.pdf     three pages in mm, same style as the carpenter's copy
 
 The boxes, the checks and the page layouts come from make_skeleton_model.py and make_skeleton_pack.py. Hole 9 is kept out of
 their HOLES on purpose, so the carpenter's 163-piece copy doesn't change unless the team says yes. The balls' spots come from
@@ -39,10 +39,11 @@ K.IS[H] = "Two boxes in a row, with six holes"
 K.VIEW[H] = dict(el=42)
 K.GAPS[H] = {"Box 1": -200, "Box 2": 200}
 K.STEPS[H] = [
-    "Before the decks go in, screw one [Corner board] upright across each of the four outer corners, from underneath: 45°, its back edges touching both sides, its face just touching the edge of the hole.",
+    "First, screw one [Corner board] upright across each of the four outer corners of the decks. Mark 44 along both edges from the corner: the board's two back edges sit on those marks, and its face just touches the hole. Glue, and 2 screws from underneath, 12 either side of its middle.",
     f"First box: deck [Deck, box 1], one [Side board, box 1] on each side. The near faces of its three [Cross piece] are 0, 654 and {L1 - M.T} from the tee end.",
     f"Second box: deck [Deck, box 2], one [Side board, box 2] on each side, its two holes at the far end. The near faces of its three [Cross piece] are 0, 534 and {L2 - M.T} from the joint.",
-    "Screw one [End board] across each outer end. Leave the two boxes separate."]
+    "Screw one [End board] across each outer end. Leave the two boxes separate.",
+    "NO SCREWS into the edge of a deck within 50 of a hole's centre: there is only 14 of wood there, and the screw would stick out into the hole. On this hole cut the holes 111, not bigger."]
 
 
 def corner(box, x, y, sx, sy):
@@ -137,9 +138,9 @@ def look(P):
     dr.text((40, 30), "Hole 9 (proposal): Corner Pocket, pool with putters", font=font(40), fill=(25, 30, 45))
     rules = ["1.  Put your own coloured ball anywhere on the white line. The four of you take turns.",
              "2.  Knock any numbered ball into any pocket. That finishes the hole for you.",
-             "3.  Your score is the putts you took. Your own ball in a pocket: +1, and start again from the line.",
-             "4.  Knock someone else's coloured ball in and it goes back on the line, no penalty.",
-             "5.  The next group puts the five numbered balls back on their spots."]
+             "3.  Your score is the putts you took. Your own ball in a pocket: +1, and carry on from the line.",
+             "4.  A potted numbered ball goes straight back on its spot. Take your own ball off when you're done.",
+             "5.  Knock someone else's coloured ball in and it goes back on the line, no penalty."]
     for i, s in enumerate(rules):
         dr.text((40, im.height + 125 + i * 48), s, font=font(31, False), fill=(25, 30, 45))
     page.save(os.path.join(HERE, "look.png"), optimize=True)
@@ -167,10 +168,10 @@ def plan():
             f.b.append(f'<polygon points="{" ".join(P4)}" fill="#f5c61a" stroke="#8a6d00"/>')
     for x, y in POCKETS:
         f.circle(X(x), c(y), 11.1, "#151515")
-    # two example shots: the easy corner line, and the 8 ball
+    # two example shots: the two easy ones, into the side pockets
     line = lambda x0, y0, x1, y1, col: f.b.append(f'<line x1="{f.X(X(x0)):.1f}" y1="{f.Y(c(y0)):.1f}" x2="{f.X(X(x1)):.1f}" y2="{f.Y(c(y1)):.1f}" stroke="{col}" stroke-width="2.5" stroke-dasharray="9 6"/>')
-    line(TEE_X, 600, *SPOTS[0], "#fff")
-    line(*SPOTS[0], L - IN, W - IN, "#ffe27a")
+    line(TEE_X, 600, *SPOTS[2], "#fff")
+    line(*SPOTS[2], L / 2, W - IN, "#ffe27a")
     line(TEE_X, 600, *SPOTS[3], "#fff")
     line(*SPOTS[3], L / 2, IN, "#ffe27a")
     for (x, y), (n, _) in zip(SPOTS, BALLS):
@@ -200,7 +201,7 @@ def plan():
     for z0, z1 in ((0, 10), (10, 20)):
         f.b.append(dim(xl, f.Z(z0), xl, f.Z(z1), "10", 13, INK2, size=13, side=-1))
     f.b.append(t(f.X(0), f.Z(0) + 34, "Pockets: 10 of 110 mm pipe standing on the floor in each hole, 3.6 foam in the bottom. Yellow: corner boards 6.2 × 10, so no ball hides behind a pocket.", 14, INK2))
-    f.b.append(t(f.X(0), f.Z(0) + 56, "Dashed: two of the straight shots. Cross pieces shown in the side view. Play odds are from a model, not a test.", 14, INK2))
+    f.b.append(t(f.X(0), f.Z(0) + 56, "Dashed: the two easiest shots. Cross pieces shown in the side view. Play odds are from a model, not a test.", 14, INK2))
     svg, w, h = f.svg("Hole 9, Corner Pocket, measurements")
     render(svg, w, h, os.path.join(HERE, "plan"))
 
@@ -249,6 +250,7 @@ def main():
               "Mini golf  ·  hole 9, PROPOSAL: don't cut until the team says yes  ·  23 Dec  ·  all sizes in mm")
     K.page_cut(D, H, P, sheets)
     K.page_build(D, H, P, pics)
+    K.page_method(D, {f"m{i}": K.one((8, f"m{i}"))[1] for i in range(1, 5)})
     D.save()
 
 

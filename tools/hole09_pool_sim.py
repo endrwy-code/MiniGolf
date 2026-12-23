@@ -161,9 +161,20 @@ def play(start, tee, rng, skill, mu, cap=6):
 TEE_X, TEE_Y = 0.60, (0.25, 0.42, 0.60, 0.78, 0.95)      # the tee line: put your ball down anywhere on it
 
 
-def group(start, rng, skills, mu, cap):
+def respot(start, table, own):
+    """Put potted numbered balls back on their spots (or just beside, if another ball is on the spot)."""
+    for i, b in enumerate(table):
+        if b is None:
+            x, y = start[i]
+            tries = [(x + a * 0.05, y + c * 0.05) for a, c in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1))]
+            busy = [q for q in table + own if q]
+            table[i] = next((q for q in tries if all(math.hypot(q[0] - o[0], q[1] - o[1]) > 2.1 * R for o in busy)), (x, y))
+
+
+def group(start, rng, skills, mu, cap, back=True):
     """Four players share the table, taking turns, each with their own ball. Pot any numbered ball and you're done.
-    Your ball in a pocket: +1. Anyone else's ball in a pocket: it goes back on the tee line, no stroke."""
+    Your ball in a pocket: +1. Anyone else's ball in a pocket: it goes back on the tee line, no stroke.
+    back: a potted numbered ball goes straight back on its spot, so the last player has as many balls to aim at as the first."""
     table, mine, score, done = list(start), [None] * len(skills), [0] * len(skills), [False] * len(skills)
     while not all(done):
         for i, sk in enumerate(skills):
@@ -182,19 +193,23 @@ def group(start, rng, skills, mu, cap):
             for j in range(len(mine)):
                 if j != i and mine[j] and not done[j]:
                     mine[j], k = after[n + 1 + k], k + 1
+            if back:
+                respot(start, table, [m for j, m in enumerate(mine) if m and not done[j]])
             if not any(table):
                 table = list(start)                        # all gone before everyone is done: put them back
     return [min(cap, s) for s in score]
 
 
 def odds(job):
-    """(name, balls, drag, games, cap) -> the name and, per skill, (average strokes, share in 1, share at the cap)."""
-    name, start, mu, n, cap = job
+    """(name, balls, back, drag, games, cap) -> the name and, per skill, (average strokes, share in 1, share at the cap,
+    [average strokes of whoever goes 1st, 2nd, 3rd, 4th])."""
+    name, start, back, mu, n, cap = job
     row = []
     for sk in SKILL:
         rng = random.Random(9)
-        s = [x for _ in range(n) for x in group(start, rng, [sk] * 4, mu, cap)]
-        row.append((sum(s) / len(s), s.count(1) / len(s), s.count(cap) / len(s)))
+        games = [group(start, rng, [sk] * 4, mu, cap, back) for _ in range(n)]
+        s = [x for g in games for x in g]
+        row.append((sum(s) / len(s), s.count(1) / len(s), s.count(cap) / len(s), [sum(g[i] for g in games) / n for i in range(4)]))
     return name, row
 
 
@@ -205,20 +220,22 @@ def layouts():
     """The versions compared. x from the tee end, y from the right rail, in metres."""
     d = 2 * R * 1.01
     pack = [(1.7 + a * d * .866, .6 + b * d) for a, b in ((0, 0), (1, -.5), (1, .5), (2, -.5), (2, .5))]
-    return {"five in a tight pack": pack,
-            "five on spots (the design)": SPOTS,
-            "five on spots, closer to the pockets": [(2.15, 1.075), (2.15, .125), (1.08, .965), (1.08, .235), (1.60, .60)],
-            "seven on spots": SPOTS + [(1.60, .95), (1.60, .25)]}
+    near = [(2.15, 1.075), (2.15, .125), (1.08, .965), (1.08, .235), (1.60, .60)]
+    return {"five on spots, potted ball goes back (design)": (SPOTS, True),
+            "five on spots, potted ball stays out": (SPOTS, False),
+            "closer to the pockets, goes back": (near, True),
+            "five in a tight pack, goes back": (pack, True)}
 
 
-def main(n=45, cap=6):
+def main(n=100, cap=6):
     from concurrent.futures import ProcessPoolExecutor
-    jobs = [(f"{w}: {k}", v, mu, n, cap) for mu, w in ((1.0, "grass"), (0.6, "carpet")) for k, v in layouts().items()]
-    print(f"Groups of four sharing the table, {4 * n} players a cell, stroke cap {cap}")
-    print(f"{'':46s} | " + " | ".join(f"{k:31s}" for k in SKILL))
+    jobs = [(f"{w}: {k}", v, back, mu, n, cap) for mu, w in ((1.0, "grass"), (0.6, "carpet")) for k, (v, back) in layouts().items()]
+    print(f"Groups of four sharing the table, {4 * n} players a cell, stroke cap {cap}. Brackets: whoever goes 1st, 2nd, 3rd, 4th")
     with ProcessPoolExecutor() as ex:
         for name, row in ex.map(odds, jobs):
-            print(f"{name:46s}" + "".join(f" | {a:.1f} avg {o * 100:3.0f}% in 1 {c * 100:3.0f}% at cap" for a, o, c in row), flush=True)
+            print(name)
+            for sk, (a, o, c, by) in zip(SKILL, row):
+                print(f"    {sk:9s} {a:.1f} avg  {o * 100:3.0f}% in 1  {c * 100:3.0f}% score {cap}   [" + " ".join(f"{b:.1f}" for b in by) + "]", flush=True)
 
 
 if __name__ == "__main__":
