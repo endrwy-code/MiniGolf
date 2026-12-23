@@ -33,6 +33,7 @@ HOLES = {
     6: (1.5, 9.1),      # the L: leg 1 down the left, leg 2 across the top
     7: (10.0, 7.3),     # along x
     8: (6.2, 10.45),    # along y, tee at the top
+    9: (-2.95, 6.80),   # only a proposal (23 Dec): drawn dashed, in the free half of the HeartTots Room
 }
 
 
@@ -55,7 +56,7 @@ def badge(x, y, n, label, below=True):
 
 
 def plan():
-    W, H = int(X(ROOM["main_w"] + 3.4) + 30), int(Y(D) + 200)
+    W, H = int(X(ROOM["main_w"] + 3.4) + 30), int(Y(D) + 222)
     b = [t(40, 46, "Floor plan  ·  The Yard (TLR 1)", 24, INK, weight="bold"),
          t(40, 74, "1 m grid. Green halo = about 80 cm to stand round each hole. Orange dashed = estimated or not measured.", 14, INK2)]
     for i in range(-4, int(ROOM["main_w"]) + 1):
@@ -94,6 +95,7 @@ def plan():
     x, y = HOLES[6]; b.append(halo(x, y, 2.42, 2.52))
     x, y = HOLES[7]; b.append(halo(x, y, 3.62, 0.82))
     x, y = HOLES[8]; b.append(halo(x, y, 0.82, 2.42))
+    x, y = HOLES[9]; b.append(halo(x, y, 1.22, 2.42))
 
     # 1 Statue of Liberty: 0.62 lane and ramp, then the 1.2 octagon with its ring of water
     x, y = HOLES[1]
@@ -145,6 +147,14 @@ def plan():
         b.append(f'<circle cx="{X(x+bx):.1f}" cy="{Y(y+by):.1f}" r="{0.055*S:.1f}" fill="#e8463c"/>')
     b += badge(x + 0.41, y + 1.21, 8, "") + [t(X(x + 0.82) + 6, Y(y + 1.2), "Midnight", 13, INK, "start", "bold"),
                                               t(X(x + 0.82) + 6, Y(y + 1.2) + 17, "Pinball", 13, INK, "start", "bold")]
+    # 9 Corner Pocket, if the team wants it
+    x, y = HOLES[9]
+    b.append(box(x, y, 1.22, 2.42, "#dff0e6", EST, 'stroke-dasharray="6 4"'))
+    for a in (0.08, 1.14):
+        for c in (0.08, 1.21, 2.34):
+            b.append(f'<circle cx="{X(x+a):.1f}" cy="{Y(y+c):.1f}" r="{0.055*S:.1f}" fill="#222"/>')
+    b += badge(x + 0.61, y + 0.75, 9, "") + [t(X(x + 0.61), Y(y + 1.45), "Corner", 13, INK, "middle", "bold"),
+                                             t(X(x + 0.61), Y(y + 1.45) + 16, "Pocket?", 13, INK, "middle", "bold")]
     # dimensions
     b.append(dim(X(0), Y(0) - 32, X(ROOM["main_w"]), Y(0) - 32, "15 m", -12, INK, size=14))
     b.append(dim(X(-ROOM["ht_w"]), Y(D) + 50, X(0), Y(D) + 50, "4.5 m", 13, INK, size=13))
@@ -152,7 +162,8 @@ def plan():
     ly = Y(D) + 100
     notes = ["Claude’s proposal, not decided: it follows the team’s 15 Dec plan, with about 1 m round each hole and every door kept clear.",
              "Measured: 15 m and 4.5 m across. Estimated: the rooms’ depth (≈ 14 m) and the stage. Tape the depth before setting up.",
-             "The holes are drawn at the simple version’s sizes (22 Dec). The team’s own plan had hole 8 in the External Meeting Room; here it’s in the main room."]
+             "The holes are drawn at the simple version’s sizes (22 Dec). The team’s own plan had hole 8 in the External Meeting Room; here it’s in the main room.",
+             "Hole 9, dashed, is only a proposal (23 Dec): the pool table. It could also take hole 6’s place."]
     for i, s in enumerate(notes):
         b.append(t(40, ly + i * 22, s, 14, INK2))
     return wrap_svg(W, H, "Course floor plan", b), W, H

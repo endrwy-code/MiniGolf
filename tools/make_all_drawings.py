@@ -42,11 +42,14 @@ DRAWINGS = [
     ("8 Midnight Pinball", "How it's built", "holes/08-midnight-pinball/build.png", "Chosen 18 Dec (Rev 08); mock-up first"),
     ("8 Midnight Pinball", "Cutting diagram (B7, B8)", "for-the-carpenter/hole-08-cutting.png", "Cut after the mock-up"),
     ("Holes 1–8", "The whole plywood order, colour-coded by hole", "for-the-carpenter/colour-coded-order.png", "Proposal 18 Dec, to OK"),
+    ("9 Corner Pocket", "How it looks and the rules", "holes/09-corner-pocket/look.png", "Proposal 23 Dec, not decided"),
+    ("9 Corner Pocket", "The plan", "holes/09-corner-pocket/plan.png", "Proposal 23 Dec, not decided"),
+    ("9 Corner Pocket", "Cutting diagram", "for-the-carpenter/hole-09-cutting.png", "Proposal: don't cut yet"),
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
 COMBINED = ("for-the-carpenter/combined-cutting-A.png", "for-the-carpenter/combined-cutting-B.png")   # tall: split by combined_pages()
-NOT_STARTED = "Hole 8 is Midnight Pinball (chosen 18 Dec); hole 9 isn't started."
+NOT_STARTED = "Hole 8 is Midnight Pinball (chosen 18 Dec); hole 9 is a proposal."
 OUT = os.path.join(ROOT, "docs", "all-drawings.pdf")
 
 
@@ -87,7 +90,7 @@ def main():
     today = datetime.date.today().strftime("%-d %b %Y")
     rows = "".join(f"<tr><td>{i + 2}</td><td>{e[0]}</td><td>{e[1]}</td><td>{e[3]}</td></tr>" for i, e in enumerate(DRAWINGS))
     pages = [f"""<section class="cover"><h1>Countdown party mini golf: every drawing</h1>
-<p class="sub">Compiled {today} from <code>main</code>. Holes 1–8, the idea for 10, the floor plan and the combined wood order. {NOT_STARTED}
+<p class="sub">Compiled {today} from <code>main</code>. Holes 1–8, the ideas for 9 and 10, the floor plan and the combined wood order. {NOT_STARTED}
 Sizes in cm. Check each hole's status before cutting: only "cut now" holes are ready.</p>
 <table><tr><th>Page</th><th>Hole</th><th>Drawing</th><th>Status</th></tr>{rows}</table></section>"""]
     for i, e in enumerate(DRAWINGS):

@@ -1,0 +1,50 @@
+# Hole 9, Corner Pocket: working sheet
+
+The short design is in `README.md`. This file keeps the reasoning, the model and the answers log.
+
+## 1. The idea (team member, 23 Dec)
+
+"Pool with minigolf", with a photo of a golf-pool table: an orange-railed green, six pockets, two putters and a triangle of numbered golf balls. "Design something similar in complexity to the stuff we have now." The photo isn't saved here (someone else's picture).
+
+**Verdict: a good idea, partly right as pictured.**
+
+- **Right:** it's a plain level box, so it's one of the easiest holes to build. Everyone knows pool, and it's the only hole where you hit another ball.
+- **Wrong for us:** a full game with a triangle of 15. It would take far longer than 4 minutes and block the course, and golf balls on grass don't break apart like pool balls.
+- **Missed:** hitting one ball into another multiplies your aiming error. From 60 away, 1° off with the putter sends the other ball about 14° off (60 ÷ 4.27). So the balls start near the pockets.
+
+## 2. The model (`tools/hole09_pool_sim.py`)
+
+An estimate, not a measurement. Its assumptions are at the top of the file; it uses hole 5's spreads for the three kinds of player. 180 players a cell, so the numbers can move by a few tenths. Each player always picks the easiest pot, so real beginners will do worse.
+
+Average score, groups of four sharing the table, cap 6:
+
+| Start | Grass: good / average / beginner | Carpet |
+|---|---|---|
+| Five in a tight pack | 3.2 / 4.0 / 4.8 | 3.0 / 4.0 / 4.8 |
+| **Five on spots (the design)** | **2.1 / 3.0 / 3.9** | **2.1 / 3.1 / 3.9** |
+| Five on spots, closer to the pockets | 2.1 / 2.9 / 3.8 | 2.1 / 3.0 / 3.9 |
+| Seven on spots | 2.1 / 3.0 / 3.9 | 2.1 / 2.8 / 3.8 |
+
+- An earlier run with the 8 ball alone: average player 4.0, and half the beginners reached the cap. Dropped.
+- Grass and carpet play about the same, so choose by looks and price.
+
+## 3. Sizes
+
+- **Pockets:** centres 7 from both rails. Closer, and the hole would meet the cross piece at the end. Side pockets are at 120, half way.
+- **The joint is at 132,** not 120, because the side pockets are at 120 and two cross pieces stand at a joint.
+- **Corner boards:** without them a ball can stop in the corner behind the pocket (its centre 6.9 from the pocket's centre, the hole's radius 5.55).
+- **Spots** (from the tee-end rail, from the right rail): 1 at 200, 103; 2 at 200, 17; 3 at 101, 96.5; 4 at 101, 23.5; 8 at 160, 60. From the middle of the tee line, 1 to 4 are close to straight shots.
+- **Checked by computer:** no two pieces overlap, the decks are held up, no pocket is over a cross piece. Nothing is built.
+- **Not added to `tools/make_cut_list.py`:** that's the superseded 360-piece order. It's also not in the simple version's files, so the carpenter's copy stays at 163 pieces until the team decides.
+
+## 4. Questions for the team
+
+1. **In or out?** Swap it for hole 6 (Claude's recommendation), add it as a ninth hole, or leave it?
+2. **Has a carpenter started on hole 6?** If so, the swap saves little.
+3. **The rule:** pot any one ball and you're done. OK?
+4. **A ball against the near rail:** the putter can't get behind it from outside. You said no to a "move it one putter-head" rule on hole 4. On this hole it matters more; allow it here?
+5. **Look:** orange rails like the photo, or dark wood like an old New York pool hall?
+
+## 5. Answers log
+
+Nothing yet.

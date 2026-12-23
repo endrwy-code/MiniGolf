@@ -55,7 +55,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 6 | Pipes | 🟡 No pipes since 22 Dec (team): three mouths, one covered ramp. Play untested | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ grass | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Putt 10 balls through each mouth; choose a new name |
 | 7 | Bridge | ✅ 18 Dec: level, no walls, Brooklyn Bridge 180 × 20, painted plywood, printed towers; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 2 × 12 mm, S$47.48 (redrawn 18 Dec) | ⬜ | ⬜ grass, uPVC (no felt or edging now) | ⬜ 2 towers, ≈ 32 h: **files ready 22 Dec** | ⬜ | ⬜ | ⬜ | Wood: simple version; grass on the bridge too. Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
 | 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec. Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | ✅ frame only, 2 × 12 mm, S$47.48 (22 Dec) | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | The frame can be cut now. Then set the bumpers by trying loose posts on it |
-| 9 | Hoops | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? |
+| 9 | [Corner Pocket](holes/09-corner-pocket/README.md) (pool with putters; replaces the Hoops idea if chosen) | 🟡 Claude's proposal, 23 Dec, not decided | 🟡 drawn, **don't cut yet**: 2 × 12 mm, S$47.48, 18 pieces | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Team: swap it for hole 6, add it as a ninth, or leave it? |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
 **In numbers:** 6 of 10 designs settled, hole 6 changed on 22 Dec and hole 8 chosen (both need a play test); cut lists ready for all eight; 0 holes built, S$140 spent (grass).
@@ -63,7 +63,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 **The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2, 6, 7 and 8 now need ≈ 14.9 m² before any waste (22 Dec, simple version: hole 6's ramp and hole 7's bridge take some too), so it's short by at least 2 rolls, 3 to be safe, and the pile height must be measured (the heights assume 8 mm).
 
 **Hole 8 is Midnight Pinball.** With holes 1–8 chosen, the deck's eight-hole plan has 9 and 10 dropping; the team still has to confirm that (or keep one as a ninth).
-- Hole 9 repeats hole 5's "aim at a target for a score".
+- Hole 9 (Hoops) repeats hole 5's "aim at a target for a score".
 - Midnight Pinball replaces the Sand and Ball Drop concepts.
 
 ## To-do list
@@ -76,7 +76,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ✅ | Choose hole 8 — Midnight Pinball | | Fri 18 |
 | ✅ | Hole 4's passengers and hole 7's no-river, one-width bridge (20 wide): applied 18 Dec, all drawings and the cut list redrawn (Rev 10) | | |
-| ⬜ | Confirm holes 9 and 10 are dropped (or keep one as a ninth) | | Mon 21 |
+| ⬜ | Confirm holes 9 (Hoops) and 10 are dropped | | Mon 21 |
+| ⬜ | **The pool table (`holes/09-corner-pocket/`): swap it for hole 6, add it as a ninth, or leave it?** Claude recommends the swap, only if nobody has started cutting hole 6 (23 Dec) | | Wed 23 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ✅ | Holes 3, 4 and 7 released to the cutter before the loop test (22 Dec). The risk taken: about one sheet (S$23.74) wasted if hole 3 is dropped | | |
 | ✅ | ~~Give the cutter the three later cuts~~ Not needed: in the simple version nothing waits (22 Dec) | | |
@@ -215,6 +216,8 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
   - navy, yellow, lightning bolts and a skyline sign; every stroke counts;
   - drawings in cm like the other holes (`look.png`, `plan.png`, `build.png`, `hole-08-cutting.png`); five round 1 questions in its `working-sheet.md`. The big one: a putt aimed at the cup misses every bumper.
 - **9 Hoops** remains an idea in the team deck.
+- **9 Corner Pocket (a proposal, 23 Dec, not decided; 242.4 × 122.4; 2 × 12 mm, S$47.48):**
+  - a pool table with six pockets, played with a putter: knock any of five numbered balls into any pocket and you're done.
 
 ## Decided for the whole course (by the team; the dated log is in `docs/project-brief.md`)
 
