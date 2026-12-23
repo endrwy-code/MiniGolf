@@ -922,6 +922,33 @@ def pictures(H):
     return out
 
 
+def overview(H, S, pics):
+    """Every hole finished, on one sheet, with its main sizes in cm: pictures/overview.png."""
+    cm = lambda v: f"{v / 10:.1f}".rstrip("0").rstrip(".")
+    note = {1: "Island 16.5 high. Lane on the floor, ramp 75 long", 2: "Deck 16.5 high. Lane 120 wide, wheel slots 37 × 6",
+            3: "Deck 16.5 high. Road 60 wide, loop about 42 across", 4: "Floor 16.5 high. Aisle 42 wide, walls 25 above the floor",
+            5: "Heights not changed: lane on the floor, ramp climbs to 27", 6: "Green 16.5 high, tee 30.5 high. Lane 60 wide",
+            7: "Decks and bridge 16.5 high. Bridge 180 × 20", 8: "Deck 16.5 high. Lane 80 wide"}
+    f = lambda z, b=False: ImageFont.truetype(FD + ("Bold.ttf" if b else "Regular.ttf"), z)
+    cw, ch = 1150, 830
+    im = Image.new("RGB", (2 * cw + 60, 4 * ch + 190), "white")
+    dr = ImageDraw.Draw(im)
+    dr.text((50, 36), "The new plans, 23 Dec: decks 16.5 high, ball holes 10.8 across", font=f(54, True), fill=(20, 25, 40))
+    dr.text((50, 108), "All sizes in cm. Rails are 10 above the deck. The colours, statue, wheels and so on are what the team adds.", font=f(31), fill=(80, 85, 100))
+    for i, h in enumerate(H):
+        x, y = 50 + (i % 2) * cw, 175 + (i // 2) * ch
+        dr.line((x, y, x + cw - 60, y), fill=(190, 195, 205), width=2)
+        dr.text((x, y + 16), f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", font=f(42, True), fill=(20, 25, 40))
+        P = H[h]
+        ext = [max(b[k][1] for b in map(M.bbox, P)) - min(b[k][0] for b in map(M.bbox, P)) for k in range(3)]
+        dr.text((x, y + 70), f"Outside {cm(ext[0])} long × {cm(ext[1])} wide × {cm(ext[2])} high  ·  {len(P)} pieces, {len(S[h])} sheets", font=f(29), fill=(50, 55, 70))
+        dr.text((x, y + 108), note[h], font=f(29), fill=(50, 55, 70))
+        pic = pics[h]["dressed"].copy()
+        pic.thumbnail((cw - 70, ch - 175), Image.LANCZOS)
+        im.paste(pic, (x + (cw - 60 - pic.width) // 2, y + 152 + (ch - 170 - pic.height) // 2))
+    im.save(os.path.join(PIC, "overview.png"), optimize=True)
+
+
 def main():
     H = M.collect()
     for h, P in H.items():
@@ -930,6 +957,7 @@ def main():
         S = dict(zip(H, ex.map(nest, H.keys(), H.values())))
     pics = pictures(H)
     print({h: len(s) for h, s in S.items()}, sum(len(s) for s in S.values()))
+    overview(H, S, pics)
     A = Doc(os.path.join(OUT, "MiniGolf-Carpenter-Copy.pdf"), "Mini golf: 8 wooden frames (carpenter's copy)", "Mini golf  ·  carpenter's copy  ·  23 Dec, decks 165 high  ·  all sizes in mm")
     page_cover(A, H, S, pics)
     page_method(A, pics["method"])

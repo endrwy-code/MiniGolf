@@ -5,6 +5,7 @@
 ## 23 Dec: decks 16.5 high, ball holes 10.8 (use these files, not older ones)
 
 - **Give the carpenter [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf)** (18 pages, "decks 165 high" at the foot of every page). Ours is [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf) (26 pages).
+- **All eight on one picture, sizes in cm:** [`pictures/overview.png`](pictures/overview.png).
 - **Changed:** cross pieces 153 high (were 88), side boards 265 (were 200), so the rails are still 100 above the deck. Hole 4's walls 415. Hole 6 rises as a whole by 65. Every ball hole 108 (was 111). Hole 1's ramp keeps its 750 run, so it's steeper: 11.5° (was 6.7°).
 - **Not changed:** every deck's size, slots, notches and hole positions; hole 5's heights (its lane lies on the floor and the ramp already climbs to 27); hole 7's two long side boards (200). Still 163 pieces and 20 sheets.
 - **Some letters moved** (for example hole 1's H and J). Never mix pages from two versions.
