@@ -14,7 +14,7 @@
 - **Colours chosen (team, 23 Dec): six Nippon Paint colours and white,** which one goes where and about how many litres: [`docs/colours/`](docs/colours/README.md). Three things follow: holes 7 and 8 have no grass now (painted floors), hole 8's obstacles are to be 3D printed (no file yet), and hole 4 is painted, not vinyl (team, 23 Dec: "either painting or printing"; Claude picked paint, as print shops close over Christmas).
 - **The Astra print manuals are out of date** (decks 10 high): moved to `for-the-carpenter/skeleton/superseded-10cm-decks/`.
 
-**For the printer: every print file is ready and was checked again on 24 Dec, in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** `tools/make_print_zip.py` packs them into one zip with a start-here page. The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. **Don't print the bridge towers: they're plywood now (team, 23 Dec).** In all ≈ 74 h (test slice), or ≈ 91 h with hole 8's cylinders, so **start the loop now.** Only hole 2's fillers wait, for the real wheels.
+**For the printer: every print file is ready and was checked again on 24 Dec, in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** `tools/make_print_zip.py` packs them into one zip with a start-here page. The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. **Don't print the bridge towers: they're plywood now (team, 23 Dec).** In all ≈ 72 h (test slice), or ≈ 89 h with hole 8's cylinders, so **start the loop now.** Only hole 2's fillers wait, for the real wheels.
 
 **The first building manuals** ([`docs/building-manuals/`](docs/building-manuals/), 20 Dec) are superseded by the two files above.
 
@@ -128,7 +128,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1 L, dark grey ≈ 0.6 L, yellow and white the smallest tins, ≈ 5 L primer.** No green paint: those floors are grass (team). Plus ≈ 1 L clear varnish for hole 5's bare wood. Codes: [`docs/colours/`](docs/colours/README.md). Check a real chip in the shop first | | Thu 24 |
 | ⬜ | Tell the carpenter: on hole 5 the lane base and the ramp stay bare wood on show, so better face up, no pencil marks | | Thu 24 |
 | ✅ | Hole 4 is painted, no vinyl (team, 23 Dec: either will do; Claude picked paint) | | |
-| ⬜ | Decide: print hole 8's eight cylinders (≈ 17 h and ≈ 1.2 kg, on top of ≈ 74 h), or cut them from the leftover of hole 6's pipe? Claude would cut them: the pipe is bought anyway | Team | Sat 26 |
+| ⬜ | Decide: print hole 8's eight cylinders (≈ 17 h and ≈ 1.2 kg, on top of ≈ 72 h), or cut them from the leftover of hole 6's pipe? Claude would cut them: the pipe is bought anyway | Team | Sat 26 |
 
 ### Printing (Bambu Lab H2C)
 
@@ -177,7 +177,7 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 | 4 | Seat covers, 18 pieces, ≈ 0.7 kg | ≈ 12 | ⬜ files ready; first to drop |
 | 8 | Eight cylinders, ≈ 1.2 kg, or cut from pipe | ≈ 17 | ⬜ file ready 24 Dec; drop if they're cut from pipe |
 | 2 | Three fillers | ≈ 2 | ⬜ waits for the real wheels |
-| **In all** | 4.2 kg (1.4 PETG, 2.8 PLA), or 5.4 with the cylinders | **≈ 74**, or ≈ 91 with the cylinders | About 125 h are left from early 24 Dec to the play test. The bridge towers (≈ 32 h) are plywood now |
+| **In all** | 4.0 kg (1.4 PETG, 2.6 PLA), or 5.2 with the cylinders | **≈ 72**, or ≈ 89 with the cylinders | About 125 h are left from early 24 Dec to the play test. The bridge towers (≈ 32 h) are plywood now |
 
 ## Money
 

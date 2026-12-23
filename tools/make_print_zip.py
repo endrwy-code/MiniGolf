@@ -33,11 +33,11 @@ L3, H4 = FP + "hole-03-loop/hole-03-loop-", FP + "hole-04-subway/hole-04-subway-
 PLATES = [
     (L3 + "1-base.3mf", 2, "PETG", "red", RED, 2, 8, 0, False, None, "2 walls, 8% gyroid", "Loop: a base half"),
     (L3 + "2-quarters.3mf", 1, "PETG", "red", RED, 2, 8, 4, False, None, "2 walls, 8% gyroid, brim 4 mm", "Loop: all four quarters"),
-    (L3 + "3-pins.3mf", 1, "PETG", "any", RED, 3, 30, 0, False, None, "3 walls, 30%", "Loop: two joining pins"),
-    (ST + "1-bottom.3mf", 1, "PLA", "pale green", GREEN, 2, 10, 0, False, LIGHT, "2 walls, 10% lightning", "Statue: plinth to hips"),
-    (ST + "2-top.3mf", 1, "PLA", "pale green", GREEN, 3, 10, 6, True, LIGHT, "3 walls, 10% lightning, brim, TREE SUPPORTS ON", "Statue: hips to torch"),
-    (ST + "3-flame.3mf", 1, "PLA", "yellow", YEL, 2, 15, 0, False, None, "2 walls, 15%", "Statue: the flame"),
-    (ST + "4-pins.3mf", 1, "PLA", "any", GREY, 3, 30, 0, False, None, "3 walls, 30%", "Statue: dowels and pins"),
+    (L3 + "3-pins.3mf", 1, "PETG", "any", RED, 3, 30, 0, False, None, "3 walls, 30%", "Loop: joining pins, one spare"),
+    (ST + "1-bottom.3mf", 1, "PLA", "pale green", GREEN, 2, 10, 0, False, None, "2 walls, 10% gyroid", "Statue: plinth to hips"),
+    (ST + "2-top.3mf", 1, "PLA", "pale green", GREEN, 3, 10, 6, True, None, "3 walls, 10% gyroid, brim, TREE SUPPORTS ON", "Statue: hips to torch"),
+    (ST + "3-flame.3mf", 1, "PLA", "yellow", YEL, 2, 15, 8, False, None, "2 walls, 15%, brim 8 mm", "Statue: the flame"),
+    (ST + "4-pins.3mf", 1, "PLA", "any", GREY, 3, 30, 5, False, None, "3 walls, 30%, brim 5 mm", "Statue: dowels and pins"),
     (H4 + "1-pole-caps-and-flanges.3mf", 1, "PLA", "grey", GREY, 3, 20, 0, False, None, "3 walls, 20%", "Train: pole caps, flanges"),
     (H4 + "2-riders.3mf", 1, "PLA", "any", (78, 121, 167), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: three riders"),
     (H4 + "3-seated.3mf", 1, "PLA", "any", (225, 87, 89), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: two seated people"),
@@ -115,7 +115,7 @@ def pages(rows, info, cut):
     tot = lambda k, I: sum(hrs(k, i) for i in I)
     D.text(MX, PH - 46, "Mini golf: 3D prints, in order", 24, True)
     D.text(MX, PH - 64, "For the Bambu Lab H2C. Each file is one plate, already laid out. Print from the top of the list.", 11, grey=0.25)
-    cols = [MX, MX + 26, MX + 190, MX + 236, MX + 330, MX + 540, MX + 606, MX + 672]
+    cols = [MX, MX + 26, MX + 190, MX + 236, MX + 330, MX + 548, MX + 650, MX + 712]
     y = PH - 88
     for x, s in zip(cols, ("", "What it is", "Print", "Plastic, colour", "Settings in Bambu Studio", "Plate, mm", "Hours, 0.6", "Hours, 0.4")):
         D.text(x, y, s, 8.5, grey=0.35)
@@ -170,7 +170,7 @@ def pages(rows, info, cut):
     tall = max(range(len(rows)), key=lambda i: info[i]["size"][2])
     for s in (f"Yes. The H2C prints up to 305 × 320 × 325 mm with one nozzle. The widest plate here is {max(q['size'][0] for q in info):.0f}, the deepest {info[big]['size'][1]:.0f} (plate {big + 1}) and the tallest {info[tall]['size'][2]:.0f} (plate {tall + 1}).",
               "Every plate sits where either nozzle should reach. That's worked out from Bambu's spec sheet, not tried: if Bambu Studio says \"outside the printable area\", move the whole plate a few mm.",
-              "Every file slices without errors for a 0.6 and a 0.4 mm hotend. The slicer used was PrusaSlicer with H2C-like limits, not Bambu Studio, so Bambu's own hours are the real ones.",
+              "Every file slices without errors or warnings for a 0.6 and a 0.4 mm hotend. The slicer used was PrusaSlicer with H2C-like limits, not Bambu Studio, so Bambu's own hours are the real ones.",
               "Every part is one closed solid, stands flat on the bed and doesn't touch its neighbour. Nothing starts in mid-air: the only gaps to cross are the tops of screw and dowel holes, 7 mm at most.",
               "PLA and PETG only. The H2C prints both with the plate it comes with."):
         D.text(MX, yy, "•", 10.5)
@@ -178,7 +178,7 @@ def pages(rows, info, cut):
     D.text(MX, yy - 8, "Will the time fit?", 13, True)
     yy -= 26
     for s in (f"With the 0.6 mm hotend, yes: {tot(0, MUST):.0f} hours for plates 1 to 11, and about 125 hours from early on 24 Dec to the play test on the morning of the 29th.",
-              f"With only a 0.4, plates 1 to 11 take {tot(1, MUST):.0f} hours: tight, so skip 12 to 14."):
+              f"With only a 0.4, plates 1 to 11 take {tot(1, MUST):.0f} hours, " + ("which is tight: skip 12 to 14, and don't lose a day." if tot(1, MUST) < 118 else "which doesn't fit: skip 12 to 14, and drop plate 11 or 10 if you fall behind.")):
         D.text(MX, yy, "•", 10.5)
         yy = D.wrap(MX + 11, yy, s, w - 11, 10.5, 13.8) - 4
     x, yy = MX + w + 30, y
@@ -209,6 +209,7 @@ def main():
         info, cut = list(ex.map(check, PLATES)), list(ex.map(slices, PLATES))
     for r, q, (a, b) in zip(PLATES, info, cut):
         assert a and b and a["hours"] and (r[8] or not a["support_moves"]), r[0]
+        assert not a["warnings"] and not b["warnings"], (r[0], a["warnings"], b["warnings"])
         print(f"{os.path.basename(r[0]):45s} {len(q['parts'])} parts  {[round(float(v)) for v in q['size']]} mm  0.6: {a['hours']} h {a['grams']} g  0.4: {b['hours']} h  x{r[1]}  air {q['air']}  {a['warnings'] or ''} {b['warnings'] or ''}")
     os.makedirs(out, exist_ok=True)
     pdf = pages(PLATES, info, cut)

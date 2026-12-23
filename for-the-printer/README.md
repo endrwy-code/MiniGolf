@@ -13,7 +13,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 1 | [`hole-03-loop/hole-03-loop-1-base.3mf`](hole-03-loop/) | **2×** | PETG | 2 × 6.3 | 2 × 350 | **Start tonight.** The loop must be tested with a ball |
 | 2 | `hole-03-loop/hole-03-loop-2-quarters.3mf` | 1× | PETG | 12.9 | 710 | |
 | 3 | `hole-03-loop/hole-03-loop-3-pins.3mf` | 1× | PETG | 0.1 | 3 | |
-| 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 9.2 + 8.6 + 0.4 | 990 | Smoothed 22 Dec: **delete the old files.** Its top piece needs supports: follow its own page |
+| 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 8.0 + 8.1 + 0.4 | 920 | Smoothed 22 Dec: **delete the old files.** Its top piece needs supports: follow its own page |
 | 5 | [`hole-04-subway/hole-04-subway-1-pole-caps-and-flanges.3mf`](hole-04-subway/) | 1× | PLA, grey | 1.1 | 70 | |
 | 6 | `hole-04-subway/hole-04-subway-2-riders.3mf` | 1× | PLA, any | 4.9 | 280 | They make hole 4 hard enough to be fun |
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |
@@ -24,9 +24,9 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 11 | [`hole-08-cylinders/hole-08-cylinders.3mf`](hole-08-cylinders/) | **2×** | PLA, four colours, or one and painted | 2 × 8.5 | 2 × 590 | Hole 8's eight pinball cylinders (team, 23 Dec). **Or cut them from the leftover of hole 6's 110 mm pipe:** same size, no printing |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 74 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 91 h and 5.4 kg with the cylinders. If it falls behind, stop at line 8.
+**In all: about 72 h and 4.0 kg** (1.4 kg PETG, 2.6 kg PLA), or about 89 h and 5.2 kg with the cylinders. On a 0.4 mm hotend: about 119 or 144 h. If it falls behind, stop at line 8.
 
-**Checked 24 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. Not checked: Bambu Studio itself, and a real print.
+**Checked 24 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. The flame needs an 8 mm brim and the statue's pins 5 mm. Not checked: Bambu Studio itself, and a real print.
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 

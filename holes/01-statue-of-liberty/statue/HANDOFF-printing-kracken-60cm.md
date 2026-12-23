@@ -99,7 +99,7 @@ You're helping a team member slice and print four ready-made files in Bambu Stud
    - **Supports, top piece:** on, type tree (auto).
      - Not "on build plate only": the underside of the tablet, the raised arm and torch, the chin and the crown spikes need supports that stand on the model itself.
      - In the preview, check that nothing is left floating.
-   - **Brim:** on for the top piece, which is tall and stands on a small face. Auto elsewhere.
+   - **Brim:** on for the top piece, which is tall and stands on a small face; 8 mm on the flame and 5 mm on the pins, which are small (24 Dec). Auto on the bottom piece.
    - **Layer height:** the profile's default. A finer layer (about 0.2 mm on the 0.4 nozzle, 0.24 mm on the 0.6) gives a smoother face but takes longer: only if there's time.
 5. **Slice each plate.** Note the time and grams (section 8).
 6. **Print the bottom first.** It's the longest, so start it as an overnight print, and watch the first layers.
