@@ -6,7 +6,7 @@
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
 - **Checked by a second reviewer (22 Dec): no blockers;** its fixes are in. On paper only: nothing is built or load-tested.
 - **Hole 6 has no pipes now (team, 22 Dec).** Its play is new and untested.
-- **Colours chosen (team, 23 Dec): seven Nippon Paint colours,** which one goes where and about how many litres: [`docs/colours/`](docs/colours/README.md). Three things follow: hole 7 has no grass now (painted decks and bridge), hole 8's obstacles are to be 3D printed (no file yet), and hole 4's grey paint would replace its vinyl (**to confirm**).
+- **Colours chosen (team, 23 Dec): six Nippon Paint colours and white,** which one goes where and about how many litres: [`docs/colours/`](docs/colours/README.md). Three things follow: hole 7 has no grass now (painted decks and bridge), hole 8's obstacles are to be 3D printed (no file yet), and hole 4's grey paint would replace its vinyl (**to confirm**).
 - **The Astra print manuals are out of date** (decks 10 high): moved to `for-the-carpenter/skeleton/superseded-10cm-decks/`.
 
 **For the printer: every print file is ready (22 Dec), in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the bridge towers, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. In all ≈ 107 h (test slice), and about 156 h are left before Tuesday's play test, so **start the loop tonight.** Only hole 2's fillers wait, for the real wheels.
@@ -116,7 +116,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | 110 mm uPVC drainage pipe: hole 8's bumpers (≈ 1.3 m), and the pool pockets if chosen (≈ 0.9 m). Not for cups any more: it doesn't fit a 10.8 hole. About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
 | ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, screws, glue | | Tue 22 |
-| ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1 L, dark grey ≈ 0.5 L, yellow and white the smallest tins, ≈ 5 L primer.** No green: that's the real grass. Codes: [`docs/colours/`](docs/colours/README.md). Check a real chip in the shop first | | Thu 24 |
+| ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1 L, dark grey ≈ 0.5 L, yellow and white the smallest tins, ≈ 5 L primer.** No green paint: those floors are grass (team). Codes: [`docs/colours/`](docs/colours/README.md). Check a real chip in the shop first | | Thu 24 |
 | ⬜ | Decide: does light grey paint replace hole 4's vinyl? It saves ≈ 8 m² of vinyl and its 3–5 working days | Team | Wed 23 |
 | ⬜ | Decide: print hole 8's eight cylinders (rough guess ≈ 14 h and ≈ 0.9 kg, on top of ≈ 107 h queued), or cut them from 110 mm pipe? | Team | Wed 23 |
 | ⬜ | Hole 4's vinyl, **only if paint doesn't replace it (23 Dec)**: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
@@ -176,7 +176,7 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 | Plywood, the simple version (22 Dec): 20 × 12 mm at Sing Mah Hup Kee's 15 Dec price. (The old order was 17 + 2 sheets, S$427.08) | 474.80 | 0 reported |
 | The carpenter's work | not quoted yet | 0 reported |
 | Hole 8's other parts: ≈ 1.5 m of 110 mm uPVC (posts, cup), 630 × 240 × 1.5 flexible polycarbonate, grass ≈ 2.4 × 0.8 m, bolts, screws, graphics | not costed yet | 0 reported |
-| Paint for all eight holes (≈ 11 L in 8 colours, ≈ 5 L primer; `docs/colours/README.md`) | not costed yet | 0 reported |
+| Paint for all eight holes (≈ 11 L in 7 colours, ≈ 5 L primer; `docs/colours/README.md`) | not costed yet | 0 reported |
 | Printed vinyl, hole 4 (≈ 8 m²), only if paint doesn't replace it | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
 | Grass still to buy: 5 m × 2 m, 10 mm (7.5 m with the pool table) | 99 (148.50) | 0 reported |

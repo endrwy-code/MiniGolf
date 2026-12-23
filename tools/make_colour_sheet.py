@@ -64,11 +64,8 @@ def readme():
     rows = []
     for c, (n, code, hx) in paint.PAINT.items():
         where = "; ".join(f"**{h}** {w}" for h, K in paint.KEY.items() for k, how, w in K if k == c and how == "Paint")
-        if c == "green":
-            rows.append(f"| {n} | {code} | `{hx}` | nothing: it only stands in for the real grass on holes {', '.join(map(str, paint.TURF))} | 0 | 0 |")
-        else:
-            rows.append(f"| {n} | {code} | `{hx}` | {where} | {A[c]:.1f} | {max(0.1, A[c] * 2 / 10):.1f} |")
-    other = "; ".join(f"hole {h}, {how[0].lower() if how[0] == "B" else how[0]}{how[1:]}: {w}" for h, K in paint.KEY.items() for k, how, w in K if how not in ("Paint", "Real grass"))
+        rows.append(f"| {n} | {code} | `{hx}` | {where} | {A[c]:.1f} | {max(0.1, A[c] * 2 / 10):.1f} |")
+    other = "; ".join(f"hole {h}, {how[0].lower() if how[0] == "B" else how[0]}{how[1:]}: {w}" for h, K in paint.KEY.items() for k, how, w in K if how not in ("Paint", "Grass"))
     text = f"""# The course colours (team, 23 Dec)
 
 ![The eight holes in our colours](colours.png)
@@ -79,6 +76,7 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
 |---|---|---|---|---|---|
 """ + "\n".join(rows) + f"""
 
+- **Grass, not paint:** holes {', '.join(map(str, paint.TURF[:-1]))} and {paint.TURF[-1]} (cutting plan: [`grass-cutting.png`](../grass-cutting.png)). The models show a typical turf green: with a photo of the team's rolls Claude can match it.
 - **Not paint, but the same colours:** {other}.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about {sum(A.values()) / 10:.0f} litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.
@@ -111,12 +109,12 @@ def main():
             trim(im).save(pics[k], optimize=True)
         print("colours match the chart exactly:", ", ".join(f"hole {k} {'/'.join(v)}" for k, v in FACING_UP.items()))
         uri = lambda f: "data:image/png;base64," + base64.b64encode(open(f, "rb").read()).decode()
-        sw = lambda c: f'<i style="background:{paint.PAINT[c][2]}"></i>'
+        sw = lambda c: f'<i style="background:{paint.css(c)}"></i>'
         cards = "".join(
             f'<section><img src="{uri(pics[h])}"><h2>{h}&ensp;{NAMES[h]}</h2><ul>' +
             "".join(f"<li>{sw(c)}<span><b>{html.escape(paint.PAINT[c][0] if how == 'Paint' else how)}</b> {html.escape(where)}</span></li>" for c, how, where in paint.KEY[h]) +
             "</ul></section>" for h in NAMES)
-        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}<br>{hx}</small></div>' for c, (n, code, hx) in paint.PAINT.items())
+        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}{'' if c == 'grass' else '<br>' + hx}</small></div>' for c in (*paint.PAINT, "grass") for n, code, hx in [paint.swatch(c)])
         doc = f"""<!DOCTYPE html><meta charset="utf-8"><style>
 body{{margin:0;padding:44px 48px;width:1700px;box-sizing:border-box;background:#fff;color:#1c2321;font:17px/1.35 "Liberation Sans",Arial,sans-serif}}
 h1{{font-size:36px;margin:0 0 4px}}p{{margin:0 0 22px;color:#4c5753}}

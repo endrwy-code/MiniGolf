@@ -71,4 +71,4 @@ Questions:
 
 **The team member** (sketches on the team copy, and a list): "yellow triangle, grass, blue borders, blue ramp, 3d printed cylinders obstacles". The paints are Nippon Paint chips they picked.
 
-**In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Real grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job. Picture: `docs/colours/hole-08.png`; codes and amounts: `docs/colours/README.md`.
+**In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job. Picture: `docs/colours/hole-08.png`; codes and amounts: `docs/colours/README.md`.

@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M          # noqa: E402
 import make_combined_cut_list as C       # noqa: E402  (its nesting: strips a panel saw can cut)
-import paint                             # noqa: E402  (the team's seven colours, and what each goes on)
+import paint                             # noqa: E402  (the team's colours, and what each goes on)
 
 OUT = M.OUT
 PIC = os.path.join(OUT, "pictures")
@@ -181,7 +181,7 @@ def _labels(im, who, solids, only):
 
 
 # ================================================================== what the team adds, as simple shapes =======
-GRASS, STEEL = paint.rgb("green"), (0.6, 0.6, 0.62)
+GRASS, STEEL = paint.rgb("grass"), (0.6, 0.6, 0.62)
 
 
 def ngon(r, n=32, cx=0.0, cy=0.0, a0=0.0):

@@ -470,4 +470,4 @@ The team member's round 2 answers are in the answers log (section 5). This secti
 
 **The team member** (sketches on the team copy, and a list): "brown borders, grass, bicycle wheels". The paints are Nippon Paint chips they picked.
 
-**In the model now:** Wooden Door (NP N 3136 A): side and end boards; Real grass: the whole lane. Picture: `docs/colours/hole-02.png`; codes and amounts: `docs/colours/README.md`.
+**In the model now:** Wooden Door (NP N 3136 A): side and end boards; Grass: the whole lane. Picture: `docs/colours/hole-02.png`; codes and amounts: `docs/colours/README.md`.

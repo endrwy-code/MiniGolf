@@ -594,4 +594,4 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 
 **The team member** (sketches on the team copy, and a list): "brown borders, grass, blue mat". The paints are Nippon Paint chips they picked.
 
-**In the model now:** Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Real grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted. Picture: `docs/colours/hole-01.png`; codes and amounts: `docs/colours/README.md`.
+**In the model now:** Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted. Picture: `docs/colours/hole-01.png`; codes and amounts: `docs/colours/README.md`.

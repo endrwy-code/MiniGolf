@@ -1,6 +1,6 @@
 # Hole 2: Bike wheels
 
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-02.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards; Real grass: the whole lane.
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-02.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards; Grass: the whole lane.
 >
 > **23 Dec: the deck is 16.5 high (was 10), the cup hole 10.8. Stand each wheel on something 6.5 high** (a brick laid flat), or it jams in its slot. 
 >

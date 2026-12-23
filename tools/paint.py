@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The course colours (team, 23 Dec): the seven Nippon Paint colours they chose, and what each one goes on.
+"""The course colours (team, 23 Dec): the six Nippon Paint colours they chose, white, and the grass, and what each one goes on.
 
 Every 3D model and team picture takes its colours from here: change a line, then run tools/make_skeleton_pack.py,
 tools/make_3d_viewer.py and tools/make_colour_sheet.py. The hex values were read off the team's pictures of the colour
@@ -8,35 +8,48 @@ chart; a screen only comes close to real paint, so check a real chip in the shop
 PAINT = {                                          # key: (name, code, colour on the chart)
     "red": ("Talk Of The Town", "NP AC 2070 A", "#CF3E43"),
     "yellow": ("Deep Marigolds", "NP AC 2054 A", "#FFBA00"),
-    "green": ("Green Tuft", "NP BGG 1666 A", "#84BA40"),
     "darkgrey": ("Puritan Black", "NP N 1982 D", "#636770"),
     "blue": ("Tremont Blue", "NP PB 1519 A", "#224B89"),
     "brown": ("Wooden Door", "NP N 3136 A", "#6D4B3F"),
     "lightgrey": ("Jumbo Elephant", "NP N 3107 P", "#ACB1B5"),
     "white": ("White", "no chip chosen", "#FFFFFF"),
 }
+GRASS = ("Grass", "artificial turf, not paint", "#4F8737")      # a typical turf green, not matched: there's no photo of the team's rolls yet
 BORDER = {1: "brown", 2: "brown", 3: "lightgrey", 4: "lightgrey", 5: "red", 6: "brown", 7: "blue", 8: "blue"}
 FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey"}          # painted floors; the other holes have grass
 TURF = (1, 2, 6, 8)
 
 # What to show beside each hole: (colour, painted or not, where)
 KEY = {
-    1: [("brown", "Paint", "side boards, ramp sides, island edge and frame"), ("green", "Real grass", "lane, ramp and island"),
+    1: [("brown", "Paint", "side boards, ramp sides, island edge and frame"), ("grass", "Grass", "lane, ramp and island"),
         ("blue", "Bought mat", "on the floor round the island")],
-    2: [("brown", "Paint", "side and end boards"), ("green", "Real grass", "the whole lane")],
+    2: [("brown", "Paint", "side and end boards"), ("grass", "Grass", "the whole lane")],
     3: [("lightgrey", "Paint", "side and end boards, funnel boards"), ("darkgrey", "Paint", "the road"), ("white", "Paint", "road markings"),
         ("yellow", "Paint", "both taxis"), ("red", "3D print", "the loop, in the nearest red filament")],
     4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats")],
     5: [("red", "Paint", "side boards and back board"), ("lightgrey", "Paint", "lane and ramp")],
-    6: [("brown", "Paint", "side and end boards, angled board"), ("green", "Real grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
+    6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("blue", "Paint", "side and end boards, cross pieces under the bridge"), ("lightgrey", "Paint", "both decks and the bridge")],
-    8: [("blue", "Paint", "side and end boards, centre ramp"), ("green", "Real grass", "the whole lane"), ("yellow", "Paint", "four wedges")],
+    8: [("blue", "Paint", "side and end boards, centre ramp"), ("grass", "Grass", "the whole lane"), ("yellow", "Paint", "four wedges")],
 }
 
 
+def swatch(key):
+    """(name, code, colour); grass sits beside the paints but isn't one."""
+    return GRASS if key == "grass" else PAINT[key]
+
+
+def css(key):
+    """What to fill a swatch with on a page: the flat paint, or a tuft of grass."""
+    if key != "grass":
+        return PAINT[key][2]
+    return ("repeating-linear-gradient(78deg,#0000 0 2px,#7db04c88 2px 3px,#0000 3px 6px),repeating-linear-gradient(101deg,#0000 0 3px,#2f5f2499 3px 4px,#0000 4px 7px),"
+            + GRASS[2])
+
+
 def rgb(key):
-    h = PAINT[key][2]
+    h = swatch(key)[2]
     return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 

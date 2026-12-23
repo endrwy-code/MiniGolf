@@ -1,6 +1,6 @@
 # Hole 8 — Midnight Pinball
 
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-08.png), [every colour](../../docs/colours/README.md)): Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Real grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job.
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-08.png), [every colour](../../docs/colours/README.md)): Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job.
 >
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 
 >
