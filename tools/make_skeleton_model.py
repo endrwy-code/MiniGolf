@@ -128,9 +128,10 @@ def tilted(h, box, name, L, W, x0, z0, ang, cuts=()):
 TAXI = [(0, 0), (300, 0), (300, 50), (240, 50), (210, 100), (90, 100), (60, 50), (0, 50)]      # straight lines only
 TAXIS = ((2450, -300), (2950, 0))                                                              # tee-side face, right end: by the right rail, then the left
 # hole 6: the board that hides where the balls come out, with a felt curtain under it. One plain strip across the top: posts between
-# three openings could hold a ball (review, 24 Dec). It clears the team's 110 mm pipes (back since 24 Dec), and the covered ramp, which
-# is still cut and laid in loose: the spare if the pipes fail their test.
+# three openings could hold a ball (review, 24 Dec). It clears the half pipes underneath.
 EXIT_Z = 305
+FLOOR_FALL = 5.4 / 65                                         # how the box floor falls, per mm along the box: under the low half pipe all the way
+FLOOR_TOP = lambda x: DECK + 61.8 - (x - 1250) * FLOOR_FALL   # its top face: 3 under the inside of that pipe
 # hole 7: the San Francisco bridge
 TOWERS, TOWER_H, LEG_W, RIB = (1000, 2200), 600, 60, 60       # where the towers stand, how far above the deck, how deep a leg and a rib are
 BARS = (LEG - RIB - 40, DECK + 180, DECK + 350, DECK + 490)   # the bottom of each crossbar: one under the ribs, three above the deck
@@ -234,9 +235,10 @@ def hole6():
     P += [side(h, bx, 1200, 700, W, s, 370 + up, "Tunnel side") for s in (1, -1)]
     P.append(Piece(h, bx, "Tunnel front", 600, 370 + up, (1200, -300, 0), Y, Z, push=(-190, 0, 0),
                    cuts=[hole_(v, 295 + up, what="tunnel mouth") for v in (120, 300, 480)]))
-    a = -math.atan2(136, 688)
-    P += [tilted(h, bx, "Tunnel ramp", 698, W, 1214.4, 236 - 0.5 + up, a)]
-    P += [crosspiece(h, bx, 1212 + 12, W, 219 + up, "High ramp support"), crosspiece(h, bx, 1900 - 16, W, LEG)]
+    # the box floor: the right mouth's half pipe lies on it under the other two, and a ball that hops out of a pipe rolls down it to the green
+    P += [tilted(h, bx, "Box floor", 685, W, 1214, FLOOR_TOP(1214), -math.atan(FLOOR_FALL)), crosspiece(h, bx, 1212 + 12, W, 215, "Floor support"),
+          crosspiece(h, bx, 1900 - 16, W, LEG)]
+    P.append(Piece(h, bx, "Stop board", 210, 120, (1280, -300, DECK + 145), Y, Z, push=(0, -600, 0)))      # a hard putt into the right mouth hits its foam and drops
     P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370 + up), X, Y, push=(0, 0, 640)))
     P.append(Piece(h, bx, "Exit board", 600, 370 + up - EXIT_Z, (1884, -300, EXIT_Z), Y, Z, push=(330, 0, 0)))
     # the green: two standard decks lying across; long side along -y. u runs from the corner (y = +300) to the far end.
@@ -258,6 +260,11 @@ def hole6():
     P[-1].N = (0, 1, 0)
     r = math.sqrt(0.5)                                            # the 45 deg corner board, standing on the deck
     P.append(Piece(h, "Green 1", "Angled board", 424, 100, (x0 + W - 300, 300, DECK), (r, -r, 0), Z, push=(0, 0, 560)))
+    g, up2 = DECK + 10, (0, 0, 480)                               # the obstacles stand on the grass, level with the rails (round 4, the team, 17 Dec)
+    P += [Piece(h, "Green 1", "Wall", 360, 90, (x0, 106, g), X, Z, push=up2),
+          Piece(h, "Green 1", "Kicker", 170, 90, (2015.8, -155.8, g), (r, r, 0), Z, push=up2),
+          Piece(h, "Green 1", "Bank", 311, 90, (2280, -280, g), (r, -r, 0), Z, push=up2),
+          Piece(h, "Green 1", "Bank back", 220, 90, (2280, -268, g), X, Z, push=up2)]
     return P
 
 
@@ -348,6 +355,10 @@ def check(h, P):
     for i, p in enumerate(P):
         if abs(p.N[2]) < 0.9 or bb[i][2][0] < 1 or p.kind in ("Lid", "Ball tray", "Bench top"):
             continue
+        if p.kind == "Box floor":                                # its low end sits on 8 of packing, so it meets the grass
+            tops = {q.kind: (b[2][1], p.local((sum(b[0]) / 2, 0, b[2][1]))[2]) for q, b in stand if q.box == p.box}
+            bad += [f"the box floor misses its {k}" for k, lo in (("Floor support", -1.5), ("Cross piece", -9.5)) if not lo < tops[k][1] < 0.6]
+            continue
         if (h, p.kind) == (7, "Bridge"):
             bad += check_bridge(P, p)
             continue
@@ -380,7 +391,9 @@ def check(h, P):
 
 
 # ------------------------------------------------------------------ letters: same letter = same piece -----------
+LETTERS, GONE = "ABCDEFGHJKLMNPQRSTUVWXYZ", {6: "EL"}       # letters of pieces that aren't needed any more are never used again
 LATE = ("Taxi half", "Exit board", "Bridge rib", "Floor strip", "Tower leg half", "Corner block", "Tower bar")      # added 24 Dec: last, so no older letter moved
+LATER = ("Box floor", "Floor support", "Stop board", "Wall", "Kicker", "Bank", "Bank back")            # and hole 6's crossing pipes, the same day
 
 
 def key(p):
@@ -392,11 +405,11 @@ def collect():
     for h, f in HOLES.items():
         P = f()
         order = []
-        for p in sorted(P, key=lambda p: (p.kind in LATE, -round(p.L * p.W / 100))):    # A is the biggest piece; ties stay in building order
+        for p in sorted(P, key=lambda p: (LATER.index(p.kind) + 2 if p.kind in LATER else p.kind in LATE, -round(p.L * p.W / 100))):    # A is the biggest piece; ties stay in building order
             if key(p) not in order:
                 order.append(key(p))
         for p in P:
-            p.letter = "ABCDEFGHJKLMNPQRSTUVWXYZ"[order.index(key(p))]
+            p.letter = [c for c in LETTERS if c not in GONE.get(h, "")][order.index(key(p))]
         out[h] = P
     return out
 

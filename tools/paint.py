@@ -31,7 +31,7 @@ KEY = {
     4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats and the stripe"), ("darkgrey", "Paint", "windows"),
         ("white", "Paint", "doors"), ("yellow", "Paint", "two headlights")],
     5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
-    6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee and green"), ("blue", "Paint", "left tunnel"),
+    6: [("brown", "Paint", "side and end boards, angled board, wall, kicker, bank, wedges"), ("grass", "Grass", "tee and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("red", "Paint", "both towers and the bridge's two ribs"), ("blue", "Paint", "side and end boards, floor strips"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
         ("red", "Rope", "the main ropes and the hangers")],
@@ -74,7 +74,7 @@ def on_wood(h, p):
         return "yellow"
     if h == 7 and p.box == "Bridge box":           # everything beside the bridge shows; the towers and ribs are San Francisco red (team, 23 Dec)
         return "red" if k.startswith("Tower") or k == "Bridge rib" else BORDER[h]
-    if "ross piece" in k or "support" in k or "eck" in k or k in ("Ramp", "Tunnel ramp"):
+    if "ross piece" in k or "support" in k or "eck" in k or k in ("Ramp", "Box floor", "Stop board"):
         return None
     return BORDER[h]
 

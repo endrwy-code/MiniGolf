@@ -21,6 +21,7 @@ import make_skeleton_pack as K      # noqa: E402
 import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
+import make_hole06_print as P6      # noqa: E402
 import paint                        # noqa: E402
 
 OUT = os.path.join(M.OUT, "3d-viewer.html")
@@ -163,8 +164,6 @@ def wood(h, P):
         off = shift[p.box] if shift else (K.GAPS[h].get(p.box, 0), 0, 0) if h in K.GAPS else ((int(p.box[-1]) - 1) * 620, 0, 0)
         out.append(part(p.kind, of_solid(K.of_piece(p)), PLY, "w", push=[a + b for a, b in zip(p.push, off)], letter=p.letter,
                         size=f"{max(p.L, p.W)} × {min(p.L, p.W)} mm"))
-        if p.kind == "Tunnel ramp":                               # hole 6's spare: the pipes take its place in the finished hole
-            out[-1]["h"] = 1
     return out
 
 
@@ -199,6 +198,12 @@ def add_ons(h, P, W, R):
                 for s in (1, -1):
                     q = c.translate((x, 212, 200 + K.DZ)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200 + K.DZ))
                     man("Seat cover, printed", q, BLUE, 0.15)
+    if h == 6:
+        for i, n in enumerate(P6.ORDER):
+            m, (x, y) = P6.stand(n, i + 1)
+            man("Pipe stand, printed", m.rotate((0, math.degrees(P6.FALL), 0)).translate((x, y, M.FLOOR_TOP(x))), (0.45, 0.47, 0.5), 0.05)
+        for i in range(4):
+            man("Funnel wedge, printed", P6.wedge(i)[0].translate((1200, 0, M.DECK + 150)), paint.rgb("brown"), 0.05)
     lift(P, W, out, on, [s.skin is not None for s in rest])
     return out, [[round(x, 4) for x in (paint.rgb(c) if c else PLY)] for c in coats], coats
 
@@ -212,7 +217,7 @@ def lift(P, W, out, on, skin):
             w = W[next(j for j, p in enumerate(P) if p is on[i])]
             a["p"] = list(w["p"]) if skin[i] else [w["p"][0], w["p"][1], w["p"][2] + 130]      # paint stays on its board
             continue
-        together = {"Main rope": [0, 0, 450], "Hanger": [0, 0, 450], "Felt curtain": [330, 0, 0], "Pipe from": [0, 0, 330], "Board the": [0, 0, 480], "Board under": [0, 0, 0]}
+        together = {"Main rope": [0, 0, 450], "Hanger": [0, 0, 450], "Felt curtain": [330, 0, 0], "Half pipe": [0, 0, 500], "Pipe stand": [0, 0, 400], "Foam on": [0, -600, 0]}
         move = next((v for k, v in together.items() if a["n"].startswith(k)), None)      # hole 7's ropes and hole 6's pipes move in one piece
         if move:
             a["p"] = move

@@ -98,7 +98,7 @@ function load(p){
   gl.bindVertexArray(null);
 }
 let S,mode='done',ex=0,hot=-1,moved3d=false,yaw,pitch,dist,at,need=true,MV,EYE;
-const vis=p=>S.g==='print'||(p.k==='w'?!(p.h&&mode==='done'):mode==='done');
+const vis=p=>S.g==='print'||p.k==='w'||mode==='done';
 const off=p=>p.p.map(x=>x*ex);
 function box(k){const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of S.parts)if(vis(p))for(let i=0;i<3;i++){const o=p.p[i]*k;a[i]=Math.min(a[i],p.lo[i]+o);b[i]=Math.max(b[i],p.lo[i]+p.sp[i]+o)}return[a,b]}
 function frame(turn){const[a,b]=box(ex);at=a.map((x,i)=>(x+b[i])/2);if(turn)[yaw,pitch]=S.cam||(S.g==='print'?[-1.95,.25]:[-2.1,.62]);

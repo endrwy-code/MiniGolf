@@ -1,18 +1,19 @@
 # The simple version (22 Dec): wooden frames only
 
-**This replaces every earlier cutting list and manual.** The carpenter builds 193 pieces instead of 360, all 12 mm plywood, 21 sheets. The team fits everything else.
+**This replaces every earlier cutting list and manual.** The carpenter builds 198 pieces instead of 360, all 12 mm plywood, 21 sheets. The team fits everything else.
 
-## 24 Dec: the current issue ("24 Dec, decks 165 high" at the foot of every page)
+## 24 Dec, issue 2: the current issue (it says so at the foot of every page)
 
 | For | File |
 |---|---|
-| **Cutting** | [`MiniGolf-Woodcut-Sheets.pdf`](MiniGolf-Woodcut-Sheets.pdf): 10 pages, mm. Page 1 says what's new |
-| **The carpenter, if they also build** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): 19 pages, the same cutting pages plus the build steps |
-| **The team's building manual** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): 27 pages, everything |
-| **Plans for the bridge, the taxis and hole 6's pipes** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 6 pages, cm. The pipes came back later on 24 Dec; the woodcut sheets and the Carpenter Copy didn't change |
+| **Cutting** | [`MiniGolf-Woodcut-Sheets.pdf`](MiniGolf-Woodcut-Sheets.pdf): 11 pages, mm. Page 1 says what's new |
+| **Cutting, if they already have earlier 24 Dec sheets** | [`MiniGolf-Hole-6-Extra-Boards.pdf`](MiniGolf-Hole-6-Extra-Boards.pdf): 1 page, hole 6's seven new boards, out of what's left of hole 7's sheet 3 |
+| **The carpenter, if they also build** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): 20 pages, the same cutting pages plus the build steps |
+| **The team's building manual** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): 28 pages, everything |
+| **Plans for the bridge, the taxis and hole 6's pipes** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 7 pages, cm |
 
-- **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S), and hole 7's San Francisco bridge (J to N, all on sheet 3).
-- **Nothing already cut from the 23 Dec pages is wrong,** and no letter moved. Hole 7 needs two cross pieces fewer (7, was 9).
+- **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S) and the seven boards for its crossing pipes (T to Z), and hole 7's San Francisco bridge (J to N, all on sheet 3).
+- **Nothing already cut from the 23 Dec or first 24 Dec pages is wrong,** and no letter moved. Hole 6's E and L aren't needed any more. Hole 7 needs two cross pieces fewer (7, was 9).
 - **Hole 7's bridge box is 76.5 high now** (was 20): nothing can be stacked on it.
 - **Checked:** no two pieces overlap, the ribs meet the bridge, and both towers stand on the floor and touch the ribs. A fresh reviewer checked every count, layout, screw and rope length, and its fixes are in (ribs 3 short at each end so they drop in, screws clear of the rope holes, no posts under the exit board). On paper only: nothing is built or load-tested.
 

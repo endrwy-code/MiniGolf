@@ -1,6 +1,11 @@
 # Hole 6: Pipes
 
-> **24 Dec: the pipes are back (team).** Left mouth comes out in the middle (over), middle mouth on the left (under), right mouth on the right (straight). 110 mm drainage pipe, 2.5 m. The two that cross have one bend of about 19° each, made from two straight lengths, no elbows. They clear each other by 1.1 on paper. **How to cut, hold, fit and test them: [plans, pages 5 and 6](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).** A plain board 60 × 13 and a black felt curtain hide the exits. 30 pieces, still 3 sheets, and the carpenter's files don't change: the covered ramp is still cut, as the spare. The lid's stripes run straight on, which is now a bluff. Not tested.
+> **24 Dec: this is the hole being built: the full crossing pipes of 17 Dec** (team: "This was the whole gimmick"). [How it plays, inside the box, fit and test: plans, pages 5 to 7](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).
+> - **Middle mouth** → exit 3, on the right: off the bank toward the cup (best). **Left** → exit 2, in the middle: the kicker turns it back against the wall (about 1 extra stroke). **Right** → drops 7.5, runs back under the other two → exit 1, far left, behind the wall (about 2).
+> - Same places as round 4, 6.5 higher: deck 30.5, green 16.5, box top 43.5. The pipes clear each other by 0.9 and 1.1 (was 0.6), because the middle pipe now bends 34 in, not 28.
+> - **Wood:** 35 pieces, 3 sheets. Seven are new: T box floor, U its support, V stop board, W wall, X kicker, Y and Z the bank. E and L (the covered ramp) are gone.
+> - **Printed:** four pipe stands and four funnel wedges, `for-the-printer/hole-06-pipes/`, ≈ 4.5 h. **To buy:** 1.7 m of 110 mm drainage pipe, black felt, 1 cm foam.
+> - A plain board and a black felt curtain hide the exits. The lid's stripes run straight on: a bluff. **Not tested.**
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-06.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards, angled board; Grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign.
 >

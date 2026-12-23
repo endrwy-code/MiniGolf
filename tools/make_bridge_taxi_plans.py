@@ -146,76 +146,45 @@ def taxi_sheet():
     im.save(os.path.join(M.ROOT, "holes", "03-loop", "taxis.png"), optimize=True)
 
 
-# ------------------------------------------------------------------ hole 6: the crossing pipes (their sizes: make_skeleton_pack.py)
-OD, ID, IN, OUT = K.PIPE_OD, K.PIPE_ID, K.PIPE_IN, K.PIPE_OUT
-LAP, SPARE = 30, 20                                  # the half pipes overlap by this; extra length to trim where a pipe meets the grass
+# ------------------------------------------------------------------ hole 6: the crossing half pipes (their sizes: make_skeleton_pack.py)
 PCOL = {k: paint.rgb(v) for k, v in K.PIPE_COL.items()}
 
 
-def dense(p, n=300):
-    p = np.array(p, float)
-    return np.vstack([p[:1]] + [a + (b - a) * np.linspace(0, 1, n)[1:, None] for a, b in zip(p, p[1:])])
-
-
-def near(P, A):
-    return np.sqrt(((P[:, None] - A[None]) ** 2).sum(2)).min(1)
-
-
 def pipe_gap():
-    """How far the two crossing pipes stay apart, in mm. Fails if a pipe touches anything in the box."""
-    A, B = dense(K.PIPES["left"]), dense(K.PIPES["middle"])
-    d = np.array([OUT - IN, 180.0, 0]) / math.hypot(OUT - IN, 180)
-    across, r = np.array([-d[1], d[0], 0]), OD / 2
-    whole, half = B[B[:, 0] < IN + K.COLLAR], B[B[:, 0] >= IN + K.COLLAR]
-    gaps = [near(whole[::3], A).min() - OD]
-    for f in np.linspace(-1, 1, 9):                                  # the half pipe's wall, rim to rim
-        gaps.append(near((half + across * r * f - np.array([0, 0, r * math.sqrt(1 - f * f)]))[::3], A).min() - r)
-    for y in (-12, 0, 12):                                           # the top of a ball rolling in it
-        gaps.append(near((half + across * y + np.array([0, 0, 42.7 - ID / 2 + y * y / 60]))[::3], A).min() - r)
-    ramp_support = next(p for p in M.HOLES[6]() if p.kind == "High ramp support")
-    for name, p in K.PIPES.items():
-        q = dense(p)
-        s = np.gradient(q[:, 2], q[:, 0])
-        low, high = q[:, 2] - r * np.sqrt(1 + s * s), q[:, 2] + r * np.sqrt(1 + s * s)
-        at = lambda x0, x1, v: v[(q[:, 0] >= x0) & (q[:, 0] <= x1)]
-        if name == "middle":
-            high = np.where(q[:, 0] > IN + K.COLLAR, q[:, 2], high)
-        x, z, h = K.UNDER_BOARD
-        assert at(x, x + 12, low).min() > z + h, (name, "hits the board under the middle pipe", at(x, x + 12, low).min())
-        x, z, h = K.HANG_BOARD
-        assert at(x, x + 12, high).max() < z, (name, "hits the board above the left pipe", at(x, x + 12, high).max())
-        assert at(*M.bbox(ramp_support)[0], low).min() > M.bbox(ramp_support)[2][1], (name, "hits board L")
-        assert at(1884, OUT, high).max() < M.EXIT_Z and at(1884, OUT, low).min() > M.LEG, (name, "doesn't fit under the exit board")
-        assert high.max() < 435 - 10, (name, "touches the lid")
+    """The smallest gap, mm, straight up and down, wherever two half pipes cross. Fails if a pipe touches a board of the box."""
+    r, wall, rim = K.PIPE_OD / 2, 3.2, 52.0
+    s = np.linspace(1.2, 69.6, 1400)
+    at = {n: np.array([K.pipe_at(n, v) for v in s]) - (0, 0, K.PIPE_ID / 2) for n in K.PIPES}
+    gaps = []
+    for hi in ("left", "middle"):
+        lean = math.hypot(1, (K._EXIT[hi] - K._MOUTH[hi]) / 70)
+        lean2 = math.hypot(1, (K._EXIT["right"] - K._MOUTH["right"]) / 70)
+        over = np.abs(at[hi][:, 1] - at["right"][:, 1]) < r * (lean + lean2) / 2
+        gaps.append((at[hi][over, 2] - wall - at["right"][over, 2] - rim * (at[hi][over, 2] > at["right"][over, 2]))[s[over] < 60].min())
+    v = next(q for q in M.HOLES[6]() if q.kind == "Stop board")
+    mid = at["middle"][(at["middle"][:, 0] > 1268) & (at["middle"][:, 0] < 1294)]
+    assert mid[:, 1].min() - r * math.hypot(1, 22 / 70) > v.o[1] + v.L - 1, "the middle pipe touches the stop board"
+    assert all((q[-1, 2] + rim) < M.EXIT_Z for q in at.values()), "a pipe doesn't fit under the exit board"
     return min(gaps)
 
 
-def pipe_cuts():
-    """{pipe: [length to cut, cm]}, rounded up to a whole cm."""
-    L = {n: [math.dist(a, b) for a, b in zip(p, p[1:])] for n, p in K.PIPES.items()}
-    L["middle"][0] += LAP
-    for v in L.values():
-        v[-1] += SPARE
-    return {n: [math.ceil(x / 10 - 0.05) for x in v] for n, v in L.items()}
-
-
 def pipes_open():
-    keep = ("Tunnel front", "Tunnel side", "Exit board")
-    S = [K.of_piece(p) for p in M.HOLES[6]() if p.box == "Tunnel box" and p.kind in keep and not (p.kind == "Tunnel side" and p.o[1] < 0)]
-    for s in S:
-        s.letter = None
-    return K.render(S + K.pipe_solids(), 1500, az=-118, el=46, labels=False, max_h=1000)
+    keep = ("Tunnel front", "Tunnel side", "Exit board", "Stop board", "Box floor")
+    S = [K.of_piece(q) for q in M.HOLES[6]() if q.box == "Tunnel box" and q.kind in keep and not (q.kind == "Tunnel side" and q.o[1] < 0)]
+    for t in S:
+        t.letter = None
+    return K.render(S + K.pipe_solids() + K.pipe_extras()[:5], 1800, az=-122, el=50, labels=False, max_h=1150)
 
 
 def pipes_from_green():
-    P = [p for p in M.HOLES[6]() if p.box in ("Tunnel box", "Green 1") and p.kind != "Tunnel ramp" and not (p.box == "Green 1" and p.kind == "Side board")]
-    keep = {id(p): paint.on_wood(6, p) for p in P}
-    S = [K.of_piece(p, rgb=keep[id(p)] and paint.rgb(keep[id(p)])) for p in P]
-    for s in S:
-        s.letter = None
-    S.append(K.cover(next(p for p in P if p.box == "Green 1" and p.kind == "Deck"), K.GRASS))
+    H = M.HOLES[6]()
+    P = [q for q in H if q.box in ("Tunnel box", "Green 1") and q.kind not in ("Box floor", "Floor support", "Stop board") and not (q.box == "Green 1" and q.kind == "Side board")]
+    S = [K.of_piece(q, rgb=(lambda c: c and paint.rgb(c))(paint.on_wood(6, q))) for q in P]
+    for t in S:
+        t.letter = None
+    S.append(K.cover(next(q for q in P if q.box == "Green 1" and q.kind == "Deck"), K.GRASS, 10))
     S += K.curtain()
-    return K.render(S, 1300, az=38, el=26, labels=False, max_h=900)
+    return K.render(S, 1500, az=42, el=34, labels=False, max_h=950)
 
 
 # ================================================================== pages ======================================
@@ -434,114 +403,166 @@ def page_taxis(D):
     D.done()
 
 
-def side_view(D, x0, y0, k, names):
-    """The box from the side, with its boards, the team's two boards and these pipes as they really are."""
-    c = D.c
-    X, Z = (lambda v: x0 + (v - 1130) * k), (lambda v: y0 + v * k)
-    wood, ours = (0.94, 0.90, 0.82), (0.80, 0.66, 0.44)
-    box(D, X(1130), Z(293), 70 * k, 12 * k, wood)
-    for n in names:
-        q = dense(K.PIPES[n], 60)
-        s = np.gradient(q[:, 2], q[:, 0])
-        r = OD / 2 * np.sqrt(1 + s * s)
-        up = np.where((n == "middle") & (q[:, 0] > IN + K.COLLAR), q[:, 2], q[:, 2] + r)
+def page_pipes(D):
+    D.head("6", "The crossing pipes: how it plays", "The full version you approved on 17 Dec. Every pipe crosses another, and no mouth leads straight ahead. From above, lid off, in cm.")
+    c, k, x0, y1 = D.c, 1.66, MX + 6, LH - 106
+    X, Y = (lambda u: x0 + u * k), (lambda v: y1 - v * k)
+
+    def poly(pts, rgb, stroke=True, alpha=1.0):
         pa = c.beginPath()
-        pts = list(zip(q[:, 0], q[:, 2] - r)) + list(zip(q[::-1, 0], up[::-1]))
         for i, (u, v) in enumerate(pts):
-            (pa.moveTo if i == 0 else pa.lineTo)(X(u), Z(v))
+            (pa.moveTo if i == 0 else pa.lineTo)(X(u), Y(v))
         pa.close()
-        c.setFillColorRGB(*PCOL[n])
-        c.setStrokeGray(0.12)
-        c.setLineWidth(0.8)
-        c.drawPath(pa, stroke=1, fill=1)
-    for a, b, e, f in ((1200, 1212, 0, 306), (1200, 1212, 414, 435), (1224, 1236, 0, 284), (1200, 1900, 435, 447), (1884, 1896, 0, 153), (1884, 1896, M.EXIT_Z, 435), (1900, 1975, 153, 165)):
+        c.setFillColorRGB(*rgb, alpha=alpha)
+        c.setStrokeGray(0.15)
+        c.setLineWidth(1)
+        c.drawPath(pa, stroke=int(stroke), fill=1)
+        c.setFillAlpha(1)
+    grass, brown = (0.55, 0.76, 0.45), paint.rgb("brown")
+    poly([(0, 250), (0, 130), (60, 130), (60, 250)], (0.68, 0.84, 0.58))
+    poly([(0, 30), (30, 0), (250, 0), (250, 60), (60, 60), (0, 60)], grass)
+    poly([(0, 130), (0, 60), (60, 60), (60, 130)], (0.94, 0.90, 0.82))
+    for t in K.funnel_wedges():
+        poly([((300 - q[1]) / 10, 250 - q[0] / 10) if False else ((300 - q[1]) / 10, 130 + (1200 - q[0]) / 10) for q in t], brown)
+    for n in ("right", "left", "middle"):
+        a, b = K._MOUTH[n], K._EXIT[n]
+        w = 5.5 * math.hypot(1, (b - a) / 70)
+        poly([(a - w, 130), (a + w, 130), (b + w, 60), (b - w, 60)], PCOL[n], alpha=0.88)
+    for q in M.HOLES[6]():
+        if q.kind in ("Wall", "Kicker", "Bank", "Bank back"):
+            poly([((300 - v[1]) / 10, (2500 - v[0]) / 10) for v in (q.at(0, 0), q.at(q.L, 0), q.at(q.L, 0, 12), q.at(0, 0, 12))], (0.25, 0.17, 0.13))
+    poly([(58, 22), (80, 0), (58, 0)], brown)
+    c.setFillGray(0.05)
+    c.circle(X(190), Y(30), 5.4 * k, stroke=0, fill=1)
+    c.setFillGray(1)
+    c.setStrokeGray(0.1)
+    c.circle(X(30), Y(222), 3.4 * k, stroke=1, fill=1)
+    for col, pts in (("right", [(8, 60), (3, 50), (6, 40)]), ("left", [(32, 60), (38, 41), (25, 46)]), ("middle", [(52, 60), (65.5, 15.5), (108, 3), (146, 13)])):
+        c.setStrokeColorRGB(*[v * 0.75 for v in PCOL[col]])
+        c.setLineWidth(1.8)
+        c.setDash(4, 3)
+        for a, b in zip(pts, pts[1:]):
+            c.line(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]))
+        c.setDash()
+        c.setFillColorRGB(*[v * 0.75 for v in PCOL[col]])
+        c.circle(X(pts[-1][0]), Y(pts[-1][1]), 3.4, stroke=0, fill=1)
+    D.text(X(190), Y(43), "cup", 10, True, align="c")
+    D.text(X(30), Y(238), "tee", 10, True, align="c")
+    for u, s_ in ((12, "left"), (30, "middle"), (48, "right")):
+        D.text(X(u), Y(152), s_, 8.5, True, align="c")
+    note(D, X(20), Y(34), X(6), Y(-6), "wall")
+    note(D, X(40), Y(42), X(84), Y(47), "kicker")
+    note(D, X(68), Y(8), X(92), Y(-6), "bank")
+    note(D, X(60), Y(95), X(70), Y(95), "pipe box, hidden under the lid")
+    x, w = MX + 250, LW - 2 * MX - 250
+    y = LH - 106 - 112 * k
+    D.text(x, y, "Where each mouth sends you", 13, True)
+    y = D.table(x, y - 13, [104, w - 104], [
+        ("Middle (red)", "Comes out on the right, off the bank and down the long leg toward the cup. The best one."),
+        ("Left (blue)", "Comes out in the middle. The kicker turns it back against the wall. About 1 extra stroke."),
+        ("Right (yellow)", "Drops down a level, runs back under the other two and comes out on the far left, behind the wall. No line to the cup: about 2 extra strokes."),
+        ("Miss all three", "It bounces back. Play it from there.")], 10.5)
+    y = D.bullets(x, y - 20, ("Nobody sees inside. The lid's stripes run straight on, which is a bluff, and a black felt curtain hides the exits.",
+                              "The extra strokes are Claude's estimate. Test where the balls stop, then move the kicker and the bank before you screw them down."), w, 10.5, 13.8)
+    D.done()
+
+
+def page_pipes_box(D, gap):
+    D.head("6", "The crossing pipes: inside the box", "In cm. The carpenter makes the box and the boards. Your printer makes the stands and the wedges. You saw the pipes.")
+    D.image(K_PIC["pipes"], MX, LH - 76, 372, 262)
+    c, k, x0, y0 = D.c, 0.42, MX + 404, LH - 298
+    X, Z = (lambda v: x0 + (v - 1130) * k), (lambda v: y0 + v * k)
+    D.text(x0, LH - 88, "From the side: the pipes' floors", 12, True)
+    wood = (0.94, 0.90, 0.82)
+    box(D, X(1130), Z(293), 70 * k, 12 * k, wood)
+    box(D, X(1900), Z(153), 75 * k, 12 * k, wood)
+    for a, b, e, f in ((1200, 1212, 0, 306), (1200, 1212, 414, 435), (1224, 1236, 0, 215), (1200, 1900, 435, 447), (1884, 1896, 0, 153), (1884, 1896, M.EXIT_Z, 435), (1280, 1292, 310, 430)):
         box(D, X(a), Z(e), (b - a) * k, (f - e) * k, wood)
-    for n, (x, z, h) in (("middle", K.UNDER_BOARD), ("left", K.HANG_BOARD)):
-        if n in names:
-            box(D, X(x), Z(z), 12 * k, h * k, ours)
+    c.setLineWidth(3)
+    c.setStrokeGray(0.55)
+    c.line(X(1214), Z(M.FLOOR_TOP(1214)) - 2.4, X(1897), Z(M.FLOOR_TOP(1897)) - 2.4)
+    for n, (pn, s) in K.STANDS.items():
+        x, _, z = K.pipe_at(pn, s)
+        box(D, X(x - 17), Z(M.FLOOR_TOP(x)), 34 * k, (z - 55 - M.FLOOR_TOP(x)) * k, (0.7, 0.72, 0.75))
+    for n, q in K.PIPES.items():
+        c.setStrokeColorRGB(*PCOL[n])
+        c.setLineWidth(4)
+        c.setLineJoin(1)
+        pa = c.beginPath()
+        for i, v in enumerate(q):
+            (pa.moveTo if i == 0 else pa.lineTo)(X(v[0]), Z(v[2] - K.PIPE_ID / 2))
+        c.drawPath(pa, stroke=1, fill=0)
     c.setStrokeGray(0.3)
     c.setLineWidth(1)
     c.line(X(1115), Z(0), X(1985), Z(0))
-    return X, Z
-
-
-def page_pipes(D, gap):
-    D.head("6", "The pipes: how they cross", "Decided (team, 24 Dec). The woodcut sheets don't change: the pipes fit in the box the carpenter is already making.")
-    D.text(MX, LH - 92, "Inside the box, lid off", 12, True)
-    D.image(K_PIC["pipes"], MX, LH - 98, 350, 262)
-    x = MX + 392
-    D.text(x, LH - 92, "Three pipes, all 110 mm (4 inch) drainage pipe", 12, True)
-    y = D.table(x, LH - 106, [92, 104, 174], [
-        ("Left mouth (blue)", "comes out in the middle", "Goes over. Nearly level, then dips. One gentle bend."),
-        ("Middle mouth (red)", "comes out on the left", "Goes under. Dips, then nearly level. One gentle bend. A half pipe after its first 12."),
-        ("Right mouth (yellow)", "comes out on the right", "Straight.")], 10)
-    y = D.bullets(x, y - 20, ("Only the two that swap sides need a bend, of about 19°. No elbow fittings: they're too sharp, and a ball can stop in them.",
-                              f"The middle pipe loses its top half so the left one can pass over it. On paper they clear each other by about {gap / 10:.0f} cm.",
-                              "The pipes stay grey. The colours are only round the mouths and along the lid.",
-                              "The lid's stripes run straight on, but blue and red swap sides underneath. It's a bluff."), 370, 10.5, 13.6)
-    x = MX
-    D.text(x, 208, "What players see from the green", 12, True)
-    D.image(K_PIC["green"], x, 204, 300, 160)
-    x = MX + 392
-    D.text(x, 208, "Hiding it", 12, True)
-    D.bullets(x, 190, ("The carpenter's exit board closes the back above the pipes. We staple a black felt curtain behind it, cut into strips 3 wide.",
-                       "You see where a ball comes out, but not which mouth it went into.",
-                       "Players who go later in a group will have seen the first ball. That's fine: it's a surprise once, then a choice."), 370, 10.5, 13.6)
+    c.setFillGray(0.2)
+    c.rect(X(1270), Z(310), 10 * k, 120 * k, stroke=0, fill=1)
+    note(D, X(1286), Z(400), X(1330), Z(402), "stop board V, foam on its front")
+    D.text(X(1192), Z(258), "drops 7.5", 9.5, align="r")
+    note(D, X(1600), Z(M.FLOOR_TOP(1600)) - 2.4, X(1500), Z(110), "box floor T")
+    note(D, X(1230), Z(90), X(1262), Z(60), "floor support U")
+    note(D, X(1890), Z(60), X(1800), Z(24), "cross piece Q", "r")
+    y = LH - 348
+    D.text(MX, y, "Cut the pipe", 12.5, True)
+    y1 = D.table(MX, y - 12, [70, 300], [
+        ("Buy", "1.7 m of 110 mm drainage pipe. Cut an 85 and an 80, then saw each in half lengthways: four half pipes."),
+        ("Right", "One whole half of the 85."),
+        ("Left", "The other half of the 85: cut a 57 and a 21."),
+        ("Middle", "A half of the 80: cut a 37 and a 42. The last half is a spare.")], 10)
+    y1 = D.wrap(MX, y1 - 16, "Slant the front ends so they sit flat against the front board: 3 shorter on one side for the left, 3.5 for the middle, 6.5 for the right. The short side is the side the pipe leans toward.", 372, 10, 13)
+    x = MX + 404
+    D.text(x, y, "Where the printed stands go on the box floor", 12.5, True)
+    rows = []
+    for i, n in enumerate(("left front", "middle front", "left bend", "middle bend")):
+        px, py, _ = K.pipe_at(*K.STANDS[n])
+        rows.append((f"{i + 1} dot{'s' if i else ''}", n[0].upper() + n[1:], f"{(px - 1214) / 10:.1f}", f"{(300 - py) / 10:.1f}"))
+    y2 = D.table(x, y - 14, [56, 92, 104, 100], rows, 10, ("", "Holds", "From its upper edge", "From its left edge"))
+    y2 = D.wrap(x, y2 - 16, f"Measured to the middle of each stand. Turn each one so the pipe lies in its seat. On paper the pipes clear each other by only about 1 where they cross, so put the stands exactly on their marks.", LW - MX - x, 10, 13)
+    assert min(y1, y2) > 26, (y1, y2)
     D.done()
 
 
 def page_pipes_fit(D):
-    D.head("6", "The pipes: cut, fit and test", "Our job, after the carpenter's box arrives. In cm. The darker boards are ours, from hole 7's leftover sheet.")
-    k = 0.37
-    cuts, c = pipe_cuts(), D.c
-    for x0, names, t_ in ((MX + 8, ("middle",), "Middle mouth: goes under"), (MX + 396, ("left",), "Left mouth: goes over")):
-        D.text(x0 - 8, LH - 90, t_, 12, True)
-        X, Z = side_view(D, x0, LH - 270, k, names)
-        if names[0] == "middle":
-            K.dim(D, X(IN), Z(0) - 14, X(IN + K.LOW_BEND), Z(0) - 14, "24", -1, 9)
-            K.dim(D, X(IN + K.LOW_BEND) + 12, Z(0), X(IN + K.LOW_BEND) + 12, Z(190), "19", 1, 9)
-            D.text(X(IN + K.LOW_BEND) + 34, Z(90), "board 60 × 19, standing on the floor", 9)
-            D.text(X(1610), Z(268), "top half cut off from here on", 9, align="c")
-            note(D, X(1230), Z(120), X(1262), Z(22), "board L stays")
-        else:
-            K.dim(D, X(IN), Z(0) - 14, X(IN + K.HIGH_BEND), Z(0) - 14, "44", -1, 9)
-            x_, z_, h_ = K.HANG_BOARD
-            c.setStrokeGray(0.1)
-            c.setLineWidth(1.6)
-            for s in (-9, 21):
-                c.line(X(x_ + s), Z(z_ + h_ - 6), X(x_ + s) + 1, Z(272))
-            note(D, X(x_ + 6), Z(z_ + 20), X(1330), Z(150), "board 60 × 4, just under the lid, with")
-            D.text(X(1330), Z(150) - 12, "2 long cable ties round the pipe", 9.5)
-            note(D, X(1890), Z(250), X(1800), Z(40), "grass level", "r")
-    y = LH - 304
-    D.text(MX, y, "Cut", 12, True)
-    y1 = D.table(MX, y - 12, [70, 120, 172], [
-        ("Right", f"{cuts['right'][0]}", "Whole."),
-        ("Left", f"{cuts['left'][0]} and {cuts['left'][1]}", "Whole."),
-        ("Middle", f"{cuts['middle'][0]} and {cuts['middle'][1]}", f"The {cuts['middle'][0]}: cut the top half off, all but its first 12. The {cuts['middle'][1]}: cut in half lengthways, use one half."),
-        ("Boards", "60 × 19 and 60 × 4", "Leftover plywood.")], 10)
-    total = sum(map(sum, cuts.values()))
-    y1 -= 12
-    D.text(MX, y1, f"That's {total / 100:.2f} m of pipe: buy 2.5 m. File the cut edges smooth.", 10)
-    D.text(MX, y1 - 22, "Test, lid off: 20 balls down each, soft and hard", 12, True)
-    y1 = D.table(MX, y1 - 32, [104, 258], [
-        ("A ball jumps out", "Tape card along the half pipe's sides, not where the pipes cross."),
-        ("A ball stops", "Level the box, then lift the pipe's front end a little."),
-        ("It still fails", "Pipes out, the carpenter's ramp in, with 60 × 70 of grass.")], 10)
-    x = MX + 396
-    D.text(x, y, "Fit", 12, True)
-    y -= 17
-    for i, s in enumerate(("Lift off the lid and take out the ramp. Keep the ramp: it's the spare.",
-                           "Screw the 60 × 19 board between the box's sides, standing on the floor, its middle 24 behind the mouths.",
-                           "Middle pipe: the whole end against the middle mouth, the bend on that board, with a pad of felt. Lay the first length 3 inside the second, so the ball drops off it, never up. It ends 12 from the box's left side.",
-                           "Right pipe: straight, from the right mouth to 12 from the right side.",
-                           "Left pipe, last: the longer length first. Butt the two lengths, so they touch at the bottom, and tape all round. Screw the 60 × 4 board between the sides, its middle 44 behind the mouths, and hang the bend from it. It ends in the middle.",
-                           "Pack offcuts under both ends of each pipe: its floor level with the bottom of the mouth, and with the grass at the far end.",
-                           "Push each pipe up to the grass. Saw off what sticks out past the exit board.",
-                           "Fix the ends with hot glue or strong tape. Fill the gaps between the pipe ends with offcuts 6 high, so no ball rolls back in. Staple on the felt."), 1):
+    D.head("6", "The crossing pipes: fit and test", "In cm. Allow most of a day. Do the box first, then the corner.")
+    w = 372
+    D.text(MX, LH - 92, "The box", 13, True)
+    y = LH - 110
+    steps_ = ("Take off the lid and lift out the box floor T.",
+              "Stand the four wedges on the tee's grass, flat against the front board, and screw them on from inside the box: 33.5 up from the floor, at 1.5, 4.5, 18.5, 23.5, 36.5, 41.5, 55.5 and 58.5 from the left side.",
+              "Screw the four stands onto T from underneath, two screws 30 long in each. Drill the floor first.",
+              "Put T back, low end first: its top edge on U, its low edge on Q with about 0.8 of packing, so it meets the grass.",
+              "Lay the right pipe on T. Its middle runs from 47.5 across at the top to 8 across at the bottom, measured from the left. Fix it with hot glue every 20.",
+              "Middle and left pipes: the long first piece from the mouth to its bend, then the second piece. The two ends touch in the seat of the bend stand. Each pipe's floor must be level with the bottom of its mouth. Hot glue them to the stands.",
+              "Glue 1 cm of foam on the stop board V. It goes across the right mouth, its foam 5.8 behind the front board, its bottom edge 31 up from the floor, its left end 39 from the left side. Screw it through the box's right side, and add a small angle bracket.",
+              "Saw off what sticks out past the exit board. Fill the gaps between the exits with offcuts 6 high, so no ball rolls back in.")
+    for i, s in enumerate(steps_, 1):
+        D.text(MX, y, str(i), 11, True)
+        y = D.wrap(MX + 16, y, s, w - 16, 10, 12.9) - 3.5
+    D.text(MX, y - 8, "Test, lid off: 20 balls into each mouth, soft and hard", 12.5, True)
+    y = D.table(MX, y - 20, [128, w - 128], [
+        ("A ball hops out", "Tape card along the pipe's sides there. A loose ball should roll down the floor and out."),
+        ("The dropped ball bounces out", "Raise the low pipe's sides under the drop with pieces of spare pipe."),
+        ("A ball stops", "Level the box. Sand the joints: no edge may face the ball."),
+        ("The crossing won't work", "Lay the three pipes straight. You still choose a mouth, but there's no surprise.")], 9.8)
+    assert y > 26, y
+    x = MX + 404
+    D.text(x, LH - 92, "The corner", 13, True)
+    D.image(K_PIC["green"], x, LH - 98, LW - MX - x, 196)
+    y = LH - 312
+    D.text(x, y, "Where they stand, on the grass", 12.5, True)
+    y = D.table(x, y - 14, [96, 124, 138], [
+        ("Wall W", "20, touching the box", "straight out, 36 long"),
+        ("Kicker X", "34 and 46", "36 and 48"),
+        ("Bank Y", "58 and 80", "22 and 0 (touching the rail)"),
+        ("Bank back Z", "58", "from 22 to the rail")], 10, ("", "From the left rail", "From the far rail"))
+    y -= 20
+    for i, s in enumerate(("Stand them on the grass with something heavy on top. Trim the bank's ends to fit.",
+                           "Putt 20 balls out of each exit. Nudge the kicker and the bank until each one behaves as on page 5.",
+                           "Mark their places, drill down through the green, and screw up into them from below.",
+                           "Staple the felt curtain behind the exit board. Put the lid on, with 4 screws for the night."), 1):
         D.text(x, y, str(i), 11, True)
-        y = D.wrap(x + 15, y, s, LW - MX - x - 15, 10, 12.9) - 3
-    assert y > 30 and y1 > 28, (y, y1)
+        y = D.wrap(x + 16, y, s, LW - MX - x - 16, 10, 12.9) - 3.5
+    assert y > 26, y
     D.done()
 
 
@@ -550,7 +571,7 @@ K_PIC = {}
 
 def main():
     gap = pipe_gap()
-    assert gap > 8, gap
+    assert gap > 5, gap
     taxi_sheet()
     K_PIC.update(bridge=bridge_picture(), taxi=taxi_picture(), pipes=pipes_open(), green=pipes_from_green())
     out = os.path.join(M.OUT, "MiniGolf-Bridge-and-Taxi-Plans.pdf")
@@ -559,7 +580,8 @@ def main():
     page_bridge_sizes(D)
     page_ropes(D)
     page_taxis(D)
-    page_pipes(D, gap)
+    page_pipes(D)
+    page_pipes_box(D, gap)
     page_pipes_fit(D)
     D.save()
     print(out, D.n, "pages; crossing pipes clear by", round(gap, 1), "mm")

@@ -19,12 +19,13 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |
 | 8 | `hole-04-subway/hole-04-subway-4-walker-and-doorway.3mf` | 1× | PLA, any | 4.5 | 260 | |
 | ✗ | ~~[`hole-07-towers/`](hole-07-towers/), both files~~ | **don't print** | | ~~32~~ | | Hole 7's towers are plywood now (team, 23 Dec) |
+| 8b | [`hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf`](hole-06-pipes/) | 1× | PLA, any (the wedges brown, or painted) | 4.5 | 250 | Hole 6's crossing pipes can't be fitted without it: before Sun 27 |
 | 9 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
 | 10 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
 | 11 | [`hole-08-cylinders/hole-08-cylinders.3mf`](hole-08-cylinders/) | **2×** | PLA, four colours, or one and painted | 2 × 8.5 | 2 × 590 | Hole 8's eight pinball cylinders (team, 23 Dec). **Or cut them from the leftover of hole 6's 110 mm pipe:** same size, no printing |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 72 h and 4.0 kg** (1.4 kg PETG, 2.6 kg PLA), or about 89 h and 5.2 kg with the cylinders. On a 0.4 mm hotend: about 119 or 144 h. If it falls behind, stop at line 8.
+**In all: about 76 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 93 h and 5.4 kg with the cylinders. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, stop after line 8b.
 
 **Checked 24 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. The flame needs an 8 mm brim and the statue's pins 5 mm. Not checked: Bambu Studio itself, and a real print.
 
@@ -84,6 +85,8 @@ All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes throug
 4. Two screws up through the car floor into each figure's feet.
 
 **Hole 4, the seat covers:** three on each 95 seat run, two on each 65, one half cover on each 17.5. Glue them flush with the seat's front edge. Paint the plywood first: about 2 cm shows behind and 1–2 cm at the ends.
+
+**Hole 6, the pipe stands and wedges:** the bridge, taxi and pipe plans, pages 6 and 7. One to four dots on a stand say which is which.
 
 **Hole 8, the cylinders** (picture: `hole-08-cylinders/preview.png`): find their places with loose posts first, on the painted deck. Then the middle screw up through the deck, and one or two more so they can't turn.
 

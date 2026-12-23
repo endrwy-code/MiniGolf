@@ -1,0 +1,136 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "stands_cm": {
+  "note": "from the box floor's upper edge, and from its left edge (as you play), to the stand's middle",
+  "left front": [
+   2.6,
+   13.1
+  ],
+  "middle front": [
+   2.6,
+   31.3
+  ],
+  "left bend": [
+   52.6,
+   27.4
+  ],
+  "middle bend": [
+   32.6,
+   40.7
+  ]
+ },
+ "plates": [
+  {
+   "file": "for-the-printer/hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf",
+   "title": "Hole 6: four pipe stands and four funnel wedges",
+   "copies": 1,
+   "plate_mm": [
+    236,
+    284,
+    79
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 2,
+   "infill": 10,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 4.5,
+    "grams": 250,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "stand-left-front": {
+     "size_mm": [
+      40.2,
+      59.8,
+      78.7
+     ],
+     "contact_cm2": 19.4,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 141.2,
+     "triangles": 576
+    },
+    "stand-middle-front": {
+     "size_mm": [
+      40.1,
+      60.0,
+      78.7
+     ],
+     "contact_cm2": 19.4,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 141.1,
+     "triangles": 578
+    },
+    "stand-left-bend": {
+     "size_mm": [
+      39.9,
+      59.7,
+      74.7
+     ],
+     "contact_cm2": 19.4,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 122.5,
+     "triangles": 626
+    },
+    "stand-middle-bend": {
+     "size_mm": [
+      39.9,
+      59.9,
+      76.1
+     ],
+     "contact_cm2": 19.4,
+     "overhang_cm2": 0.2,
+     "volume_cm3": 132.7,
+     "triangles": 616
+    },
+    "wedge-left-side": {
+     "size_mm": [
+      110.8,
+      80.0,
+      40.0
+     ],
+     "contact_cm2": 47.7,
+     "overhang_cm2": 1.1,
+     "volume_cm3": 190.3,
+     "triangles": 844
+    },
+    "wedge-between-left-and-middle": {
+     "size_mm": [
+      113.6,
+      100.0,
+      40.0
+     ],
+     "contact_cm2": 59.8,
+     "overhang_cm2": 1.1,
+     "volume_cm3": 238.8,
+     "triangles": 840
+    },
+    "wedge-between-middle-and-right": {
+     "size_mm": [
+      113.6,
+      100.0,
+      40.0
+     ],
+     "contact_cm2": 59.8,
+     "overhang_cm2": 1.1,
+     "volume_cm3": 238.8,
+     "triangles": 840
+    },
+    "wedge-right-side": {
+     "size_mm": [
+      110.8,
+      80.0,
+      40.0
+     ],
+     "contact_cm2": 47.7,
+     "overhang_cm2": 1.1,
+     "volume_cm3": 190.3,
+     "triangles": 844
+    }
+   }
+  }
+ ]
+}

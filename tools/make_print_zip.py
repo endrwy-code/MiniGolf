@@ -42,13 +42,14 @@ PLATES = [
     (H4 + "2-riders.3mf", 1, "PLA", "any", (78, 121, 167), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: three riders"),
     (H4 + "3-seated.3mf", 1, "PLA", "any", (225, 87, 89), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: two seated people"),
     (H4 + "4-walker-and-doorway.3mf", 1, "PLA", "any", (89, 161, 79), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: walker, one by the door"),
+    (FP + "hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf", 1, "PLA", "any", (133, 96, 80), 2, 10, 0, False, LIGHT, "2 walls, 10% lightning", "Pipes: stands and wedges"),
     (H4 + "5-seat-covers.3mf", 3, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: seat covers"),
     (H4 + "6-seat-covers-last.3mf", 1, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: the last seat covers"),
     (FP + "hole-08-cylinders/hole-08-cylinders.3mf", 2, "PLA", "4 colours", (242, 140, 41), 3, 8, 0, False, LIGHT, "3 walls, 8% lightning", "Pinball: four cylinders"),
 ]
 WAIT = FP + "hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf"
-AIR_OK = {"3-seated": 200, "loop-1-base": 30, "3-flame": 10, "1-bottom": 6}      # mm2: roofs of screw and dowel holes (7 across at most), and edges half a mm wide
-MUST, LAST = range(0, 11), range(11, 14)              # the plates that matter, and the ones to drop first
+AIR_OK = {"3-seated": 200, "pipe-stands": 110, "loop-1-base": 30, "3-flame": 10, "1-bottom": 6}      # mm2: roofs of screw and dowel holes (7 across at most), and edges half a mm wide
+MUST, LAST = range(0, 12), range(12, 15)              # the plates that matter, and the ones to drop first
 
 
 # ------------------------------------------------------------------ read a file back and check it
@@ -134,8 +135,8 @@ def pages(rows, info, cut):
     c.line(MX, y, PW - MX, y)
     gr = lambda pl, I: sum(rows[i][1] * cut[i][0]["grams"] for i in I if rows[i][2] == pl) / 1000
     y -= 18
-    D.text(MX + 26, y, f"Plates 1 to 11: {tot(0, MUST):.0f} hours with the 0.6 mm hotend, {tot(1, MUST):.0f} with the 0.4. All 14: {tot(0, range(14)):.0f} or {tot(1, range(14)):.0f}.  "
-           f"Plastic for all: {gr('PETG', range(14)):.1f} kg PETG, {gr('PLA', range(14)):.1f} kg PLA.", 10, True)
+    D.text(MX + 26, y, f"Plates 1 to 12: {tot(0, MUST):.0f} hours with the 0.6 mm hotend, {tot(1, MUST):.0f} with the 0.4. All 15: {tot(0, range(15)):.0f} or {tot(1, range(15)):.0f}.  "
+           f"Plastic for all: {gr('PETG', range(15)):.1f} kg PETG, {gr('PLA', range(15)):.1f} kg PLA.", 10, True)
     y -= 24
     w = (PW - 2 * MX - 30) / 2
     left = ("Don't print the bridge towers: they're plywood now. Delete old statue files; these are the smooth ones.",
@@ -177,8 +178,8 @@ def pages(rows, info, cut):
         yy = D.wrap(MX + 11, yy, s, w - 11, 10.5, 13.8) - 4
     D.text(MX, yy - 8, "Will the time fit?", 13, True)
     yy -= 26
-    for s in (f"With the 0.6 mm hotend, yes: {tot(0, MUST):.0f} hours for plates 1 to 11, and about 125 hours from early on 24 Dec to the play test on the morning of the 29th.",
-              f"With only a 0.4, plates 1 to 11 take {tot(1, MUST):.0f} hours, " + ("which is tight: skip 12 to 14, and don't lose a day." if tot(1, MUST) < 118 else "which doesn't fit: skip 12 to 14, and drop plate 11 or 10 if you fall behind.")):
+    for s in (f"With the 0.6 mm hotend, yes: {tot(0, MUST):.0f} hours for plates 1 to 12, and about 120 hours from the morning of 24 Dec to the play test on the morning of the 29th.",
+              f"With only a 0.4, plates 1 to 12 take {tot(1, MUST):.0f} hours, " + ("which is tight: skip 13 to 15, and don't lose a day." if tot(1, MUST) < 114 else "which doesn't fit: skip 13 to 15, and drop plate 11 or 10 if you fall behind.")):
         D.text(MX, yy, "•", 10.5)
         yy = D.wrap(MX + 11, yy, s, w - 11, 10.5, 13.8) - 4
     x, yy = MX + w + 30, y
@@ -187,6 +188,7 @@ def pages(rows, info, cut):
     for s in ("Loop: its base is 22.9 × 26.8 for a notch of 23 × 27, 1.14 thick for a 1.2 deck, and its screws land on the two cross pieces under it (3 and 20 from the joint).",
               "Train: all six poles are where the riders' hands expect them. The bench is 10 above the floor, as the seated people and seat covers need. The caps and flanges fit a 20 mm tube.",
               "Statue: she stands on the 160 mm pipe, on a round plywood disc that fits inside its top (about 15 across, from leftovers). Her screw holes match the drill template in her folder.",
+              "Pipe stands and wedges: made from the same numbers as hole 6's pipes and box, for the crossing pipes that came back on 24 Dec.",
               "Cylinders: 11 across and 15.8 tall, as in hole 8's drawings, with four screw holes underneath.",
               "The higher decks don't change any print."):
         D.text(x, yy, "•", 10.5)
@@ -224,6 +226,7 @@ def main():
         z.write(os.path.join(pk.ROOT, WAIT), "3-WAIT-measure-the-wheels-first/" + os.path.basename(WAIT))
         for f, n in ((f"{st}/HANDOFF-printing-kracken-60cm.md", "statue-instructions.md"), (f"{st}/kracken-60cm/drill-template.pdf", "statue-drill-template.pdf"), (f"{st}/kracken-60cm/preview.png", "statue.png"),
                      (f"{pk.OUT}/hole-03-loop/preview.png", "loop.png"), (f"{pk.OUT}/hole-04-subway/preview.png", "train.png"), (f"{pk.OUT}/hole-08-cylinders/preview.png", "cylinders.png"),
+                     (f"{pk.OUT}/hole-06-pipes/preview.png", "pipe-stands-and-wedges.png"),
                      (f"{pk.OUT}/README.md", "putting-them-together.md")):
             z.write(f, "how-to-put-them-together/" + n)
     assert zipfile.ZipFile(path).testzip() is None

@@ -105,12 +105,13 @@ Skip 20–35 mm garden grass, however cheap: balls crawl and bounce on it.
 
 No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
-### Hole 6, Pipes (back since 24 Dec: one crossing; plans, pages 5 and 6)
+### Hole 6, Pipes (the full crossing pipes, back since 24 Dec; plans, pages 5 to 7)
 
 | Item | Amount | S$ |
 |---|---|---|
-| **110 mm uPVC: the three pipes** | 2.5 m | from the shared length |
-| Black felt for the curtain; cable ties 45 cm or longer; strong tape | 60 × 15 cm; 2; 1 roll | not priced |
+| **110 mm uPVC: the three half pipes** | 1.7 m | from the shared length |
+| Black felt for the curtain; foam 1 cm thick for the stop board; hot glue; 1 small angle bracket | 60 × 15 cm; 21 × 12 cm; a few sticks; 1 | not priced |
+| Filament (PLA): 4 pipe stands, 4 wedges | ≈ 0.25 kg | the team's supplier |
 | 8 mm artificial grass | ≈ 2.3 m² | ≈ 32 |
 | Foam: fill round the channels (3.6 mm offcut top), stop-board face; a 4.4 cm cup pad | | ≈ 10 |
 | 4 M6 × 50 bolts, 2 mending plates, screws, glue | | ≈ 15 |
@@ -149,7 +150,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 8 mm artificial grass | **one ≈ 9.5 m cut from the 2 m roll (≈ 19 m²)**: holes 1, 2, 6, 7 and an 8th lane, laid out as in `docs/review-2026-12-17.md` §3. Online it's listed only as 1 × 2 m pieces, 2 in stock (17 Dec): ask how many metres are on the roll, and find a fall-back before the 19th. Mark the pile direction on the back of each piece and lay them all the same way; unroll it a day early | Garden Group, Kallang Pudding, 9383 4500 |
 | Lawn edging, 10 cm × 10 m | **1 roll** (hole 1 only, ≈ 4.5 m; hole 7 needs none since 18 Dec) | Garden Group (found S$39.90, 49 in stock, 17 Dec) |
 | Blue felt | ≈ 3 × 1.8 m pieces (holes 1 and 7) | fabric or craft shop |
-| 110 mm ("4-inch") uPVC drainage pipe, about 3.2 mm wall | **one 5.8 m length** covers hole 6's pipes (2.5 m) and hole 8's bumpers (1.3 m) if they aren't printed. Found online at about S$48 (Hardware Online, "call for latest price") | Pipe suppliers, phone first (walk-in and cutting not confirmed): Hardware Online, 6858 8668 (listed at 240 Macpherson Rd and 27 Playfair Rd); Unitra Jaya, 6748 2388 (Bedok/Eunos, near Sing Mah Hup Kee; says it serves walk-ins); Aik Hock, 11 Third Lok Yang Rd, 6268 0330. A 5.8 m pipe won't fit in a car: ask them to cut it, or bring a hacksaw |
+| 110 mm ("4-inch") uPVC drainage pipe, about 3.2 mm wall | **one 5.8 m length** covers hole 6's pipes (1.7 m) and hole 8's bumpers (1.3 m) if they aren't printed. Found online at about S$48 (Hardware Online, "call for latest price") | Pipe suppliers, phone first (walk-in and cutting not confirmed): Hardware Online, 6858 8668 (listed at 240 Macpherson Rd and 27 Playfair Rd); Unitra Jaya, 6748 2388 (Bedok/Eunos, near Sing Mah Hup Kee; says it serves walk-ins); Aik Hock, 11 Third Lok Yang Rd, 6268 0330. A 5.8 m pipe won't fit in a car: ask them to cut it, or bring a hacksaw |
 | 160 mm PVC pipe | a 10 cm offcut (hole 1) | plumbing shop: ask for an offcut |
 | 111 mm hole saw | **1**, shared by every hole | hardware shop |
 | Wood screws 30 mm (and 12, 25, 40, 100 mm for holes 2 and 5) | ≈ 1 box of 30 mm (500) plus small boxes | hardware shop |

@@ -329,3 +329,16 @@ The review checked that the build works; this checks how it plays. Estimates, no
 **The team member:** "Bring the pipes back."
 
 **What Claude did:** made the idea buildable by the team. The middle pipe's bend rests on a 60 × 19 board, 24 behind the mouths; the left pipe hangs by two cable ties from a 60 × 4 board under the lid, 44 behind the mouths. Both boards come from hole 7's leftover sheet. The half pipes overlap 3 like roof tiles, so no step faces the ball. `pipe_gap` in `tools/make_bridge_taxi_plans.py` fails if a pipe touches another pipe, a board, the lid or the exit board. A half pipe holds a ball entering at up to about 2.6 m/s (worked out, not measured), so the test includes hard putts. The 17 Dec funnel wedges are offered again in the team copy, if putts keep bouncing off the front.
+
+## 24 Dec: the full version comes back (answers log)
+
+**The team member:** "bring back the more complicated hole with the pipes. This doesnt make sense at all like why isit so easy. This was the whole gimmick."
+
+**What went wrong:** Claude had brought back a simplified version (one crossing, one straight pipe) instead of the hole the team approved on 17 Dec.
+
+**What Claude did:** round 4 (sections 8 and 9) again, in the simple frame. Every height moved up by 6.5 together, so its routes fit unchanged. What's different from 17 Dec:
+- **The false floor** is one board (T, 68.5 × 60) under all three pipes. The right mouth's pipe lies on it, and a ball that hops out rolls down it to the exits. No foam filling.
+- **Printed stands** hold the two upper pipes at the exact height and slope, in place of cradles cut by hand. The wedges are printed too.
+- **The middle pipe bends 34 in,** not 28, so its stand clears the low pipe. Measured as solids: left over right 0.9 apart, middle over right 1.1 (0.6 before).
+- **The stop board is 21,** not 21.5: at 21.5 it grazed the middle pipe.
+- **The far wall with three openings** is now a plain board across the top, with a felt curtain and offcuts between the exits.
