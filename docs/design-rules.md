@@ -13,7 +13,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
 
 - A golf ball is 4.27 cm across.
 - **Cups:** flush with the surface, sleeved, 60–68 mm deep, with a soft bottom, or the ball bounces out (doc 13 §5.3).
-  - A 110 mm uPVC drainage offcut makes the sleeve; cut the hole with a 111 mm hole saw.
+  - Holes are 10.8 cm across (agreed with the carpenter, 23 Dec; were 11.1). 110 mm pipe doesn't fit through, so tape a plastic tub, about 12 across and 6 deep, under each hole.
   - **A cup needs depth under the surface:** a deck lying flat on the floor (12 mm) can't take one, so raise it (hole 1: a 10 cm island; hole 2: a 7.2 cm deck on ribs).
 - **Climbing:** to climb a height h, a rolling ball needs v ≥ √(10gh/7) before drag (15 cm needs 1.45 m/s). Carpet drag ≈ 0.6 m/s² (doc 14); short grass is assumed to be ≈ 1.0 m/s² (measure it).
 - **Slopes:** in the 3D model a 3° crest held a stopped ball, so slopes need to be at least 5°, or hard-faced.
@@ -29,6 +29,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
   - 12 mm for structure (it holds screws in its edge if you pre-drill);
   - 3.6 mm for bends and skins.
   - Rails are 10 cm above the playing surface.
+  - Decks are 16.5 cm above the floor (team, 23 Dec; were 10). Hole 5 keeps its own heights.
 - **Modules:** 122 × 244 cm sheets don't fit in a car. Build in pieces of about 122 cm or less, joined at the venue, and measure the car boot first.
 - **Robustness:** no loose props; props fixed down; nothing to trip on; holes and queues mustn't block doors.
 - **Print, don't paint, anything with detail** (team, 17 Dec): windows, ads, signs and patterns go on large-format adhesive vinyl with a matte laminate, stuck on in one piece over sanded and sealed plywood, with the edges painted or wrapped. Paint big flat colours. Not A4 sheets pasted together (seams, wrinkles, peeling). Wall posters can be paper.

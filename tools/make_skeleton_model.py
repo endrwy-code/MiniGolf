@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""The simple version (22 Dec): holes 1-8 as bare plywood skeletons, for a carpenter with little time. Sizes in mm.
+"""The simple version (22 Dec; decks raised to 165 and holes 108 on 23 Dec): holes 1-8 as bare plywood skeletons, for a carpenter with little time. Sizes in mm.
 
 Usage:  python3 tools/make_skeleton_model.py
 Writes: for-the-carpenter/skeleton/skeleton-parts.json   every piece, its cut size, cut-outs and place in 3D
         for-the-carpenter/skeleton/skeleton-cut-list.csv the same cut list, for a spreadsheet
 
 Every size lives here; make_skeleton_pack.py draws the manuals from it. The idea is ONE box, used everywhere:
-  * side boards 200 high stand on the floor, so one board is both the leg and the rail (it was a rib, a rail and a plate);
-  * cross pieces 88 high stand on the floor between them, so a load goes straight down to the floor, not into screws;
-  * a 12 mm deck lies on the cross pieces: its top is 100 above the floor and 100 below the rail tops.
+  * side boards 265 high stand on the floor, so one board is both the leg and the rail (it was a rib, a rail and a plate);
+  * cross pieces 153 high stand on the floor between them, so a load goes straight down to the floor, not into screws;
+  * a 12 mm deck lies on the cross pieces: its top is 165 above the floor and 100 below the rail tops.
+Hole 5 is the exception: its lane lies on the floor and its ramp already climbs to 272, so it keeps its heights.
 There are no lengthwise ribs, end caps, splice plates, cleats, skins or boxes under the cups.
 
 Axes in every hole: x along the way you play, y to the player's left, z up. All plywood is 12 mm.
@@ -18,10 +19,10 @@ import csv, json, math, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "for-the-carpenter", "skeleton")
-T, LEG, RAIL = 12, 88, 200          # plywood, cross piece height, side board height
-DECK = LEG + T                      # 100: top of every deck
+T, LEG, RAIL = 12, 153, 265         # plywood, cross piece height, side board height (88 and 200 until 23 Dec)
+DECK = LEG + T                      # 165: top of every deck (the team, 23 Dec; was 100)
 MAX_SPAN = 757
-CUP = 111                           # hole saw, as before (a 110 mm pipe offcut makes the cup)
+CUP = 108                           # agreed with the carpenter, 23 Dec (was 111). 110 mm pipe no longer fits through it
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes (no pipes)",
@@ -132,11 +133,12 @@ def hole1():
         p.o = add(p.o, (0, 0, T))
         p.push = (0, s * 200, 160)
         P.append(p)
-    a = math.atan2(88, 750)
-    r = tilted(h, "Ramp", "Ramp", 753, 600, 1500, T, a)
-    P += [r, crosspiece(h, "Ramp", 1500 + 370, 600, 43, "Low ramp support"),
-          crosspiece(h, "Ramp", 1500 + 736, 600, 86, "High ramp support")]
-    P += [side(h, "Ramp", 1500, 750, 600, s, 200, "Ramp side", [(0, 0), (750, 0), (750, 200), (0, 112)]) for s in (1, -1)]
+    a = math.atan2(DECK - T, 750)                                 # 11.5 deg: the same 750 run, up to the higher island
+    under = lambda x: math.floor(T + x * math.tan(a) - T / math.cos(a))       # the ramp's underside, x from its low end
+    r = tilted(h, "Ramp", "Ramp", 762, 600, 1500, T, a)
+    P += [r, crosspiece(h, "Ramp", 1500 + 370, 600, under(370), "Low ramp support"),
+          crosspiece(h, "Ramp", 1500 + 736, 600, under(736), "High ramp support")]
+    P += [side(h, "Ramp", 1500, 750, 600, s, RAIL, "Ramp side", [(0, 0), (750, 0), (750, RAIL), (0, 112)]) for s in (1, -1)]
     x0, c = 2250, 300
     octo = [(c, 0), (1200 - c, 0), (1200, c), (1200, 1200 - c), (1200 - c, 1200), (c, 1200), (0, 1200 - c), (0, c)]
     top = deck(h, "Island", x0, 1200, 1200, [hole_(950, 600)], name="Island top")
@@ -170,7 +172,7 @@ def hole3():
 
 
 def hole4():
-    W, H = 600, 350
+    W, H = 600, DECK + 250                                       # the walls still stand 250 above the floor of the car
     poles = {1: [(750, 300), (1100, 390)], 2: [(450, 390), (800, 210)], 3: [(100, 390), (500, 300)]}
     P = []
     for i in range(1, 4):
@@ -179,7 +181,7 @@ def hole4():
         P += std(4, f"Box {i}", x0, 1200, W, (0, 594, 1188), cuts, H, side_name="Side wall", deck_name=f"Deck, box {i}")
         for s in (1, -1):
             yo = 300 - 90 if s > 0 else -300                       # bench 90 deep against each wall
-            P.append(Piece(4, f"Box {i}", "Bench top", 1200, 90, (x0, yo, DECK + LEG), X, Y, push=(0, 0, 640)))
+            P.append(Piece(4, f"Box {i}", "Bench top", 1200, 90, (x0, yo, DECK + 88), X, Y, push=(0, 0, 640)))
             yf = 300 - 90 if s > 0 else -300 + 90 - T
             P.append(Piece(4, f"Box {i}", "Bench front", 1200, 88, (x0, yf + T, DECK), X, Z, push=(0, 0, 480)))
     return P + [end(4, "Box 1", 0, W, True, H, "End wall"), end(4, "Box 3", 3600, W, False, H, "End wall")]
@@ -209,16 +211,17 @@ def hole5():
 def hole6():
     """x = along the tee leg, then the green turns to the player's RIGHT (-y)."""
     h, W, P = 6, 600, []
-    P += std(h, "Tee box", 0, 1200, W, (0, 594, 1188), (), 340, 240, "Tee side board", "Tall cross piece")
-    P.append(end(h, "Tee box", 0, W, True, 340, "Tee end board"))
+    up = DECK - 100                                               # the whole hole rises together, so it plays the same
+    P += std(h, "Tee box", 0, 1200, W, (0, 594, 1188), (), 340 + up, 240 + up, "Tee side board", "Tall cross piece")
+    P.append(end(h, "Tee box", 0, W, True, 340 + up, "Tee end board"))
     bx = "Tunnel box"
-    P += [side(h, bx, 1200, 700, W, s, 370, "Tunnel side") for s in (1, -1)]
-    P.append(Piece(h, bx, "Tunnel front", 600, 370, (1200, -300, 0), Y, Z, push=(-190, 0, 0),
-                   cuts=[hole_(v, 295, what="tunnel mouth") for v in (120, 300, 480)]))
+    P += [side(h, bx, 1200, 700, W, s, 370 + up, "Tunnel side") for s in (1, -1)]
+    P.append(Piece(h, bx, "Tunnel front", 600, 370 + up, (1200, -300, 0), Y, Z, push=(-190, 0, 0),
+                   cuts=[hole_(v, 295 + up, what="tunnel mouth") for v in (120, 300, 480)]))
     a = -math.atan2(136, 688)
-    P += [tilted(h, bx, "Tunnel ramp", 698, W, 1214.4, 236 - 0.5, a)]
-    P += [crosspiece(h, bx, 1212 + 12, W, 219, "High ramp support"), crosspiece(h, bx, 1900 - 16, W, LEG)]
-    P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370), X, Y, push=(0, 0, 640)))
+    P += [tilted(h, bx, "Tunnel ramp", 698, W, 1214.4, 236 - 0.5 + up, a)]
+    P += [crosspiece(h, bx, 1212 + 12, W, 219 + up, "High ramp support"), crosspiece(h, bx, 1900 - 16, W, LEG)]
+    P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370 + up), X, Y, push=(0, 0, 640)))
     # the green: two standard decks lying across; long side along -y. u runs from the corner (y = +300) to the far end.
     x0 = 1900
     for i, cuts in ((1, ()), (2, [hole_(700, 300)])):
@@ -245,7 +248,7 @@ def hole7():
     h, W, P = 7, 800, []
     P += std(h, "Tee box", 0, 700, W, (0, 688), (), side_name="Tee side board", deck_name="Tee deck")
     P.append(end(h, "Tee box", 0, W, True))
-    b = std(h, "Bridge box", 700, 1800, W, (0, 594, 1194, 1788), side_name="Long side board")
+    b = std(h, "Bridge box", 700, 1800, W, (0, 594, 1194, 1788), H=200, side_name="Long side board")   # 200 is enough: they only catch a ball that fell
     P += [Piece(h, "Bridge box", "Bridge", 1800, 200, (700, -100, LEG), X, Y, push=(0, 0, 330))] + b[1:]
     P += std(h, "Goal box", 2500, 1100, W, (0, 394, 1088), [hole_(550, 400)], side_name="Goal side board", deck_name="Goal deck")
     P.append(end(h, "Goal box", 3600, W, False))

@@ -1,5 +1,7 @@
 # Hole 6: Pipes
 
+> **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The tee is 30.5. 
+>
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
 
 - **18 Dec, no curves:** the far wall's openings over the exits are square, 14 × 10. The cutter cuts the mouths, the openings, the corner and the cup.

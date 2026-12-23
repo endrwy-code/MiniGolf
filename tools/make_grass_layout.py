@@ -12,13 +12,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_yard_sheets import t, dim, render, wrap_svg, ROOT, INK, INK2  # noqa: E402
 
 # every grass piece: (hole, what) -> (length, width)
-NEED = {(1, "lane"): (149, 60), (1, "ramp"): (76, 60), (1, "island"): (120, 120), (2, "whole lane"): (480, 120), (6, "tee"): (120, 60),
+NEED = {(1, "lane"): (149, 60), (1, "ramp"): (77, 60), (1, "island"): (120, 120), (2, "whole lane"): (480, 120), (6, "tee"): (120, 60),
         (6, "covered ramp"): (70, 60), (6, "green"): (240, 60), (7, "tee deck"): (80, 70), (7, "goal deck"): (110, 80), (7, "bridge"): (180, 20),
         (8, "whole lane"): (240, 80)}
 # roll -> (length, width, [(piece, x, y, turned)]); measured sizes of the seven rolls as reported 18 Dec
 ROLLS = [("NEW: one 5 m length off a 2 m wide roll", 500, 200, [((2, "whole lane"), 0, 0, 0), ((8, "whole lane"), 0, 120, 0), ((6, "green"), 240, 120, 0),
                                                               ((7, "bridge"), 240, 180, 0)]),
-         ("Have: 150 × 199", 199, 150, [((1, "lane"), 0, 0, 1), ((1, "ramp"), 60, 0, 1), ((6, "covered ramp"), 60, 76, 1)]),
+         ("Have: 150 × 199", 199, 150, [((1, "lane"), 0, 0, 1), ((1, "ramp"), 60, 0, 1), ((6, "covered ramp"), 60, 77, 1)]),
          ("Have: 148 × 130", 148, 130, [((1, "island"), 0, 0, 0)]),
          ("Have: 148 × 126", 148, 126, [((6, "tee"), 0, 0, 0)]),
          ("Have: 148 × 118", 148, 118, [((7, "goal deck"), 0, 0, 0)]),

@@ -179,16 +179,16 @@ def add_ons(h, P, R):
     out = [part("Add-on", of_solid(s), s.rgb or PLY, "a") for s in rest]
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
-        man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200)), TEAL, 0, True)
-        man("Flame, printed", R["statue"][1].translate((2850, 0, 200)), GOLD, 0, True)
+        man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
+        man("Flame, printed", R["statue"][1].translate((2850, 0, 200 + K.DZ)), GOLD, 0, True)
     if h == 3:
-        man("Loop, printed", R["loop"].translate((1720, 0, 100)), RED, 0.05)
+        man("Loop, printed", R["loop"].translate((1720, 0, M.DECK)), RED, 0.05)
     if h == 4:
         for fid, (m, _) in R["people"].items():
-            man("Passenger, printed", m.translate((0, 0, 100)), CLOTH[fid], 0.35, True)
+            man("Passenger, printed", m.translate((0, 0, M.DECK)), CLOTH[fid], 0.35, True)
         for x, y in P4.B["poles"]:
-            man("Pole cap, printed", P4.pole_cap().rotate((180, 0, 0)).translate((x * 10, y * 10, 355)), (0.45, 0.47, 0.5), 0.1)
-            man("Pole flange, printed", P4.flange().translate((x * 10, y * 10, 101)), (0.45, 0.47, 0.5), 0.1)
+            man("Pole cap, printed", P4.pole_cap().rotate((180, 0, 0)).translate((x * 10, y * 10, 355 + K.DZ)), (0.45, 0.47, 0.5), 0.1)
+            man("Pole flange, printed", P4.flange().translate((x * 10, y * 10, 101 + K.DZ)), (0.45, 0.47, 0.5), 0.1)
         for x0, x1 in P4.seat_runs():
             n = int((x1 - x0) * 10 // 306)
             seats, L = (4, 306) if n else (2, 153)
@@ -199,11 +199,11 @@ def add_ons(h, P, R):
                 b = c.bounding_box()
                 c = c.translate((-b[0], -b[1], -b[2]))
                 for s in (1, -1):
-                    q = c.translate((x, 212, 200)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200))
+                    q = c.translate((x, 212, 200 + K.DZ)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200 + K.DZ))
                     man("Seat cover, printed", q, (0.23, 0.43, 0.71), 0.15)
     if h == 7:
         for x in (640, 2560):
-            man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, 100)), STONE, 0.05)
+            man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, M.DECK)), STONE, 0.05)
     return out, paint
 
 

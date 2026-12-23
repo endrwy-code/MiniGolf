@@ -1,5 +1,7 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+> **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The poles are 41.5 long (were 35). 
+>
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 32 pieces (was 95). One long bench each side instead of separate seats and door boards; the aisle is still 42. The poles need six wood blocks under the deck, which the team fits. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
 
 **Print files ready (22 Dec):** all seven passengers, the seat covers, and the pole caps and flanges, in [`for-the-printer/hole-04-subway/`](../../for-the-printer/hole-04-subway/preview.png). How to print and fit them: [`for-the-printer/README.md`](../../for-the-printer/README.md).

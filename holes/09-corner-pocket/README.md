@@ -19,16 +19,16 @@ A pool table you play with a putter. Five numbered balls wait on spots. Hit your
 
 | Model, not a test (groups of four, cap 6) | Good putter | Average | Beginner |
 |---|---|---|---|
-| Average score | 1.6 | 2.7 | 3.9 |
+| Average score | 1.6 | 2.8 | 3.8 |
 | Done in one | about 2 in 3 | 4 in 10 | 1 in 5 |
-| Scores the maximum, 6 | 3% | 14% | 38% |
+| Scores the maximum, 6 | 2% | 16% | 38% |
 
 These are for grass; flat carpet comes out the same or slightly easier. The cap of 6 is an assumption: the course's cap isn't chosen yet. A tight triangle of balls, like the photo's, plays worse: an average player scores 3.8, and hardly anyone finishes in one. So the balls start spread out.
 
 ## Size and wood
 
 - **242.4 × 122.4 outside,** 240 × 120 inside: a pool table's 2:1. Every spot is within 60 of a side.
-- **18 pieces, 7 sizes, 2 sheets of 12 mm, S$47.48.** The same box as holes 2 and 8 (14 pieces for hole 8). All straight cuts, plus six ⌀ 11.1 holes, the same as every cup.
+- **18 pieces, 7 sizes, 2 sheets of 12 mm, S$47.48.** The same box as holes 2 and 8 (14 pieces for hole 8). All straight cuts, plus six ⌀ 10.8 holes, the same as every cup.
 - **Two boxes, 132 and 108 long,** so the joint misses the side pockets. The big one is 10 longer than hole 2's boxes: check The Yard's lift and doors.
 - **Four small corner boards** stop a ball hiding behind a corner pocket, and turn a ball rolling along the rail into the pocket.
 - For the carpenter: [three pages in mm](../../for-the-carpenter/hole-09-carpenter.pdf). In cm: [the sheets](../../for-the-carpenter/hole-09-cutting.png). Every measurement: [`plan.png`](plan.png).
@@ -38,7 +38,7 @@ These are for grass; flat carpet comes out the same or slightly easier. The cap 
 | Part | Size | Note |
 |---|---|---|
 | Surface | one piece, 120 × 240 | **Green needle-punch exhibition carpet, 2 m wide roll** (looks like a pool table, no seam). ≈ S$15–40 for 3 m (November estimate, not a quote): phone before Christmas. Notch it round the corner boards. Or the course's grass: 2 more rolls, and grass is already short |
-| Pockets | 6 × 10 of 110 mm pipe, 3.6 foam | The same as every cup; 60 of pipe |
+| Pockets | 6 × 15 of 110 mm pipe | Stand under each hole (pipe doesn't fit through 10.8), with foam up to 6.4 below the deck; 90 of pipe. The tubs used on the other holes are too wide here |
 | Numbered balls | 5 golf balls, plus spares | Plain white with a big 1–4 in marker, and one painted black with an 8. **Not real pool balls:** too big and heavy |
 | Paint and tape | rails orange as in the photo, or dark wood; white tape for the tee line; five dots for the spots | |
 | 2 flat steel plates | ≈ 10 long | Across the joint, outside |

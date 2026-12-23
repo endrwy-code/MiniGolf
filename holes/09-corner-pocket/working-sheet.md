@@ -20,12 +20,12 @@ Average score, groups of four sharing the table, cap 6 (assumed):
 
 | Start | Grass: good / average / beginner | Carpet |
 |---|---|---|
-| **Five on spots, a potted ball goes back (the design)** | **1.6 / 2.7 / 3.9** | **1.6 / 2.5 / 3.6** |
-| Five on spots, a potted ball stays out | 2.2 / 3.0 / 3.9 | 2.1 / 3.1 / 3.9 |
-| Closer to the pockets, goes back | 1.7 / 2.8 / 3.9 | 1.6 / 2.7 / 3.8 |
-| Five in a tight pack, goes back | 3.2 / 3.8 / 4.8 | 3.1 / 3.9 / 4.7 |
+| **Five on spots, a potted ball goes back (the design)** | **1.6 / 2.8 / 3.8** | **1.6 / 2.6 / 3.7** |
+| Five on spots, a potted ball stays out | 2.2 / 3.1 / 3.8 | 2.1 / 3.0 / 3.9 |
+| Closer to the pockets, goes back | 1.7 / 2.8 / 3.8 | 1.6 / 2.8 / 3.8 |
+| Five in a tight pack, goes back | 3.2 / 3.8 / 4.7 | 3.1 / 3.9 / 4.8 |
 
-- **Why a potted ball goes back:** if it stays out, the first two players take the easy balls. On grass the average player going first scores 2.7 and the one going fourth 3.6. With the balls going back, all four score 2.6–2.8.
+- **Why a potted ball goes back:** if it stays out, the first two players take the easy balls. On grass the average player going first scores 2.6 and the one going fourth 3.8. With the balls going back, all four score 2.7–3.0.
 - An earlier run with the 8 ball alone: average player 4.0, and half the beginners reached the cap. Dropped.
 - Balls 3 and 4 are the easy ones (side pockets). 1, 2 and 8 are for show-offs: from 145 away, 1° off with the putter becomes about 35° off.
 
@@ -33,7 +33,7 @@ Average score, groups of four sharing the table, cap 6 (assumed):
 
 - **Pockets:** centres 7 from both rails. Closer, and the hole would meet the cross piece at the end. Side pockets are at 120, half way.
 - **The joint is at 132,** not 120, because the side pockets are at 120 and two cross pieces stand at a joint.
-- **Corner boards:** without them a ball can stop in the corner behind the pocket (its centre 6.9 from the pocket's centre, the hole's radius 5.55).
+- **Corner boards:** without them a ball can stop in the corner behind the pocket (its centre 6.9 from the pocket's centre, the hole's radius 5.4).
 - **Spots** (from the tee-end rail, from the right rail): 1 at 200, 103; 2 at 200, 17; 3 at 101, 96.5; 4 at 101, 23.5; 8 at 160, 60. From the middle of the tee line, 1 to 4 are close to straight shots.
 - **Checked by computer:** no two pieces overlap, the decks are held up, no pocket is over a cross piece. Nothing is built.
 - **Not added to `tools/make_cut_list.py`:** that's the superseded 360-piece order. It's also not in the simple version's files, so the carpenter's copy stays at 163 pieces until the team decides.
@@ -48,7 +48,7 @@ Average score, groups of four sharing the table, cap 6 (assumed):
 
 ## 5. Second review (23 Dec, a fresh-context check on paper)
 
-No blockers: the sizes, the cut list and the model hold. Fixed since: a warning about screws near the pockets, marks and screw places for the corner boards, holes exactly 111, the potted ball going back on its spot, the deadline, and the grass saving (only true with carpet).
+No blockers: the sizes, the cut list and the model hold. Fixed since: a warning about screws near the pockets, marks and screw places for the corner boards, holes exactly to size (10.8 since 23 Dec), the potted ball going back on its spot, the deadline, and the grass saving (only true with carpet).
 
 ## 6. Answers log
 

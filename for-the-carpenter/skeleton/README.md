@@ -2,18 +2,19 @@
 
 **This replaces every earlier cutting list and manual.** The carpenter builds 163 plain pieces instead of 360, all 12 mm plywood, 20 sheets. The team fits everything else.
 
-## A4 print copies
+## 23 Dec: decks 16.5 high, ball holes 10.8 (use these files, not older ones)
 
-- [Carpenter, 18 pages](print/Mini-Golf-Carpenter.pdf) — Print page 1 separately, then pages 2–18 double-sided so Cut faces Build.
-- [Team, 26 pages](print/Mini-Golf-Team.pdf) — Print pages 1–2 together, then each three-page hole as a separate double-sided job.
-
-Dry-fit the ramp supports on holes 1, 5 and 6. (23 Dec: a first print warned that four of hole 4's Ø21 mm holes run into the benches. That was a misreading: they clear them by 11 cm. If you printed pages 9–10 of the carpenter's copy, or 12–14 of the team's, before this, print them again.)
+- **Give the carpenter [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf)** (18 pages, "decks 165 high" at the foot of every page). Ours is [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf) (26 pages).
+- **Changed:** cross pieces 153 high (were 88), side boards 265 (were 200), so the rails are still 100 above the deck. Hole 4's walls 415. Hole 6 rises as a whole by 65. Every ball hole 108 (was 111). Hole 1's ramp keeps its 750 run, so it's steeper: 11.5° (was 6.7°).
+- **Not changed:** every deck's size, slots, notches and hole positions; hole 5's heights (its lane lies on the floor and the ramp already climbs to 27); hole 7's two long side boards (200). Still 163 pieces and 20 sheets.
+- **Some letters moved** (for example hole 1's H and J). Never mix pages from two versions.
+- **Assumed, to confirm:** 16.5 is the height of the wood the ball rolls on. If the carpenter measured something else, change `LEG` in `tools/make_skeleton_model.py`.
+- **The nicer-looking print copies are out of date** and moved to [`superseded-10cm-decks/`](superseded-10cm-decks/). They still show decks 10 high and holes 11.1.
 
 ## See it in 3D
 
 [`3d-viewer.html`](3d-viewer.html): download it and open it in any browser, phone included. Every hole finished, as bare wood, or pulled apart with its letters; plus the real 3D-print models. Tap a piece for its size. Made by `tools/make_3d_viewer.py`.
 
-Run `python tools/make_print_manuals.py` from the repository root on Windows to rebuild and verify both PDFs. The generator uses `skeleton-parts.json` and the original `MiniGolf-Team-Copy.pdf` in this folder.
 
 ## Source files
 
@@ -25,7 +26,7 @@ Run `python tools/make_print_manuals.py` from the repository root on Windows to 
 | A spreadsheet | [`skeleton-cut-list.csv`](skeleton-cut-list.csv) |
 | 3D data | [`skeleton-parts.json`](skeleton-parts.json): every piece's size, cut-outs and position |
 
-**The idea:** one standard box, used in six of the eight holes. Side boards 20 high stand on the floor and are leg and rail in one. Cross pieces 8.8 high stand between them and carry the deck, at most 76 apart. Holes 1 and 5 swap in a flat lane and a ramp.
+**The idea:** one standard box, used in six of the eight holes. Side boards 26.5 high stand on the floor and are leg and rail in one. Cross pieces 15.3 high stand between them and carry the deck, at most 76 apart. Holes 1 and 5 swap in a flat lane and a ramp.
 
 **What went:** lengthwise ribs, end caps, splice plates, cleats, wheel guides, the island's skirt, formers, 3.6 mm skins, cup boxes, pole feet, separate seats, door boards, pipes, funnel wedges, spacers, and all of hole 8's posts, ramp and sign.
 

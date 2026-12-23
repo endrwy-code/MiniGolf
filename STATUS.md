@@ -1,12 +1,12 @@
 # STATUS: the source of truth (updated Wed 23 Dec 2026)
 
-**For the carpenter: the simple version (22 Dec), wood only.** Carpenters turned the old plans down as too much work this late, so the team cut them back to the bare wooden shape. **Give them one file: [`print/Mini-Golf-Carpenter.pdf`](for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf)** (23 Dec, 18 pages, mm). Ours is [`print/Mini-Golf-Team.pdf`](for-the-carpenter/skeleton/print/Mini-Golf-Team.pdf) (26 pages), which adds what we fit ourselves. **See every hole in 3D: [`3d-viewer.html`](for-the-carpenter/skeleton/3d-viewer.html)** (download, open in a browser). What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
+**For the carpenter: the simple version, wood only. New sizes 23 Dec: decks 16.5 high (were 10), ball holes 10.8 (were 11.1).** **Give them one file: [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf)** (18 pages, mm; every page says "decks 165 high"). Ours is [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf). Any PDF without that line is out of date. **See every hole in 3D: [`3d-viewer.html`](for-the-carpenter/skeleton/3d-viewer.html)** (download, open in a browser). What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
 - **163 pieces instead of 360,** one thickness (12 mm), **20 sheets, S$474.80.** Each hole has its own sheets, so different carpenters can take different holes.
 - **Nothing waits any more:** the wheel slots and the loop's notch are cut now, the bridge needs no grass measurement, and hole 8's frame needs no mock-up.
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
 - **Checked by a second reviewer (22 Dec): no blockers;** its fixes are in. On paper only: nothing is built or load-tested.
 - **Hole 6 has no pipes now (team, 22 Dec).** Its play is new and untested.
-- **The print manuals are the Astra versions (23 Dec),** checked against the cut list; made from [`ASTRA-PROMPT.md`](for-the-carpenter/skeleton/ASTRA-PROMPT.md). [Claude's first copies](for-the-carpenter/skeleton/README.md) hold the same sizes.
+- **The Astra print manuals are out of date** (decks 10 high): moved to `for-the-carpenter/skeleton/superseded-10cm-decks/`.
 
 **For the printer: every print file is ready (22 Dec), in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the bridge towers, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. In all ≈ 107 h (test slice), and about 156 h are left before Tuesday's play test, so **start the loop tonight.** Only hole 2's fillers wait, for the real wheels.
 
@@ -50,7 +50,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, ≈ 18 h: **files smoothed 22 Dec** | ⬜ | ⬜ | ⬜ | Wood: simple version. Print the statue straight after hole 3's loop |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers, ≈ 2 h: designed 22 Dec, re-made once the wheels are measured | ⬜ | ⬜ | ⬜ | Order the wheels today, to fit the slots: 38–42 across, tyre at most 5.5. Wood: simple version |
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** | ⬜ | ⬜ taxis (plywood, painted) | ⬜ | Test the paint on an offcut; print and test the loop. Wood: simple version, the notch included |
-| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.1 m, vinyl ≈ 8 m² | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21). Wood: simple version, plus 6 wood blocks for the poles. **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
+| 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom, printed floor and walls | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.6 m, vinyl ≈ 8 m² | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ vinyl artwork (ChatGPT + Canva, `holes/04-subway-car/print-artwork.md`) | ⬜ | Make the artwork; phone the print shops (quotes by Mon 21). Wood: simple version, plus 6 wood blocks for the poles. **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Six plastic tubs for the ball holes |
 | 6 | Pipes | 🟡 No pipes since 22 Dec (team): three mouths, one covered ramp. Play untested | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ grass | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Putt 10 balls through each mouth; choose a new name |
 | 7 | Bridge | ✅ 18 Dec: level, no walls, Brooklyn Bridge 180 × 20, painted plywood, printed towers; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 2 × 12 mm, S$47.48 (redrawn 18 Dec) | ⬜ | ⬜ grass, uPVC (no felt or edging now) | ⬜ 2 towers, ≈ 32 h: **files ready 22 Dec** | ⬜ | ⬜ | ⬜ | Wood: simple version; grass on the bridge too. Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
@@ -81,7 +81,10 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ✅ | Holes 3, 4 and 7 released to the cutter before the loop test (22 Dec). The risk taken: about one sheet (S$23.74) wasted if hole 3 is dropped | | |
 | ✅ | ~~Give the cutter the three later cuts~~ Not needed: in the simple version nothing waits (22 Dec) | | |
-| ⬜ | **Send the simple version to the carpenters** (`for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf`). Ask each: which holes can you finish, by when, for how much? And has anyone cut from an old list? | | Tue 22 |
+| ⬜ | **Send the carpenter the new sizes** (`for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf`, 23 Dec, decks 16.5). **First ask what's already cut:** side boards at 20 and cross pieces at 8.8 are too short now. Confirm 16.5 is the deck's height, and how long hole 1's ramp is | | Wed 23 |
+| ⬜ | Hole height: putt a ball off something 16.5 high, standing on the floor, with a shorter player too | | Thu 24 |
+| ⬜ | Hole 2: four supports 6.5 high for the wheels (clay bricks laid flat: measure them) | | Sat 26 |
+| ⬜ | Plastic tubs under every cup, about 12 across and 6 deep: 13 for holes 1–8 (they replace the pipe cups) | | Sat 26 |
 | ⬜ | Hole 6 without pipes: a new name, and a play test of the three mouths | | Tue 29 |
 | ⬜ | Hole 8: try loose posts, the ramp and the wedges on the finished frame, slow and firm putts, before fixing any (the frame no longer waits, 22 Dec) | | Mon 28 |
 | ✅ | OK hole 6's build (17 Dec) | | |
@@ -109,8 +112,8 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Book a van or small lorry for 31 Dec (several m³ of modules, some 122 × 122; book early, it's New Year's Eve) | | Fri 18 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
-| ⬜ | One 5.8 m length of 110 mm ("4-inch") uPVC drainage pipe: every hole's cup and hole 6's channels (≈ 2.4 m used). About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
-| ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, 6 plastic tubs (12 across, at most 7 deep), and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
+| ⬜ | 110 mm uPVC drainage pipe: hole 8's bumpers (≈ 1.3 m), and the pool pockets if chosen (≈ 0.9 m). Not for cups any more: it doesn't fit a 10.8 hole. About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
+| ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, paint, screws, glue | | Tue 22 |
 | ⬜ | Hole 4's vinyl: run the ChatGPT prompts (`holes/04-subway-car/print-artwork.md`) and send the images to Claude for layout, phone the Paya Lebar shops, test an A4 floor sample, order ≈ 8 m² (3–5 working days) | | Tue 22 |
 
@@ -267,7 +270,7 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
 | Folder | What's in it |
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
-| `for-the-carpenter/` | **Hand over `skeleton/print/Mini-Golf-Carpenter.pdf` only** (the simple version, 22 Dec). Everything outside `skeleton/` is the earlier order: don't cut from it |
+| `for-the-carpenter/` | **Hand over `skeleton/MiniGolf-Carpenter-Copy.pdf` only** (the simple version, 23 Dec, decks 16.5 high). Everything outside `skeleton/` is the earlier order: don't cut from it |
 | `for-the-printer/` | Every 3D print file in printing order, with settings, hardware and assembly (22 Dec). The statue's own files stay in `holes/01-statue-of-liberty/statue/` |
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |

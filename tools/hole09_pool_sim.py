@@ -17,7 +17,7 @@ import math, random
 
 R, G = 0.02135, 9.81
 L, W = 2.40, 1.20                          # inside the rails
-CUP, IN = 0.111 / 2, 0.07                  # pocket radius, and how far its middle is from each rail
+CUP, IN = 0.108 / 2, 0.07                  # pocket radius, and how far its middle is from each rail
 POCKETS = [(IN, IN), (IN, W - IN), (1.2, IN), (1.2, W - IN), (L - IN, IN), (L - IN, W - IN)]
 FACE = 2 ** 0.5 * IN - CUP                 # corner boards: their face just touches the pocket's edge
 SKILL = {"good": (1.0, 0.06, 0.004), "average": (1.75, 0.10, 0.008), "beginner": (3.0, 0.15, 0.014)}

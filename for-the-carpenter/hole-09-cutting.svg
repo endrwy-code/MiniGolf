@@ -1,57 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1346" viewBox="0 0 1060 1346" font-family="Helvetica, Arial, sans-serif"><title>Hole 9, cutting</title><rect width="1060" height="1346" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1880" viewBox="0 0 1060 1880" font-family="Helvetica, Arial, sans-serif"><title>Hole 9, cutting</title><rect width="1060" height="1880" fill="#ffffff"/>
 <text x="40.0" y="44.0" font-size="22" fill="#1d2433" text-anchor="start" font-weight="bold" >Hole 9 (proposal), Corner Pocket: the cut, in cm</text>
 <text x="40.0" y="70.0" font-size="16" fill="#4a5263" text-anchor="start" font-weight="normal" >12 mm plywood, 122 × 244. DON'T CUT until the team says yes. Saw cut 0.3.</text>
 <text x="40.0" y="104.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet 1</text>
 <rect x="40" y="114" width="976.0" height="488.0" fill="#e4e4e4" stroke="#1d2433"/>
 <rect x="40.0" y="114.0" width="528.0" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<circle cx="68.0" cy="566.0" r="22.2" fill="#fff" stroke="#1d2433"/>
-<circle cx="68.0" cy="142.0" r="22.2" fill="#fff" stroke="#1d2433"/>
-<circle cx="520.0" cy="566.0" r="22.2" fill="#fff" stroke="#1d2433"/>
-<circle cx="520.0" cy="142.0" r="22.2" fill="#fff" stroke="#1d2433"/>
+<circle cx="68.0" cy="566.0" r="21.6" fill="#fff" stroke="#1d2433"/>
+<circle cx="68.0" cy="142.0" r="21.6" fill="#fff" stroke="#1d2433"/>
+<circle cx="520.0" cy="566.0" r="21.6" fill="#fff" stroke="#1d2433"/>
+<circle cx="520.0" cy="142.0" r="21.6" fill="#fff" stroke="#1d2433"/>
 <text x="304.0" y="359.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >A  132 × 120</text>
 <rect x="569.6" y="114.0" width="432.0" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<circle cx="973.6" cy="566.0" r="22.2" fill="#fff" stroke="#1d2433"/>
-<circle cx="973.6" cy="142.0" r="22.2" fill="#fff" stroke="#1d2433"/>
+<circle cx="973.6" cy="566.0" r="21.6" fill="#fff" stroke="#1d2433"/>
+<circle cx="973.6" cy="142.0" r="21.6" fill="#fff" stroke="#1d2433"/>
 <text x="785.6" y="359.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >B  108 × 120</text>
 <text x="40.0" y="638.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet 2</text>
 <rect x="40" y="648.0" width="976.0" height="488.0" fill="#e4e4e4" stroke="#1d2433"/>
-<rect x="40.0" y="648.0" width="35.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="57.6" y="893.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >F</text>
-<rect x="76.8" y="648.0" width="80.0" height="432.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="116.8" y="869.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >E  20 × 108</text>
-<rect x="76.8" y="1081.6" width="40.0" height="24.8" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="96.8" y="1099.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
-<rect x="158.4" y="648.0" width="528.0" height="80.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="422.4" y="693.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >C  132 × 20</text>
-<rect x="158.4" y="729.6" width="528.0" height="80.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="422.4" y="774.6" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >C  132 × 20</text>
-<rect x="158.4" y="811.2" width="489.6" height="80.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="403.2" y="856.2" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >D  122.4 × 20</text>
-<rect x="158.4" y="892.8" width="489.6" height="80.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="403.2" y="937.8" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >D  122.4 × 20</text>
-<rect x="158.4" y="974.4" width="432.0" height="80.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="374.4" y="1019.4" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >E  108 × 20</text>
-<rect x="158.4" y="1056.0" width="480.0" height="35.2" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="398.4" y="1078.6" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  120 × 8.8</text>
-<rect x="158.4" y="1092.8" width="480.0" height="35.2" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="398.4" y="1115.4" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  120 × 8.8</text>
-<rect x="688.0" y="648.0" width="35.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="705.6" y="893.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >F</text>
-<rect x="724.8" y="648.0" width="35.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="742.4" y="893.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >F</text>
-<rect x="761.6" y="648.0" width="35.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="779.2" y="893.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >F</text>
-<rect x="798.4" y="648.0" width="24.8" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="810.8" y="673.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
-<rect x="798.4" y="689.6" width="24.8" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="810.8" y="714.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
-<rect x="798.4" y="731.2" width="24.8" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
-<text x="810.8" y="756.2" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
-<text x="40.0" y="1172.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >A   1 ×   132 × 120   Deck, box 1; 4 pockets, ⌀ 11.1, centres 7 from the edges</text>
-<text x="40.0" y="1196.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >B   1 ×   120 × 108   Deck, box 2; 2 pockets, ⌀ 11.1, centres 7 from the edges</text>
-<text x="40.0" y="1220.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >C   2 ×   132 × 20   Side board, box 1</text>
-<text x="40.0" y="1244.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >D   2 ×   122.4 × 20   End board</text>
-<text x="40.0" y="1268.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >E   2 ×   108 × 20   Side board, box 2</text>
-<text x="40.0" y="1292.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >F   6 ×   120 × 8.8   Cross piece</text>
-<text x="40.0" y="1316.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >G   4 ×   10 × 6.2   Corner board</text>
+<rect x="40.0" y="648.0" width="61.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="70.6" y="893.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  15.3 × 120</text>
+<rect x="102.8" y="648.0" width="61.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="133.4" y="893.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  15.3 × 120</text>
+<rect x="165.6" y="648.0" width="61.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="196.2" y="893.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  15.3 × 120</text>
+<rect x="228.4" y="648.0" width="61.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="259.0" y="893.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  15.3 × 120</text>
+<rect x="291.2" y="648.0" width="106.0" height="432.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="344.2" y="869.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >E  26.5 × 108</text>
+<rect x="398.8" y="648.0" width="528.0" height="106.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="662.8" y="706.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >C  132 × 26.5</text>
+<rect x="398.8" y="755.6" width="528.0" height="106.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="662.8" y="813.6" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >C  132 × 26.5</text>
+<rect x="398.8" y="863.2" width="489.6" height="106.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="643.6" y="921.2" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >D  122.4 × 26.5</text>
+<rect x="398.8" y="970.8" width="489.6" height="106.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="643.6" y="1028.8" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >D  122.4 × 26.5</text>
+<rect x="928.4" y="648.0" width="61.2" height="480.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="959.0" y="893.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  15.3 × 120</text>
+<text x="40.0" y="1172.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="bold" >Sheet 3</text>
+<rect x="40" y="1182.0" width="976.0" height="488.0" fill="#e4e4e4" stroke="#1d2433"/>
+<rect x="40.0" y="1182.0" width="432.0" height="106.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="256.0" y="1240.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >E  108 × 26.5</text>
+<rect x="473.6" y="1182.0" width="480.0" height="61.2" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="713.6" y="1217.6" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >F  120 × 15.3</text>
+<rect x="955.2" y="1182.0" width="25.6" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="968.0" y="1207.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
+<rect x="955.2" y="1223.6" width="25.6" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="968.0" y="1248.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
+<rect x="982.4" y="1182.0" width="25.6" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="995.2" y="1207.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
+<rect x="982.4" y="1223.6" width="25.6" height="40.0" fill="#f7ecd6" stroke="#1d2433"/>
+<text x="995.2" y="1248.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >G</text>
+<text x="40.0" y="1706.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >A   1 ×   132 × 120   Deck, box 1; 4 pockets, ⌀ 10.8, centres 7 from the edges</text>
+<text x="40.0" y="1730.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >B   1 ×   120 × 108   Deck, box 2; 2 pockets, ⌀ 10.8, centres 7 from the edges</text>
+<text x="40.0" y="1754.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >C   2 ×   132 × 26.5   Side board, box 1</text>
+<text x="40.0" y="1778.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >D   2 ×   122.4 × 26.5   End board</text>
+<text x="40.0" y="1802.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >E   2 ×   108 × 26.5   Side board, box 2</text>
+<text x="40.0" y="1826.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >F   6 ×   120 × 15.3   Cross piece</text>
+<text x="40.0" y="1850.0" font-size="16" fill="#1d2433" text-anchor="start" font-weight="normal" >G   4 ×   10 × 6.4   Corner board</text>
 </svg>

@@ -1092,6 +1092,8 @@ def verify(file,team):
         assert len(instructions[h])<=5
         print('Hole',h,'Table',sum(table.values()),'sheet labels',sum(sheets_printed.values()),'exploded labels',sum(labels.values()),'finished',len(audit[h]['finished']),'flat profiles',dict(expected))
     return pages
+# 23 Dec: its page texts still say decks 100 high and holes 111. Update them before running this again; the current manuals are
+# MiniGolf-Carpenter-Copy.pdf and MiniGolf-Team-Copy.pdf, from make_skeleton_pack.py.
 def make_both():
     carpenter=verify(manual(False),False)
     team=verify(manual(True),True)

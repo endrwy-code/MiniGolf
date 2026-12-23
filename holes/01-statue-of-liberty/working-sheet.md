@@ -583,3 +583,9 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 15 pieces (was 23). The island sits on a plain frame, 86 square, with no skirt; the ramp rests on two rectangular supports. The statue, felt, grass and cup are the team's. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: higher, and a smaller cup hole (answers log)
+
+**The team member, after agreeing it with the carpenter:** the cup hole is 10.8 (was 11.1), and this hole is 16.5 high (was 10): it feels more exciting.
+
+**Claude's check (on paper):** over the same 75 run the ramp goes from 6.7° to 11.5°. The softest putt that gets up rises from 1.66 to 1.92 m/s, and the range between that and running off the far side of the island narrows from 37% to 29% (grass drag assumed). Playable, harder. A ramp 100 long would be 8.7°. Not known: the ramp length the carpenter is using.

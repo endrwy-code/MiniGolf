@@ -94,7 +94,7 @@ def main():
     rows = "".join(f"<tr><td>{i + 2}</td><td>{e[0]}</td><td>{e[1]}</td><td>{e[3]}</td></tr>" for i, e in enumerate(DRAWINGS))
     pages = [f"""<section class="cover"><h1>Countdown party mini golf: every drawing</h1>
 <p class="sub">Compiled {today} from <code>main</code>. Holes 1–8, the ideas for 9 and 10, the floor plan and the combined wood order. {NOT_STARTED}
-Sizes in cm. <b>To cut or build, use only <code>for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf</code></b> (the simple version, 22 Dec). The drawings here show how each hole looks and plays, and most have the earlier sizes.</p>
+Sizes in cm. <b>To cut or build, use only <code>for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf</code></b> (23 Dec, decks 16.5 high). The drawings here show how each hole looks and plays, and most have the earlier sizes.</p>
 <table><tr><th>Page</th><th>Hole</th><th>Drawing</th><th>Status</th></tr>{rows}</table></section>"""]
     for i, e in enumerate(DRAWINGS):
         h, d, p, s = e[:4]

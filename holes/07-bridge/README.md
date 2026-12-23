@@ -1,5 +1,7 @@
 # Hole 7: Bridge
 
+> **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 
+>
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 20 pieces (was 27). The bridge lies on the cross pieces that hold the side boards, level with both decks, so nothing waits for the grass. It needs grass on the bridge too. The four short front rails are gone. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
 
 **Status: settled, redrawn 18 Dec.** The bridge stays 20 wide (team member). There's no river: the whole hole is one width, 82.4 outside, and two 12 mm side boards S1 (180 × 20.8) between the platforms catch a ball that falls off (+1, replay). The goal platform is 80 wide. Still 2 sheets of 12 mm (S$47.48), laid out by hand. In the combined order it's batch B, and released to the cutter 22 Dec, with D2 and D3 cut last. The ball is 42.7 mm (the team's Decathlon balls). Every drawing is redrawn: `plan.png`, `build.png`, `look.png`, `plan-simple.png` and `for-the-carpenter/hole-07-cutting.png`.

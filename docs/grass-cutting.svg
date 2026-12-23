@@ -23,14 +23,14 @@
 <text x="130.0" y="737.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 1</text>
 <text x="130.0" y="755.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >lane</text>
 <text x="130.0" y="772.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >149 × 60</text>
-<rect x="190.0" y="600.0" width="120.0" height="152.0" fill="#8fc7a0" stroke="#1d2433"/>
-<text x="250.0" y="664.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 1</text>
-<text x="250.0" y="682.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >ramp</text>
-<text x="250.0" y="699.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >76 × 60</text>
-<rect x="190.0" y="752.0" width="120.0" height="140.0" fill="#b9a3dc" stroke="#1d2433"/>
-<text x="250.0" y="810.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
-<text x="250.0" y="828.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >covered ramp</text>
-<text x="250.0" y="845.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >70 × 60</text>
+<rect x="190.0" y="600.0" width="120.0" height="154.0" fill="#8fc7a0" stroke="#1d2433"/>
+<text x="250.0" y="665.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 1</text>
+<text x="250.0" y="683.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >ramp</text>
+<text x="250.0" y="700.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >77 × 60</text>
+<rect x="190.0" y="754.0" width="120.0" height="140.0" fill="#b9a3dc" stroke="#1d2433"/>
+<text x="250.0" y="812.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
+<text x="250.0" y="830.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >covered ramp</text>
+<text x="250.0" y="847.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >70 × 60</text>
 <text x="520.0" y="590.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 148 × 130</text>
 <rect x="520" y="600" width="296.0" height="260.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
 <rect x="520.0" y="600.0" width="240.0" height="240.0" fill="#8fc7a0" stroke="#1d2433"/>
