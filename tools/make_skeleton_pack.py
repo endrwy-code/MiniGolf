@@ -416,7 +416,7 @@ ADD = {
         ("Cup; 4 flat steel plates", "", "")],
     5: [("6 plastic tubs", "about 12 across, at most 7 deep, narrower at the bottom", "One under each ball hole, taped or stapled to the underside: a takeaway tub works. They replace 30 small box pieces."),
         ("Scores 1–6, paint, sign lettering", "", "Top hole 1, then 2 to 6 as on hole 5's plan."),
-        ("Varnish on the lane and ramp", "", "No thin plywood skin any more: sand the holes' edges and the joint at the ramp's foot."),
+        ("Varnish on the lane and ramp", "2 or 3 coats, clear", "They stay bare wood on show: better face up, no pencil marks. Sand the holes' edges and the joint at the ramp's foot."),
         ("Felt in the ball tray; 2 steel plates", "", "")],
     6: [("Grass", "60 × 120, 60 × 70, 60 × 240", "Also on the ramp, running over its low edge, so there is no step up."),
         ("Stripes on the lid and front", "about 20 wide each", "Each tunnel's colour runs round its mouth and along the lid. The lid lifts off: that's how you fetch a stuck ball."),

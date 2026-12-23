@@ -619,3 +619,9 @@ A separate reviewer checked the physics, the parts, the cutting sheets, safety a
 **The team member** (sketches on the team copy, and a list): "red borders, light grey base". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Talk Of The Town (NP AC 2070 A): side boards and back board; Jumbo Elephant (NP N 3107 P): lane and ramp. Picture: `docs/colours/hole-05.png`; codes and amounts: `docs/colours/README.md`.
+
+## 23 Dec: the wood stays wood (answers log)
+
+**The team member:** "Boardwalk roll number 5, change the grey to the original wood color".
+
+**What changed:** the lane and ramp are bare plywood with clear varnish again, as first designed (9.3). The side boards and back board stay red. It suits the boardwalk name, and it plays the same: the odds were always worked out for varnished wood. Because the wood is on show, the better face goes up, with no pencil marks or filler. Screw heads will show on the ramp.

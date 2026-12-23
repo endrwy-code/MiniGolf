@@ -27,7 +27,7 @@ import paint                        # noqa: E402
 OUT = os.path.join(M.OUT, "3d-viewer.html")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d_viewer_page.html")
 STATUE = os.path.join(M.ROOT, "holes", "01-statue-of-liberty", "statue", "kracken-60cm", "liberty-kracken-60cm-{}.3mf")
-PLY, TEAL, GOLD, STONE = (0.87, 0.74, 0.55), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.70, 0.66, 0.59)
+PLY, TEAL, GOLD, STONE = paint.rgb("wood"), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.70, 0.66, 0.59)
 RED, BLUE = paint.rgb("red"), paint.rgb("blue")
 CLOTH = dict(R1=(0.88, 0.48, 0.25), R2=(0.31, 0.47, 0.65), R3=(0.69, 0.48, 0.63), W1=(0.35, 0.63, 0.31), D1=(0.93, 0.79, 0.28), S1=(0.88, 0.34, 0.35), S2=(0.46, 0.72, 0.70))
 
@@ -260,7 +260,7 @@ def main():
          [one("Seat cover", P4.seat_cover(4), BLUE), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
           one("Flange", P4.flange().translate((140, -70, 0)), (0.45, 0.47, 0.5)), one("Wheel filler", FILL().translate((230, -90, 0)), (0.35, 0.36, 0.4))])
     html = open(PAGE, encoding="utf-8").read().replace("/*DATA*/null", json.dumps(scenes, separators=(",", ":")))
-    html = html.replace("/*PAINT*/null", json.dumps({k: [*paint.swatch(k)[:2], paint.css(k)] for k in (*paint.PAINT, "grass")})).replace("/*LINEUP*/null", json.dumps(LINEUP))
+    html = html.replace("/*PAINT*/null", json.dumps({k: [*paint.swatch(k)[:2], paint.css(k)] for k in (*paint.PAINT, *paint.OWN)})).replace("/*LINEUP*/null", json.dumps(LINEUP))
     open(OUT, "w", encoding="utf-8").write(html)
     print(f"{OUT}: {os.path.getsize(OUT) / 1e6:.1f} MB,", {s["t"]: len(s["parts"]) for s in scenes})
 

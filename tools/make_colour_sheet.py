@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "colours")
 VIEWER = os.path.join(ROOT, "for-the-carpenter", "skeleton", "3d-viewer.html")
 NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
-FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 5: ["lightgrey"], 6: ["blue", "red", "yellow"], 7: ["lightgrey"], 8: ["yellow", "lightgrey"]}
+FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 6: ["blue", "red", "yellow"], 7: ["lightgrey"], 8: ["yellow", "lightgrey"]}
 
 SHOOT = """
 const {chromium}=require('playwright');(async()=>{
@@ -52,7 +52,7 @@ def areas():
     for h, P in M.collect().items():
         for p in P:
             c = paint.on_wood(h, p)
-            if not c or p.kind == "Ball tray" or (h == 1 and p.kind in ("Lane base", "Island top")):
+            if not c or c in paint.OWN or (h == 1 and p.kind in ("Lane base", "Island top")):
                 continue
             a = ring(p.outline) - sum(ring(M.cut_poly(q)) for q in p.cuts)
             A[c] = A.get(c, 0) + a * (2 if abs(p.N[2]) < 0.5 else 1)
@@ -65,7 +65,7 @@ def readme():
     for c, (n, code, hx) in paint.PAINT.items():
         where = "; ".join(f"**{h}** {w}" for h, K in paint.KEY.items() for k, how, w in K if k == c and how == "Paint")
         rows.append(f"| {n} | {code} | `{hx}` | {where} | {A[c]:.1f} | {max(0.1, A[c] * 2 / 10):.1f} |")
-    other = "; ".join(f"hole {h}, {how[0].lower() if how[0] == "B" else how[0]}{how[1:]}: {w}" for h, K in paint.KEY.items() for k, how, w in K if how not in ("Paint", "Grass"))
+    other = "; ".join(f"hole {h}, {how[0].lower() if how[0] == "B" else how[0]}{how[1:]}: {w}" for h, K in paint.KEY.items() for k, how, w in K if how != "Paint" and k not in paint.OWN)
     text = f"""# The course colours (team, 23 Dec)
 
 ![The eight holes in our colours](colours.png)
@@ -77,6 +77,7 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
 """ + "\n".join(rows) + f"""
 
 - **Grass, not paint:** holes {', '.join(map(str, paint.TURF[:-1]))} and {paint.TURF[-1]} (cutting plan: [`grass-cutting.png`](../grass-cutting.png)). The models show a typical turf green: with a photo of the team's rolls Claude can match it.
+- **Bare wood, not paint:** hole 5's lane and ramp, about 2 m², with 2 or 3 coats of clear varnish (≈ 1 L). It stays on show, so keep the better face up, and no pencil marks or filler on it. The model shows a typical plywood; the real colour depends on the sheets.
 - **Not paint, but the same colours:** {other}.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about {sum(A.values()) / 10:.0f} litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.
@@ -114,11 +115,11 @@ def main():
             f'<section><img src="{uri(pics[h])}"><h2>{h}&ensp;{NAMES[h]}</h2><ul>' +
             "".join(f"<li>{sw(c)}<span><b>{html.escape(paint.PAINT[c][0] if how == 'Paint' else how)}</b> {html.escape(where)}</span></li>" for c, how, where in paint.KEY[h]) +
             "</ul></section>" for h in NAMES)
-        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}{'' if c == 'grass' else '<br>' + hx}</small></div>' for c in (*paint.PAINT, "grass") for n, code, hx in [paint.swatch(c)])
+        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}{'' if c in paint.OWN else '<br>' + hx}</small></div>' for c in (*paint.PAINT, *paint.OWN) for n, code, hx in [paint.swatch(c)])
         doc = f"""<!DOCTYPE html><meta charset="utf-8"><style>
 body{{margin:0;padding:44px 48px;width:1700px;box-sizing:border-box;background:#fff;color:#1c2321;font:17px/1.35 "Liberation Sans",Arial,sans-serif}}
 h1{{font-size:36px;margin:0 0 4px}}p{{margin:0 0 22px;color:#4c5753}}
-.chips{{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;margin-bottom:30px}}.chips i{{display:block;height:74px;border-radius:7px;border:1px solid #b9c1bd;margin-bottom:7px}}
+.chips{{display:grid;grid-template-columns:repeat(9,1fr);gap:14px;margin-bottom:30px}}.chips i{{display:block;height:74px;border-radius:7px;border:1px solid #b9c1bd;margin-bottom:7px}}
 .chips b,.chips small{{display:block}}.chips small{{color:#4c5753;font-size:14.5px}}
 main{{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}}section{{border:1px solid #cfd6d2;border-radius:10px;overflow:hidden}}
 section img{{display:block;width:100%;height:440px;object-fit:contain;background:#e9eeeb}}h2{{font-size:23px;margin:14px 20px 6px}}

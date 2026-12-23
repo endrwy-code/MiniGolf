@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The course colours (team, 23 Dec): the six Nippon Paint colours they chose, white, and the grass, and what each one goes on.
+"""The course colours (team, 23 Dec): the six Nippon Paint colours they chose, white, bare wood and grass, and what each one goes on.
 
 Every 3D model and team picture takes its colours from here: change a line, then run tools/make_skeleton_pack.py,
 tools/make_3d_viewer.py and tools/make_colour_sheet.py. The hex values were read off the team's pictures of the colour
@@ -15,8 +15,10 @@ PAINT = {                                          # key: (name, code, colour on
     "white": ("White", "no chip chosen", "#FFFFFF"),
 }
 GRASS = ("Grass", "artificial turf, not paint", "#4F8737")      # a typical turf green, not matched: there's no photo of the team's rolls yet
+WOOD = ("Bare wood", "plywood with clear varnish, not paint", "#DEBD8C")      # typical plywood: the real colour depends on the sheets bought
+OWN = dict(wood=WOOD, grass=GRASS)                          # materials that aren't paint
 BORDER = {1: "brown", 2: "brown", 3: "lightgrey", 4: "lightgrey", 5: "red", 6: "brown", 7: "blue", 8: "blue"}
-FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey", 8: "lightgrey"}          # painted floors; the other holes have grass
+FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "wood", 7: "lightgrey", 8: "lightgrey"}          # floors; the other holes have grass
 TURF = (1, 2, 6)
 
 # What to show beside each hole: (colour, painted or not, where)
@@ -27,7 +29,7 @@ KEY = {
     3: [("lightgrey", "Paint", "side and end boards, funnel boards"), ("darkgrey", "Paint", "the road"), ("white", "Paint", "road markings"),
         ("yellow", "Paint", "both taxis"), ("red", "3D print", "the loop, in the nearest red filament")],
     4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats")],
-    5: [("red", "Paint", "side boards and back board"), ("lightgrey", "Paint", "lane and ramp")],
+    5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
     6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("blue", "Paint", "side and end boards, cross pieces under the bridge"), ("lightgrey", "Paint", "both decks and the bridge")],
@@ -36,12 +38,14 @@ KEY = {
 
 
 def swatch(key):
-    """(name, code, colour); grass sits beside the paints but isn't one."""
-    return GRASS if key == "grass" else PAINT[key]
+    """(name, code, colour); grass and bare wood sit beside the paints but aren't paint."""
+    return OWN[key] if key in OWN else PAINT[key]
 
 
 def css(key):
-    """What to fill a swatch with on a page: the flat paint, or a tuft of grass."""
+    """What to fill a swatch with on a page: the flat paint, a tuft of grass or a bit of grain."""
+    if key == "wood":
+        return "repeating-linear-gradient(2deg,#0000 0 4px,#a9824a55 4px 5px,#0000 5px 9px,#fff3 9px 10px)," + WOOD[2]
     if key != "grass":
         return PAINT[key][2]
     return ("repeating-linear-gradient(78deg,#0000 0 2px,#7db04c88 2px 3px,#0000 3px 6px),repeating-linear-gradient(101deg,#0000 0 3px,#2f5f2499 3px 4px,#0000 4px 7px),"
@@ -59,7 +63,7 @@ def on_wood(h, p):
     if k == "Bench top":
         return "blue"
     if k == "Ball tray":
-        return "lightgrey"                         # its felt covers it
+        return None                                # its felt covers it
     if h in FLOOR and (k.lower().startswith(("deck", "tee deck", "goal deck")) or k in ("Ramp", "Lane base", "Bridge")):
         return FLOOR[h]
     if h == 1 and k in ("Lane base", "Island top", "Island cross piece", "Island long piece"):
