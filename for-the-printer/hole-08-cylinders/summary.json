@@ -1,0 +1,77 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "size_mm": {
+  "across": 110.0,
+  "tall": 158.0
+ },
+ "plates": [
+  {
+   "file": "for-the-printer/hole-08-cylinders/hole-08-cylinders.3mf",
+   "title": "Hole 8: four pinball cylinders (print this plate TWICE)",
+   "copies": 2,
+   "plate_mm": [
+    234,
+    234,
+    158
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 8,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 8.5,
+    "grams": 591,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "cylinder-red": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    },
+    "cylinder-orange": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    },
+    "cylinder-light-blue": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    },
+    "cylinder-purple": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    }
+   }
+  }
+ ]
+}

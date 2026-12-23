@@ -9,7 +9,7 @@
 | **Cutting** | [`MiniGolf-Woodcut-Sheets.pdf`](MiniGolf-Woodcut-Sheets.pdf): 10 pages, mm. Page 1 says what's new |
 | **The carpenter, if they also build** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): 19 pages, the same cutting pages plus the build steps |
 | **The team's building manual** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): 27 pages, everything |
-| **Plans for the bridge and the taxis** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 5 pages, cm, with the ropes, and how hole 6's pipes could cross |
+| **Plans for the bridge, the taxis and hole 6's pipes** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 6 pages, cm. The pipes came back later on 24 Dec; the woodcut sheets and the Carpenter Copy didn't change |
 
 - **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S), and hole 7's San Francisco bridge (J to N, all on sheet 3).
 - **Nothing already cut from the 23 Dec pages is wrong,** and no letter moved. Hole 7 needs two cross pieces fewer (7, was 9).

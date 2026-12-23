@@ -27,7 +27,7 @@ MAX_SPAN = 757
 CUP = 108                           # agreed with the carpenter, 23 Dec (was 111). 110 mm pipe no longer fits through it
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
-NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes (no pipes)",
+NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes",
          7: "Bridge", 8: "Midnight Pinball"}
 OLD_COUNT = {1: 23, 2: 46, 3: 30, 4: 95, 5: 52, 6: 60, 7: 27, 8: 27}      # pieces on the 22 Dec cut list (12 + 3.6 mm)
 
@@ -128,7 +128,8 @@ def tilted(h, box, name, L, W, x0, z0, ang, cuts=()):
 TAXI = [(0, 0), (300, 0), (300, 50), (240, 50), (210, 100), (90, 100), (60, 50), (0, 50)]      # straight lines only
 TAXIS = ((2450, -300), (2950, 0))                                                              # tee-side face, right end: by the right rail, then the left
 # hole 6: the board that hides where the balls come out, with a felt curtain under it. One plain strip across the top: posts between
-# three openings could hold a ball (review, 24 Dec). It clears the covered ramp, and 110 mm pipes if the team fits them.
+# three openings could hold a ball (review, 24 Dec). It clears the team's 110 mm pipes (back since 24 Dec), and the covered ramp, which
+# is still cut and laid in loose: the spare if the pipes fail their test.
 EXIT_Z = 305
 # hole 7: the San Francisco bridge
 TOWERS, TOWER_H, LEG_W, RIB = (1000, 2200), 600, 60, 60       # where the towers stand, how far above the deck, how deep a leg and a rib are

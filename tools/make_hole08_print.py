@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Hole 8's eight pinball cylinders (team, 23 Dec: 3D printed), four on a plate. No supports.
+
+    pip install -r tools/requirements-3d.txt
+    python3 tools/make_hole08_print.py
+
+Writes for-the-printer/hole-08-cylinders/: one 3MF, preview.png and summary.json. Sizes in mm. The size is the one the drawings
+use: 110 across, 158 tall, standing on the painted deck. 110 mm drainage pipe does the same job, so this is the first print to
+drop if printer time runs out: hole 6's pipe comes in lengths long enough for these too.
+"""
+import os, sys
+
+import manifold3d as mf
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import print_kit as pk  # noqa: E402
+
+D, H = 110.0, 158.0
+COLOURS = [("red", (207, 62, 67)), ("orange", (242, 140, 41)), ("light-blue", (51, 168, 224)), ("purple", (153, 89, 204))]
+SCREWS = [(0, 0)] + [(35 * np.cos(a), 35 * np.sin(a)) for a in np.radians((90, 210, 330))]      # up through the deck: the middle one first
+
+
+def cylinder():
+    """Round top edge, a small bevel at the foot, and four pilot holes underneath for 4 x 30 screws."""
+    r, f = D / 2, 5.0
+    a = np.linspace(0, np.pi / 2, 13)
+    prof = [(0, 0), (r - 0.8, 0), (r, 0.8)] + [(r - f + f * np.cos(t), H - f + f * np.sin(t)) for t in a] + [(0, H)]
+    m = mf.CrossSection([prof], mf.FillRule.NonZero).revolve(128)
+    for x, y in SCREWS:
+        m -= pk.cyl(x, y, -1, 20, pk.SCREW_D) + pk.cyl(x, y, -1, 0.8, pk.SCREW_D + 1.6)
+    return m
+
+
+def main():
+    folder = os.path.join(pk.OUT, "hole-08-cylinders")
+    c = cylinder()
+    objs = [(f"cylinder-{n}", c.translate(((i % 2) * (D + 14), (i // 2) * (D + 14), 0))) for i, (n, _) in enumerate(COLOURS)]
+    plates = [pk.plate(folder, "hole-08-cylinders.3mf", objs, "Hole 8: four pinball cylinders (print this plate TWICE)", copies=2, plastic="PLA", nozzle="0.6",
+                       walls=3, infill=8, extra={"fill_pattern": "lightning"})]
+    pk.save_summary(folder, plates, size_mm=dict(across=D, tall=H))
+    s = plates[0]["slice"]
+    ball = mf.Manifold.sphere(21.35, 48).translate((-60, -70, 21.35))
+    tiles = [(pk.render([(m, dict((f"cylinder-{n}", k) for n, k in COLOURS)[o]) for o, m in objs] + [(ball, (250, 250, 250))], 25, 25, H=420), "The plate: one of each colour. White: the golf ball"),
+             (pk.render([(c.rotate((150, 0, 0)), COLOURS[0][1])], 20, 10, H=420), "Underneath: four screw holes")]
+    pk.sheet(os.path.join(folder, "preview.png"), "Hole 8, the pinball cylinders: print file",
+             [f"Eight, {D / 10:g} across and {H / 10:g} tall. " + (f"Test slice: {s['hours']} h and {s['grams']} g a plate, two plates." if s else ""),
+              "Or cut them from the leftover 110 mm pipe: same size, no printing."], tiles, cols=2)
+
+
+if __name__ == "__main__":
+    main()

@@ -163,6 +163,8 @@ def wood(h, P):
         off = shift[p.box] if shift else (K.GAPS[h].get(p.box, 0), 0, 0) if h in K.GAPS else ((int(p.box[-1]) - 1) * 620, 0, 0)
         out.append(part(p.kind, of_solid(K.of_piece(p)), PLY, "w", push=[a + b for a, b in zip(p.push, off)], letter=p.letter,
                         size=f"{max(p.L, p.W)} × {min(p.L, p.W)} mm"))
+        if p.kind == "Tunnel ramp":                               # hole 6's spare: the pipes take its place in the finished hole
+            out[-1]["h"] = 1
     return out
 
 
@@ -210,8 +212,10 @@ def lift(P, W, out, on, skin):
             w = W[next(j for j, p in enumerate(P) if p is on[i])]
             a["p"] = list(w["p"]) if skin[i] else [w["p"][0], w["p"][1], w["p"][2] + 130]      # paint stays on its board
             continue
-        if a["n"] in ("Main rope", "Hanger"):                  # hole 7's ropes lift off in one piece
-            a["p"] = [0, 0, 450]
+        together = {"Main rope": [0, 0, 450], "Hanger": [0, 0, 450], "Felt curtain": [330, 0, 0], "Pipe from": [0, 0, 330], "Board the": [0, 0, 480], "Board under": [0, 0, 0]}
+        move = next((v for k, v in together.items() if a["n"].startswith(k)), None)      # hole 7's ropes and hole 6's pipes move in one piece
+        if move:
+            a["p"] = move
             continue
         size = max(a["sp"][0] * a["sp"][1], 1)
         over = [(max(0, min(hi[0], h[0]) - max(lo[0], w["lo"][0])) * max(0, min(hi[1], h[1]) - max(lo[1], w["lo"][1])) / size, w, h) for _, w, h in flat]
@@ -239,7 +243,7 @@ def main():
     for h, P in H.items():
         W = wood(h, P)
         add, coat, names = add_ons(h, P, W, R)
-        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
+        scenes.append(dict(t=f"{h}  {M.NAMES[h]}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
     show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])

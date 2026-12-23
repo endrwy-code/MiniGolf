@@ -32,7 +32,7 @@ You're helping a team member slice and print four ready-made files in Bambu Stud
 
 - **The event:** a countdown party with a New York theme. Mini golf is free for guests. The team is building the course themselves on a tight budget, with about two weeks to go.
 - **Hole 1, "Liberty Island":**
-  - You putt up a ramp onto a round island, 120 cm across and 10 cm high, with a ring of "water" round it.
+  - You putt up a ramp onto an eight-sided island, 120 cm across and 16.5 cm high, with a ring of "water" round it.
   - The statue stands in the middle on a 10 cm piece of 160 mm PVC pipe (the "bumper"). Balls hit the pipe, not the statue.
   - The cup is 35 cm behind her.
   - Players stand outside the hole, so nobody touches the statue during play.

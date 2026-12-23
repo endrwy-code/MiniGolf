@@ -13,10 +13,9 @@ from make_yard_sheets import t, dim, render, wrap_svg, ROOT, INK, INK2  # noqa: 
 
 # every grass piece: (hole, what) -> (length, width)
 NEED = {(1, "lane"): (149, 60), (1, "ramp"): (77, 60), (1, "island"): (120, 120), (2, "whole lane"): (480, 120), (6, "tee"): (120, 60),
-        (6, "covered ramp"): (70, 60), (6, "green"): (240, 60)}
+        (6, "green"): (240, 60)}
 # roll -> (length, width, [(piece, x, y, turned)]); measured sizes of the seven rolls as reported 18 Dec
-ROLLS = [("NEW: one 5 m length off a 2 m wide roll", 500, 200, [((2, "whole lane"), 0, 0, 0), ((6, "green"), 0, 120, 0), ((6, "tee"), 240, 120, 0),
-                                                              ((6, "covered ramp"), 360, 120, 0)]),
+ROLLS = [("NEW: one 5 m length off a 2 m wide roll", 500, 200, [((2, "whole lane"), 0, 0, 0), ((6, "green"), 0, 120, 0), ((6, "tee"), 240, 120, 0)]),
          ("Have: 150 × 199", 199, 150, [((1, "lane"), 0, 0, 1), ((1, "ramp"), 60, 0, 1)]),
          ("Have: 148 × 130", 148, 130, [((1, "island"), 0, 0, 0)]),
          ("Have: 148 × 126, spare", 148, 126, []),

@@ -98,7 +98,7 @@ function load(p){
   gl.bindVertexArray(null);
 }
 let S,mode='done',ex=0,hot=-1,moved3d=false,yaw,pitch,dist,at,need=true,MV,EYE;
-const vis=p=>S.g==='print'||p.k==='w'||mode==='done';
+const vis=p=>S.g==='print'||(p.k==='w'?!(p.h&&mode==='done'):mode==='done');
 const off=p=>p.p.map(x=>x*ex);
 function box(k){const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of S.parts)if(vis(p))for(let i=0;i<3;i++){const o=p.p[i]*k;a[i]=Math.min(a[i],p.lo[i]+o);b[i]=Math.max(b[i],p.lo[i]+p.sp[i]+o)}return[a,b]}
 function frame(turn){const[a,b]=box(ex);at=a.map((x,i)=>(x+b[i])/2);if(turn)[yaw,pitch]=S.cam||(S.g==='print'?[-1.95,.25]:[-2.1,.62]);
@@ -126,7 +126,7 @@ function draw(ids){
 function tags(){const T=$('tags');T.textContent='';const W=cv.clientWidth,H=cv.clientHeight,put=[];
   for(const[n,...c]of S.marks||[]){const q=[0,1,3].map(r=>MV[r]*c[0]+MV[4+r]*c[1]+MV[8+r]*c[2]+MV[12+r]),e=document.createElement('i');e.textContent=n;e.style.left=(q[0]/q[2]+1)*W/2+'px';e.style.top=(1-q[1]/q[2])*H/2+'px';T.append(e)}
   if(ex<.35||S.g==='print')return;
-  for(const p of S.parts){if(p.k!=='w')continue;const o=off(p),c=[0,1,2].map(i=>p.lo[i]+p.sp[i]/2+o[i]),q=[0,1,2,3].map(r=>MV[r]*c[0]+MV[4+r]*c[1]+MV[8+r]*c[2]+MV[12+r]),x=(q[0]/q[3]+1)*W/2,y=(1-q[1]/q[3])*H/2;
+  for(const p of S.parts){if(p.k!=='w'||!vis(p))continue;const o=off(p),c=[0,1,2].map(i=>p.lo[i]+p.sp[i]/2+o[i]),q=[0,1,2,3].map(r=>MV[r]*c[0]+MV[4+r]*c[1]+MV[8+r]*c[2]+MV[12+r]),x=(q[0]/q[3]+1)*W/2,y=(1-q[1]/q[3])*H/2;
     if(put.some(a=>Math.hypot(a[0]-x,a[1]-y)<19))continue;put.push([x,y]);const e=document.createElement('i');e.textContent=p.l;e.style.left=x+'px';e.style.top=y+'px';T.append(e)}}
 (function loop(){if(need&&at){need=false;draw();tags()}requestAnimationFrame(loop)})();
 function say(i){hot=i;const e=$('pick');e.textContent='';if(i>=0){const p=S.parts[i],s=document.createElement('strong');s.textContent=(p.hole?'Hole '+p.hole+'. ':'')+(p.l&&S.g==='hole'?p.l+'  ':'')+p.n;e.append(s);if(p.z)e.append('  '+p.z);const k=p.k==='w'&&mode==='done'&&S.coat&&S.coat[i];if(p.k==='w'&&mode==='done')e.append(k==='wood'?'  bare wood, clear varnish':k?'  painted '+PAINT[k][0]+', '+PAINT[k][1]:'  out of sight, stays bare')}need=true}

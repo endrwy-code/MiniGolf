@@ -2,7 +2,7 @@
 
 **For the carpenter: the simple version, wood only, issue 24 Dec** (every page says "24 Dec, decks 165 high"; any PDF without that line is out of date). Decks 16.5 high, ball holes 10.8.
 - **To cut from:** [`MiniGolf-Woodcut-Sheets.pdf`](for-the-carpenter/skeleton/MiniGolf-Woodcut-Sheets.pdf) (10 pages, mm). **If they also build:** [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf) (19 pages: the same cutting pages plus how it goes together).
-- **Ours, the building manual:** [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf) (27 pages). **The bridge and the taxis:** [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf) (5 pages, cm).
+- **Ours, the building manual:** [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf) (27 pages). **The bridge, the taxis and the pipes:** [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf) (6 pages, cm); the taxis in one picture: [`taxis.png`](holes/03-loop/taxis.png).
 - **New on 24 Dec:** hole 3's four taxi boards, hole 6's exit board, and hole 7's San Francisco bridge (all on its sheet 3). **Everything already cut from the 23 Dec pages is still right** (two of hole 7's cross pieces become spare), and no letter moved.
 
  **See every hole in 3D: [`3d-viewer.html`](for-the-carpenter/skeleton/3d-viewer.html)** (download, open in a browser), **in the team's colours since 23 Dec** ([all eight on one sheet](docs/colours/colours.png)). What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
@@ -10,11 +10,11 @@
 - **Nothing waits any more:** the wheel slots and the loop's notch are cut now, the bridge needs no grass measurement, and hole 8's frame needs no mock-up.
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
 - **Checked by a second reviewer (22 Dec), and the new pieces by a fresh one (24 Dec): no blockers left;** the fixes are in. On paper only: nothing is built or load-tested.
-- **Hole 6 has no pipes now (team, 22 Dec), but a team member asked about them again on 23 Dec.** Claude's answer: they fit in the same box, one straight and two that cross with one gentle bend each (last page of the bridge and taxi plans). **To decide: pipes, or the covered ramp?** The carpenter's work is the same either way: one more plain board and a felt curtain hide the back, and the ramp isn't screwed down.
+- **Hole 6's pipes are back (team, 24 Dec).** One straight, two that cross with one gentle bend each, hidden by a board and a felt curtain. The carpenter's files don't change: the covered ramp is still cut, as the spare. How to cut, fit and test the pipes: pages 5 and 6 of the [bridge, taxi and pipe plans](for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf). On paper only.
 - **Colours chosen (team, 23 Dec): six Nippon Paint colours and white,** which one goes where and about how many litres: [`docs/colours/`](docs/colours/README.md). Three things follow: holes 7 and 8 have no grass now (painted floors), hole 8's obstacles are to be 3D printed (no file yet), and hole 4 is painted, not vinyl (team, 23 Dec: "either painting or printing"; Claude picked paint, as print shops close over Christmas).
 - **The Astra print manuals are out of date** (decks 10 high): moved to `for-the-carpenter/skeleton/superseded-10cm-decks/`.
 
-**For the printer: every print file is ready (22 Dec), in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. **Don't print the bridge towers: they're plywood now (team, 23 Dec).** In all ≈ 75 h (test slice), so **start the loop now.** Only hole 2's fillers wait, for the real wheels.
+**For the printer: every print file is ready and was checked again on 24 Dec, in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** `tools/make_print_zip.py` packs them into one zip with a start-here page. The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. **Don't print the bridge towers: they're plywood now (team, 23 Dec).** In all ≈ 74 h (test slice), or ≈ 91 h with hole 8's cylinders, so **start the loop now.** Only hole 2's fillers wait, for the real wheels.
 
 **The first building manuals** ([`docs/building-manuals/`](docs/building-manuals/), 20 Dec) are superseded by the two files above.
 
@@ -58,15 +58,15 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** | ⬜ | ⬜ taxis (cut by the carpenter, painted by us) | ⬜ | Test the paint on an offcut; print and test the loop. Wood: simple version, the notch included |
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom. 23 Dec: light grey, blue seats | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.6 m, paint | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ painted windows, doors, stripe and front (23 Dec) | ⬜ | Wood: simple version, plus 6 wood blocks for the poles. **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Six plastic tubs for the ball holes |
-| 6 | Pipes | 🟡 No pipes since 22 Dec (team): three mouths, one covered ramp. 24 Dec: a board and felt curtain hide the exits. Pipes again? To decide. Play untested | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ grass | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Putt 10 balls through each mouth; choose a new name |
+| 6 | Pipes | ✅ 24 Dec: the pipes are back (team), one crossing, exits hidden. Not tested | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ grass, 2.5 m of 110 mm pipe, black felt | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Fit the pipes, then 20 balls down each, lid off |
 | 7 | Bridge | ✅ 23 Dec: a red San Francisco bridge, plywood towers and ropes, supports hidden under it. 18 Dec: level, no walls, 180 × 20; **no river: one width 82.4, side boards catch a fall (+1, replay)** | ✅ 3 × 12 mm, S$71.22 (24 Dec) | ⬜ | ⬜ paint, 8 m of 8 mm rope, 20 m of 3–4 mm cord, 4 screw eyes | – (towers are plywood now) | ⬜ | ⬜ | ⬜ | Wood: simple version; decks and bridge painted light grey, sides blue, towers and ribs red. Bridge stays 20 (plays hard; fallback: tee 10 before the bridge, no recut) |
-| 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec, kept 23 Dec (not swapped for the pool table). Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | ✅ frame only, 2 × 12 mm, S$47.48 (22 Dec) | ⬜ | ⬜ paint (no grass since 23 Dec) | ⬜ 8 cylinders (23 Dec): **not modelled yet**, or use 110 mm pipe | ⬜ | ⬜ | ⬜ | The frame can be cut now. Then set the bumpers by trying loose posts on it |
+| 8 | [Midnight Pinball](holes/08-midnight-pinball/README.md) | 🟡 Chosen 18 Dec, kept 23 Dec (not swapped for the pool table). Eight bumpers, four wedges and a centre ramp; drawn in cm (18 Dec); 5 questions (`working-sheet.md`); positions held until a full-size mock-up | ✅ frame only, 2 × 12 mm, S$47.48 (22 Dec) | ⬜ | ⬜ paint (no grass since 23 Dec) | ⬜ 8 cylinders, ≈ 17 h: **file ready 24 Dec**, or cut 110 mm pipe | ⬜ | ⬜ | ⬜ | The frame can be cut now. Then set the bumpers by trying loose posts on it |
 | 9 | [Corner Pocket](holes/09-corner-pocket/README.md) (pool with putters; replaces the Hoops idea if chosen) | – Not in the eight (team, 23 Dec: hole 8 stays Midnight Pinball). Drawn, if ever wanted | 🟡 drawn, **don't cut**: 3 × 12 mm by its carpenter page | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | None |
 | 10 | Quarter pipe | 🟡 round 1 (17 Dec): Claude's reading, a wall ride round an obstacle; 6 questions | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | Keep or drop? Then answer Q2–3 (`holes/10-quarter-pipe/README.md`) |
 
-**In numbers:** 6 of 10 designs settled, hole 6 changed on 22 Dec and hole 8 chosen (both need a play test); cut lists ready for all eight; 0 holes built, S$140 spent (grass).
+**In numbers:** 7 of 10 designs settled, hole 8 chosen (holes 6 and 8 need a play test); cut lists ready for all eight; 0 holes built, S$140 spent (grass).
 
-**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2 and 6 need ≈ 11.2 m² before any waste (holes 7 and 8 are painted since 23 Dec), but the rolls are too short for the long lanes, so more is still needed: **one 5 m length off a 2 m wide roll** finishes it with no seams (23 Dec, [`docs/grass-cutting.png`](docs/grass-cutting.png)), and the pile height must be measured (the heights assume 8 mm).
+**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2 and 6 need ≈ 10.8 m² before any waste (holes 7 and 8 are painted since 23 Dec), but the rolls are too short for the long lanes, so more is still needed: **one 5 m length off a 2 m wide roll** finishes it with no seams (23 Dec, [`docs/grass-cutting.png`](docs/grass-cutting.png)), and the pile height must be measured (the heights assume 8 mm).
 
 **Hole 8 is Midnight Pinball.** With holes 1–8 chosen, the deck's eight-hole plan has 9 and 10 dropping; the team still has to confirm that (or keep one as a ninth).
 - Hole 9 (Hoops) repeats hole 5's "aim at a target for a score".
@@ -84,7 +84,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Hole 4's passengers and hole 7's no-river, one-width bridge (20 wide): applied 18 Dec, all drawings and the cut list redrawn (Rev 10) | | |
 | ⬜ | Confirm holes 9 (Hoops) and 10 are dropped | | Mon 21 |
 | ✅ | The pool table: hole 8 stays Midnight Pinball, so the pool table isn't in the eight (team, 23 Dec) | | |
-| ⬜ | **Hole 6: crossing pipes, or the covered ramp?** Claude recommends the pipes if someone has half a day to fit and test them; the ramp is the fallback. Same wood either way | Team | Sat 26 |
+| ✅ | Hole 6: crossing pipes, with the covered ramp as the spare (team, 24 Dec) | | |
 | ⬜ | Hole 7: a ball that stops on the bridge can't be putted between the ropes. Claude suggests: back to the start of the bridge, no extra stroke | Team | Tue 29 |
 | ⬜ | Hole 4: a taller front (70 high) for the train? One board from hole 7's leftover, screwed on by us, so nothing waits | Team | Sat 26 |
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
@@ -94,7 +94,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Hole height: putt a ball off something 16.5 high, standing on the floor, with a shorter player too | | Thu 24 |
 | ⬜ | Hole 2: four supports 6.5 high for the wheels (clay bricks laid flat: measure them) | | Sat 26 |
 | ⬜ | Plastic tubs under every cup, about 12 across and 6 deep: 13 for holes 1–8 (they replace the pipe cups) | | Sat 26 |
-| ⬜ | Hole 6 without pipes: a new name, and a play test of the three mouths | | Tue 29 |
+| ⬜ | Hole 6: cut and fit the pipes, then test 20 balls down each with the lid off (about half a day) | | Sun 27 |
 | ⬜ | Hole 8: try loose posts, the ramp and the wedges on the finished frame, slow and firm putts, **on the painted deck** (balls run much further than on grass), before fixing any (the frame no longer waits, 22 Dec) | | Mon 28 |
 | ✅ | OK hole 6's build (17 Dec) | | |
 | ✅ | Hole 6: the four play fixes agreed (17 Dec), then corrected by a second review: funnel wedges, wall 36, blocks fixed after the test, the drop checked (no felt) (`holes/06-pipes/final.png`) | | |
@@ -122,13 +122,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Book a covered 14 ft lorry with a driver, for the carpenter's pick-up and, if built elsewhere, for the trip to The Yard (book early, it's New Year's Eve week; December rain) | | Wed 23 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
-| ⬜ | 110 mm uPVC drainage pipe: hole 8's bumpers (≈ 1.3 m), and the pool pockets if chosen (≈ 0.9 m). Not for cups any more: it doesn't fit a 10.8 hole. About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
+| ⬜ | **110 mm uPVC drainage pipe: hole 6's pipes (2.5 m)**, and hole 8's bumpers (≈ 1.3 m) if they aren't printed. One 5.8 m length does both. Not for cups any more: it doesn't fit a 10.8 hole. About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
 | ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, screws, glue | | Tue 22 |
 | ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1 L, dark grey ≈ 0.6 L, yellow and white the smallest tins, ≈ 5 L primer.** No green paint: those floors are grass (team). Plus ≈ 1 L clear varnish for hole 5's bare wood. Codes: [`docs/colours/`](docs/colours/README.md). Check a real chip in the shop first | | Thu 24 |
 | ⬜ | Tell the carpenter: on hole 5 the lane base and the ramp stay bare wood on show, so better face up, no pencil marks | | Thu 24 |
 | ✅ | Hole 4 is painted, no vinyl (team, 23 Dec: either will do; Claude picked paint) | | |
-| ⬜ | Decide: print hole 8's eight cylinders (rough guess ≈ 14 h and ≈ 0.9 kg, on top of ≈ 75 h queued), or cut them from 110 mm pipe? | Team | Wed 23 |
+| ⬜ | Decide: print hole 8's eight cylinders (≈ 17 h and ≈ 1.2 kg, on top of ≈ 74 h), or cut them from the leftover of hole 6's pipe? Claude would cut them: the pipe is bought anyway | Team | Sat 26 |
 
 ### Printing (Bambu Lab H2C)
 
@@ -141,6 +141,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | 2. Hole 1's statue, the smoothed files (≈ 18 h; `holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | After the loop |
 | ⬜ | 3. Hole 4's pole caps and passengers (≈ 17 h) | | Sat 26 |
 | ✅ | ~~Hole 7's towers (≈ 32 h)~~ Not printed: plywood now (team, 23 Dec) | | |
+| ⬜ | 5. Hole 8's eight cylinders (≈ 17 h), unless they're cut from pipe | | Mon 28 |
 | ⬜ | 4. Hole 4's seat covers (≈ 12 h): the first to drop if hours run short | | Mon 28 |
 | ⬜ | Hole 2's three fillers (≈ 2 h): measure a wheel (across, tyre width, gap to the rail at hub height), tell Claude, then print | | When the wheels come |
 
@@ -174,8 +175,9 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 | 4 | Pole caps and flanges, 6 of each | ≈ 1 | ⬜ files ready |
 | 4 | Passengers, 7 smooth figures, ≈ 0.9 kg | ≈ 16 | ⬜ files ready |
 | 4 | Seat covers, 18 pieces, ≈ 0.7 kg | ≈ 12 | ⬜ files ready; first to drop |
+| 8 | Eight cylinders, ≈ 1.2 kg, or cut from pipe | ≈ 17 | ⬜ file ready 24 Dec; drop if they're cut from pipe |
 | 2 | Three fillers | ≈ 2 | ⬜ waits for the real wheels |
-| **In all** | 4.2 kg (1.4 PETG, 2.8 PLA) | **≈ 75** | The bridge towers (≈ 32 h) are plywood now, so there's room for one failed plate |
+| **In all** | 4.2 kg (1.4 PETG, 2.8 PLA), or 5.4 with the cylinders | **≈ 74**, or ≈ 91 with the cylinders | About 125 h are left from early 24 Dec to the play test. The bridge towers (≈ 32 h) are plywood now |
 
 ## Money
 
@@ -199,7 +201,7 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 
 ## What each started hole is (one line each)
 
-How they play. **Hole 6 below is the version with pipes: since 22 Dec it has none** (three mouths, one covered ramp down to the green, an angled board in the corner). Sheets, prices and sizes below are the earlier version's. **The sizes being built (outside, cm):** 1: 345 × 120 (365 × 160 with the water) · 2: 482.4 × 122.4 · 3: 332.4 × 62.4 · 4: 362.4 × 62.4 · 5: 254 × 82.4 · 6: an L, 252.4 × 242.4 · 7: 362.4 × 82.4 · 8: 242.4 × 82.4. **All sizes checked again 23 Dec** (`for-the-carpenter/skeleton/README.md`).
+How they play. **Hole 6 below is the first version with pipes; the one being built is simpler** (24 Dec: one crossing, no drop, an angled board in the corner). Sheets, prices and sizes below are the earlier version's. **The sizes being built (outside, cm):** 1: 345 × 120 (365 × 160 with the water) · 2: 482.4 × 122.4 · 3: 332.4 × 62.4 · 4: 362.4 × 62.4 · 5: 254 × 82.4 · 6: an L, 252.4 × 242.4 · 7: 362.4 × 82.4 · 8: 242.4 × 82.4. **All sizes checked again 23 Dec** (`for-the-carpenter/skeleton/README.md`).
 
 - **1 Statue of Liberty (367 × 164; 2 × 12 mm + 1 × 3.6 mm, S$59.23):**
   - putt along a lane and up a plywood ramp onto a hollow 10 cm island;

@@ -1,12 +1,12 @@
 # Hole 6: Pipes
 
-> **24 Dec: the exits are hidden.** A plain board 60 × 13 across the top of the low end, with a black felt curtain under it, so nobody sees which mouth leads where. 30 pieces, still 3 sheets. The covered ramp is laid in without screws. **Open: bring the crossing pipes back?** They fit in this box: right mouth straight, left and middle cross with one bend of about 19° each, 1.1 apart on paper ([plans, page 5](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)). No wood changes either way.
+> **24 Dec: the pipes are back (team).** Left mouth comes out in the middle (over), middle mouth on the left (under), right mouth on the right (straight). 110 mm drainage pipe, 2.5 m. The two that cross have one bend of about 19° each, made from two straight lengths, no elbows. They clear each other by 1.1 on paper. **How to cut, hold, fit and test them: [plans, pages 5 and 6](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).** A plain board 60 × 13 and a black felt curtain hide the exits. 30 pieces, still 3 sheets, and the carpenter's files don't change: the covered ramp is still cut, as the spare. The lid's stripes run straight on, which is now a bluff. Not tested.
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-06.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards, angled board; Grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign.
 >
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The tee is 30.5. 
 >
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 29 pieces (was 60). **No pipes (team, 22 Dec; back since 24 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
 
 - **18 Dec, no curves:** the far wall's openings over the exits are square, 14 × 10. The cutter cuts the mouths, the openings, the corner and the cup.
 

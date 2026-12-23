@@ -31,7 +31,7 @@ KEY = {
     4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats and the stripe"), ("darkgrey", "Paint", "windows"),
         ("white", "Paint", "doors"), ("yellow", "Paint", "two headlights")],
     5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
-    6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
+    6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("red", "Paint", "both towers and the bridge's two ribs"), ("blue", "Paint", "side and end boards, floor strips"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
         ("red", "Rope", "the main ropes and the hangers")],

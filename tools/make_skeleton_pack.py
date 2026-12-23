@@ -257,6 +257,73 @@ def bridge_ropes(gap=100):
     return main, hang
 
 
+def taxi_paint(P):
+    """Windows, wheels and a row of checks, painted on both faces of each taxi."""
+    dark, light = paint.rgb("darkgrey"), paint.rgb("lightgrey")
+    halves, out = [p for p in P if p.kind == "Taxi half"], []
+    shapes = [([(76, 56), (97, 92), (145, 92), (145, 56)], dark, "Taxi window"), ([(155, 56), (155, 92), (203, 92), (224, 56)], dark, "Taxi window")]
+    shapes += [([(82 + 20 * i, 38), (92 + 20 * i, 38), (92 + 20 * i, 47), (82 + 20 * i, 47)], dark, "Checks") for i in range(7)]
+    shapes += [(ngon(r, 28, u, 21), c, "Wheel") for u in (52, 248) for r, c in ((20, dark), (8, light))]
+    for near, far in zip(halves[::2], halves[1::2]):
+        for p, x in ((near, near.o[0] - 1.2), (far, far.o[0] + M.T)):
+            for o, c, n in shapes:
+                hub = n == "Wheel" and c == light
+                s = Solid(o, (x - (0.6 if hub and p is near else 0), p.o[1], p.o[2]), M.Y, M.Z, M.X, 1.8 if hub else 1.2, rgb=c)
+                out.append(named(s, n, skin=p))
+    return out
+
+
+# ------------------------------------------------------------------ hole 6: the pipes (back since 24 Dec, the team)
+PIPE_OD, PIPE_ID = 110, 103.6                        # "4-inch" uPVC drainage pipe, about 3.2 wall (docs/shopping-list.md)
+PIPE_IN, PIPE_OUT = 1212, 1896                       # inside of the front board, outside of the exit board
+_ZA, _ZB = 306 + PIPE_ID / 2, 176 + PIPE_ID / 2      # the pipe's middle at its start (floor level with the mouth) and its end (floor level with the grass)
+COLLAR, LOW_BEND, HIGH_BEND = 120, 240, 444          # from the front board: where the low pipe's top half is cut off, and where each crossing pipe bends
+_at = lambda x: 180 * x / (PIPE_OUT - PIPE_IN)       # a crossing pipe moves over by one mouth, 180
+PIPES = {"middle": [(PIPE_IN, 0, _ZA), (PIPE_IN + LOW_BEND, _at(LOW_BEND), 256), (PIPE_OUT, 180, _ZB)],              # under
+         "left": [(PIPE_IN, 180, _ZA), (PIPE_IN + HIGH_BEND, 180 - _at(HIGH_BEND), 330), (PIPE_OUT, 0, _ZB)],        # over
+         "right": [(PIPE_IN, -180, _ZA), (PIPE_OUT, -180, _ZB)]}
+PIPE_COL = {"left": "blue", "middle": "red", "right": "yellow"}      # the colour round each mouth; the pipes themselves stay unpainted
+# the team's two boards, from leftovers, between the box's sides: (x of the tee face, bottom, height)
+UNDER_BOARD, HANG_BOARD = (PIPE_IN + LOW_BEND - 6, 0, 190), (PIPE_IN + HIGH_BEND - 6, 392, 40)
+
+
+def pipe_solids():
+    """The three pipes as real tubes; the middle one is a half pipe after its first 120."""
+    out = []
+    for name, pts in PIPES.items():
+        for i, (a, b) in enumerate((np.array(a, float), np.array(b, float)) for a, b in zip(pts, pts[1:])):
+            d = (b - a) / np.linalg.norm(b - a)
+            U = np.cross((0, 0, 1.0), d)
+            U /= np.linalg.norm(U)
+            V = np.cross(d, U)
+            runs = [(a, b, False)]
+            if name == "middle":
+                m = a + (b - a) * (COLLAR / LOW_BEND)
+                runs = [(a, m, False), (m, b, True)] if i == 0 else [(a, b, True)]
+            for p, q, half in runs:
+                L, ro, ri = np.linalg.norm(q - p), PIPE_OD / 2, PIPE_ID / 2
+                arc = [math.pi + math.pi * k / 16 for k in range(17)]
+                o = [(ro * math.cos(t), ro * math.sin(t)) for t in arc] + [(ri * math.cos(t), ri * math.sin(t)) for t in arc[::-1]] if half else ngon(ro, 32)
+                out.append(named(Solid(o, p, U, V, d, L, [] if half else [ngon(ri, 32)], paint.rgb(PIPE_COL[name])), f"Pipe from the {name} mouth"))
+                out[-1].fixed = True
+    return out
+
+
+def pipe_boards():
+    out = [named(block(x, x + 12, -300, 300, z, z + h, paint.rgb("wood")), n) for n, (x, z, h) in
+           (("Board under the middle pipe", UNDER_BOARD), ("Board the left pipe hangs from", HANG_BOARD))]
+    for s in out:
+        s.fixed = True
+    return out
+
+
+def curtain():
+    out = [named(block(1897, 1899, -300 + 30 * i + 1, -300 + 30 * i + 29, 180, M.EXIT_Z + 12, (0.1, 0.1, 0.11)), "Felt curtain") for i in range(20)]
+    for s in out:
+        s.fixed = True
+    return out
+
+
 def train_paint(P):
     """Hole 4's windows, doors, stripe and front, painted on the plain walls: thin patches, each on its own board."""
     dark, white, blue, yel = (paint.rgb(k) for k in ("darkgrey", "white", "blue", "yellow"))
@@ -309,7 +376,7 @@ def dressed(h, P):
     kind = lambda k: next(p for p in P if p.kind == k)
     decks = [p for p in P if p.N[2] > 0.9 and ("eck" in p.kind or p.kind in ("Ramp", "Island top", "Lane base", "Bridge", "Tunnel ramp"))]
     if h in paint.TURF:
-        for p in decks:
+        for p in [p for p in decks if p.kind != "Tunnel ramp"]:                # the ramp is only the spare: the pipes take its place
             c = named(cover(p, GRASS), "Grass")
             if p.kind == "Lane base":
                 c.outline = [(12, 12), (1500, 12), (1500, 612), (12, 612)]
@@ -331,6 +398,7 @@ def dressed(h, P):
                 c, s = math.cos(a), math.sin(a)
                 S.append(named(Solid([(20, -2.5), (170, -2.5), (170, 2.5), (20, 2.5)], (x - 3, y, 205), (0, c, s), (0, -s, c), M.X, 6, rgb=STEEL), "Bike wheel"))
     if h == 3:
+        S += taxi_paint(P)
         for x in (150, 800):                                 # two dashes down the middle of the road, up to the loop (team's sketch)
             S.append(named(block(x, x + 500, -25, 25, M.DECK, M.DECK + 1, WHITE), "Road marking", skin=kind("Deck, box 1")))
         S += [named(s, "Loop", True) for s in (
@@ -353,6 +421,7 @@ def dressed(h, P):
     if h == 5:
         S.append(named(cover(kind("Ball tray"), (0.25, 0.27, 0.33), 6), "Felt in the ball tray"))
     if h == 6:                                               # one colour a tunnel: down the front round its mouth, and along the lid
+        S += pipe_solids() + pipe_boards() + curtain()
         front, lid, up = kind("Tunnel front"), kind("Lid"), M.DECK - 100
         z0, z1, z2 = 240 + up, 370 + up, 382 + up            # the tee deck, the top of the sides, the top of the lid
         for key, y0, y1, mouth in (("blue", 100, 312, 180), ("red", -100, 100, 0), ("yellow", -312, -100, -180)):
@@ -507,7 +576,7 @@ ADD = {
         ("Grass", "120 × 480", "Over the slots, with a slit for each wheel."),
         ("Cup; 6 flat steel plates", "", "Plates: outside, one each side of every joint.")],
     3: [("Loop, 3D printed", "42 across", "Its two base halves drop into the notch and screw into the two cross pieces under it (30 and 200 mm from the joint)."),
-        ("Place and paint the 2 taxis", "30 × 10, 2.4 thick", "The carpenter cuts and glues them now. Yellow. First at 245 from the tee end by the right rail, with felt on its tee side; second at 295 by the left rail (73 and 123 from the second box's notched end). Screw up from under the deck, 0.6 from one face, not into the glue line."),
+        ("Place and paint the 2 taxis", "30 × 10, 2.4 thick", "The carpenter cuts and glues them. Yellow, with dark grey windows, wheels and checks. First at 245 from the tee end by the right rail, with felt on its tee side; second at 295 by the left rail (73 and 123 from the second box's notched end). Screw up from under the deck, 0.6 from one face, not into the glue line."),
         ("2 funnel boards", "60 × 10, trim to fit", "From the rails at 105 to the loop's mouth at 150."),
         ("Road paint, felt, foam at the end", "", "As before."),
         ("Cup; 2 flat steel plates", "", "")],
@@ -521,11 +590,14 @@ ADD = {
         ("Scores 1–6, paint, sign lettering", "", "Top hole 1, then 2 to 6 as on hole 5's plan."),
         ("Varnish on the lane and ramp", "2 or 3 coats, clear", "They stay bare wood on show: better face up, no pencil marks. Sand the holes' edges and the joint at the ramp's foot."),
         ("Felt in the ball tray; 2 steel plates", "", "")],
-    6: [("Grass", "60 × 120, 60 × 70, 60 × 240", "Also on the ramp, running over its low edge, so there is no step up."),
-        ("Stripes on the lid and front", "about 20 wide each", "Each tunnel's colour runs round its mouth and along the lid. The lid lifts off: that's how you fetch a stuck ball."),
-        ("Black felt curtain", "60 × 15, cut into strips 3 wide", "Staple it behind the exit board, down to just above the grass. Nobody sees in, and the ball pushes through."),
-        ("Cup; 5 flat steel plates, 1 angle bracket", "", "The bracket goes in the inside corner, where the green meets the covered ramp."),
-        ("Optional: 1 or 2 loose boards", "36 × 10", "If all three tunnels turn out to play the same, stand one on the green and move it until they don't.")],
+    6: [("3 pipes", "110 mm drainage pipe, 2.5 m in all", "Left passes over, middle under, right straight. Cutting, fitting and testing: pages 5 and 6 of the bridge, taxi and pipe plans."),
+        ("2 boards to hold them", "60 × 19 and 60 × 4", "From hole 7's leftover sheet."),
+        ("Grass", "60 × 120, 60 × 240", "The tee and the green. None inside the box."),
+        ("Stripes on the lid and front", "about 20 wide each", "Straight along the lid from each mouth. That's a bluff now: the blue and red pipes swap sides underneath. The lid lifts off."),
+        ("Black felt curtain", "60 × 15, cut into strips 3 wide", "Stapled behind the exit board, down to just above the grass. The ball pushes through."),
+        ("Cup; 5 flat steel plates, 1 angle bracket", "", "The bracket goes in the inside corner, where the green meets the pipe box."),
+        ("If putts keep bouncing off the front: 4 wedges", "12 deep, 5 high; 2 of them 10 wide, 2 of them 8", "Between the mouths and at the sides, 8 open at each mouth. Without them only a putt within about 2 of a mouth's middle goes in."),
+        ],
     7: [("Paint, no grass", "both decks and the bridge", "All one level, so the ball meets no step. Painted wood rolls faster than grass: try it in the play test."),
         ("2 main ropes", "8 mm, 3.4 m each: buy 8 m", "Red, soft and braided. Through a big screw eye on top of each leg. Each end goes through a 10 mm hole in the rib, 5 from the bridge's end, and is knotted inside. Let them hang: lowest point 10 above the bridge."),
         ("30 hangers", "3 to 4 mm cord, 16 m in all: buy 20 m or more", "Red paracord, one every 10. Tie it to the main rope, pass it through a 5 mm hole in the rib, 2.5 below the bridge's underside, and knot it inside."),
@@ -553,9 +625,9 @@ CHANGED = {
     5: ["The ramp is one 12 mm board. No thin skin, no curve pieces, no cup boxes.",
         "The ball meets the ramp at one 12° fold. It may hop a few millimetres at a firm putt (estimate): try it.",
         "The side boards slope in one straight cut, so the rail is about 7.5 above the ramp at the top and 10 at the bottom."],
-    6: ["No pipes. The ball goes through one of three round mouths, down a covered ramp, and out onto the green.",
-        "On paper: from the left mouth the angled board turns the ball toward the cup; the middle one clips the end of that board; the right one hits the back rail and comes off it with no help. Test it: this isn't measured.",
-        "24 Dec: a board and a felt curtain now close the low end, so players can't see from the back which mouth leads where. The ramp isn't screwed down: it can come out if you want crossing pipes instead (see the plans PDF). Not decided."],
+    6: ["24 Dec: the pipes are back. Left mouth comes out in the middle, middle mouth on the left, right mouth on the right.",
+        "Simpler than the first pipes: one crossing instead of two, and no drop. On paper only, so test 20 balls down each. If all three exits play the same, stand a loose board, 36 × 10, on the green.",
+        "The covered ramp is still cut, as the spare: if the pipes fail, lay it in with 60 × 70 of grass and the hole still plays."],
     7: ["24 Dec: a San Francisco bridge in plywood. The two boards that stuck out on both sides are gone: two ribs under the bridge's edges and the towers carry it, and three flat strips on the floor hold the long sides.",
         "The towers are plywood, so don't print them: that saves about 32 hours. The bridge box is now 76.5 high, so nothing can stack on top of it in the lorry.",
         "The four short front rails (22 long) are gone. If too many balls roll off beside the bridge, screw on boards 30 × 10."],
@@ -825,7 +897,7 @@ def taxi_draw(D, p, x, y_top, w):
 
 # ================================================================== the pages ==================================
 def page_cut(D, h, P, sheets):
-    D.head(str(h), f"{M.NAMES[h].replace(' (no pipes)', '')}: cut", f"{len(P)} pieces  ·  {len(sheets)} sheets of 12 mm plywood  ·  finished {SIZE[h]} mm")
+    D.head(str(h), f"{M.NAMES[h]}: cut", f"{len(P)} pieces  ·  {len(sheets)} sheets of 12 mm plywood  ·  finished {SIZE[h]} mm")
     y = PH - 106
     c = D.c
     cols = (MX, MX + 26, MX + 150, MX + 205, MX + 300)
@@ -872,7 +944,7 @@ def page_cut(D, h, P, sheets):
         w2 = 2 * ((y - 32 - 18) / rowsn - 18)
         if w2 < 200:
             D.done()
-            D.head(str(h), f"{M.NAMES[h].replace(' (no pipes)', '')}: sheets", f"{len(sheets)} sheets of 12 mm plywood")
+            D.head(str(h), f"{M.NAMES[h]}: sheets", f"{len(sheets)} sheets of 12 mm plywood")
             y = PH - 116
         else:
             w = min(w, w2)
@@ -905,7 +977,7 @@ def page_cut(D, h, P, sheets):
 
 
 def page_build(D, h, P, pics):
-    D.head(str(h), f"{M.NAMES[h].replace(' (no pipes)', '')}: build", IS[h])
+    D.head(str(h), f"{M.NAMES[h]}: build", IS[h])
     y = D.image(pics["build"], MX - 10, PH - 96, PW - 2 * MX + 20, 330) - 8
     if h in (2, 4):
         D.text(PW / 2, y - 2, f"One box shown. Make {4 if h == 2 else 3}: only the holes in the deck are different.", 9.5, grey=0.25, align="c")
@@ -973,7 +1045,7 @@ def page_cover(D, H, S, pics, team=False):
     for i, h in enumerate(H):
         x, yy = MX + (i % 2) * (gw + 14), y - (i // 2) * (gh + 24)
         D.text(x, yy - 14, str(h), 17, True)
-        D.text(x + 17, yy - 14, M.NAMES[h].replace(" (no pipes)", ""), 11, True)
+        D.text(x + 17, yy - 14, M.NAMES[h], 11, True)
         D.text(x + gw, yy - 14, f"{len(H[h])} pieces, {len(S[h])} sheets", 9, grey=0.25, align="r")
         D.image(pics[h]["finished"], x, yy - 20, gw, gh - 6)
     y -= 4 * (gh + 24) + 10
@@ -1011,7 +1083,7 @@ def page_sheets_front(D, H, S):
         c.setStrokeGray(0.8)
         c.line(MX, y, PW - MX, y)
         y -= 21
-        for x, s, b in zip(X, (f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", len(H[h]), len(S[h]), news.get(h, "No change")), (1, 0, 0, h in news)):
+        for x, s, b in zip(X, (f"{h}  {M.NAMES[h]}", len(H[h]), len(S[h]), news.get(h, "No change")), (1, 0, 0, h in news)):
             D.text(x, y + 6, str(s), 10.5, bool(b), 0.0 if h in news or x != X[3] else 0.45)
     c.line(MX, y, PW - MX, y)
     y -= 21
@@ -1045,7 +1117,7 @@ def page_team_front(D, H, S):
     for x, s in zip(X, ("Hole", "Pieces before", "Pieces now", "Sheets", "What we add")):
         D.text(x, y, s, 8.5, grey=0.35)
     brief = {1: "statue, grass, felt, cup", 2: "wheels, fillers, grass, cup", 3: "loop, funnel, paint, cup", 4: "poles, passengers, paint, cup", 5: "tubs under the holes, paint",
-             6: "grass, stripes, cup", 7: "ropes, paint, cup", 8: "cylinders, ramp, wedges, sign, cup"}
+             6: "pipes, felt curtain, grass, stripes, cup", 7: "ropes, paint, cup", 8: "cylinders, ramp, wedges, sign, cup"}
     y -= 5
     for h in H:
         c.setStrokeGray(0.8)
@@ -1168,7 +1240,7 @@ def overview(H, S, pics):
     for i, h in enumerate(H):
         x, y = 50 + (i % 2) * cw, 175 + (i // 2) * ch
         dr.line((x, y, x + cw - 60, y), fill=(190, 195, 205), width=2)
-        dr.text((x, y + 16), f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", font=f(42, True), fill=(20, 25, 40))
+        dr.text((x, y + 16), f"{h}  {M.NAMES[h]}", font=f(42, True), fill=(20, 25, 40))
         P = H[h]
         ext = [max(b[k][1] for b in map(M.bbox, P)) - min(b[k][0] for b in map(M.bbox, P)) for k in range(3)]
         dr.text((x, y + 70), f"Outside {cm(ext[0])} long × {cm(ext[1])} wide × {cm(ext[2])} high  ·  {len(P)} pieces, {len(S[h])} sheets", font=f(29), fill=(50, 55, 70))

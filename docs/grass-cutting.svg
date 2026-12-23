@@ -15,10 +15,6 @@
 <text x="670.0" y="418.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
 <text x="670.0" y="436.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee</text>
 <text x="670.0" y="453.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >120 × 60</text>
-<rect x="790.0" y="370.0" width="140.0" height="120.0" fill="#b9a3dc" stroke="#1d2433"/>
-<text x="860.0" y="418.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
-<text x="860.0" y="436.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >covered ramp</text>
-<text x="860.0" y="453.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >70 × 60</text>
 <text x="70.0" y="590.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 150 × 199</text>
 <rect x="70" y="600" width="398.0" height="300.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
 <rect x="70.0" y="600.0" width="120.0" height="298.0" fill="#8fc7a0" stroke="#1d2433"/>

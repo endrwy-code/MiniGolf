@@ -1,6 +1,6 @@
 # For the printer: every 3D print, in order
 
-Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Claude: paste this page into the chat with the files). A team member checks it before anyone relies on it.
+Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu Lab H2C (and their Claude: paste this page into the chat with the files). A team member checks it before anyone relies on it.
 
 **One 3MF file is one plate, already laid out.** Everything is smooth and chunky on purpose: no fine detail, and **no supports except on the statue's top piece.**
 
@@ -21,10 +21,12 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 | ✗ | ~~[`hole-07-towers/`](hole-07-towers/), both files~~ | **don't print** | | ~~32~~ | | Hole 7's towers are plywood now (team, 23 Dec) |
 | 9 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
 | 10 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
-| – | Hole 8's eight cylinders, 110 across × 158 tall (team, 23 Dec) | wait | PLA, four colours | ≈ 14 (a guess) | ≈ 900 | **No file yet.** The queue is already tight, so the team decides first: print them, or cut 110 mm pipe |
+| 11 | [`hole-08-cylinders/hole-08-cylinders.3mf`](hole-08-cylinders/) | **2×** | PLA, four colours, or one and painted | 2 × 8.5 | 2 × 590 | Hole 8's eight pinball cylinders (team, 23 Dec). **Or cut them from the leftover of hole 6's 110 mm pipe:** same size, no printing |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 75 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), without the bridge towers. If it falls behind, stop at line 8.
+**In all: about 74 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 91 h and 5.4 kg with the cylinders. If it falls behind, stop at line 8.
+
+**Checked 24 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. Not checked: Bambu Studio itself, and a real print.
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
@@ -32,20 +34,20 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 
 Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 
-| | Loop | Passengers | Towers | Seat covers | Caps and flanges |
+| | Loop | Passengers | Cylinders | Seat covers | Caps and flanges |
 |---|---|---|---|---|---|
 | Plastic | PETG | PLA | PLA | PLA | PLA |
-| Wall loops | 2 | 2 | 2 | 2 | 3 |
-| Sparse infill | 8%, gyroid | 10%, **lightning** | 10%, **lightning** | 12%, gyroid | 20% |
-| Brim | 4 mm on the quarters | 4 mm | 4 mm | none | none |
+| Wall loops | 2 | 2 | 3 | 2 | 3 |
+| Sparse infill | 8%, gyroid | 10%, **lightning** | 8%, **lightning** | 12%, gyroid | 20% |
+| Brim | 4 mm on the quarters | 4 mm | none | none | none |
 | Supports | **off** | **off** | **off** | **off** | **off** |
 
-- **Lightning infill matters.** It only fills under the top surfaces. With ordinary infill the towers take about 50% longer.
-- **Only have a 0.4 mm hotend?** It works with 3 walls at 0.2 mm layers, but allow 1.5 to 1.8 times the time (test slices): then drop the seat covers and make the towers from plywood.
+- **Lightning infill matters.** It only fills under the top surfaces. Ordinary infill takes much longer.
+- **Only have a 0.4 mm hotend?** It works with 3 walls at 0.2 mm layers, but allow 1.5 to 1.8 times the time (test slices): then drop the seat covers and the cylinders.
 - **"Not from Bambu Lab, load geometry only":** say yes. **Convert units?** Say no: the files are in mm.
 - **Don't scale, mirror, or tip anything over.** Each part already lies the way it prints best. If something needs to change, tell Claude: the tool re-makes every matching part.
-- **Whole-plate files** (the four quarters, the piers) lose everything if they fail. Watch the first layers, and use the skip-object button if one part comes loose.
-- **Start the tower piers on a full 1 kg spool:** that plate uses about 950 g. The loop needs two spools of PETG.
+- **Whole-plate files** (the four quarters) lose everything if they fail. Watch the first layers, and use the skip-object button if one part comes loose.
+- **The loop needs two 1 kg spools of PETG.** Start the quarters (715 g) on a full one.
 - **"Outside the printable area"?** The plates are centred so that either nozzle should reach, but that's worked out from the spec sheet, not tried. Move the whole plate a few mm; don't rotate or scale it.
 - **Dry the PETG** if it's been open for a while; wet PETG strings and pops.
 
@@ -53,15 +55,15 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 
 | Item | How many | For |
 |---|---|---|
-| 4 × 30 mm wood screws | ≈ 50 | Loop quarters to base 6 · passengers up through the floor 14 · towers up through the platform 16 · wheel fillers 6 · spares |
+| 4 × 30 mm wood screws | ≈ 65 | Loop quarters to base 6 · passengers up through the floor 14 · cylinders up through the deck 32 · wheel fillers 6 · spares |
 | 4 × 20 mm wood screws | 15 | The loop's base down into the cleats and the middle rib 12 · the statue up through its disc 3 |
 | M4 × 20 bolts, nuts and washers | 9 sets | The loop's three upper joints, 3 each |
-| 8 mm wooden dowel | 1.2 m, cut into 39 mm lengths | Statue 2 · towers 20 · seated passengers 4 |
-| Two-part 5-minute epoxy, and superglue | 1 each | Statue, towers, seated passengers, seat covers |
+| 8 mm wooden dowel | 0.3 m, cut into 39 mm lengths | Statue 2 · seated passengers 4 |
+| Two-part 5-minute epoxy, and superglue | 1 each | Statue, seated passengers, seat covers |
 
 All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes through the plywood.
 
-**Finding the hidden screw holes** (passengers and towers): stand the part on paper, trace round its foot, and prick the paper through each hole. That's your drilling template.
+**Finding the hidden screw holes** (passengers and cylinders): stand the part on paper, trace round its foot, and prick the paper through each hole. That's your drilling template.
 
 ## Putting them together
 
@@ -83,6 +85,8 @@ All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes throug
 
 **Hole 4, the seat covers:** three on each 95 seat run, two on each 65, one half cover on each 17.5. Glue them flush with the seat's front edge. Paint the plywood first: about 2 cm shows behind and 1–2 cm at the ends.
 
+**Hole 8, the cylinders** (picture: `hole-08-cylinders/preview.png`): find their places with loose posts first, on the painted deck. Then the middle screw up through the deck, and one or two more so they can't turn.
+
 **Hole 7, the towers: not printed any more, kept for reference** (picture: `hole-07-towers/preview.png`)
 1. Dowel and epoxy the two top halves together, then the middle pier up into the joint, then the two outer piers. Build it upside down on a flat table.
 2. The outer piers' plain side faces the bridge.
@@ -99,7 +103,7 @@ Sizes come from the same numbers as the drawings, so a changed hole means re-run
 
 ```
 pip install -r tools/requirements-3d.txt
-python3 tools/make_hole03_print.py                 # also make_hole04_print.py, make_hole07_print.py
+python3 tools/make_hole03_print.py                 # also make_hole04_print.py, make_hole08_print.py
 python3 tools/make_hole02_print.py 40.5 5.1 0.8    # the real wheel: across, tyre width, gap to the rail at hub height (cm)
 python3 tools/make_statue.py kracken 60            # how smooth she is: SMOOTH at its top
 ```

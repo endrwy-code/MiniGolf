@@ -207,3 +207,4 @@ Add a dated row whenever something is decided, and update the "Decided" section 
 | 2026-12-23 | Hole 4's plain walls get windows, doors and a stripe, "either painting or printing". Claude picked paint: no print shop over Christmas, and the colours are already on the list | Team member |
 | 2026-12-23 | Hole 3's taxis go to the carpenter: four shaped boards, glued in pairs | Team member |
 | 2026-12-23 | Hole 6: players shouldn't be able to see which mouth leads where. Claude added one plain board and a felt curtain at the back. Whether the crossing pipes come back (dropped 22 Dec) is still open | Team member |
+| 2026-12-24 | Hole 6: the crossing pipes come back ("Bring the pipes back"). Claude's design: one straight, two that cross with one bend each, no elbows; the covered ramp is still cut as the spare. The carpenter's files don't change | Team member |
