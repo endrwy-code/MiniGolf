@@ -3,7 +3,7 @@
 > **24 Dec: this is the hole being built: the full crossing pipes of 17 Dec** (team: "This was the whole gimmick"). [How it plays, inside the box, fit and test: plans, pages 5 to 7](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).
 > - **Middle mouth** → exit 3, on the right: off the bank toward the cup (best). **Left** → exit 2, in the middle: the kicker turns it back against the wall (about 1 extra stroke). **Right** → drops 7.5, runs back under the other two → exit 1, far left, behind the wall (about 2).
 > - Same places as round 4, 6.5 higher: deck 30.5, green 16.5, box top 43.5. The pipes clear each other by 0.9 and 1.1 (was 0.6), because the middle pipe now bends 34 in, not 28.
-> - **Wood:** 35 pieces, 3 sheets. Seven are new: T box floor, U its support, V stop board, W wall, X kicker, Y and Z the bank. E and L (the covered ramp) are gone.
+> - **Wood:** 35 pieces, 3 sheets. Seven are new: T box floor (68.5 × 59.6), U its support, V stop board, W wall, X kicker, Y and Z the bank. E and L (the covered ramp) are gone.
 > - **Printed:** four pipe stands and four funnel wedges, `for-the-printer/hole-06-pipes/`, ≈ 4.5 h. **To buy:** 1.7 m of 110 mm drainage pipe, black felt, 1 cm foam.
 > - A plain board and a black felt curtain hide the exits. The lid's stripes run straight on: a bluff. **Not tested.**
 >

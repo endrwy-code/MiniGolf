@@ -39,7 +39,10 @@ def stand(name, dots):
     x, y, z = K.pipe_at(pipe, s)
     yaw = math.degrees(math.atan2(K.PIPES[pipe][-1][1] - K.PIPES[pipe][0][1], K.PIPES[pipe][-1][0] - K.PIPES[pipe][0][0]))
     seat = z - K.PIPE_OD / 2
-    body = pk.prism(pk.round_rect(-17, 17, -29, 29, 5), M.FLOOR_TOP(x) - 40, seat + 16).rotate((0, 0, yaw)).translate((x, y, 0))
+    body = pk.prism(pk.round_rect(-17, 17, -29, 29, 5), M.FLOOR_TOP(x) - 40, seat + 16)
+    for i in range(dots):                                        # on the flat face toward the mouths
+        body -= mf.Manifold.sphere(3.5, 24).translate((-17 - 1.0, -5 * (dots - 1) + 10 * i, M.FLOOR_TOP(x) + 30))
+    body = body.rotate((0, 0, yaw)).translate((x, y, 0))
     body -= tube(K.PIPES[pipe], K.PIPE_OD / 2 + 0.4)
     low = tube(K.PIPES["right"], K.PIPE_OD / 2 + 4)
     body -= low + low.translate((0, 0, 25)) + low.translate((0, 0, 50))
@@ -50,9 +53,6 @@ def stand(name, dots):
     cx, cy = [(flat.bounds()[i] + flat.bounds()[i + 2]) / 2 for i in (0, 1)]
     for dx in (-10, 10):
         body -= pk.cyl(cx + dx, cy, -1, 18, pk.SCREW_D)
-    face = body.bounding_box()[0]
-    for i in range(dots):
-        body -= mf.Manifold.sphere(3.0, 24).translate((face - 1.2, cy - 6 * (dots - 1) / 2 + 6 * i, 26))
     return body.simplify(0.01), (x, y)
 
 

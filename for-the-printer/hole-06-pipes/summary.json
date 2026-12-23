@@ -3,12 +3,12 @@
  "stands_cm": {
   "note": "from the box floor's upper edge, and from its left edge (as you play), to the stand's middle",
   "left front": [
-   2.6,
-   13.1
+   4.1,
+   13.6
   ],
   "middle front": [
-   2.6,
-   31.3
+   4.1,
+   31.7
   ],
   "left bend": [
    52.6,
@@ -37,7 +37,7 @@
    "brim": 0,
    "slice": {
     "hours": 4.5,
-    "grams": 250,
+    "grams": 251,
     "support_moves": 0,
     "warnings": []
    },
@@ -46,23 +46,23 @@
      "size_mm": [
       40.2,
       59.8,
-      78.7
+      78.5
      ],
      "contact_cm2": 19.4,
      "overhang_cm2": 0.2,
-     "volume_cm3": 141.2,
-     "triangles": 576
+     "volume_cm3": 140.9,
+     "triangles": 762
     },
     "stand-middle-front": {
      "size_mm": [
       40.1,
       60.0,
-      78.7
+      78.6
      ],
      "contact_cm2": 19.4,
-     "overhang_cm2": 0.2,
-     "volume_cm3": 141.1,
-     "triangles": 578
+     "overhang_cm2": 0.3,
+     "volume_cm3": 140.7,
+     "triangles": 952
     },
     "stand-left-bend": {
      "size_mm": [
@@ -71,9 +71,9 @@
       74.7
      ],
      "contact_cm2": 19.4,
-     "overhang_cm2": 0.2,
-     "volume_cm3": 122.5,
-     "triangles": 626
+     "overhang_cm2": 0.3,
+     "volume_cm3": 122.4,
+     "triangles": 1188
     },
     "stand-middle-bend": {
      "size_mm": [
@@ -82,9 +82,9 @@
       76.1
      ],
      "contact_cm2": 19.4,
-     "overhang_cm2": 0.2,
-     "volume_cm3": 132.7,
-     "triangles": 616
+     "overhang_cm2": 0.4,
+     "volume_cm3": 132.5,
+     "triangles": 1362
     },
     "wedge-left-side": {
      "size_mm": [

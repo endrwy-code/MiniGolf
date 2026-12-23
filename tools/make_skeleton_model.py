@@ -235,8 +235,8 @@ def hole6():
     P += [side(h, bx, 1200, 700, W, s, 370 + up, "Tunnel side") for s in (1, -1)]
     P.append(Piece(h, bx, "Tunnel front", 600, 370 + up, (1200, -300, 0), Y, Z, push=(-190, 0, 0),
                    cuts=[hole_(v, 295 + up, what="tunnel mouth") for v in (120, 300, 480)]))
-    # the box floor: the right mouth's half pipe lies on it under the other two, and a ball that hops out of a pipe rolls down it to the green
-    P += [tilted(h, bx, "Box floor", 685, W, 1214, FLOOR_TOP(1214), -math.atan(FLOOR_FALL)), crosspiece(h, bx, 1212 + 12, W, 215, "Floor support"),
+    # the box floor, 2 short at each side so it lifts out: the right mouth's half pipe lies on it under the other two, and a ball that hops out of a pipe rolls down it to the green
+    P += [tilted(h, bx, "Box floor", 685, W - 4, 1214, FLOOR_TOP(1214), -math.atan(FLOOR_FALL)), crosspiece(h, bx, 1212 + 12, W, 215, "Floor support"),
           crosspiece(h, bx, 1900 - 16, W, LEG)]
     P.append(Piece(h, bx, "Stop board", 210, 120, (1280, -300, DECK + 145), Y, Z, push=(0, -600, 0)))      # a hard putt into the right mouth hits its foam and drops
     P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370 + up), X, Y, push=(0, 0, 640)))

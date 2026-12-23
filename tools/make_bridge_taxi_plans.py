@@ -517,7 +517,7 @@ def page_pipes_box(D, gap):
         px, py, _ = K.pipe_at(*K.STANDS[n])
         rows.append((f"{i + 1} dot{'s' if i else ''}", n[0].upper() + n[1:], f"{(px - 1214) / 10:.1f}", f"{(300 - py) / 10:.1f}"))
     y2 = D.table(x, y - 14, [56, 92, 104, 100], rows, 10, ("", "Holds", "From its upper edge", "From its left edge"))
-    y2 = D.wrap(x, y2 - 16, f"Measured to the middle of each stand. Turn each one so the pipe lies in its seat. On paper the pipes clear each other by only about 1 where they cross, so put the stands exactly on their marks.", LW - MX - x, 10, 13)
+    y2 = D.wrap(x, y2 - 16, f"Measured to the middle of each stand. Two screws each, 1 above and 1 below the mark, heads sunk. Turn each stand so the pipe lies in its seat. On paper the pipes clear each other by only about 1 where they cross, so put the stands exactly on their marks.", LW - MX - x, 10, 13)
     assert min(y1, y2) > 26, (y1, y2)
     D.done()
 
@@ -527,23 +527,23 @@ def page_pipes_fit(D):
     w = 372
     D.text(MX, LH - 92, "The box", 13, True)
     y = LH - 110
-    steps_ = ("Take off the lid and lift out the box floor T.",
-              "Stand the four wedges on the tee's grass, flat against the front board, and screw them on from inside the box: 33.5 up from the floor, at 1.5, 4.5, 18.5, 23.5, 36.5, 41.5, 55.5 and 58.5 from the left side.",
-              "Screw the four stands onto T from underneath, two screws 30 long in each. Drill the floor first.",
+    steps_ = ("Lift off the lid and the box floor T.",
+              "Stand the four wedges on the tee's grass, flat against the front board, and screw them on from inside the box, 4 × 30 screws: 33.5 up from the floor, at 1.5, 4.5, 18.5, 23.5, 36.5, 41.5, 55.5 and 58.5 from the left side.",
+              "Screw the four stands onto T from underneath (page 6), two 4 × 30 screws in each, heads sunk. Drill first.",
               "Put T back, low end first: its top edge on U, its low edge on Q with about 0.8 of packing, so it meets the grass.",
-              "Lay the right pipe on T. Its middle runs from 47.5 across at the top to 8 across at the bottom, measured from the left. Fix it with hot glue every 20.",
-              "Middle and left pipes: the long first piece from the mouth to its bend, then the second piece. The two ends touch in the seat of the bend stand. Each pipe's floor must be level with the bottom of its mouth. Hot glue them to the stands.",
-              "Glue 1 cm of foam on the stop board V. It goes across the right mouth, its foam 5.8 behind the front board, its bottom edge 31 up from the floor, its left end 39 from the left side. Screw it through the box's right side, and add a small angle bracket.",
-              "Saw off what sticks out past the exit board. Fill the gaps between the exits with offcuts 6 high, so no ball rolls back in.")
+              "Lay the right pipe on T. Its middle runs from 47.5 across at the top to 8 across at the bottom, measured from the left. Mark it in line with the exit board, saw off the rest, then hot glue it every 20.",
+              "Middle and left pipes: the long first piece from the mouth to its bend, then the second piece. The two ends touch in the seat of the bend stand. Each pipe's floor must be level with the bottom of its mouth. Mark the far ends in line with the exit board, take them out, saw, then hot glue them to the stands.",
+              "Glue 1 cm of foam on the stop board V. It goes across the right mouth, its foam 5.8 behind the front board, its bottom edge 31 up from the floor, its left end 39 from the left side. Screw it through the box's right side, with a small angle bracket. It must not touch the middle pipe.",
+              "Block the narrow gap at the far right of the exits with an offcut, so no ball wedges there. Leave the other gaps open: the floor slopes out, so a stray ball rolls out by itself.")
     for i, s in enumerate(steps_, 1):
         D.text(MX, y, str(i), 11, True)
-        y = D.wrap(MX + 16, y, s, w - 16, 10, 12.9) - 3.5
+        y = D.wrap(MX + 16, y, s, w - 16, 9.6, 12.0) - 2.6
     D.text(MX, y - 8, "Test, lid off: 20 balls into each mouth, soft and hard", 12.5, True)
     y = D.table(MX, y - 20, [128, w - 128], [
-        ("A ball hops out", "Tape card along the pipe's sides there. A loose ball should roll down the floor and out."),
+        ("A ball hops out", "Tape card along the pipe's sides there. A stray ball rolls out, except left of the low pipe: lift the lid for that one."),
         ("The dropped ball bounces out", "Raise the low pipe's sides under the drop with pieces of spare pipe."),
-        ("A ball stops", "Level the box. Sand the joints: no edge may face the ball."),
-        ("The crossing won't work", "Lay the three pipes straight. You still choose a mouth, but there's no surprise.")], 9.8)
+        ("A ball stops", "Level the box. Sand any edge that faces the ball."),
+        ("The crossing won't work", "Take out V and the stands, and lay three pipes straight. No surprise, but it plays.")], 9.8)
     assert y > 26, y
     x = MX + 404
     D.text(x, LH - 92, "The corner", 13, True)
@@ -559,7 +559,7 @@ def page_pipes_fit(D):
     for i, s in enumerate(("Stand them on the grass with something heavy on top. Trim the bank's ends to fit.",
                            "Putt 20 balls out of each exit. Nudge the kicker and the bank until each one behaves as on page 5.",
                            "Mark their places, drill down through the green, and screw up into them from below.",
-                           "Staple the felt curtain behind the exit board. Put the lid on, with 4 screws for the night."), 1):
+                           "Staple the felt curtain behind the exit board. Rest the lid on and tape it, so you can still fetch a stuck ball."), 1):
         D.text(x, y, str(i), 11, True)
         y = D.wrap(x + 16, y, s, LW - MX - x - 16, 10, 12.9) - 3.5
     assert y > 26, y

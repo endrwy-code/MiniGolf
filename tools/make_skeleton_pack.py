@@ -298,7 +298,7 @@ def pipe_at(n, s):
 
 PIPES = {n: [pipe_at(n, s) for s in [1.2] + ([BENDS[n]] if n in BENDS else []) + [69.6]] for n in ("left", "middle", "right")}
 PIPE_COL = {"left": "blue", "middle": "red", "right": "yellow"}      # the colour round each mouth; the pipes themselves stay unpainted
-STANDS = {"left front": ("left", 4), "middle front": ("middle", 4), "left bend": ("left", 54), "middle bend": ("middle", 34)}     # printed, on the box floor
+STANDS = {"left front": ("left", 5.5), "middle front": ("middle", 5.5), "left bend": ("left", 54), "middle bend": ("middle", 34)}     # printed, on the box floor
 
 
 def half_pipe(a, b, col, name, ro=PIPE_OD / 2, ri=PIPE_ID / 2):
@@ -330,7 +330,6 @@ def pipe_extras():
     out = [named(block(v.o[0] - 10, v.o[0], v.o[1], v.o[1] + v.L, v.o[2], v.o[2] + v.W, (0.2, 0.2, 0.22)), "Foam on the stop board")]
     for n, (pipe, s) in STANDS.items():
         x, y, z = pipe_at(pipe, s)
-        x += 24 if n.endswith("front") else 0
         out.append(named(block(x - 17, x + 17, y - 29, y + 29, M.FLOOR_TOP(x), z - PIPE_OD / 2 - 1, (0.45, 0.47, 0.5)), "Pipe stand, 3D printed", True))
     for t in funnel_wedges():
         area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(t, t[1:] + t[:1]))
@@ -565,8 +564,9 @@ STEPS = {
         "Ball tray [Ball tray]: level, behind the top of the ramp, its top face 192 above the floor. Screw through the sides.",
         "Back board [Back board]: upright between the sides at the far end. Screw through the sides. Leave the lane and the ramp separate."],
     6: ["High box: deck [Deck] on three [Tall cross piece], one [Tee side board] on each side, [Tee end board] across the tee end. The deck's top is 305 up.",
-        "Pipe box: front [Tunnel front] between the two sides [Tunnel side], its holes 360 up. One [Cross piece] 4 in from the low end. [Exit board] upright above it, level with the tops of the sides, its bottom edge 305 up from the floor. [Floor support] 12 behind the front. Screw through the sides into the ends of all four. Lay the box floor [Box floor] on [Floor support] and [Cross piece], no screws: we take it out to fit the pipes. The lid [Lid] just rests on top, no screws.",
-        "Low boxes, the standard way: decks [Deck] and [Deck, green 2] on three [Cross piece] each. [Side board] goes along the outside of both and the inside of the second; [Short side board] inside the first, flush with the end that meets the second box, which leaves 612 open for the ramp: screw it to the last [Cross piece] and into the deck's edge. [Corner end board] at the corner, [End board] at the far end.",
+        "Pipe box: front [Tunnel front] between the two sides [Tunnel side], its holes 360 up. One [Cross piece] 4 in from the low end. [Exit board] upright above it, level with the tops of the sides, its bottom edge 305 up from the floor. [Floor support] 12 behind the front. Screw through the sides into the ends of all four. Lay the box floor [Box floor] on [Floor support] and [Cross piece], no screws: we take it out to fit the pipes, and pack its low end up 8. The lid [Lid] just rests on top, no screws.",
+        "Low boxes, the standard way: decks [Deck] and [Deck, green 2] on three [Cross piece] each. [Side board] goes along the outside of both and the inside of the second; [Short side board] inside the first, flush with the end that meets the second box, which leaves 612 open for the pipe box: screw it to the last [Cross piece] and into the deck's edge. [Corner end board] at the corner, [End board] at the far end.",
+        "Leave [Stop board], [Wall], [Kicker], [Bank] and [Bank back] loose: we fit them.",
         "[Angled board] stands on the first low deck at 45° across the corner, touching both sides 300 from the corner. Screw it on from underneath before the deck goes in. Leave the four parts separate."],
     7: ["First box: deck [Tee deck] on two [Cross piece], one [Tee side board] on each side, [End board] across the back.",
         "Middle, the frame: one [Cross piece] flush at each end between the two long sides [Long side board] (200 high, lower than the other sides on purpose). Three [Floor strip] lie flat on the floor between the sides, their centres 300, 900 and 1500 from either end. Glue their ends to the sides. A [Corner block] stands on each end of each strip, against the side board: glue, and screw into it from the side and from below. The blocks hold the strips.",
@@ -1062,7 +1062,7 @@ def page_method(D, pics):
 def page_cover(D, H, S, pics, team=False):
     n, sh = sum(len(P) for P in H.values()), sum(len(s) for s in S.values())
     D.text(MX, PH - 62, "Mini golf: 8 wooden frames", 27, True)
-    D.text(MX, PH - 82, f"Wood only: cut the pieces, screw them together. Issue {ISSUE} 2026, decks 165 high. All sizes in mm.", 11, grey=0.25)
+    D.text(MX, PH - 82, f"Wood only: cut the pieces, screw them together. {ISSUE}, 2026, decks 165 high. All sizes in mm.", 11, grey=0.25)
     gw, gh = (PW - 2 * MX - 14) / 2, 118
     y = PH - 100
     for i, h in enumerate(H):
@@ -1093,7 +1093,7 @@ def page_sheets_front(D, H, S):
     """Page 1 of the woodcut sheets: the order, what changed, and how to read the rest."""
     n, sh = sum(len(P) for P in H.values()), sum(len(s) for s in S.values())
     D.text(MX, PH - 62, "Mini golf: woodcut sheets", 27, True)
-    D.text(MX, PH - 82, f"Issue {ISSUE} 2026. Everything to cut for the 8 holes. All sizes in mm. Decks 165 high.", 11, grey=0.25)
+    D.text(MX, PH - 82, f"{ISSUE}, 2026. Everything to cut for the 8 holes. All sizes in mm. Decks 165 high.", 11, grey=0.25)
     y = PH - 118
     y = D.wrap(MX, y, f"{n} pieces from {sh} sheets of 12 mm plywood, 2440 × 1220. No other thickness.", PW - 2 * MX, 13, 17, True) - 8
     c, X = D.c, (MX, MX + 150, MX + 205, MX + 260)
@@ -1116,7 +1116,7 @@ def page_sheets_front(D, H, S):
     D.text(MX, y, "Before you cut", 13, True)
     y -= 18
     for s in (f"Use only pages marked {ISSUE}.",
-              "Already cut from our 23 Dec pages, or the first 24 Dec pages? All of it is still right, and no letter moved. Cut only what's new: hole 3's G, hole 6's S to Z, and hole 7's sheet 3. Spare if you've cut them: hole 6's E and L, and two of hole 7's cross pieces.",
+              "Already cut from our 23 Dec pages, or the first 24 Dec pages? All of it is still right, and no letter moved. From the 23 Dec pages, you still need hole 3's G, hole 6's S to Z and hole 7's sheet 3. From the first 24 Dec pages, only hole 6's T to Z. Spare if you've cut them: hole 6's E and L, and two of hole 7's cross pieces.",
               "Sizes are finished sizes. The layouts allow for a 3 mm saw cut.",
               "Mark each piece with its hole and letter, for example 7-A. Same letter = same piece.",
               "Each hole has its own sheets, so different people can each take a hole. Your own layout is fine too.",
@@ -1132,7 +1132,7 @@ def page_team_front(D, H, S):
     n, sh = sum(len(P) for P in H.values()), sum(len(s) for s in S.values())
     old = sum(M.OLD_COUNT.values())
     D.text(MX, PH - 62, "Mini golf: the team's copy", 27, True)
-    D.text(MX, PH - 82, f"The building manual, all of it. Not for the carpenter. Issue {ISSUE} 2026. Team pages in cm, the carpenter's in mm.", 10.5, grey=0.25)
+    D.text(MX, PH - 82, f"The building manual, all of it. Not for the carpenter. {ISSUE}, 2026. Team pages in cm, the carpenter's in mm.", 10.5, grey=0.25)
     y = PH - 116
     y = D.wrap(MX, y, f"The carpenter now builds {n} pieces instead of {old}, from one thickness of plywood instead of two. They get the wooden shape only. Everything that makes it a hole is ours.", PW - 2 * MX, 12, 16) - 8
     c = D.c
@@ -1178,11 +1178,11 @@ def page_team_front(D, H, S):
 
 def page_extra(D, H, S):
     """One page for a carpenter who already has earlier sheets: hole 6's new boards, out of what's left of hole 7's sheet 3."""
-    D.head("6", "Pipes: 7 extra boards", f"Issue {ISSUE}. In mm. Your other pages stay right: just add these.")
+    D.head("6", "Pipes: 7 extra boards", f"{ISSUE}. In mm. Your other pages stay right: just add these.")
     P = {p.letter: p for p in H[6] if p.kind in M.LATER}
     k, x0, y0 = (PW - 2 * MX) / 2440, MX, PH - 112
     c = D.c
-    D.text(x0, y0 + 5, "They fit on what's left of hole 7's sheet 3", 10, True)
+    D.text(x0, y0 + 5, "Cut them from what's left of hole 7's sheet 3 (yes, use the piece we asked you to keep)", 10, True)
     c.setFillGray(0.93)
     c.setStrokeGray(0.2)
     c.setLineWidth(0.7)
@@ -1219,8 +1219,9 @@ def page_extra(D, H, S):
         for x, t_, size, bold in ((MX, l, 14, True), (MX + 30, p.kind, 11, False), (MX + 130, "1", 11, True), (MX + 160, f"{p.L} × {p.W}", 12, True), (MX + 245, use.get(p.kind, "loose, for us"), 10, False)):
             D.text(x, y + 6, t_, size, bold)
     y -= 26
-    for s in ("All plain rectangles, 12 mm plywood, one of each. Mark them 6-T to 6-Z.",
-              "Hole 6's E (698 × 600) and L (600 × 284) aren't needed any more. If they're cut already, keep them for us.",
+    for s in ("Only for you if your sheets say 24 Dec without \"issue 2\". In issue 2 these boards are already on hole 6's own sheets: don't cut them twice.",
+              "All plain rectangles, 12 mm plywood, one of each. Mark them 6-T to 6-Z.",
+              "Hole 6's E (698 × 600) and L (600 × 284) aren't needed any more. Already cut? Then trim them instead: E down to T, and L down to U.",
               "If you also build the boxes: in hole 6's pipe box, U goes where L was and T goes where E was."):
         D.text(MX, y, "•", 11)
         y = D.wrap(MX + 12, y, s, PW - 2 * MX - 12, 11, 14.5) - 4

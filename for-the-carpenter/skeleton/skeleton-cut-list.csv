@@ -55,7 +55,7 @@ hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
 6,Pipes,Q,Cross piece,7,600,153,12,
 6,Pipes,R,Angled board,1,424,100,12,
 6,Pipes,S,Exit board,1,600,130,12,
-6,Pipes,T,Box floor,1,685,600,12,
+6,Pipes,T,Box floor,1,685,596,12,
 6,Pipes,U,Floor support,1,600,215,12,
 6,Pipes,V,Stop board,1,210,120,12,
 6,Pipes,W,Wall,1,360,90,12,

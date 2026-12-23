@@ -337,7 +337,7 @@ The review checked that the build works; this checks how it plays. Estimates, no
 **What went wrong:** Claude had brought back a simplified version (one crossing, one straight pipe) instead of the hole the team approved on 17 Dec.
 
 **What Claude did:** round 4 (sections 8 and 9) again, in the simple frame. Every height moved up by 6.5 together, so its routes fit unchanged. What's different from 17 Dec:
-- **The false floor** is one board (T, 68.5 × 60) under all three pipes. The right mouth's pipe lies on it, and a ball that hops out rolls down it to the exits. No foam filling.
+- **The false floor** is one board (T, 68.5 × 59.6, 2 mm short at each side so it lifts out) under all three pipes. The right mouth's pipe lies on it, and a ball that hops out rolls down it to the exits. No foam filling.
 - **Printed stands** hold the two upper pipes at the exact height and slope, in place of cradles cut by hand. The wedges are printed too.
 - **The middle pipe bends 34 in,** not 28, so its stand clears the low pipe. Measured as solids: left over right 0.9 apart, middle over right 1.1 (0.6 before).
 - **The stop board is 21,** not 21.5: at 21.5 it grazed the middle pipe.
