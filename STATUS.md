@@ -60,7 +60,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 
 **In numbers:** 6 of 10 designs settled, hole 6 changed on 22 Dec and hole 8 chosen (both need a play test); cut lists ready for all eight; 0 holes built, S$140 spent (grass).
 
-**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2, 6, 7 and 8 now need ≈ 14.9 m² before any waste (22 Dec, simple version: hole 6's ramp and hole 7's bridge take some too), so it's short by at least 2 rolls, 3 to be safe, and the pile height must be measured (the heights assume 8 mm).
+**The cutter (team, 18 Dec):** a manual cutter, no CNC or laser. Saw cut 3 mm (the layouts allow for it). Can cut the cup holes but not curves easily, so there are none. Cuts everything by **Thu 24 Dec**, and may also build. **Grass:** 7 rolls bought (at most 14.0 m²; one is an odd shape). Holes 1, 2, 6, 7 and 8 now need ≈ 14.9 m² before any waste (22 Dec, simple version: hole 6's ramp and hole 7's bridge take some too), so more is needed: **one 5 m length off a 2 m wide roll** finishes it with no seams (23 Dec, [`docs/grass-cutting.png`](docs/grass-cutting.png)), and the pile height must be measured (the heights assume 8 mm).
 
 **Hole 8 is Midnight Pinball.** With holes 1–8 chosen, the deck's eight-hole plan has 9 and 10 dropping; the team still has to confirm that (or keep one as a ninth).
 - Hole 9 (Hoops) repeats hole 5's "aim at a target for a score".
@@ -100,12 +100,12 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ⬜ | Measure the grass's pile height (a ruler pushed down to the backing). No wood depends on it any more | | Sat 19 |
-| ⬜ | Grass: 3 more rolls, 148 × 126 or bigger (≈ S$60). Two is the least that works, with seams across the lanes, and only if the odd 170 × 147 roll holds hole 1's 120 × 120 island: check that first. The same grass and pile as the others | | Wed 23 |
+| ⬜ | **Grass: one 5 m length off a 2 m wide roll, 10 mm pile, S$99 at Garden Group** (S$9.90 a m² on its site, 23 Dec). WhatsApp 9383 4500 first; self-collect Mon–Sat 11–5, closed Fri 25 and Sun 27. Ask them to slit it into 120 and 80 strips. With the pool table, 7.5 m (S$148.50). Cutting plan: `docs/grass-cutting.png`. Others: `docs/shopping-list.md`. Cheapest fallback: 3 more S$20 rolls, but with seams across the lanes | | Thu 24 |
 | ✅ | No curves, and the cutter cuts every hole and shape: Rev 10's shapes-and-holes pages (18 Dec). Holes 1, 3, 5 and 6 redrawn without curves (hole 1 octagon island, 8 cm longer; hole 5 straight formers, gable sign, square deck holes) | | |
 | 🟡 | Cutting: the team has its own contact (17 Dec). Confirm with them: do they supply the plywood or do we bring it; straight cuts only, or the curves, circles and holes too; price and how long | | Thu 17 |
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | **Buy the wood: 20 × 12 mm, S$474.80** at the 15 Dec price, delivered to whoever cuts it. By hole: 2, 4, 2, 3, 2, 3, 2, 2 | | Tue 22 |
-| ⬜ | Phone Garden Group (9383 4500): the 8 mm grass is listed only as 1 × 2 m pieces, 2 in stock (checked 17 Dec). Ask for one ≈ 9.5 m cut from the 2 m roll, laid out as in `docs/review-2026-12-17.md` §3 | | Thu 17 |
+| ✅ | ~~Phone Garden Group for one ≈ 9.5 m cut of 8 mm~~ Replaced by the 5 m of 10 mm above (their 8 mm still shows only 2 pieces) | | |
 | ⬜ | Book a van or small lorry for 31 Dec (several m³ of modules, some 122 × 122; book early, it's New Year's Eve) | | Fri 18 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
@@ -172,6 +172,7 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 | Paint for hole 3's road and taxis | ≈ 40–70 | 0 reported |
 | Printed vinyl, hole 4 (≈ 8 m²) | not quoted yet | 0 reported |
 | Wheels, hole 2 (4 × S$19.90–29.90) | ≈ 80–120 | 0 reported |
+| Grass still to buy: 5 m × 2 m, 10 mm (7.5 m with the pool table) | 99 (148.50) | 0 reported |
 | Grass: 7 rolls from Happiness Initiative, one of each size (148 × 126, 130 × 108, 170 × 147 odd shape, 148 × 118, 150 × 199, 148 × 130, 148 × 108), S$20 a roll (reported 18 Dec) | 140 | 140 |
 | Everything else: Claude's rough all-in for 8 holes is ≈ S$2,060–3,960 (mostly estimates; `docs/review-2026-12-17.md` §7) | not costed yet | 0 reported |
 | **Budget** | **≈ 3,000–4,000** | |

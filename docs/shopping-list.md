@@ -8,7 +8,18 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Plywood (settled 18 Dec): one combined order for holes 1–8, 17 × 12 mm + 2 × 3.6 mm, S$427.08** (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
 
-**Grass (checked 17 Dec):** Garden Group's 8 mm grass is listed online only as 1 × 2 m pieces (S$13.80 on sale, regular S$24), 2 in stock, though it comes off a 2 m wide roll cut 1–25 m long. Phone and ask for one ≈ 9.5 m cut from the roll: laid out as in the review's §3, it covers holes 1, 2, 6, 7 and an 8th lane with no seam on a line of play. **Lawn edging (checked 17 Dec):** 10 cm × 10 m, S$39.90, 49 in stock; one roll probably covers holes 1 and 7 (≈ 4.5 + 4.4 m once hole 1's ramp opening is left out). If it's short, edge hole 7's straight river sides with 12 mm strips from the spare.
+**Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2, 6, 7 and 8 with no seam on a long lane: [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
+
+| Where | Grass | Price | 5 m × 2 m | How sure |
+|---|---|---|---|---|
+| **Garden Group**, 35 Kallang Pudding Rd #09-01A, WhatsApp 9383 4500, Mon–Sat 11–5, closed Sun and public holidays | [10 mm](https://www.gardensingapore.com/products/111-artificial-grass-carpet-ecogreen-10mm-per-square-meter), cut 1–25 m long | S$9.90/m² (sale) | **S$99** | Read on its site 23 Dec; the site offers the 5 m length. Stock not confirmed |
+| skgarden, [Carousell](https://www.carousell.sg/q/gardening-107/artificial-grass-carpet/), collect near Compassvale LRT | 10 mm, 2 m wide | S$9/m² | ≈ S$90 | Search result only |
+| The Joyland, [EcoField 10 mm](https://thejoyland.com/gardening-accessories/artificial-turf/eco-field-10mm) | 10 mm | S$8.40, probably per 2 × 0.5 m | ≈ S$84 | Search result only; a listing says delivery takes 2–3 working days |
+| The Joyland, [EcoPutt 8 mm](https://www.thejoyland.com/ecoputt-8mm-artificial-grass-turf-lawn) | 8 mm golf grass | S$11.90 per 2 × 0.5 m | ≈ S$119 | Same |
+
+Skip 20–35 mm garden grass, however cheap: balls crawl and bounce on it.
+
+**Lawn edging (checked 17 Dec):** 10 cm × 10 m, S$39.90, 49 in stock; one roll probably covers holes 1 and 7 (≈ 4.5 + 4.4 m once hole 1's ramp opening is left out). If it's short, edge hole 7's straight river sides with 12 mm strips from the spare.
 
 ## 1. Plywood, hole by hole
 
