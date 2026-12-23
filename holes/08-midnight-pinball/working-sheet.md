@@ -66,3 +66,9 @@ Questions:
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 14 pieces (was 27). Only the frame and the cup hole. The bumpers, ramp, wedges and sign are the team's, so the frame no longer waits for the mock-up. Deck top 10 (was 9.2). Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "yellow triangle, grass, blue borders, blue ramp, 3d printed cylinders obstacles". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Real grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job. Picture: `docs/colours/hole-08.png`; codes and amounts: `docs/colours/README.md`.

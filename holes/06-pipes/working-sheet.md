@@ -311,3 +311,9 @@ The review checked that the build works; this checks how it plays. Estimates, no
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "brown borders, grass, red blue yellow colour for the holes". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Wooden Door (NP N 3136 A): side and end boards, angled board; Real grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign. Picture: `docs/colours/hole-06.png`; codes and amounts: `docs/colours/README.md`.

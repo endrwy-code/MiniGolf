@@ -101,3 +101,9 @@ The subway car fixes both. The check is in `README.md`.
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 32 pieces (was 95). One long bench each side instead of separate seats and door boards; the aisle is still 42. The poles need six wood blocks under the deck, which the team fits. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "light grey, blue seats". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Jumbo Elephant (NP N 3107 P): floor, walls and bench fronts; Tremont Blue (NP PB 1519 A): seats. **Assumed, to confirm:** the grey paint replaces the printed vinyl on the floor and walls. Picture: `docs/colours/hole-04.png`; codes and amounts: `docs/colours/README.md`.

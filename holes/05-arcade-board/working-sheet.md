@@ -613,3 +613,9 @@ A separate reviewer checked the physics, the parts, the cutting sheets, safety a
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 11 pieces (was 52). One 12 mm ramp with six round holes: no skin, formers or cup boxes. A plastic tub under each hole catches the ball. The same 12° slope and hole positions. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "red borders, light grey base". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Talk Of The Town (NP AC 2070 A): side boards and back board; Jumbo Elephant (NP N 3107 P): lane and ramp. Picture: `docs/colours/hole-05.png`; codes and amounts: `docs/colours/README.md`.

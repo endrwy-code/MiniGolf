@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini golf in 3D</title>
-<meta name="claude:search" content="An interactive 3D viewer of eight indoor mini golf holes. Choose a hole, turn and zoom it, switch between the finished hole and the bare plywood frame, pull the pieces apart (exploded view) and tap a piece for its size. Also shows the 3D-printed parts. Light grey-green page with buttons along the top and bottom.">
+<meta name="claude:search" content="An interactive 3D viewer of eight indoor mini golf holes in the team's chosen paint colours. See all eight together or choose one, turn and zoom it, switch between the painted hole and the bare plywood frame, pull the pieces apart (exploded view) and tap a piece for its size and paint. A strip of paint swatches names each colour and where it goes. Also shows the 3D-printed parts. Light grey-green page with buttons along the top and bottom.">
 <style>
 :root{color-scheme:light;--ink:#1c2321;--soft:#5d6864;--line:#cfd6d2;--ground:#e9eeeb;--card:#fbfcfb;--felt:#1f6b4a}
 *{box-sizing:border-box}
@@ -26,6 +26,12 @@ h1{margin:0;font-size:22px;font-weight:700;line-height:1.2;text-wrap:balance}
 #pick{position:absolute;left:14px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 12px;pointer-events:none;max-width:calc(100% - 28px)}
 #pick:empty{display:none}
 #pick strong{font-weight:700}
+#key{display:flex;gap:18px;overflow-x:auto;margin:0;padding:9px 12px;list-style:none;background:var(--card);border-top:1px solid var(--line);flex:none;scrollbar-width:thin}
+#key:empty{display:none}
+#key li{display:flex;gap:9px;align-items:flex-start;flex:none;max-width:250px}
+#key span{width:34px;height:34px;border-radius:5px;border:1px solid rgba(28,35,33,.28);flex:none;margin-top:2px}
+#key b{display:block;font-weight:600;line-height:1.25}
+#key small{display:block;color:var(--soft);font-size:12.5px;line-height:1.3}
 footer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);flex:none}
 footer .set{display:flex;gap:6px}
 footer label{display:flex;align-items:center;gap:8px;flex:1 1 180px;max-width:340px}
@@ -42,6 +48,7 @@ input[type=range]{flex:1;accent-color:var(--felt);min-width:90px;height:32px}
   <div id="head"><h1 id="title"></h1><p id="desc"></p></div>
   <div id="pick" role="status"></div>
 </main>
+<ul id="key" aria-label="Colours"></ul>
 <footer>
   <div class="set" id="modes">
     <button data-m="done">Finished</button><button data-m="wood">Wood only</button>
@@ -51,7 +58,10 @@ input[type=range]{flex:1;accent-color:var(--felt);min-width:90px;height:32px}
   <span class="hint">Drag to turn. Pinch or scroll to zoom. Two fingers or right-drag to move. Tap a piece for its size. Reset view fits everything on screen.</span>
 </footer>
 <script>
-const SCENES=/*DATA*/null;
+const SCENES=/*DATA*/null,PAINT=/*PAINT*/null,LINEUP=/*LINEUP*/null;
+{const all=[],paint=[],coat=[],marks=[];
+SCENES.filter(s=>s.g==='hole').forEach(s=>{const n=parseInt(s.t),T=LINEUP[n];s.parts.forEach((p,i)=>{all.push(Object.assign({},p,{src:p,hole:s.t.replace(/  /,': '),lo:[p.lo[0]+T[0],p.lo[1]+T[1],p.lo[2]]}));paint.push(s.paint[i]);coat.push(s.coat[i])});marks.push([n,T[0]-230,T[1],0])});
+SCENES.unshift({t:'All 8',g:'hole',all:1,d:'Side by side in the team’s colours, all to the same scale. This isn’t the floor plan.',parts:all,paint,coat,marks,key:Object.keys(PAINT).map(c=>[c,'',''])})}
 const $=id=>document.getElementById(id),cv=$('gl'),gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
 if(!gl){$('title').textContent='This browser can’t show 3D';$('desc').textContent='Open the file in Chrome, Safari or Edge.';throw 0}
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
@@ -61,17 +71,22 @@ in vec3 a;in vec3 n;uniform mat4 m;uniform vec3 lo,sp,off,eye;uniform float bias
 void main(){w=lo+a*sp+off;vn=n;gl_Position=m*vec4(w+normalize(eye-w)*bias,1.);}`,
 `#version 300 es
 precision highp float;in vec3 w,vn;uniform highp vec3 eye;uniform vec3 col;uniform float mode,hot;out vec4 o;
-void main(){if(mode>1.5){o=vec4(col,1.);return;}
-vec3 N=mode>.5?normalize(vn):normalize(cross(dFdx(w),dFdy(w)));vec3 V=normalize(eye-w);if(dot(N,V)<0.)N=-N;
-float d=max(dot(N,normalize(vec3(-.45,-.6,1.))),0.),f=max(dot(N,V),0.);
-vec3 c=col*(.50+.16*N.z+.44*d+.06*f);c=mix(c,vec3(.98,.72,.2),hot*.45);o=vec4(pow(c,vec3(.95)),1.);}`);
+float h2(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){if(mode>2.5){o=vec4(col,1.);return;}
+vec3 N=mode>.5&&mode<1.2?normalize(vn):normalize(cross(dFdx(w),dFdy(w)));vec3 V=normalize(eye-w);if(dot(N,V)<0.)N=-N;
+float d=max(dot(N,normalize(vec3(-.45,-.6,1.))),0.),f=max(dot(N,V),0.);vec3 c;
+if(mode>.5&&mode<1.2)c=pow(col*(.50+.16*N.z+.44*d+.06*f),vec3(.95));      // prints: soft shading
+else c=col*min(1.,.62+.4756*d);                                             // flat faces: exactly the chart's colour when they face up
+if(mode>1.2){float k=1.-smoothstep(1.5,7.,fwidth(w.x)+fwidth(w.y));c*=1.+(k*.16+.05)*(noise(w.xy*vec2(.11,.16))-.5)+k*.22*(noise(w.yx*vec2(.31,.45)+7.)-.5);}
+c=mix(c,vec3(.98,.72,.2),hot*.45);o=vec4(c,1.);}`);
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function load(p){
   if(p.vao)return;
   const v=new Uint16Array(bytes(p.v).buffer),ix=new Uint32Array(bytes(p.i).buffer);
   p.vao=gl.createVertexArray();gl.bindVertexArray(p.vao);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);
-  if(p.s){const N=new Float32Array(v.length),s=p.sp.map(x=>x/65535);
+  if(p.s===1){const N=new Float32Array(v.length),s=p.sp.map(x=>x/65535);
     for(let t=0;t<ix.length;t+=3){const [a,b,c]=[ix[t]*3,ix[t+1]*3,ix[t+2]*3],e=[0,1,2].map(k=>(v[b+k]-v[a+k])*s[k]),f=[0,1,2].map(k=>(v[c+k]-v[a+k])*s[k]);
       const n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];for(const q of[a,b,c])for(let k=0;k<3;k++)N[q+k]+=n[k]}
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,N,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0)}
@@ -83,7 +98,7 @@ let S,mode='done',ex=0,hot=-1,moved3d=false,yaw,pitch,dist,at,need=true,MV,EYE;
 const vis=p=>S.g==='print'||p.k==='w'||mode==='done';
 const off=p=>p.p.map(x=>x*ex);
 function box(k){const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of S.parts)if(vis(p))for(let i=0;i<3;i++){const o=p.p[i]*k;a[i]=Math.min(a[i],p.lo[i]+o);b[i]=Math.max(b[i],p.lo[i]+p.sp[i]+o)}return[a,b]}
-function frame(turn){const[a,b]=box(ex);at=a.map((x,i)=>(x+b[i])/2);if(turn){yaw=S.g==='print'?-1.95:-2.1;pitch=S.g==='print'?.25:.62}
+function frame(turn){const[a,b]=box(ex);at=a.map((x,i)=>(x+b[i])/2);if(turn)[yaw,pitch]=S.cam||(S.g==='print'?[-1.95,.25]:[-2.1,.62]);
   const{f,r,u}=axes(),W=cv.clientWidth,H=cv.clientHeight,tn=Math.tan(.30),top=1-2*Math.min(.3,($('head').offsetHeight+26)/H),low=-.9,side=.93,tx=tn*W/H*side,dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
   const C=[];for(const p of S.parts)if(vis(p))for(let k=0;k<8;k++)C.push([0,1,2].map(i=>p.lo[i]+p.p[i]*ex+(k>>i&1?p.sp[i]:0)));
   for(let n=0;n<6;n++){dist=0;for(const c of C){const d=c.map((x,i)=>x-at[i]),z=dot(d,f);dist=Math.max(dist,z+Math.abs(dot(d,r))/tx,z+dot(d,u)/(tn*top),z+dot(d,u)/(tn*low))}
@@ -95,23 +110,28 @@ function draw(ids){
   const d=Math.min(devicePixelRatio||1,2.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const{f,r,u}=axes();EYE=at.map((x,i)=>x+f[i]*dist);
   const V=new Float32Array([r[0],u[0],f[0],0,r[1],u[1],f[1],0,r[2],u[2],f[2],0,...[r,u,f].map(q=>-(q[0]*EYE[0]+q[1]*EYE[1]+q[2]*EYE[2])),1]);
-  const n=dist*.06,F=dist*3+9000,t=1/Math.tan(.30),J=new Float32Array([t*H/W,0,0,0,0,t,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]);MV=mul(J,V);
-  gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);ids?gl.clearColor(0,0,0,1):gl.clearColor(.914,.933,.922,1);gl.clear(16640);
+  const[ba,bb]=box(ex),dp=[0,1,2,3,4,5,6,7].map(k=>dist-[0,1,2].reduce((s,i)=>s+((k>>i&1?bb[i]:ba[i])-at[i])*f[i],0)),n=Math.max(dist*.02,Math.min(...dp)*.97-20),F=Math.max(n+100,Math.max(...dp)*1.03+20),   // near and far hug the model: hidden edges stay hidden
+   t=1/Math.tan(.30),J=new Float32Array([t*H/W,0,0,0,0,t,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0]);MV=mul(J,V);
+  gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);ids?gl.clearColor(0,0,0,1):gl.clearColor(.914,.933,.922,1);gl.clear(16640);
   gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.m,false,MV);gl.uniform3fv(P.u.eye,EYE);
-  S.parts.forEach((p,i)=>{if(!vis(p))return;load(p);gl.uniform3fv(P.u.lo,p.lo);gl.uniform3fv(P.u.sp,p.sp);gl.uniform3fv(P.u.off,off(p));gl.uniform1f(P.u.bias,0);
+  S.parts.forEach((p,i)=>{if(!vis(p))return;const q=p.src||p;load(q);gl.uniform3fv(P.u.lo,p.lo);gl.uniform3fv(P.u.sp,p.sp);gl.uniform3fv(P.u.off,off(p));gl.uniform1f(P.u.bias,0);
     const c=mode==='done'&&S.paint&&p.k==='w'?S.paint[i]:p.c;
-    gl.uniform3fv(P.u.col,ids?[(i+1)/255,0,0]:c);gl.uniform1f(P.u.mode,ids?2:p.s);gl.uniform1f(P.u.hot,!ids&&i===hot?1:0);gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.cnt,gl.UNSIGNED_INT,0);
-    if(!ids&&p.ev){gl.uniform3fv(P.u.col,[.17,.16,.15]);gl.uniform1f(P.u.mode,2);gl.uniform1f(P.u.bias,2.5);gl.bindVertexArray(p.ev);gl.drawArrays(gl.LINES,0,p.ec)}});
+    gl.uniform3fv(P.u.col,ids?[(i+1&255)/255,(i+1>>8)/255,0]:c);gl.uniform1f(P.u.mode,ids?3:p.s);gl.uniform1f(P.u.hot,!ids&&i===hot?1:0);gl.bindVertexArray(q.vao);gl.drawElements(gl.TRIANGLES,q.cnt,gl.UNSIGNED_INT,0);
+    if(!ids&&q.ev){gl.uniform3fv(P.u.col,[.17,.16,.15]);gl.uniform1f(P.u.mode,3);gl.uniform1f(P.u.bias,2.5);gl.bindVertexArray(q.ev);gl.drawArrays(gl.LINES,0,q.ec)}});
   gl.bindVertexArray(null);
 }
-function tags(){const T=$('tags');T.textContent='';if(ex<.35||S.g==='print')return;const W=cv.clientWidth,H=cv.clientHeight,put=[];
+function tags(){const T=$('tags');T.textContent='';const W=cv.clientWidth,H=cv.clientHeight,put=[];
+  for(const[n,...c]of S.marks||[]){const q=[0,1,3].map(r=>MV[r]*c[0]+MV[4+r]*c[1]+MV[8+r]*c[2]+MV[12+r]),e=document.createElement('i');e.textContent=n;e.style.left=(q[0]/q[2]+1)*W/2+'px';e.style.top=(1-q[1]/q[2])*H/2+'px';T.append(e)}
+  if(ex<.35||S.g==='print')return;
   for(const p of S.parts){if(p.k!=='w')continue;const o=off(p),c=[0,1,2].map(i=>p.lo[i]+p.sp[i]/2+o[i]),q=[0,1,2,3].map(r=>MV[r]*c[0]+MV[4+r]*c[1]+MV[8+r]*c[2]+MV[12+r]),x=(q[0]/q[3]+1)*W/2,y=(1-q[1]/q[3])*H/2;
     if(put.some(a=>Math.hypot(a[0]-x,a[1]-y)<19))continue;put.push([x,y]);const e=document.createElement('i');e.textContent=p.l;e.style.left=x+'px';e.style.top=y+'px';T.append(e)}}
 (function loop(){if(need&&at){need=false;draw();tags()}requestAnimationFrame(loop)})();
-function say(i){hot=i;const e=$('pick');e.textContent='';if(i>=0){const p=S.parts[i],s=document.createElement('strong');s.textContent=(p.l&&S.g==='hole'?p.l+'  ':'')+(p.n==='Add-on'?'Fitted by us':p.n);e.append(s);if(p.z)e.append('  '+p.z)}need=true}
-function pick(x,y){draw(true);const d=cv.width/cv.clientWidth,b=new Uint8Array(4);gl.readPixels(Math.round(x*d),cv.height-Math.round(y*d),1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);say(b[0]-1)}
-function sync(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('modes').hidden=$('pull').hidden=S.g==='print';$('ex').value=ex*100}
-function go(k){S=SCENES[k];ex=0;moved3d=false;$('title').textContent=S.g==='hole'?'Hole '+S.t.replace(/  /,': '):S.t;$('desc').textContent=S.d;document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));say(-1);sync();frame(true)}
+function say(i){hot=i;const e=$('pick');e.textContent='';if(i>=0){const p=S.parts[i],s=document.createElement('strong');s.textContent=(p.hole?'Hole '+p.hole+'. ':'')+(p.l&&S.g==='hole'?p.l+'  ':'')+p.n;e.append(s);if(p.z)e.append('  '+p.z);const k=p.k==='w'&&mode==='done'&&S.coat&&S.coat[i];if(p.k==='w'&&mode==='done')e.append(k?'  painted '+PAINT[k][0]+', '+PAINT[k][1]:'  out of sight, stays bare')}need=true}
+function pick(x,y){draw(true);const d=cv.width/cv.clientWidth,b=new Uint8Array(4);gl.readPixels(Math.round(x*d),cv.height-Math.round(y*d),1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);say(b[0]+b[1]*256-1)}
+function sync(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('modes').hidden=S.g==='print';$('pull').hidden=S.g==='print'||!!S.all;$('ex').value=ex*100}
+function keys(){const K=$('key');K.textContent='';for(const[c,how,where]of S.key||[]){const[n,code,hex]=PAINT[c],li=document.createElement('li'),sw=document.createElement('span'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');
+  sw.style.background=hex;const real=!how||how==='Paint';b.textContent=real?n:how;s.textContent=(real?code:'shown in '+n)+(where?': '+where:'');d.append(b,s);li.append(sw,d);K.append(li)}K.scrollLeft=0}
+function go(k){S=SCENES[k];ex=0;moved3d=false;$('title').textContent=S.all?'All eight holes':S.g==='hole'?'Hole '+S.t.replace(/  /,': '):S.t;$('desc').textContent=S.d;document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));say(-1);sync();keys();frame(true)}
 let grp='';SCENES.forEach((s,k)=>{if(s.g!==grp){grp=s.g;const b=document.createElement('b');b.textContent=grp==='hole'?'Holes':'3D prints';$('nav').append(b)}const b=document.createElement('button');b.textContent=s.t;b.onclick=()=>{go(k);b.scrollIntoView({block:'nearest',inline:'center'})};$('nav').append(b)});
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;say(-1);sync()});   // the camera and the slider stay where they are
 $('ex').oninput=e=>{ex=e.target.value/100;moved3d=true;need=true};   // never moves the camera

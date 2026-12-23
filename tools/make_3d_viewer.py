@@ -6,7 +6,8 @@
 
 Writes for-the-carpenter/skeleton/3d-viewer.html: one file, no internet or installs needed, works on a phone.
 The wood comes from make_skeleton_model.py, the simple add-ons from make_skeleton_pack.py, and the printed parts from the
-tools that make the print files (the statue from its 3MF files), so nothing here is drawn by hand. mm, z up.
+tools that make the print files (the statue from its 3MF files), so nothing here is drawn by hand. The colours come from
+paint.py: a painted surface facing up shows the exact colour on the chart, and upright ones are a little darker. mm, z up.
 """
 import base64, json, math, os, sys
 
@@ -21,12 +22,19 @@ import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
 import make_hole07_print as P7      # noqa: E402
+import paint                        # noqa: E402
 
 OUT = os.path.join(M.OUT, "3d-viewer.html")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d_viewer_page.html")
 STATUE = os.path.join(M.ROOT, "holes", "01-statue-of-liberty", "statue", "kracken-60cm", "liberty-kracken-60cm-{}.3mf")
-PLY, TEAL, GOLD, RED, STONE = (0.87, 0.74, 0.55), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.84, 0.28, 0.25), (0.70, 0.66, 0.59)
+PLY, TEAL, GOLD, STONE = (0.87, 0.74, 0.55), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.70, 0.66, 0.59)
+RED, BLUE, GRASS = paint.rgb("red"), paint.rgb("blue"), paint.rgb("green")
 CLOTH = dict(R1=(0.88, 0.48, 0.25), R2=(0.31, 0.47, 0.65), R3=(0.69, 0.48, 0.63), W1=(0.35, 0.63, 0.31), D1=(0.93, 0.79, 0.28), S1=(0.88, 0.34, 0.35), S2=(0.46, 0.72, 0.70))
+
+
+# "All 8": where each hole's own (0, 0) goes when they stand side by side. Not the floor plan: that's venue/floor-plan.png.
+LINEUP = {1: (0, 0), 2: (0, -1900), 3: (0, -3350), 4: (0, -4500), 5: (5500, -1300), 7: (5500, -2600), 8: (5500, -3900), 6: (5500, -5150)}
+CAM = {4: (-2.0, 0.82), 5: (-2.25, 0.62), 6: (-2.72, 0.62)}                # where to look from first (round, up; radians), if not the usual spot
 
 
 # ------------------------------------------------------------------ meshes
@@ -61,7 +69,7 @@ def edges(v, f, deg=24):
     return t.vertices[sharp].reshape(-1, 3)
 
 
-def part(name, vf, rgb, kind, smooth=False, push=(0, 0, 0), letter="", size="", lines=True):
+def part(name, vf, rgb, kind, smooth=False, push=(0, 0, 0), letter="", size="", lines=True, turf=False):
     """16-bit positions in the part's own box: small, and within 0.05 mm here."""
     v, f = vf
     lo, hi = v.min(0), v.max(0)
@@ -69,7 +77,7 @@ def part(name, vf, rgb, kind, smooth=False, push=(0, 0, 0), letter="", size="", 
     q = lambda p: base64.b64encode(np.round((p - lo) / span * 65535).clip(0, 65535).astype("<u2").tobytes()).decode()
     assert len(v) < 2 ** 32
     e = edges(v, f) if lines else np.zeros((0, 3))
-    return dict(n=name, c=[round(x, 3) for x in rgb], k=kind, s=int(smooth), p=[round(float(x), 1) for x in push], l=letter, z=size,
+    return dict(n=name, c=[round(x, 4) for x in rgb], k=kind, s=2 if turf else int(smooth), p=[round(float(x), 1) for x in push], l=letter, z=size,
                 lo=[round(float(x), 3) for x in lo], sp=[round(float(x), 3) for x in span], v=q(v), i=base64.b64encode(f.astype("<u4").tobytes()).decode(), e=q(e) if len(e) else "")
 
 
@@ -166,18 +174,10 @@ def wood(h, P):
 def add_ons(h, P, W, R):
     """The team's parts: simple shapes from the team copy, with every printed part swapped for its real model."""
     S = K.dressed(h, P)
-    paint = [[round(x, 3) for x in (s.rgb or PLY)] for s in S[:len(P)]]
-    rest = S[len(P):]
-    if h == 1:
-        rest = rest[:-6]                                     # keep the felt, grass and pipe; the blocky statue goes
-    if h == 3:
-        rest = [s for s in rest if s.rgb != (0.86, 0.27, 0.25)]
-    if h == 4:
-        rest = [s for s in rest if s.t != 6 and (s.t in (1, 350))]
-    if h == 7:
-        rest = [s for s in rest if s.t == 8]
-    out = [part("Add-on", of_solid(s), s.rgb or PLY, "a") for s in rest]
-    on = [getattr(s, "on", None) for s in rest]              # what a sheet of grass, road or felt lies on
+    coats = [paint.on_wood(h, p) for p in P]
+    rest = [s for s in S[len(P):] if not s.stand_in]         # the plain stand-ins go: the real print models take their place
+    out = [part(s.name, of_solid(s), s.rgb, "a", turf=s.name == "Grass", lines=s.skin is None and "Pole" not in s.name) for s in rest]
+    on = [s.skin or getattr(s, "on", None) for s in rest]    # the board that a sheet of grass or a coat of paint lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
         man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
@@ -201,27 +201,27 @@ def add_ons(h, P, W, R):
                 c = c.translate((-b[0], -b[1], -b[2]))
                 for s in (1, -1):
                     q = c.translate((x, 212, 200 + K.DZ)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200 + K.DZ))
-                    man("Seat cover, printed", q, (0.23, 0.43, 0.71), 0.15)
+                    man("Seat cover, printed", q, BLUE, 0.15)
     if h == 7:
         for x in (640, 2560):
             man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, M.DECK)), STONE, 0.05)
-    lift(P, W, out, on)
-    return out, paint
+    lift(P, W, out, on, [s.skin is not None for s in rest])
+    return out, [[round(x, 4) for x in (paint.rgb(c) if c else PLY)] for c in coats], coats
 
 
-def lift(P, W, out, on):
+def lift(P, W, out, on, skin):
     """Pulling the finished hole apart: each add-on rises off the board it sits on, grass first, then what stands on the grass."""
     flat = [(p, w, [w["lo"][k] + w["sp"][k] for k in range(3)]) for p, w in zip(P, W) if abs(p.N[2]) > 0.9]
     for i, a in enumerate(out):
         lo, hi = a["lo"], [a["lo"][k] + a["sp"][k] for k in range(3)]
         if i < len(on) and on[i] is not None:
             w = W[next(j for j, p in enumerate(P) if p is on[i])]
-            a["p"] = [w["p"][0], w["p"][1], w["p"][2] + 130]
+            a["p"] = list(w["p"]) if skin[i] else [w["p"][0], w["p"][1], w["p"][2] + 130]      # paint stays on its board
             continue
         size = max(a["sp"][0] * a["sp"][1], 1)
         over = [(max(0, min(hi[0], h[0]) - max(lo[0], w["lo"][0])) * max(0, min(hi[1], h[1]) - max(lo[1], w["lo"][1])) / size, w, h) for _, w, h in flat]
         over = [o for o in over if o[0] > 0.15]
-        if hi[2] < 5 and over:                                # the blue felt stays on the floor, under its island
+        if hi[2] < 5 and over:                                # the blue mat stays on the floor, under its island
             w = max(over, key=lambda o: o[0])[1]
             a["p"] = [w["p"][0], w["p"][1], 0]
         elif over:
@@ -243,8 +243,8 @@ def main():
     scenes = []
     for h, P in H.items():
         W = wood(h, P)
-        add, paint = add_ons(h, P, W, R)
-        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=paint, parts=W + add))
+        add, coat, names = add_ons(h, P, W, R)
+        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
     show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
@@ -257,9 +257,10 @@ def main():
     show("Passengers", "Hole 4. Seven figures, about 28 cm standing. The two seated ones are shown without their bench.", row)
     show("Bridge tower", "Hole 7. Print two. 36 cm wide, 46 cm above the deck, five pieces each.", [one("Tower", R["tower"], STONE)])
     show("Small parts", "Hole 4: a seat cover, a pole cap and a flange. Hole 2: a wheel filler (made again once the real wheels are measured).",
-         [one("Seat cover", P4.seat_cover(4), (0.23, 0.43, 0.71)), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
+         [one("Seat cover", P4.seat_cover(4), BLUE), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
           one("Flange", P4.flange().translate((140, -70, 0)), (0.45, 0.47, 0.5)), one("Wheel filler", FILL().translate((230, -90, 0)), (0.35, 0.36, 0.4))])
     html = open(PAGE, encoding="utf-8").read().replace("/*DATA*/null", json.dumps(scenes, separators=(",", ":")))
+    html = html.replace("/*PAINT*/null", json.dumps(paint.PAINT)).replace("/*LINEUP*/null", json.dumps(LINEUP))
     open(OUT, "w", encoding="utf-8").write(html)
     print(f"{OUT}: {os.path.getsize(OUT) / 1e6:.1f} MB,", {s["t"]: len(s["parts"]) for s in scenes})
 

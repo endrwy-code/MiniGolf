@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-03.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): side and end boards, funnel boards; Puritan Black (NP N 1982 D): the road; White (no chip chosen): road markings; Deep Marigolds (NP AC 2054 A): both taxis; 3D print: the loop, in the nearest red filament. Two white dashes down the middle before the loop, from the team's sketch. **Assumed:** the funnel boards take the border grey, and white is plain white (no chip chosen).
+>
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 16 pieces (was 30). Side boards are leg and rail in one. The notch is cut now, and the loop's screws land in two cross pieces, so no cleats. The taxis and funnel boards are the team's. Inside width 60 (was 58.45). The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

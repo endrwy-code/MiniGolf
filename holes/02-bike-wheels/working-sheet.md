@@ -465,3 +465,9 @@ The team member's round 2 answers are in the answers log (section 5). This secti
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–42 across, tyre at most 5.5.** Overall 482.4 × 122.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "brown borders, grass, bicycle wheels". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Wooden Door (NP N 3136 A): side and end boards; Real grass: the whole lane. Picture: `docs/colours/hole-02.png`; codes and amounts: `docs/colours/README.md`.

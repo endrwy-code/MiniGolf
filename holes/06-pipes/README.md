@@ -1,5 +1,7 @@
 # Hole 6: Pipes
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-06.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards, angled board; Real grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign.
+>
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The tee is 30.5. 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 29 pieces (was 60). **No pipes (team, 22 Dec).** Three mouths, one covered ramp, and an angled board in the corner. The kicker, wall, bank and wedges are gone too. The play is new and untested, and it needs a new name. Overall 252.4 × 242.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

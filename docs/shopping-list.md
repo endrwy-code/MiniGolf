@@ -8,7 +8,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Plywood (settled 18 Dec): one combined order for holes 1–8, 17 × 12 mm + 2 × 3.6 mm, S$427.08** (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
 
-**Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2, 6, 7 and 8 with no seam on a long lane: [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
+**Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2, 6 and 8 with no seam on a long lane (hole 7 is painted since 23 Dec; the new length stays 5 m, and four of the rolls are spare): [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
 
 | Where | Grass | Price | 5 m × 2 m | How sure |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ Skip 20–35 mm garden grass, however cheap: balls crawl and bounce on it.
 
 | Item | Amount | S$ |
 |---|---|---|
-| Paint: textured grey, yellow, white; clear matt varnish | small tins | ≈ 40–70 |
+| Paint: see the whole-course line below (colours chosen 23 Dec); clear matt varnish | | |
 | The printed loop (PETG) | ≈ 1.4 kg, ≈ 26 printer-hours | ≈ 25–35 (estimate) |
 | For the loop: M4 × 20 bolts, nuts, washers; wood screws | 9 sets; 6 of 4 × 30, 12 of 4 × 20 | ≈ 5–10 (estimate) |
 | Pool noodle (the end stop) | 1 | ≈ 3–5 |
@@ -113,7 +113,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 8 mm artificial grass | ≈ 2.3 m² | ≈ 32 |
 | Foam: fill round the channels (3.6 mm offcut top), stop-board face; a 4.4 cm cup pad | | ≈ 10 |
 | 4 M6 × 50 bolts, 2 mending plates, screws, glue | | ≈ 15 |
-| Paint for the box and lid | | ≈ 15–25 |
+| Paint for the box, lid and stripes: see the whole-course line below | | |
 
 ### Hole 7, Bridge (final; no river since 18 Dec)
 
@@ -123,7 +123,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | Dark felt strip between the side boards (optional; no river since 18 Dec) | 180 × 80 | ≈ 5–10 |
 | 110 mm uPVC (cup) and a 4.4 cm foam pad | 10 cm | shared |
 | L-brackets (4 for the bridge ends, 8 for the side boards) | 12 | ≈ 15 |
-| Paint: metallic grey (bridge), stone grey (towers) | small tins | ≈ 20–30 |
+| Paint: light grey (decks and bridge), blue (sides): see the whole-course line below | | |
 | Filament for the two towers (PLA) | ≈ 2.1 kg (≈ 32 printer-hours) | ≈ 35 |
 | 8 mm wooden dowel (towers 20, seated passengers 4, statue 2, each 39 mm); two-part epoxy | 1.2 m; 1 pack | ≈ 5–12 (estimate) |
 | Cord (the cables) and battery LED strings | 2 strings | ≈ 10–20 |
@@ -155,7 +155,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | EVA foam, 1 cm, and foam for the cup pads | 1 sheet, plus offcuts | craft shop or Daiso |
 | Non-slip rug underlay | ≈ 3 m² (hole 5, and under other modules) | home shop or Daiso |
 | Carpet tape and floor tape | 2 rolls each | hardware shop |
-| Paint and varnish | red, white, metallic grey, stone grey, (hole 3: textured grey, yellow); ≈ 1 L clear satin varnish | hardware or paint shop |
+| **Paint, all holes (23 Dec)** and varnish | Nippon Paint. Wooden Door NP N 3136 A ≈ 3.5 L; Jumbo Elephant NP N 3107 P ≈ 4 L; Tremont Blue NP PB 1519 A ≈ 2 L; Talk Of The Town NP AC 2070 A ≈ 1 L; Puritan Black NP N 1982 D ≈ 0.5 L; Deep Marigolds NP AC 2054 A and white, the smallest tins; ≈ 5 L primer; ≈ 1 L clear satin varnish. Estimates for 2 coats: [how they were worked out](colours/README.md). No green paint | a paint shop that mixes Nippon colours |
 | Filament (test slice, 22 Dec) | **≈ 1.4 kg PETG** (the loop) and **≈ 4.9 kg PLA** (towers 2.1, passengers 0.9, seat covers 0.7, statue 1.0, small parts 0.2); buy a little over. Colours: `for-the-printer/README.md` | the team's supplier |
 | 16-inch wheels | 4 | Shopee (found) |
 | LED strings (battery) | 2–3 | Daiso or Shopee |

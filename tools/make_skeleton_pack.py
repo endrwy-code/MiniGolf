@@ -21,6 +21,7 @@ from reportlab.pdfgen import canvas
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M          # noqa: E402
 import make_combined_cut_list as C       # noqa: E402  (its nesting: strips a panel saw can cut)
+import paint                             # noqa: E402  (the team's seven colours, and what each goes on)
 
 OUT = M.OUT
 PIC = os.path.join(OUT, "pictures")
@@ -180,7 +181,7 @@ def _labels(im, who, solids, only):
 
 
 # ================================================================== what the team adds, as simple shapes =======
-GRASS, ROAD, FLOOR = (0.55, 0.78, 0.42), (0.52, 0.54, 0.58), (0.72, 0.74, 0.78)
+GRASS, STEEL = paint.rgb("green"), (0.6, 0.6, 0.62)
 
 
 def ngon(r, n=32, cx=0.0, cy=0.0, a0=0.0):
@@ -211,85 +212,98 @@ def person(x, y, z, rgb, sit=False):
     return [block(x - 32, x + 32, y - 28, y + 28, z, z + h * 0.8, rgb), post(x, y, z + h * 0.8, z + h, 44, (0.93, 0.78, 0.65), 16)]
 
 
+def named(s, name, stand_in=False, skin=None):
+    """name: shown when you tap it in 3D. stand_in: a plain shape for a printed part. skin: paint on this board, not a thing of its own."""
+    s.name, s.stand_in, s.skin = name, stand_in, skin
+    if skin is not None:
+        s.fixed = True
+    return s
+
+
 def dressed(h, P):
-    """The hole with the team's add-ons in place: a picture for the team, not a part list."""
-    RED, BLUE, YEL, TEAL = (0.86, 0.27, 0.25), (0.25, 0.42, 0.72), (0.98, 0.79, 0.2), (0.45, 0.72, 0.65)
-    rail = {1: None, 2: None, 3: None, 4: (0.80, 0.83, 0.88), 5: RED, 6: (0.80, 0.62, 0.42), 7: (0.80, 0.62, 0.42), 8: (0.22, 0.34, 0.6)}[h]
-    S = [of_piece(p, rgb=(rail if abs(p.N[2]) < 0.5 else None)) for p in P]
-    for s in S:
-        s.letter = None
+    """The hole painted (tools/paint.py) and with the team's add-ons in place: a picture for the team, not a part list."""
+    RED, BLUE, YEL, WHITE, TEAL = *(paint.rgb(k) for k in ("red", "blue", "yellow", "white")), (0.45, 0.72, 0.65)
+    S = []
+    for p in P:
+        coat = paint.on_wood(h, p)
+        S.append(of_piece(p, rgb=coat and paint.rgb(coat)))
+        S[-1].letter = None
+    kind = lambda k: next(p for p in P if p.kind == k)
     decks = [p for p in P if p.N[2] > 0.9 and ("eck" in p.kind or p.kind in ("Ramp", "Island top", "Lane base", "Bridge", "Tunnel ramp"))]
-    if h in (1, 2, 6, 7, 8):
+    if h in paint.TURF:
         for p in decks:
-            c = cover(p, GRASS)
+            c = named(cover(p, GRASS), "Grass")
             if p.kind == "Lane base":
                 c.outline = [(12, 12), (1500, 12), (1500, 612), (12, 612)]
-            if h == 7 and p.kind == "Bridge":
-                c.rgb = (0.62, 0.72, 0.56)
             S.append(c)
     if h == 1:
         cx = 2250 + 600
-        S += [Solid(ngon(820, 8, a0=math.pi / 8), (cx, 0, -3), M.X, M.Y, M.Z, 3, rgb=(0.45, 0.68, 0.9))]
+        S.append(named(Solid(ngon(820, 8, a0=math.pi / 8), (cx, 0, -3), M.X, M.Y, M.Z, 3, rgb=BLUE), "Blue mat"))
         S[-1].fixed = True
-        S += [post(cx, 0, 108, 200, 160, (0.75, 0.75, 0.72)), block(cx - 60, cx + 60, -60, 60, 200, 300, TEAL),
-              post(cx, 0, 300, 610, 110, TEAL), post(cx, 0, 610, 690, 70, TEAL), post(cx, 0, 690, 706, 110, TEAL, 7),
-              block(cx - 14, cx + 14, -76, -48, 520, 760, TEAL), post(cx, -62, 760, 800, 46, YEL, 10)]
+        S.append(named(post(cx, 0, 108, 200, 160, (0.75, 0.75, 0.72)), "Pipe under the statue"))
+        S += [named(s, "Statue", True) for s in (
+            block(cx - 60, cx + 60, -60, 60, 200, 300, TEAL), post(cx, 0, 300, 610, 110, TEAL), post(cx, 0, 610, 690, 70, TEAL),
+            post(cx, 0, 690, 706, 110, TEAL, 7), block(cx - 14, cx + 14, -76, -48, 520, 760, TEAL), post(cx, -62, 760, 800, 46, YEL, 10))]
     if h == 2:
         for x, y in ((1132, 389), (1944, 0), (2725, -389), (3525, 389)):
-            S.append(Solid(ngon(205, 48), (x - 27, y, 205), M.Y, M.Z, M.X, 54, [ngon(168, 48)], (0.25, 0.25, 0.28)))
-            S.append(Solid(ngon(24, 16), (x - 40, y, 205), M.Y, M.Z, M.X, 80, rgb=(0.6, 0.6, 0.62)))
+            S.append(named(Solid(ngon(205, 48), (x - 27, y, 205), M.Y, M.Z, M.X, 54, [ngon(168, 48)], (0.16, 0.16, 0.18)), "Bike wheel"))
+            S.append(named(Solid(ngon(24, 16), (x - 40, y, 205), M.Y, M.Z, M.X, 80, rgb=STEEL), "Bike wheel"))
             for k in range(8):
                 a = math.pi * k / 4
                 c, s = math.cos(a), math.sin(a)
-                S.append(Solid([(20, -2.5), (170, -2.5), (170, 2.5), (20, 2.5)], (x - 3, y, 205), (0, c, s), (0, -s, c), M.X, 6, rgb=(0.6, 0.6, 0.62)))
+                S.append(named(Solid([(20, -2.5), (170, -2.5), (170, 2.5), (20, 2.5)], (x - 3, y, 205), (0, c, s), (0, -s, c), M.X, 6, rgb=STEEL), "Bike wheel"))
     if h == 3:
-        S += [cover(p, ROAD, 1) for p in decks]
-        S += [Solid(ngon(226, 48), (1720, 65 - 60, 100 + 212), M.X, M.Z, (0, -1, 0), 110, [ngon(208, 48)], RED),
-              block(1491, 1949, -134, 134, 100, 112, RED)]
+        for x in (150, 800):                                 # two dashes down the middle of the road, up to the loop (team's sketch)
+            S.append(named(block(x, x + 500, -25, 25, M.DECK, M.DECK + 1, WHITE), "Road marking", skin=kind("Deck, box 1")))
+        S += [named(s, "Loop", True) for s in (
+            Solid(ngon(226, 48), (1720, 65 - 60, 100 + 212), M.X, M.Z, (0, -1, 0), 110, [ngon(208, 48)], RED), block(1491, 1949, -134, 134, 100, 112, RED))]
         for s in (1, -1):
             v = np.array([450, -s * 235 + (65 if s > 0 else 65), 0.0])
             v[1] = (65 + s * 60) - s * 300
             L = np.linalg.norm(v)
             v /= L
-            S.append(Solid([(0, 0), (L, 0), (L, 100), (0, 100)], (1050, s * 300, 100), tuple(v), M.Z, tuple(np.cross(v, M.Z)), 12, rgb=(0.9, 0.78, 0.55)))
+            S.append(named(Solid([(0, 0), (L, 0), (L, 100), (0, 100)], (1050, s * 300, 100), tuple(v), M.Z, tuple(np.cross(v, M.Z)), 12,
+                                 rgb=paint.rgb("lightgrey")), "Funnel board"))
         taxi = [(0, 0), (300, 0), (300, 50), (240, 50), (210, 100), (90, 100), (60, 50), (0, 50)]
-        S += [Solid(taxi, (2450, -300, 101), M.Y, M.Z, M.X, 24, rgb=YEL), Solid(taxi, (2950, 0, 101), M.Y, M.Z, M.X, 24, rgb=YEL)]
+        S += [named(Solid(taxi, (x, y, 100), M.Y, M.Z, M.X, 24, rgb=YEL), "Taxi") for x, y in ((2450, -300), (2950, 0))]
     if h == 4:
-        S += [cover(p, FLOOR, 1) for p in decks]
-        S += [cover(p, BLUE, 6) for p in P if p.kind == "Bench top"]
         for x, l in ((750, 300), (1100, 390), (1650, 390), (2000, 210), (2500, 390), (2900, 300)):
-            S.append(post(x, 300 - l, 0, 350, 20, (0.8, 0.82, 0.85), 12))
+            S.append(named(post(x, 300 - l, 0, 350, 20, (0.8, 0.82, 0.85), 12), "Pole, metal tube"))
         ORA, PUR = (0.93, 0.55, 0.25), (0.55, 0.38, 0.7)
         for x, y, c, sit in ((750, -45, ORA, 0), (1100, -45, BLUE, 0), (2000, 45, ORA, 0), (1400, 40, PUR, 0), (2400, 165, (0.4, 0.62, 0.4), 0),
                              (750, 160, RED, 1), (1650, -160, PUR, 1)):
-            S += person(x, y, 101, c, sit)
+            S += [named(s, "Passenger", True) for s in person(x, y, 101, c, sit)]
     if h == 5:
-        tray = next(p for p in P if p.kind == "Ball tray")
-        S.append(cover(tray, (0.25, 0.27, 0.33), 6))
-    if h == 6:
-        lid = next(p for p in P if p.kind == "Lid")
-        S.append(cover(lid, (0.2, 0.3, 0.5), 1))
+        S.append(named(cover(kind("Ball tray"), (0.25, 0.27, 0.33), 6), "Felt in the ball tray"))
+    if h == 6:                                               # one colour a tunnel: down the front round its mouth, and along the lid
+        front, lid, up = kind("Tunnel front"), kind("Lid"), M.DECK - 100
+        z0, z1, z2 = 240 + up, 370 + up, 382 + up            # the tee deck, the top of the sides, the top of the lid
+        for key, y0, y1, mouth in (("blue", 100, 312, 180), ("red", -100, 100, 0), ("yellow", -312, -100, -180)):
+            c, n, m = paint.rgb(key), f"{key.capitalize()} tunnel", 340 + up       # beside the tee's rails (up to m) only 600 is free
+            a, b = max(y0, -300), min(y1, 300)
+            face = [(a, z0), (b, z0), (b, m), (y1, m), (y1, z1), (y0, z1), (y0, m), (a, m)]
+            S += [named(Solid(face, (1198.5, 0, 0), M.Y, M.Z, M.X, 1.5, [ngon(54, 40, mouth, 295 + up)], c), n, skin=front),
+                  named(block(1198.5, 1200, y0, y1, z1, z2, c), n, skin=lid), named(block(1198.5, 1900, y0, y1, z2, z2 + 1, c), n, skin=lid)]
     if h == 7:
         G = (0.76, 0.72, 0.66)
         for x in (640, 2500):
-            out = [(-180, 0), (180, 0), (180, 460), (-180, 460)]
-            arch = lambda c: [(c - 38, 0.1), (c + 38, 0.1), (c + 38, 250), (c, 330), (c - 38, 250)]
             for y0, y1 in ((-180, -100), (100, 180)):
-                S.append(block(x, x + 60, y0, y1, 108, 260, G))
-            S.append(Solid([(-180, 0), (180, 0), (180, 300), (-180, 300)], (x, 0, 260), M.Y, M.Z, M.X, 60, [
-                [(c - 40, 0.5), (c + 40, 0.5), (c + 40, 110), (c, 190), (c - 40, 110)] for c in (-55, 55)], G))
+                S.append(named(block(x, x + 60, y0, y1, 100, 260, G), "Tower", True))
+            S.append(named(Solid([(-180, 0), (180, 0), (180, 300), (-180, 300)], (x, 0, 260), M.Y, M.Z, M.X, 60, [
+                [(c - 40, 0.5), (c + 40, 0.5), (c + 40, 110), (c, 190), (c - 40, 110)] for c in (-55, 55)], G), "Tower", True))
     if h == 8:
         cols = [RED, (0.95, 0.55, 0.16), (0.2, 0.66, 0.88), (0.6, 0.35, 0.8)] * 2
         for (x, y), c in zip([(440, 250), (530, 600), (720, 155), (790, 520), (1610, 280), (1680, 645), (1870, 200), (1960, 550)], cols):
-            S.append(post(x, 400 - y, 108, 258, 110, c))
+            S.append(named(post(x, 400 - y, 108, 258, 110, c, 48), "Cylinder, 3D printed"))
         hump = [(600 * i / 24, 25 * (1 - math.cos(2 * math.pi * i / 24))) for i in range(25)][::-1]
-        S.append(Solid(hump, (900, 120, 108), M.X, M.Z, (0, -1, 0), 240, rgb=(0.7, 0.82, 0.96)))
+        S.append(named(Solid(hump, (900, 120, 108), M.X, M.Z, (0, -1, 0), 240, rgb=BLUE), "Centre ramp"))
         for x, y in ((300, 0), (1550, 0), (850, 800), (2100, 800)):
             s = -1 if y == 0 else 1
-            S.append(Solid([(0, 0), (200, 0), (100, s * 100)] if s > 0 else [(0, 0), (100, -100), (200, 0)], (x - 100, 400 - y, 108), M.X, M.Y, M.Z, 84, rgb=YEL))
+            S.append(named(Solid([(0, 0), (200, 0), (100, s * 100)] if s > 0 else [(0, 0), (100, -100), (200, 0)], (x - 100, 400 - y, 108), M.X, M.Y, M.Z, 84,
+                                 rgb=YEL), "Wedge"))
         sky = [(0, 0), (824, 0), (824, 330), (740, 330), (740, 420), (650, 420), (650, 300), (560, 300), (560, 470), (500, 540), (440, 470), (440, 350),
                (330, 350), (330, 450), (240, 450), (240, 300), (120, 300), (120, 390), (0, 390)]
-        S.append(Solid(sky, (2412, -412, 0), M.Y, M.Z, M.X, 10, rgb=(0.16, 0.2, 0.36)))
+        S.append(named(Solid(sky, (2412, -412, 0), M.Y, M.Z, M.X, 10, rgb=(0.16, 0.2, 0.36)), "Skyline sign"))
     for s in S[len(P):]:
         if not getattr(s, "fixed", False):
             s.o = s.o + np.array([0.0, 0.0, DZ])
@@ -383,7 +397,7 @@ def steps(h, P):
 ADD = {
     1: [("Statue, 3D printed", "60 tall", "On a 10 piece of 160 mm pipe in the middle of the island. Screw into the cross piece under it."),
         ("Grass", "lane 60 × 150, ramp 60 × 77, island 120 × 120", "One strip over the lane-to-ramp joint."),
-        ("Blue felt and lawn edging", "a ring 20 wide", "On the floor round the island: water, +1."),
+        ("Blue mat and lawn edging", "a ring 20 wide", "On the floor round the island: water, +1."),
         ("Cup", "plastic tub, about 12 across, 6 deep", "Taped or stapled under the hole, felt in the bottom, as on hole 5. The holes are now 108, so 110 mm pipe no longer fits through."),
         ("4 flat steel plates", "about 10 long", "Lane to ramp: on the outside of the side boards. Ramp to island: on top, bent to the slope, under the grass.")],
     2: [("4 bike wheels, 16 inch", "38–42 across, tyre at most 5.5", "Stand each on something 6.5 high under the slot (a clay brick laid flat is about 6.5: measure it). On the floor they would jam in the slot, now the deck is higher. Pack foam strips until they stand straight."),
@@ -398,22 +412,21 @@ ADD = {
     4: [("6 poles, 20 mm tube", "41.5 long", "Through the holes, down to the floor."),
         ("6 wood blocks", "about 9 × 9 × 7 or taller, a 21 mm hole", "Cut from a fence post. Screw one under the deck at each pole: 12 mm of plywood alone won't hold a pole that gets knocked."),
         ("7 printed passengers", "", "Set their places in the play test, then screw down."),
-        ("Floor and wall vinyl; seat covers", "", "The seat covers are the first to drop if time is short."),
+        ("Printed seat covers", "", "Blue. The first to drop if time is short: the benches are painted blue anyway."),
         ("Cup; 4 flat steel plates", "", "")],
     5: [("6 plastic tubs", "about 12 across, at most 7 deep, narrower at the bottom", "One under each ball hole, taped or stapled to the underside: a takeaway tub works. They replace 30 small box pieces."),
         ("Scores 1–6, paint, sign lettering", "", "Top hole 1, then 2 to 6 as on hole 5's plan."),
         ("Varnish on the lane and ramp", "", "No thin plywood skin any more: sand the holes' edges and the joint at the ramp's foot."),
         ("Felt in the ball tray; 2 steel plates", "", "")],
     6: [("Grass", "60 × 120, 60 × 70, 60 × 240", "Also on the ramp, running over its low edge, so there is no step up."),
-        ("Lid sign", "70 × 62", "The lid lifts off: that's how you fetch a stuck ball."),
+        ("Stripes on the lid and front", "about 20 wide each", "Each tunnel's colour runs round its mouth and along the lid. The lid lifts off: that's how you fetch a stuck ball."),
         ("Cup; 5 flat steel plates, 1 angle bracket", "", "The bracket goes in the inside corner, where the green meets the covered ramp."),
         ("Optional: 1 or 2 loose boards", "36 × 10", "If all three tunnels turn out to play the same, stand one on the green and move it until they don't.")],
-    7: [("Grass on the bridge too", "20 × 180", "The bridge and both decks are now level wood. If only the decks have grass, the ball meets a step at the goal end."),
+    7: [("Paint, no grass", "both decks and the bridge", "All one level, so the ball meets no step. Painted wood rolls faster than grass: try it in the play test."),
         ("2 printed towers", "36 wide, 46 tall", "They stand on the decks at each end of the bridge."),
         ("Cords and LED strings", "", ""),
-        ("Grass on the decks", "80 × 70, 80 × 110", ""),
         ("Cup; 4 flat steel plates", "", "")],
-    8: [("8 bumpers of 110 mm pipe", "15.8 long", "On the deck. Find their places with loose posts first; the frame no longer waits for that."),
+    8: [("8 cylinders, 3D printed", "11 across, 15.8 tall", "Not modelled yet; 110 mm pipe does the same job. Find their places with loose posts first; the frame no longer waits for that."),
         ("Centre ramp", "60 × 24, 5 high", "Lifts off."),
         ("4 yellow wedges", "20 × 10 × 8", ""),
         ("Skyline sign", "82 × 30 or taller", "Foam board is enough: nothing hits it."),
@@ -814,8 +827,8 @@ def page_team_front(D, H, S):
     X = (MX, MX + 150, MX + 215, MX + 280, MX + 345)
     for x, s in zip(X, ("Hole", "Pieces before", "Pieces now", "Sheets", "What we add")):
         D.text(x, y, s, 8.5, grey=0.35)
-    brief = {1: "statue, grass, felt, cup", 2: "wheels, fillers, grass, cup", 3: "loop, taxis, funnel, paint, cup", 4: "poles, passengers, vinyl, cup", 5: "tubs under the holes, paint",
-             6: "grass, lid sign, cup", 7: "towers, cords, grass, cup", 8: "bumpers, ramp, wedges, sign, cup"}
+    brief = {1: "statue, grass, felt, cup", 2: "wheels, fillers, grass, cup", 3: "loop, taxis, funnel, paint, cup", 4: "poles, passengers, paint, cup", 5: "tubs under the holes, paint",
+             6: "grass, stripes, cup", 7: "towers, cords, paint, cup", 8: "cylinders, ramp, wedges, sign, cup"}
     y -= 5
     for h in H:
         c.setStrokeGray(0.8)
@@ -837,7 +850,7 @@ def page_team_front(D, H, S):
             f"Wood: {sh} sheets, S${sh * SHEET_PRICE:.2f} at Sing Mah Hup Kee's 15 Dec price. Mixing all the holes together would need about 16, but then one person has to do the lot.",
             "Tell the carpenter which holes are theirs if you split the work. If time runs out, hole 6 has the most different sizes and hole 8 the fewest.",
             "Buy hole 2's wheels to fit the slots: 38–42 across, tyre at most 5.5 wide.",
-            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2, 6, 7 and 8 (docs/grass-cutting.png).")),
+            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2, 6 and 8 (docs/grass-cutting.png). Hole 7 is painted.")),
                    ("On the night before", (
             "Join boxes with flat steel plates, about 10 long, 4 short screws each, on the outside of the side boards. At most 12 mm long screws: longer ones come through.",
             "Every cup is the same: a plastic tub about 12 across and 6 deep, taped or stapled under the hole, felt in the bottom.",
@@ -857,14 +870,14 @@ def page_team(D, h, P, pics):
     D.text(MX, y, "We fit these ourselves", 12.5, True)
     y -= 8
     c = D.c
-    for what, size, how in ADD[h]:
+    for what, size, how in [("Colours", "", paint.words(h) + ".")] + ADD[h]:
         c.setStrokeGray(0.8)
         c.setLineWidth(0.5)
         c.line(MX, y, PW - MX, y)
         y0 = y - 13
         a = D.wrap(MX, y0, what, 135, 10, 12.5, True)
         b = D.wrap(MX + 145, y0, size, 110, 10, 12.5) if size else y0
-        e = D.wrap(MX + 265, y0, how, PW - MX * 2 - 265, 10, 12.5) if how else y0
+        e = D.wrap(*((MX + 145, y0, how, PW - MX * 2 - 145) if what == "Colours" else (MX + 265, y0, how, PW - MX * 2 - 265)), 10, 12.5) if how else y0
         y = min(a, b, e) + 5
     y -= 26
     D.text(MX, y, f"What changed ({M.OLD_COUNT[h]} pieces to {len(P)})", 12.5, True)

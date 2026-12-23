@@ -1,5 +1,7 @@
 # Hole 5: the Arcade Board (the deck's "wooden ramp")
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-05.png), [every colour](../../docs/colours/README.md)): Talk Of The Town (NP AC 2070 A): side boards and back board; Jumbo Elephant (NP N 3107 P): lane and ramp.
+>
 > **23 Dec: the ball holes are 10.8 (were 11.1). The heights stay.** 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 11 pieces (was 52). One 12 mm ramp with six round holes: no skin, formers or cup boxes. A plastic tub under each hole catches the ball. The same 12° slope and hole positions. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

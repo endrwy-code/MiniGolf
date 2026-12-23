@@ -1,5 +1,7 @@
 # Hole 1: Statue of Liberty
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-01.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Real grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted.
+>
 > **23 Dec: the island is 16.5 high (was 10) and the cup hole 10.8, agreed with the carpenter.** The ramp is steeper, 11.5° (was 6.7°), if it kept its 75 run: check with the carpenter. 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 15 pieces (was 23). The island sits on a plain frame, 86 square, with no skirt; the ramp rests on two rectangular supports. The statue, felt, grass and cup are the team's. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

@@ -1,5 +1,7 @@
 # Hole 2: Bike wheels
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-02.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards; Real grass: the whole lane.
+>
 > **23 Dec: the deck is 16.5 high (was 10), the cup hole 10.8. Stand each wheel on something 6.5 high** (a brick laid flat), or it jams in its slot. 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–42 across, tyre at most 5.5.** Overall 482.4 × 122.4. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

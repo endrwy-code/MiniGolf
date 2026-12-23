@@ -1,5 +1,7 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-04.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): floor, walls and bench fronts; Tremont Blue (NP PB 1519 A): seats. **Assumed, to confirm:** the grey paint replaces the printed vinyl on the floor and walls.
+>
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The poles are 41.5 long (were 35). 
 >
 > **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 32 pieces (was 95). One long bench each side instead of separate seats and door boards; the aisle is still 42. The poles need six wood blocks under the deck, which the team fits. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.

@@ -589,3 +589,9 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 **The team member, after agreeing it with the carpenter:** the cup hole is 10.8 (was 11.1), and this hole is 16.5 high (was 10): it feels more exciting.
 
 **Claude's check (on paper):** over the same 75 run the ramp goes from 6.7° to 11.5°. The softest putt that gets up rises from 1.66 to 1.92 m/s, and the range between that and running off the far side of the island narrows from 37% to 29% (grass drag assumed). Playable, harder. A ramp 100 long would be 8.7°. Not known: the ramp length the carpenter is using.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "brown borders, grass, blue mat". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Real grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted. Picture: `docs/colours/hole-01.png`; codes and amounts: `docs/colours/README.md`.

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""The course colours (team, 23 Dec): the seven Nippon Paint colours they chose, and what each one goes on.
+
+Every 3D model and team picture takes its colours from here: change a line, then run tools/make_skeleton_pack.py,
+tools/make_3d_viewer.py and tools/make_colour_sheet.py. The hex values were read off the team's pictures of the colour
+chart; a screen only comes close to real paint, so check a real chip in the shop.
+"""
+PAINT = {                                          # key: (name, code, colour on the chart)
+    "red": ("Talk Of The Town", "NP AC 2070 A", "#CF3E43"),
+    "yellow": ("Deep Marigolds", "NP AC 2054 A", "#FFBA00"),
+    "green": ("Green Tuft", "NP BGG 1666 A", "#84BA40"),
+    "darkgrey": ("Puritan Black", "NP N 1982 D", "#636770"),
+    "blue": ("Tremont Blue", "NP PB 1519 A", "#224B89"),
+    "brown": ("Wooden Door", "NP N 3136 A", "#6D4B3F"),
+    "lightgrey": ("Jumbo Elephant", "NP N 3107 P", "#ACB1B5"),
+    "white": ("White", "no chip chosen", "#FFFFFF"),
+}
+BORDER = {1: "brown", 2: "brown", 3: "lightgrey", 4: "lightgrey", 5: "red", 6: "brown", 7: "blue", 8: "blue"}
+FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey"}          # painted floors; the other holes have grass
+TURF = (1, 2, 6, 8)
+
+# What to show beside each hole: (colour, painted or not, where)
+KEY = {
+    1: [("brown", "Paint", "side boards, ramp sides, island edge and frame"), ("green", "Real grass", "lane, ramp and island"),
+        ("blue", "Bought mat", "on the floor round the island")],
+    2: [("brown", "Paint", "side and end boards"), ("green", "Real grass", "the whole lane")],
+    3: [("lightgrey", "Paint", "side and end boards, funnel boards"), ("darkgrey", "Paint", "the road"), ("white", "Paint", "road markings"),
+        ("yellow", "Paint", "both taxis"), ("red", "3D print", "the loop, in the nearest red filament")],
+    4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats")],
+    5: [("red", "Paint", "side boards and back board"), ("lightgrey", "Paint", "lane and ramp")],
+    6: [("brown", "Paint", "side and end boards, angled board"), ("green", "Real grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
+        ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
+    7: [("blue", "Paint", "side and end boards, cross pieces under the bridge"), ("lightgrey", "Paint", "both decks and the bridge")],
+    8: [("blue", "Paint", "side and end boards, centre ramp"), ("green", "Real grass", "the whole lane"), ("yellow", "Paint", "four wedges")],
+}
+
+
+def rgb(key):
+    h = PAINT[key][2]
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+def on_wood(h, p):
+    """The paint on one plywood piece (a make_skeleton_model.Piece), or None if it ends up out of sight and stays bare."""
+    k = p.kind
+    if k == "Bench top":
+        return "blue"
+    if k == "Ball tray":
+        return "lightgrey"                         # its felt covers it
+    if h in FLOOR and (k.lower().startswith(("deck", "tee deck", "goal deck")) or k in ("Ramp", "Lane base", "Bridge")):
+        return FLOOR[h]
+    if h == 1 and k in ("Lane base", "Island top", "Island cross piece", "Island long piece"):
+        return BORDER[h]                           # their edges show under the grass
+    if h == 7 and p.box == "Bridge box":
+        return BORDER[h]                           # the cross pieces show beside the bridge
+    if "ross piece" in k or "support" in k or "eck" in k or k in ("Ramp", "Tunnel ramp"):
+        return None
+    return BORDER[h]
+
+
+def words(h):
+    """One line for a document: 'Wooden Door NP N 3136 A: side boards ...'"""
+    return "; ".join(f"{PAINT[c][0]} ({PAINT[c][1]}): {where}" if how == "Paint" else f"{how}: {where}" for c, how, where in KEY[h])

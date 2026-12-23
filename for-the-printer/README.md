@@ -20,8 +20,9 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 | 8 | `hole-04-subway/hole-04-subway-4-walker-and-doorway.3mf` | 1× | PLA, any | 4.5 | 260 | |
 | 9 | [`hole-07-towers/hole-07-towers-1-piers.3mf`](hole-07-towers/) | 1× | PLA, stone or grey | 14.6 | 950 | Looks only: the bridge plays without them |
 | 10 | `hole-07-towers/hole-07-towers-2-tops.3mf` | **2×** | PLA, stone or grey | 2 × 8.7 | 2 × 560 | |
-| 11 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue or orange | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
+| 11 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
 | 12 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
+| – | Hole 8's eight cylinders, 110 across × 158 tall (team, 23 Dec) | wait | PLA, four colours | ≈ 14 (a guess) | ≈ 900 | **No file yet.** The queue is already tight, so the team decides first: print them, or cut 110 mm pipe |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
 **In all: about 107 h and 6.3 kg** (1.4 kg PETG, 4.9 kg PLA). From tonight (Tue 22 Dec) to Tuesday morning's play test is about 156 h, so the printer has to run about 70% of the time, Christmas Day included. If it falls behind, stop at line 8, then add 9–10.

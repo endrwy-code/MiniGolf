@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" font-family="Helvetica, Arial, sans-serif"><title>Cutting the grass</title><rect width="1200" height="1600" fill="#ffffff"/>
-<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Cutting the grass, holes 1, 2, 6, 7 and 8 (cm)</text>
+<text x="40.0" y="44.0" font-size="24" fill="#1d2433" text-anchor="start" font-weight="bold" >Cutting the grass, holes 1, 2, 6 and 8 (cm)</text>
 <text x="40.0" y="70.0" font-size="15" fill="#4a5263" text-anchor="start" font-weight="normal" >One new 5 m length does every long lane with no seam. The seven rolls you have do the rest. Lay each hole's pile the same way.</text>
 <text x="70.0" y="120.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >NEW: one 5 m length off a 2 m wide roll</text>
 <rect x="70" y="130" width="1000.0" height="400.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
@@ -15,8 +15,6 @@
 <text x="790.0" y="418.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
 <text x="790.0" y="436.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >green</text>
 <text x="790.0" y="453.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >240 × 60</text>
-<rect x="550.0" y="490.0" width="360.0" height="40.0" fill="#8db8e8" stroke="#1d2433"/>
-<text x="730.0" y="515.0" font-size="14" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 7 bridge, 180 × 20</text>
 <text x="70.0" y="590.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 150 × 199</text>
 <rect x="70" y="600" width="398.0" height="300.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
 <rect x="70.0" y="600.0" width="120.0" height="298.0" fill="#8fc7a0" stroke="#1d2433"/>
@@ -43,18 +41,10 @@
 <text x="990.0" y="648.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 6</text>
 <text x="990.0" y="666.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee</text>
 <text x="990.0" y="683.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >120 × 60</text>
-<text x="70.0" y="950.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 148 × 118</text>
-<rect x="70" y="960" width="296.0" height="236.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
-<rect x="70.0" y="960.0" width="220.0" height="160.0" fill="#8db8e8" stroke="#1d2433"/>
-<text x="180.0" y="1028.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 7</text>
-<text x="180.0" y="1046.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >goal deck</text>
-<text x="180.0" y="1063.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >110 × 80</text>
-<text x="420.0" y="950.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 148 × 108</text>
-<rect x="420" y="960" width="296.0" height="216.0" fill="#ececec" stroke="#1d2433" stroke-dasharray=""/>
-<rect x="420.0" y="960.0" width="160.0" height="140.0" fill="#8db8e8" stroke="#1d2433"/>
-<text x="500.0" y="1018.0" font-size="15" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 7</text>
-<text x="500.0" y="1036.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >tee deck</text>
-<text x="500.0" y="1053.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="normal" >80 × 70</text>
+<text x="70.0" y="950.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 148 × 118, spare</text>
+<rect x="70" y="960" width="296.0" height="236.0" fill="#ececec" stroke="#1d2433" stroke-dasharray="6 4"/>
+<text x="420.0" y="950.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 148 × 108, spare</text>
+<rect x="420" y="960" width="296.0" height="216.0" fill="#ececec" stroke="#1d2433" stroke-dasharray="6 4"/>
 <text x="770.0" y="950.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 130 × 108, spare</text>
 <rect x="770" y="960" width="260.0" height="216.0" fill="#ececec" stroke="#1d2433" stroke-dasharray="6 4"/>
 <text x="70.0" y="1255.0" font-size="15" fill="#1d2433" text-anchor="start" font-weight="bold" >Have: 170 × 147, odd shape, spare</text>

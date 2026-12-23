@@ -241,3 +241,9 @@ No blockers: every length and height checks, the front rails close the platform 
 **The team member:** carpenters can't take on last-minute work this complicated, so give them only the wooden shape, nailed together. No ribs or extra layers beyond what it needs to stand, no decorations or 3D prints; the cut-outs for them stay, and the team fits them. Hole 6 loses its pipes. One copy for the carpenter, one for the team.
 
 **What Claude did here:** 20 pieces (was 27). The bridge lies on the cross pieces that hold the side boards, level with both decks, so nothing waits for the grass. It needs grass on the bridge too. The four short front rails are gone. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
+
+## 23 Dec: the colours (answers log)
+
+**The team member** (sketches on the team copy, and a list): "borders blue, grey floor + bridge". The paints are Nippon Paint chips they picked.
+
+**In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, cross pieces under the bridge; Jumbo Elephant (NP N 3107 P): both decks and the bridge. **No grass any more:** both decks and the bridge are painted, all one level. Painted wood rolls faster than grass, so the play test matters more here. **Assumed:** "grey" is the light one, as on hole 3's borders. Picture: `docs/colours/hole-07.png`; codes and amounts: `docs/colours/README.md`.
