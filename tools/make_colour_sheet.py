@@ -9,6 +9,7 @@ import base64, html, json, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M          # noqa: E402
+import make_skeleton_pack as K           # noqa: E402
 import paint                             # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,7 +49,11 @@ def ring(o):
 def areas():
     """Square metres to paint in each colour, on the high side: upright boards count both faces whole, floors one."""
     stripe = 0.2 * 0.7 + 0.2 * 0.13                          # hole 6: each colour's share of the lid and the front
-    A = dict(red=stripe, blue=stripe + 2 * 0.6 * 0.24, yellow=stripe + 8 * 0.3 * 0.1 + 4 * 0.05, lightgrey=4 * 0.55 * 0.1, white=2 * 0.5 * 0.05)
+    A = dict(red=stripe, blue=stripe + 2 * 0.6 * 0.24, yellow=stripe + 4 * 0.05, lightgrey=4 * 0.55 * 0.1, white=2 * 0.5 * 0.05)
+    by_rgb = {paint.rgb(k): k for k in paint.PAINT}
+    for s in K.train_paint(M.HOLES[4]()):                    # hole 4's windows, doors, stripe and headlights
+        w = sorted((s.t, *(max(q[i] for q in s.outline) - min(q[i] for q in s.outline) for i in (0, 1))))
+        A[by_rgb[tuple(s.rgb)]] = A.get(by_rgb[tuple(s.rgb)], 0) + w[1] * w[2] / 1e6
     for h, P in M.collect().items():
         for p in P:
             c = paint.on_wood(h, p)

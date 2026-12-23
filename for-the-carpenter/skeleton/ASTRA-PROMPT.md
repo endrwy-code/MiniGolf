@@ -1,5 +1,7 @@
 # Prompt for GPT-6.3 Astra: draw the two manuals
 
+> **Out of date since 24 Dec:** holes 3, 6 and 7 have new pieces (now 20, 30 and 45). Use the woodcut sheets and the Carpenter Copy instead.
+
 **How to use it:** open a new Astra chat, attach the files below, and paste everything under the line. Nothing here has been run in Astra: Claude can't reach it from this session.
 
 **Attach** (all in this folder):

@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **24 Dec: the carpenter cuts the taxis** (team, 23 Dec): four boards 30 × 10, straight cuts, glued in pairs. 20 pieces now, still 2 sheets ([plans, page 4](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)).
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-03.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): side and end boards, funnel boards; Puritan Black (NP N 1982 D): the road; White (no chip chosen): road markings; Deep Marigolds (NP AC 2054 A): both taxis; 3D print: the loop, in the nearest red filament. Two white dashes down the middle before the loop, from the team's sketch. **Assumed:** the funnel boards take the border grey, and white is plain white (no chip chosen).
 >
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 

@@ -80,7 +80,7 @@ def scenes(tmp):
     import make_3d_viewer as V, make_skeleton_model as M, make_skeleton_pack as K, paint
     rng = np.random.default_rng(8)
     H = M.collect()
-    R = dict(statue=[m.simplify(0.15) for m in V.statue()], loop=V.loop(), tower=V.tower(), people=V.passengers())
+    R = dict(statue=[m.simplify(0.15) for m in V.statue()], loop=V.loop(), people=V.passengers())
     dec = lambda p: (np.frombuffer(base64.b64decode(p["v"]), "<u2").reshape(-1, 3) / 65535 * p["sp"] + p["lo"],
                      np.frombuffer(base64.b64decode(p["i"]), "<u4").reshape(-1, 3))
     for h, P in H.items():
@@ -97,7 +97,7 @@ def scenes(tmp):
             if n == "Blue mat":
                 v = v + [0, 0, 3.2]
             key = next((k for k in paint.PAINT if np.allclose(rgb, paint.rgb(k), atol=0.002)), None)
-            mat = ("statue" if n.startswith("Statue") else "flame" if n.startswith("Flame") else "stone" if "tower" in n else "metal" if n.startswith("Pole") else
+            mat = ("statue" if n.startswith("Statue") else "flame" if n.startswith("Flame") else "metal" if n.startswith("Pole") else
                    "felt" if "mat" in n or "Felt" in n else "print" if "printed" in n or "Pipe" in n else "sign" if "sign" in n else key or "print")
             put((v, f), mat, 1 if "printed" in n or "Pole" in n or "Pipe" in n or n == "Centre ramp" else 0, rgb=rgb)
         lawn = [s for s in K.dressed(h, P)[len(P):] if s.name == "Grass"]
@@ -134,17 +134,8 @@ def scenes(tmp):
                 text.append((n, 80, r.at(c["u"] - 116, c["v"], 12.4), tuple(-x for x in r.V), r.U, "red"))
             text += [("BOARDWALK", 88, (2527, 0, 665), (0, -1, 0), (0, 0, 1), "white"), ("ROLL", 128, (2527, 0, 515), (0, -1, 0), (0, 0, 1), "white")]
         if h == 7:
-            x0, x1, zt, zb = 640, 2560, top + 405, top + 92
-            for y in (-112, 112):
-                X = np.linspace(x0, x1, 61)
-                Z = zb + (zt - zb) * ((X - 1600) / 960) ** 2
-                put(tube(np.stack([X, 0 * X + y, Z], 1), 3.6), "cord", 1)
-                put(tube([(x0 + 60, y, top + 6), (x1 - 60, y, top + 6)], 2.6), "cord", 1)
-                for x in np.arange(x0 + 120, x1 - 60, 80):
-                    put(tube([(x, y, top + 6), (x, y, zb + (zt - zb) * ((x - 1600) / 960) ** 2)], 1.5, 6), "cord", 1)
-                for x in np.arange(x0 + 80, x1 - 40, 80):
-                    z = zb + (zt - zb) * ((x - 1600) / 960) ** 2
-                    items.append(dict(ball=(x, y, z - 9), r=7.5, mat="bulb"))
+            for line in K.bridge_ropes()[0]:                  # the ropes come with the model; these are the lights wound along them
+                items += [dict(ball=(x, y, z - 11), r=7.5, mat="bulb") for x, y, z in line[2:-2:2]]
         if h == 8:
             text.append(("MIDNIGHT PINBALL", 50, (2411, 0, 306), (0, -1, 0), (0, 0, 1), "white"))
             for u0, u1, zt in ((0, 120, 390), (240, 330, 450), (440, 560, 470), (650, 740, 420), (120, 240, 300), (330, 440, 350), (740, 824, 330)):

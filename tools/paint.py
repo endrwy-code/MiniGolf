@@ -28,11 +28,13 @@ KEY = {
     2: [("brown", "Paint", "side and end boards"), ("grass", "Grass", "the whole lane")],
     3: [("lightgrey", "Paint", "side and end boards, funnel boards"), ("darkgrey", "Paint", "the road"), ("white", "Paint", "road markings"),
         ("yellow", "Paint", "both taxis"), ("red", "3D print", "the loop, in the nearest red filament")],
-    4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats")],
+    4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats and the stripe"), ("darkgrey", "Paint", "windows"),
+        ("white", "Paint", "doors"), ("yellow", "Paint", "two headlights")],
     5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
     6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
-    7: [("blue", "Paint", "side and end boards, cross pieces under the bridge"), ("lightgrey", "Paint", "both decks and the bridge")],
+    7: [("red", "Paint", "both towers and the bridge's two ribs"), ("blue", "Paint", "side and end boards, floor strips"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
+        ("red", "Rope", "the main ropes and the hangers")],
     8: [("blue", "Paint", "side and end boards, centre ramp"), ("lightgrey", "Paint", "the whole lane"), ("yellow", "Paint", "four wedges")],
 }
 
@@ -68,8 +70,10 @@ def on_wood(h, p):
         return FLOOR[h]
     if h == 1 and k in ("Lane base", "Island top", "Island cross piece", "Island long piece"):
         return BORDER[h]                           # their edges show under the grass
-    if h == 7 and p.box == "Bridge box":
-        return BORDER[h]                           # the cross pieces show beside the bridge
+    if k == "Taxi half":
+        return "yellow"
+    if h == 7 and p.box == "Bridge box":           # everything beside the bridge shows; the towers and ribs are San Francisco red (team, 23 Dec)
+        return "red" if k.startswith("Tower") or k == "Bridge rib" else BORDER[h]
     if "ross piece" in k or "support" in k or "eck" in k or k in ("Ramp", "Tunnel ramp"):
         return None
     return BORDER[h]

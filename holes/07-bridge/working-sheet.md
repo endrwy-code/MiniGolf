@@ -247,3 +247,9 @@ No blockers: every length and height checks, the front rails close the platform 
 **The team member** (sketches on the team copy, and a list): "borders blue, grey floor + bridge". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, cross pieces under the bridge; Jumbo Elephant (NP N 3107 P): both decks and the bridge. **No grass any more:** both decks and the bridge are painted, all one level. Painted wood rolls faster than grass, so the play test matters more here. **Assumed:** "grey" is the light one, as on hole 3's borders. Picture: `docs/colours/hole-07.png`; codes and amounts: `docs/colours/README.md`.
+
+## 24 Dec: San Francisco, in plywood (answers log)
+
+**The team member:** the bridge looks basic; use the San Francisco bridge, with ropes; the ribs sticking out on both sides look out of place, keep them under the bridge; wood, not the 3D printer.
+
+**What Claude did:** the two middle cross pieces are gone. The bridge has two ribs under its edges and hangs between two towers standing on flat floor strips; six corner blocks keep the long sides upright. Worked out on paper: 20 kg in the middle of the 120 span bends it about 1 mm. The towers have to touch the bridge's edges, so the ball still has the full 20. A fresh reviewer caught that a drill doesn't fit between the ribs and that screw eyes would poke through the end boards: the legs are now screwed on from outside, and the rope ends are knotted inside the ribs. Ropes: `bridge_ropes` in `tools/make_skeleton_pack.py`. The ropes stop a putter on the bridge, so a ball that stops there needs a rule.

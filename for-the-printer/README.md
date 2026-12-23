@@ -18,14 +18,13 @@ Made 22 Dec by Claude, for whoever runs the team's Bambu Lab H2C (and their Clau
 | 6 | `hole-04-subway/hole-04-subway-2-riders.3mf` | 1× | PLA, any | 4.9 | 280 | They make hole 4 hard enough to be fun |
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |
 | 8 | `hole-04-subway/hole-04-subway-4-walker-and-doorway.3mf` | 1× | PLA, any | 4.5 | 260 | |
-| 9 | [`hole-07-towers/hole-07-towers-1-piers.3mf`](hole-07-towers/) | 1× | PLA, stone or grey | 14.6 | 950 | Looks only: the bridge plays without them |
-| 10 | `hole-07-towers/hole-07-towers-2-tops.3mf` | **2×** | PLA, stone or grey | 2 × 8.7 | 2 × 560 | |
-| 11 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
-| 12 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
+| ✗ | ~~[`hole-07-towers/`](hole-07-towers/), both files~~ | **don't print** | | ~~32~~ | | Hole 7's towers are plywood now (team, 23 Dec) |
+| 9 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
+| 10 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
 | – | Hole 8's eight cylinders, 110 across × 158 tall (team, 23 Dec) | wait | PLA, four colours | ≈ 14 (a guess) | ≈ 900 | **No file yet.** The queue is already tight, so the team decides first: print them, or cut 110 mm pipe |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 107 h and 6.3 kg** (1.4 kg PETG, 4.9 kg PLA). From tonight (Tue 22 Dec) to Tuesday morning's play test is about 156 h, so the printer has to run about 70% of the time, Christmas Day included. If it falls behind, stop at line 8, then add 9–10.
+**In all: about 75 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), without the bridge towers. If it falls behind, stop at line 8.
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
@@ -84,7 +83,7 @@ All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes throug
 
 **Hole 4, the seat covers:** three on each 95 seat run, two on each 65, one half cover on each 17.5. Glue them flush with the seat's front edge. Paint the plywood first: about 2 cm shows behind and 1–2 cm at the ends.
 
-**Hole 7, the towers** (picture: `hole-07-towers/preview.png`)
+**Hole 7, the towers: not printed any more, kept for reference** (picture: `hole-07-towers/preview.png`)
 1. Dowel and epoxy the two top halves together, then the middle pier up into the joint, then the two outer piers. Build it upside down on a flat table.
 2. The outer piers' plain side faces the bridge.
 3. Four screws up through the platform into each outer pier, before the platform's top goes onto its ribs.

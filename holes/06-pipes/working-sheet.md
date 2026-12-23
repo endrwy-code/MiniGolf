@@ -317,3 +317,9 @@ The review checked that the build works; this checks how it plays. Estimates, no
 **The team member** (sketches on the team copy, and a list): "brown borders, grass, red blue yellow colour for the holes". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Wooden Door (NP N 3136 A): side and end boards, angled board; Grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign. Picture: `docs/colours/hole-06.png`; codes and amounts: `docs/colours/README.md`.
+
+## 24 Dec: pipes again, and hiding the exits (answers log)
+
+**The team member:** what shapes do the pipes need to be, they're not all straight, right? How would they overlap to come out in different places? There's no backboard, so players can see which mouth leads where; not seeing the pipes is best.
+
+**What Claude did:** checked first: the current box has one open ramp and no pipes, and its low end was open. **Hiding:** a plain board across the top and a felt curtain in strips under it. (First drawn with three openings; a fresh reviewer showed the 5 wide posts between them could hold a ball.) **Shapes:** partly right. One pipe can be straight; two that swap sides must pass one over the other, and with only 13 of fall that needs one gentle bend each, not elbows. Both bending at the crossing itself would touch, so the low one bends 24 after the mouths and the high one 24 before the exits, and the low one loses its top half after its first 12. Gap 1.1 on paper (`pipe_gap` in `tools/make_bridge_taxi_plans.py`). Left mouth → middle exit, middle mouth → left exit, right mouth → right exit. This is simpler than round 4: no drop, no stop board, one crossing. **Not decided:** pipes or ramp. Not tested.

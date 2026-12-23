@@ -1,5 +1,7 @@
 # Hole 7: Bridge
 
+> **24 Dec: a San Francisco bridge in plywood** (team, 23 Dec), not the printed Brooklyn towers. [Plans, pages 1–3](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf): towers 60 above the deck, 76.5 off the floor; two ribs 6 high under the bridge's edges; three flat strips on the floor instead of the two boards that stuck out; two main ropes (3.0 m each) and 30 hangers. Towers, ribs and ropes are red. 45 pieces, 3 sheets (S$71.22). On paper only, not built or load-tested. **Open:** what happens to a ball that stops on the bridge (Claude: back to the start of the bridge, no extra stroke). Older drawings in this folder show the Brooklyn version.
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-07.png), [every colour](../../docs/colours/README.md)): Tremont Blue (NP PB 1519 A): side and end boards, cross pieces under the bridge; Jumbo Elephant (NP N 3107 P): both decks and the bridge. **No grass any more:** both decks and the bridge are painted, all one level. Painted wood rolls faster than grass, so the play test matters more here. **Assumed:** "grey" is the light one, as on hole 3's borders.
 >
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 

@@ -1,14 +1,27 @@
 # The simple version (22 Dec): wooden frames only
 
-**This replaces every earlier cutting list and manual.** The carpenter builds 163 plain pieces instead of 360, all 12 mm plywood, 20 sheets. The team fits everything else.
+**This replaces every earlier cutting list and manual.** The carpenter builds 193 pieces instead of 360, all 12 mm plywood, 21 sheets. The team fits everything else.
 
-## 23 Dec: decks 16.5 high, ball holes 10.8 (use these files, not older ones)
+## 24 Dec: the current issue ("24 Dec, decks 165 high" at the foot of every page)
 
-- **Give the carpenter [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf)** (18 pages, "decks 165 high" at the foot of every page). Ours is [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf) (26 pages).
+| For | File |
+|---|---|
+| **Cutting** | [`MiniGolf-Woodcut-Sheets.pdf`](MiniGolf-Woodcut-Sheets.pdf): 10 pages, mm. Page 1 says what's new |
+| **The carpenter, if they also build** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): 19 pages, the same cutting pages plus the build steps |
+| **The team's building manual** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): 27 pages, everything |
+| **Plans for the bridge and the taxis** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 5 pages, cm, with the ropes, and how hole 6's pipes could cross |
+
+- **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S), and hole 7's San Francisco bridge (J to N, all on sheet 3).
+- **Nothing already cut from the 23 Dec pages is wrong,** and no letter moved. Hole 7 needs two cross pieces fewer (7, was 9).
+- **Hole 7's bridge box is 76.5 high now** (was 20): nothing can be stacked on it.
+- **Checked:** no two pieces overlap, the ribs meet the bridge, and both towers stand on the floor and touch the ribs. On paper only: nothing is built or load-tested.
+
+## 23 Dec: decks 16.5 high, ball holes 10.8
+
 - **All eight on one picture, sizes in cm:** [`pictures/overview.png`](pictures/overview.png).
 - **Changed:** cross pieces 153 high (were 88), side boards 265 (were 200), so the rails are still 100 above the deck. Hole 4's walls 415. Hole 6 rises as a whole by 65. Every ball hole 108 (was 111). Hole 1's ramp keeps its 750 run, so it's steeper: 11.5° (was 6.7°).
-- **Not changed:** every deck's size, slots, notches and hole positions; hole 5's heights (its lane lies on the floor and the ramp already climbs to 27); hole 7's two long side boards (200). Still 163 pieces and 20 sheets.
-- **Some letters moved** (for example hole 1's H and J). Never mix pages from two versions.
+- **Not changed:** every deck's size, slots, notches and hole positions; hole 5's heights (its lane lies on the floor and the ramp already climbs to 27); hole 7's two long side boards (200). 163 pieces and 20 sheets that day.
+- **Some letters moved then** (for example hole 1's H and J). Never mix 22 Dec pages with later ones.
 - **Assumed, to confirm:** 16.5 is the height of the wood the ball rolls on. If the carpenter measured something else, change `LEG` in `tools/make_skeleton_model.py`.
 - **The nicer-looking print copies are out of date** and moved to [`superseded-10cm-decks/`](superseded-10cm-decks/). They still show decks 10 high and holes 11.1.
 
@@ -17,12 +30,10 @@
 [`3d-viewer.html`](3d-viewer.html): download it and open it in any browser, phone included. **In the team's paint colours since 23 Dec** ([codes and amounts](../../docs/colours/README.md)). All eight side by side or one at a time: finished, as bare wood, or pulled apart with its letters; plus the real 3D-print models. Tap a piece for its size and paint. Made by `tools/make_3d_viewer.py`. "Pull apart" works on the finished view too (23 Dec). Also a Claude artifact, private to the account that made it until shared: [Mini golf in 3D](https://claude.ai/artifact/Kq2wbFZESjnrgoaRnWjSjs); update it whenever this file is rebuilt.
 
 
-## Source files
+## Other files
 
 | For | File |
 |---|---|
-| **The carpenter** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): wood only, in mm. Two pages a hole: cut, then build |
-| **The team** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): the same pages, plus a page a hole, in cm, of what we add and what changed |
 | **GPT-6.3 Astra** | [`ASTRA-PROMPT.md`](ASTRA-PROMPT.md): a prompt to paste, and which files to attach |
 | A spreadsheet | [`skeleton-cut-list.csv`](skeleton-cut-list.csv) |
 | 3D data | [`skeleton-parts.json`](skeleton-parts.json): every piece's size, cut-outs and position |
@@ -37,4 +48,4 @@
 
 **Why some widths are 600 and some 624** (hole 1; 800 and 824 on hole 5): the ball always gets 600. Side boards are 12 thick. On the flat lane they stand *on top of* the base, so the base is 12 + 600 + 12 = 624. On the ramp and every deck they stand *outside*, so the board is 600. Both come out 624 outside, and the side boards line up.
 
-**To change a size:** edit `tools/make_skeleton_model.py`, then run it and `tools/make_skeleton_pack.py`.
+**To change a size:** edit `tools/make_skeleton_model.py`, then run it, `tools/make_skeleton_pack.py` and `tools/make_bridge_taxi_plans.py`. Raise `ISSUE` in the pack tool when a size or a letter changes.

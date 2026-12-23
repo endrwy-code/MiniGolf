@@ -21,13 +21,12 @@ import make_skeleton_pack as K      # noqa: E402
 import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
-import make_hole07_print as P7      # noqa: E402
 import paint                        # noqa: E402
 
 OUT = os.path.join(M.OUT, "3d-viewer.html")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d_viewer_page.html")
 STATUE = os.path.join(M.ROOT, "holes", "01-statue-of-liberty", "statue", "kracken-60cm", "liberty-kracken-60cm-{}.3mf")
-PLY, TEAL, GOLD, STONE = paint.rgb("wood"), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.70, 0.66, 0.59)
+PLY, TEAL, GOLD = paint.rgb("wood"), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24)
 RED, BLUE = paint.rgb("red"), paint.rgb("blue")
 CLOTH = dict(R1=(0.88, 0.48, 0.25), R2=(0.31, 0.47, 0.65), R3=(0.69, 0.48, 0.63), W1=(0.35, 0.63, 0.31), D1=(0.93, 0.79, 0.28), S1=(0.88, 0.34, 0.35), S2=(0.46, 0.72, 0.70))
 
@@ -136,10 +135,6 @@ def loop():
     return P3.pk.union([B, Q1, Q2, P3.turned(Q2), P3.turned(Q1), P3.turned(B)])
 
 
-def tower():
-    return P7.pk.union([m for _, m in P7.tower()])
-
-
 def passengers():
     """{id: (figure on the car's floor at its own spot in the car, plain figure)}; the car's floor is z = 0, y + = left."""
     out = {}
@@ -176,7 +171,7 @@ def add_ons(h, P, W, R):
     S = K.dressed(h, P)
     coats = [paint.on_wood(h, p) for p in P]
     rest = [s for s in S[len(P):] if not s.stand_in]         # the plain stand-ins go: the real print models take their place
-    out = [part(s.name, of_solid(s), s.rgb, "a", turf=s.name == "Grass", lines=s.skin is None and "Pole" not in s.name) for s in rest]
+    out = [part(s.name, of_solid(s), s.rgb, "a", turf=s.name == "Grass", lines=s.skin is None and not s.thin and "Pole" not in s.name) for s in rest]
     on = [s.skin or getattr(s, "on", None) for s in rest]    # the board that a sheet of grass or a coat of paint lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
@@ -202,9 +197,6 @@ def add_ons(h, P, W, R):
                 for s in (1, -1):
                     q = c.translate((x, 212, 200 + K.DZ)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200 + K.DZ))
                     man("Seat cover, printed", q, BLUE, 0.15)
-    if h == 7:
-        for x in (640, 2560):
-            man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, M.DECK)), STONE, 0.05)
     lift(P, W, out, on, [s.skin is not None for s in rest])
     return out, [[round(x, 4) for x in (paint.rgb(c) if c else PLY)] for c in coats], coats
 
@@ -217,6 +209,9 @@ def lift(P, W, out, on, skin):
         if i < len(on) and on[i] is not None:
             w = W[next(j for j, p in enumerate(P) if p is on[i])]
             a["p"] = list(w["p"]) if skin[i] else [w["p"][0], w["p"][1], w["p"][2] + 130]      # paint stays on its board
+            continue
+        if a["n"] in ("Main rope", "Hanger"):                  # hole 7's ropes lift off in one piece
+            a["p"] = [0, 0, 450]
             continue
         size = max(a["sp"][0] * a["sp"][1], 1)
         over = [(max(0, min(hi[0], h[0]) - max(lo[0], w["lo"][0])) * max(0, min(hi[1], h[1]) - max(lo[1], w["lo"][1])) / size, w, h) for _, w, h in flat]
@@ -239,7 +234,7 @@ def lift(P, W, out, on, skin):
 
 def main():
     H = M.collect()
-    R = dict(statue=[m.simplify(0.25) for m in statue()], loop=loop(), tower=tower(), people=passengers())
+    R = dict(statue=[m.simplify(0.25) for m in statue()], loop=loop(), people=passengers())
     scenes = []
     for h, P in H.items():
         W = wood(h, P)
@@ -255,7 +250,6 @@ def main():
         row.append(one("Passenger " + fid, m.rotate((0, 0, 90)).translate((x, 0, 0)), CLOTH[fid], 0.35, True))
         x += 190
     show("Passengers", "Hole 4. Seven figures, about 28 cm standing. The two seated ones are shown without their bench.", row)
-    show("Bridge tower", "Hole 7. Print two. 36 cm wide, 46 cm above the deck, five pieces each.", [one("Tower", R["tower"], STONE)])
     show("Small parts", "Hole 4: a seat cover, a pole cap and a flange. Hole 2: a wheel filler (made again once the real wheels are measured).",
          [one("Seat cover", P4.seat_cover(4), BLUE), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
           one("Flange", P4.flange().translate((140, -70, 0)), (0.45, 0.47, 0.5)), one("Wheel filler", FILL().translate((230, -90, 0)), (0.35, 0.36, 0.4))])

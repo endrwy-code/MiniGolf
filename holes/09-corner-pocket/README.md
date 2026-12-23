@@ -2,7 +2,7 @@
 
 **Status: Claude's design, 23 Dec, from the team member's idea "pool with minigolf". Not decided, not in the wood order. Don't cut it until the team says yes.**
 
-**Decide today (Wed 23 Dec).** The cutter finishes on Thu 24 Dec. After that it needs another cutter, or it's out.
+**23 Dec: not in the eight.** The team member kept Midnight Pinball as hole 8.
 
 A pool table you play with a putter. Five numbered balls wait on spots. Hit your own ball into one of them and knock it into any of the six pockets.
 

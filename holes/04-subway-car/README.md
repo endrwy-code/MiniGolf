@@ -1,5 +1,7 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+> **24 Dec: painted, not printed** (team, 23 Dec: either will do). Dark grey windows, white doors at 30, 120, 240 and 330 from the tee end, a blue stripe, and two yellow headlights on the front, all with masking tape. The wood is unchanged. **Open:** a taller front, 70 high, from hole 7's leftover sheet.
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-04.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): floor, walls and bench fronts; Tremont Blue (NP PB 1519 A): seats. **Assumed, to confirm:** the grey paint replaces the printed vinyl on the floor and walls.
 >
 > **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** The poles are 41.5 long (were 35). 

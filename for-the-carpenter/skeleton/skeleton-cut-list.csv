@@ -22,6 +22,7 @@ hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
 3,Loop,D,"Side board, box 2",2,1580,265,12,
 3,Loop,E,End board,2,624,265,12,
 3,Loop,F,Cross piece,8,600,153,12,
+3,Loop,G,Taxi half,4,300,100,12,"taxi shape, straight cuts"
 4,Subway Car,A,"Deck, box 1",1,1200,600,12,2 pole holes
 4,Subway Car,B,"Deck, box 2",1,1200,600,12,2 pole holes
 4,Subway Car,C,"Deck, box 3",1,1200,600,12,"2 pole holes, 1 cup"
@@ -55,6 +56,7 @@ hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
 6,Pipes (no pipes),P,Short side board,1,588,265,12,
 6,Pipes (no pipes),Q,Cross piece,7,600,153,12,
 6,Pipes (no pipes),R,Angled board,1,424,100,12,
+6,Pipes (no pipes),S,Exit board,1,600,142,12,
 7,Bridge,A,Goal deck,1,1100,800,12,1 cup
 7,Bridge,B,Tee deck,1,800,700,12,
 7,Bridge,C,Bridge,1,1800,200,12,
@@ -62,7 +64,12 @@ hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
 7,Bridge,E,Goal side board,2,1100,265,12,
 7,Bridge,F,End board,2,824,265,12,
 7,Bridge,G,Tee side board,2,700,265,12,
-7,Bridge,H,Cross piece,9,800,153,12,
+7,Bridge,H,Cross piece,7,800,153,12,
+7,Bridge,J,Bridge rib,2,1776,60,12,
+7,Bridge,K,Floor strip,3,800,100,12,
+7,Bridge,L,Tower leg half,8,753,60,12,
+7,Bridge,M,Corner block,6,100,100,12,triangle: cut a square corner to corner
+7,Bridge,N,Tower bar,8,200,40,12,
 8,Midnight Pinball,A,"Deck, box 1",1,1200,800,12,
 8,Midnight Pinball,B,"Deck, box 2",1,1200,800,12,1 cup
 8,Midnight Pinball,C,Side board,4,1200,265,12,

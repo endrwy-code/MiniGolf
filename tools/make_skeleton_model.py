@@ -14,6 +14,8 @@ There are no lengthwise ribs, end caps, splice plates, cleats, skins or boxes un
 
 Axes in every hole: x along the way you play, y to the player's left, z up. All plywood is 12 mm.
 The script fails if two pieces overlap, a deck has no support, a span is over 757, or a cup, slot or wheel hits a cross piece.
+Hole 7's bridge is the other exception (the team, 23 Dec: a San Francisco bridge in plywood, nothing sticking out beside it): it hangs
+on two ribs under its edges, and the ribs hang on two towers that stand on the floor.
 """
 import csv, json, math, os
 
@@ -123,6 +125,16 @@ def tilted(h, box, name, L, W, x0, z0, ang, cuts=()):
                  cuts=[dict(k, v=W - k["v"]) for k in cuts], push=(0, 0, 330))
 
 
+TAXI = [(0, 0), (300, 0), (300, 50), (240, 50), (210, 100), (90, 100), (60, 50), (0, 50)]      # straight lines only
+TAXIS = ((2450, -300), (2950, 0))                                                              # tee-side face, right end: by the right rail, then the left
+# hole 6: the board that hides where the balls come out, with a felt curtain under it. One plain strip across the top: posts between
+# three openings could hold a ball (review, 24 Dec). It clears the covered ramp, and 110 mm pipes if the team fits them.
+EXIT_Z = 293
+# hole 7: the San Francisco bridge
+TOWERS, TOWER_H, LEG_W, RIB = (1000, 2200), 600, 60, 60       # where the towers stand, how far above the deck, how deep a leg and a rib are
+BARS = (LEG - RIB - 40, DECK + 180, DECK + 350, DECK + 490)   # the bottom of each crossbar: one under the ribs, three above the deck
+
+
 # ------------------------------------------------------------------ the eight holes -----------------------------
 def hole1():
     h, P = 1, []
@@ -168,7 +180,10 @@ def hole3():
     P = std(3, "Box 1", 0, L1, W, (0, 757, L1 - 206, L1 - 36), [n1], deck_name="Deck, box 1", side_name="Side board, box 1")
     P += std(3, "Box 2", L1, L2, W, (24, 194, 884, L2 - T), [n2, hole_(1400, 470)], deck_name="Deck, box 2",
              side_name="Side board, box 2")
-    return P + [end(3, "Box 1", 0, W, True), end(3, "Box 2", L1 + L2, W, False)]
+    P += [end(3, "Box 1", 0, W, True), end(3, "Box 2", L1 + L2, W, False)]
+    for x, y in TAXIS:                                            # two boards glued face to face make one taxi, standing across the road
+        P += [Piece(3, "Taxis", "Taxi half", 300, 100, (x + k * T, y, DECK), Y, Z, outline=TAXI, push=(k * 60 - 30, 0, 330)) for k in (0, 1)]
+    return P
 
 
 def hole4():
@@ -222,6 +237,7 @@ def hole6():
     P += [tilted(h, bx, "Tunnel ramp", 698, W, 1214.4, 236 - 0.5 + up, a)]
     P += [crosspiece(h, bx, 1212 + 12, W, 219 + up, "High ramp support"), crosspiece(h, bx, 1900 - 16, W, LEG)]
     P.append(Piece(h, bx, "Lid", 700, 624, (1200, -312, 370 + up), X, Y, push=(0, 0, 640)))
+    P.append(Piece(h, bx, "Exit board", 600, 370 + up - EXIT_Z, (1884, -300, EXIT_Z), Y, Z, push=(330, 0, 0)))
     # the green: two standard decks lying across; long side along -y. u runs from the corner (y = +300) to the far end.
     x0 = 1900
     for i, cuts in ((1, ()), (2, [hole_(700, 300)])):
@@ -248,8 +264,18 @@ def hole7():
     h, W, P = 7, 800, []
     P += std(h, "Tee box", 0, 700, W, (0, 688), (), side_name="Tee side board", deck_name="Tee deck")
     P.append(end(h, "Tee box", 0, W, True))
-    b = std(h, "Bridge box", 700, 1800, W, (0, 594, 1194, 1788), H=200, side_name="Long side board")   # 200 is enough: they only catch a ball that fell
-    P += [Piece(h, "Bridge box", "Bridge", 1800, 200, (700, -100, LEG), X, Y, push=(0, 0, 330))] + b[1:]
+    bx, x0, L = "Bridge box", 700, 1800
+    P.append(Piece(h, bx, "Bridge", L, 200, (x0, -100, LEG), X, Y, push=(0, 0, 30)))
+    P += [side(h, bx, x0, L, W, s, 200, "Long side board") for s in (1, -1)]       # 200 is enough: they only catch a ball that fell
+    P += [crosspiece(h, bx, x, W) for x in (x0, x0 + L - T)]
+    P += [Piece(h, bx, "Bridge rib", L - 2 * T, RIB, (x0 + T, y, LEG - RIB), X, Z) for y in (100, -100 + T)]       # flush with the bridge's edges
+    for x in (TOWERS[0], (TOWERS[0] + TOWERS[1]) / 2, TOWERS[1]):                  # flat on the floor: they hold the long sides, out of sight
+        P.append(Piece(h, bx, "Floor strip", W, 100, (x + 50, -W / 2, 0), Y, (-1, 0, 0)))
+        P += [Piece(h, bx, "Corner block", 100, 100, (x + s * T / 2, s * W / 2, T), (0, -s, 0), Z, outline=[(0, 0), (100, 0), (0, 100)]) for s in (1, -1)]
+    for x in TOWERS:                                                               # a leg is two strips glued face to face, against the bridge's edge
+        for y, out in ((100, 1), (100 + T, 1.6), (-100 - T, -1), (-100 - 2 * T, -1.6)):
+            P.append(Piece(h, bx, "Tower leg half", DECK - T + TOWER_H, LEG_W, (x - LEG_W / 2, y, T), Z, X, push=(0, out * 90, 0)))
+        P += [Piece(h, bx, "Tower bar", 200, 40, (x - T / 2, -100, z), Y, Z) for z in BARS]
     P += std(h, "Goal box", 2500, 1100, W, (0, 394, 1088), [hole_(550, 400)], side_name="Goal side board", deck_name="Goal deck")
     P.append(end(h, "Goal box", 3600, W, False))
     return P
@@ -287,6 +313,23 @@ def bbox(p):
     return [(min(q[i] for q in c), max(q[i] for q in c)) for i in range(3)]
 
 
+def check_bridge(P, br):
+    """The ribs touch the bridge's underside and its edges, and each tower's legs touch both ribs and stand on a floor strip."""
+    of = lambda k: [bbox(q) for q in P if q.kind == k]
+    ribs, legs, strips, bars, b = of("Bridge rib"), of("Tower leg half"), of("Floor strip"), of("Tower bar"), bbox(br)
+    ok = lambda u, v: abs(u - v) < 0.5
+    bad = [] if len(ribs) == 2 and all(ok(r[2][1], b[2][0]) for r in ribs) and ok(ribs[0][1][1], b[1][1]) and ok(ribs[1][1][0], b[1][0]) else ["the ribs don't meet the bridge"]
+    for x in TOWERS:
+        mine = [g for g in legs if g[0][0] < x < g[0][1]]
+        if not (len(mine) == 4 and any(ok(g[1][0], ribs[0][1][1]) for g in mine) and any(ok(g[1][1], ribs[1][1][0]) for g in mine)):
+            bad.append(f"the tower at {x} doesn't touch both ribs")
+        if not all(ok(g[2][0], T) for g in mine) or not any(s[0][0] < x - LEG_W / 2 and s[0][1] > x + LEG_W / 2 for s in strips):
+            bad.append(f"the tower at {x} doesn't stand on its floor strip")
+        if not any(ok(a[2][1], ribs[0][2][0]) for a in bars if a[0][0] < x < a[0][1]):
+            bad.append(f"no crossbar under the ribs at {x}")
+    return bad
+
+
 def check(h, P):
     bad, bb = [], [bbox(p) for p in P]
     for i, p in enumerate(P):
@@ -303,6 +346,9 @@ def check(h, P):
     stand = [(p, b) for p, b in zip(P, bb) if b[2][0] < 0.5 and b[2][1] - b[2][0] > 30]
     for i, p in enumerate(P):
         if abs(p.N[2]) < 0.9 or bb[i][2][0] < 1 or p.kind in ("Lid", "Ball tray", "Bench top"):
+            continue
+        if (h, p.kind) == (7, "Bridge"):
+            bad += check_bridge(P, p)
             continue
         # what holds it up: standing pieces whose top edge is within 3 of its underside, inside its outline
         L = p.L
@@ -333,6 +379,9 @@ def check(h, P):
 
 
 # ------------------------------------------------------------------ letters: same letter = same piece -----------
+LATE = ("Taxi half", "Exit board", "Bridge rib", "Floor strip", "Tower leg half", "Corner block", "Tower bar")      # added 24 Dec: last, so no older letter moved
+
+
 def key(p):
     return (p.kind, round(p.L), round(p.W), json.dumps(p.cuts, sort_keys=True))
 
@@ -342,7 +391,7 @@ def collect():
     for h, f in HOLES.items():
         P = f()
         order = []
-        for p in sorted(P, key=lambda p: -round(p.L * p.W / 100)):    # A is the biggest piece; ties stay in building order
+        for p in sorted(P, key=lambda p: (p.kind in LATE, -round(p.L * p.W / 100))):    # A is the biggest piece; ties stay in building order
             if key(p) not in order:
                 order.append(key(p))
         for p in P:
@@ -360,7 +409,8 @@ def table(P):
 
 
 SHAPE = {(1, "Island top"): "cut the 4 corners off, 1 cup hole", (1, "Ramp side"): "1 slanted cut", (5, "Ramp side"): "1 slanted cut",
-         (5, "Back board"): "2 slanted cuts (pointed top)"}
+         (5, "Back board"): "2 slanted cuts (pointed top)", (3, "Taxi half"): "taxi shape, straight cuts",
+         (7, "Corner block"): "triangle: cut a square corner to corner"}
 
 
 def shape_text(h, p):

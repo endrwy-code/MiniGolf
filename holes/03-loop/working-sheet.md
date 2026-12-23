@@ -443,3 +443,9 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 **The team member** (sketches on the team copy, and a list): "red loop (3D), white road markings, yellow taxi, grey borders, dark grey road". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Jumbo Elephant (NP N 3107 P): side and end boards, funnel boards; Puritan Black (NP N 1982 D): the road; White (no chip chosen): road markings; Deep Marigolds (NP AC 2054 A): both taxis; 3D print: the loop, in the nearest red filament. Two white dashes down the middle before the loop, from the team's sketch. **Assumed:** the funnel boards take the border grey, and white is plain white (no chip chosen). Picture: `docs/colours/hole-03.png`; codes and amounts: `docs/colours/README.md`.
+
+## 24 Dec: the taxis (answers log)
+
+**The team member:** "Can you add the taxi and pass it to me such that I can see what you want the woodworker to cut."
+
+**What Claude did:** the two taxis are now four pieces on the carpenter's list (letter G), in the shape settled on 18 Dec, glued in pairs. They fit on the leftover of sheet 2. Places unchanged: 245 by the right rail, 295 by the left.

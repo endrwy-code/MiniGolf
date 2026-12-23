@@ -79,7 +79,7 @@ Skip 20–35 mm garden grass, however cheap: balls crawl and bounce on it.
 
 | Item | Amount | S$ |
 |---|---|---|
-| Printed vinyl with matte laminate (floor with an anti-slip laminate, walls, ends) | ≈ 8 m², from the team's artwork (`holes/04-subway-car/print-artwork.md`) | not quoted; estimate S$240–720 at S$30–90 a m² (not checked): get quotes |
+| ~~Printed vinyl~~ painted instead (team, 23 Dec): windows, doors, stripe and front, with masking tape | in the paint amounts | – |
 | 20 mm aluminium tube | 6 poles × 35 ≈ 2.1 m | not checked |
 | 110 mm uPVC (cup) and 2.2 cm foam (the ply square CD comes with the wood) | 8.6 cm | shared |
 | Foam or rubber strip for the cab wall | 42 × 5, 1 cm | ≈ 3 |
@@ -115,7 +115,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 4 M6 × 50 bolts, 2 mending plates, screws, glue | | ≈ 15 |
 | Paint for the box, lid and stripes: see the whole-course line below | | |
 
-### Hole 7, Bridge (final; no river since 18 Dec)
+### Hole 7, Bridge (San Francisco, plywood towers, since 24 Dec)
 
 | Item | Amount | S$ |
 |---|---|---|
@@ -124,9 +124,12 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 110 mm uPVC (cup) and a 4.4 cm foam pad | 10 cm | shared |
 | L-brackets (4 for the bridge ends, 8 for the side boards) | 12 | ≈ 15 |
 | Paint: light grey (decks and bridge), blue (sides): see the whole-course line below | | |
-| Filament for the two towers (PLA) | ≈ 2.1 kg (≈ 32 printer-hours) | ≈ 35 |
-| 8 mm wooden dowel (towers 20, seated passengers 4, statue 2, each 39 mm); two-part epoxy | 1.2 m; 1 pack | ≈ 5–12 (estimate) |
-| Cord (the cables) and battery LED strings | 2 strings | ≈ 10–20 |
+| ~~Filament for the two towers~~ plywood now, on the carpenter's sheets | – | – |
+| 8 mm wooden dowel (seated passengers 4, statue 2, each 39 mm: 0.3 m is enough without the towers); two-part epoxy | 1.2 m; 1 pack | ≈ 5–12 (estimate) |
+| **Main ropes:** soft braided polyester or cotton, 8 mm, red (or white, painted). Not stiff polypropylene | 2 × 3.3 m: buy 8 m | not priced |
+| **Hangers:** paracord, 3–4 mm, red. Not elastic | 16 m with knots: buy 20 m or a 30 m bundle | not priced |
+| Screw eyes, 12 mm or more inside | 4 | not priced |
+| Battery LED strings, if wanted | 2 × 3 m | ≈ 10–20 |
 
 ### Hole 10, Quarter pipe (estimate: keep or drop still open)
 
@@ -156,7 +159,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | Non-slip rug underlay | ≈ 3 m² (hole 5, and under other modules) | home shop or Daiso |
 | Carpet tape and floor tape | 2 rolls each | hardware shop |
 | **Paint, all holes (23 Dec)** and varnish | Nippon Paint. Wooden Door NP N 3136 A ≈ 3.5 L; Jumbo Elephant NP N 3107 P ≈ 4 L; Tremont Blue NP PB 1519 A ≈ 2 L; Talk Of The Town NP AC 2070 A ≈ 1 L; Puritan Black NP N 1982 D ≈ 0.5 L; Deep Marigolds NP AC 2054 A and white, the smallest tins; ≈ 5 L primer; ≈ 1 L clear satin varnish. Estimates for 2 coats: [how they were worked out](colours/README.md). No green paint: those floors are grass | a paint shop that mixes Nippon colours |
-| Filament (test slice, 22 Dec) | **≈ 1.4 kg PETG** (the loop) and **≈ 4.9 kg PLA** (towers 2.1, passengers 0.9, seat covers 0.7, statue 1.0, small parts 0.2); buy a little over. Colours: `for-the-printer/README.md` | the team's supplier |
+| Filament (test slice, 22 Dec) | **≈ 1.4 kg PETG** (the loop) and **≈ 4.9 kg PLA** (no towers since 24 Dec, so ≈ 2.8 kg; passengers 0.9, seat covers 0.7, statue 1.0, small parts 0.2); buy a little over. Colours: `for-the-printer/README.md` | the team's supplier |
 | 16-inch wheels | 4 | Shopee (found) |
 | LED strings (battery) | 2–3 | Daiso or Shopee |
 
@@ -164,4 +167,4 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 
 **Not on this list yet:** putters, balls, scorecards, glow strips and power banks, signs, transport, a repair kit for the night (`docs/review-2026-12-17.md` §6).
 
-**Rough total, all 8 holes, all in:** ≈ S$2,060–3,960, mostly estimates (`docs/review-2026-12-17.md` §7); hole 4's vinyl is the biggest unknown.
+**Rough total, all 8 holes, all in:** ≈ S$2,060–3,960, mostly estimates (`docs/review-2026-12-17.md` §7); from before hole 4's vinyl was dropped (23 Dec), so it should come out lower.

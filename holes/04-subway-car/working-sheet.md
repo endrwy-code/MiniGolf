@@ -107,3 +107,9 @@ The subway car fixes both. The check is in `README.md`.
 **The team member** (sketches on the team copy, and a list): "light grey, blue seats". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Jumbo Elephant (NP N 3107 P): floor, walls and bench fronts; Tremont Blue (NP PB 1519 A): seats. **Assumed, to confirm:** the grey paint replaces the printed vinyl on the floor and walls. Picture: `docs/colours/hole-04.png`; codes and amounts: `docs/colours/README.md`.
+
+## 24 Dec: painted walls (answers log)
+
+**The team member:** the train looks flat; "let's go with either painting or printing".
+
+**What Claude did:** paint, because no print shop is needed over Christmas and every colour is already on the list. Windows, doors, stripe and front are drawn in the team copy and the 3D viewer (`train_paint` in `tools/make_skeleton_pack.py`). A taller front (70) is offered, not decided.
