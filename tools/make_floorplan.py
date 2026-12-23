@@ -4,10 +4,10 @@
 Usage:  python3 tools/make_floorplan.py
 Writes: venue/floor-plan.svg and .png
 
-Claude's proposal (17 Dec), not decided: it follows where the team's deck (slide 1) put each hole, moved so
+Claude's proposal (17 Dec, sizes brought up to date 23 Dec), not decided: it follows where the team's deck (slide 1) put each hole, moved so
 that every hole has about 1 m to stand round it and every door keeps a clear path. The room comes from
 tools/make_yard_sheets.py (main room 15 m and HeartTots 4.5 m measured; depth ≈ 14 m estimated).
-Footprints are the settled outside sizes from each hole's README. Hole 8 is a space kept, not a design.
+Footprints are the outside sizes of the simple version (22 Dec, for-the-carpenter/skeleton/).
 Change a position below and re-run. PNGs need node and Playwright.
 """
 import os, sys
@@ -32,7 +32,7 @@ HOLES = {
     5: (-2.65, 11.46),  # along y, sign end against the HeartTots end wall
     6: (1.5, 9.1),      # the L: leg 1 down the left, leg 2 across the top
     7: (10.0, 7.3),     # along x
-    8: (5.0, 10.0),     # space kept, 3 x 2.5
+    8: (6.2, 10.45),    # along y, tee at the top
 }
 
 
@@ -86,27 +86,31 @@ def plan():
     b.append(t(X(10.6), Y(D) + 26, "Main room", 14, INK, "middle", "bold"))
 
     # halos first, so the holes sit on top
-    x, y = HOLES[1]; b.append(halo(x, y - 0.16, 3.59, 1.64))
-    x, y = HOLES[2]; b.append(halo(x, y, 1.22, 4.87))
+    x, y = HOLES[1]; b.append(halo(x, y, 3.65, 1.60))
+    x, y = HOLES[2]; b.append(halo(x, y, 1.22, 4.82))
     x, y = HOLES[3]; b.append(halo(x, y, 0.61, 3.32))
     x, y = HOLES[4]; b.append(halo(x, y, 0.62, 3.62))
     x, y = HOLES[5]; b.append(halo(x, y, 0.82, 2.54 - HALO))
-    x, y = HOLES[6]; b.append(halo(x, y, 2.52, 2.52))
-    x, y = HOLES[7]; b.append(halo(x, y, 3.62, 1.30))
+    x, y = HOLES[6]; b.append(halo(x, y, 2.42, 2.52))
+    x, y = HOLES[7]; b.append(halo(x, y, 3.62, 0.82))
+    x, y = HOLES[8]; b.append(halo(x, y, 0.82, 2.42))
 
-    # 1 Statue of Liberty: 0.62 lane, then the ⌀ 1.64 island with its water
+    # 1 Statue of Liberty: 0.62 lane and ramp, then the 1.2 octagon with its ring of water
     x, y = HOLES[1]
-    b.append(box(x, y + 0.51, 2.25, 0.62, GRASS, GRASS_D))
-    cx, cy = x + 3.59 - 0.82, y + 0.82
-    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{0.82*S:.1f}" fill="{WATER}" stroke="{WATER_D}"/>')
-    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{0.6*S:.1f}" fill="{GRASS}" stroke="{GRASS_D}"/>')
-    b += badge(x + 1.0, y + 0.82, 1, "Statue of Liberty", below=False)
+    cx, cy = x + 2.85, y + 0.80
+    octo = lambda r, c: " ".join(f"{X(cx+a):.1f},{Y(cy+d):.1f}" for a, d in
+                                 [(-c, -r), (c, -r), (r, -c), (r, c), (c, r), (-c, r), (-r, c), (-r, -c)])
+    b.append(f'<polygon points="{octo(0.8, 0.38)}" fill="{WATER}" stroke="{WATER_D}"/>')
+    b.append(f'<polygon points="{octo(0.6, 0.30)}" fill="{GRASS}" stroke="{GRASS_D}"/>')
+    b.append(box(x, y + 0.49, 2.25, 0.62, GRASS, GRASS_D))
+    b.append(f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{0.08*S:.1f}" fill="#6fa898" stroke="{INK}"/>')
+    b += badge(x + 1.0, y + 0.80, 1, "Statue of Liberty", below=False)
     # 2 Bike wheels
     x, y = HOLES[2]
-    b.append(box(x, y, 1.22, 4.87, GRASS, GRASS_D))
-    for wy, wx in ((1.12, 0.18), (1.95, 0.61), (2.75, 1.04), (3.55, 0.18)):
+    b.append(box(x, y, 1.22, 4.82, GRASS, GRASS_D))
+    for wy, wx in ((1.14, 1.00), (1.96, 0.61), (2.74, 0.22), (3.54, 1.00)):
         b.append(box(x + wx - 0.17, y + wy - 0.03, 0.35, 0.06, "#2b2f36"))
-    b += badge(x + 0.61, y + 0.5, 2, "") + [t(X(x + 0.61), Y(y + 4.87) + 22, "Bike Wheels", 13, INK, "middle", "bold")]
+    b += badge(x + 0.61, y + 0.5, 2, "") + [t(X(x + 0.61), Y(y + 4.82) + 22, "Bike Wheels", 13, INK, "middle", "bold")]
     # 3 Loop
     x, y = HOLES[3]
     b.append(box(x, y, 0.61, 3.32, "#5a5f69", "#3a3f4a"))
@@ -123,28 +127,32 @@ def plan():
                                               t(X(x + 0.41) + 48, Y(y + 1.4) + 17, "Board", 13, INK, "start", "bold")]
     # 6 Pipes: the L
     x, y = HOLES[6]
-    pts = [(0.3, 0), (2.52, 0), (2.52, 0.62), (0.62, 0.62), (0.62, 2.52), (0, 2.52), (0, 0.3)]
+    pts = [(0, 0), (2.42, 0), (2.42, 0.62), (0.62, 0.62), (0.62, 2.52), (0, 2.52)]
     b.append(f'<polygon points="{" ".join(f"{X(x+a):.1f},{Y(y+c):.1f}" for a, c in pts)}" fill="{GRASS}" stroke="{GRASS_D}" stroke-width="1.5"/>')
     b.append(box(x, y + 0.62, 0.62, 0.70, "#efe2cc", "#a88b5c"))
     b += badge(x + 0.31, y + 2.0, 6, "") + [t(X(x + 0.62) + 14, Y(y + 1.5), "Pipes", 13, INK, "start", "bold")]
-    # 7 Bridge
+    # 7 Bridge: one width; the floor shows on both sides of the bridge
     x, y = HOLES[7]
-    b.append(box(x + 0.71, y, 1.80, 1.30, WATER, WATER_D))
-    b.append(box(x, y + 0.24, 0.71, 0.82, GRASS, GRASS_D))
-    b.append(box(x + 2.51, y + 0.14, 1.11, 1.02, GRASS, GRASS_D))
-    b.append(box(x + 0.71, y + 0.55, 1.80, 0.20, "#9aa0ab", "#4a5263"))
-    b += badge(x + 0.35, y + 0.65, 7, "") + [t(X(x + 1.81), Y(y + 1.30) + 22, "Bridge", 13, INK, "middle", "bold")]
-    # 8 to come
+    b.append(box(x, y, 3.62, 0.82, "#cfd3d8", "#4a5263"))
+    b.append(box(x, y, 0.71, 0.82, GRASS, GRASS_D))
+    b.append(box(x + 2.51, y, 1.11, 0.82, GRASS, GRASS_D))
+    b.append(box(x + 0.71, y + 0.31, 1.80, 0.20, GRASS, GRASS_D))
+    b += badge(x + 0.35, y + 0.41, 7, "") + [t(X(x + 1.81), Y(y + 0.82) + 22, "Bridge", 13, INK, "middle", "bold")]
+    # 8 Midnight Pinball
     x, y = HOLES[8]
-    b.append(box(x, y, 3.0, 2.5, "none", "#8a8f9c", 'stroke-dasharray="8 6" stroke-width="2"'))
-    b += badge(x + 1.5, y + 1.0, 8, "Hole 8: space kept")
+    b.append(box(x, y, 0.82, 2.42, GRASS, "#1f3a6e", 'stroke-width="2.5"'))
+    for by, bx in ((.45, .56), (.54, .21), (.73, .66), (.80, .29), (1.62, .53), (1.69, .16), (1.88, .61), (1.97, .26)):
+        b.append(f'<circle cx="{X(x+bx):.1f}" cy="{Y(y+by):.1f}" r="{0.055*S:.1f}" fill="#e8463c"/>')
+    b += badge(x + 0.41, y + 1.21, 8, "") + [t(X(x + 0.82) + 6, Y(y + 1.2), "Midnight", 13, INK, "start", "bold"),
+                                              t(X(x + 0.82) + 6, Y(y + 1.2) + 17, "Pinball", 13, INK, "start", "bold")]
     # dimensions
     b.append(dim(X(0), Y(0) - 32, X(ROOM["main_w"]), Y(0) - 32, "15 m", -12, INK, size=14))
     b.append(dim(X(-ROOM["ht_w"]), Y(D) + 50, X(0), Y(D) + 50, "4.5 m", 13, INK, size=13))
     b.append(dim(X(-ROOM["ht_w"]) - 30, Y(0), X(-ROOM["ht_w"]) - 30, Y(D), f"≈ {D:.0f} m (estimated)", 14, EST, True, 13, side=-1))
     ly = Y(D) + 100
     notes = ["Claude’s proposal, not decided: it follows the team’s 15 Dec plan, with about 1 m round each hole and every door kept clear.",
-             "Measured: 15 m and 4.5 m across. Estimated: the rooms’ depth (≈ 14 m) and the stage. Tape the depth before setting up."]
+             "Measured: 15 m and 4.5 m across. Estimated: the rooms’ depth (≈ 14 m) and the stage. Tape the depth before setting up.",
+             "The holes are drawn at the simple version’s sizes (22 Dec). The team’s own plan had hole 8 in the External Meeting Room; here it’s in the main room."]
     for i, s in enumerate(notes):
         b.append(t(40, ly + i * 22, s, 14, INK2))
     return wrap_svg(W, H, "Course floor plan", b), W, H

@@ -579,7 +579,7 @@ def flats(h,start,end):
                 txt(x,yy,i+1,9.6,'n')
                 txt(x+16,yy,'Ø'+str(k['d']),10,'s')
                 txt(x+56,yy,f"{k['u']} / {600-k['v']}",10.5)
-        note(end-35,'Stop before drilling. Four Ø21 holes overlap F and G. Check the 210 and 390 positions.',25)
+        note(end-35,'Measure the Ø21 holes from the edges shown. They clear F and G by about 110.',25)
     if h==5:
         ww=(BW-34)/3
         for i,(l,t) in enumerate([('A','Ramp'),('C','Back board'),('D','Ramp sides')]):
@@ -733,7 +733,7 @@ instructions={
    'Box 2 uses B and two D. Set F at 24, 194, 884 and 1568 from the notched end.',
    'Measure to the near face of each F. Face the notches together. Keep both cutouts.',
    'Fix an E across each outer end. Leave the joint open.'],
-4:['Before cutting, check the four Ø21 holes at 210 or 390 against F and G.',
+4:['Cut all holes in A, B and C first. They clear F and G.',
    'Fix G from below each deck. Set its aisle face 90 from the wall on each side.',
    'Make three boxes in order A, B, C. Use three H and two D per box.',
    'Lay F on each G against D. Screw down and through D. Fit E at both outer ends.'],
@@ -964,7 +964,7 @@ team_rows={
    ('2 funnel boards','60 × 10 each','Trim to fit from the rails at 105 to the mouth of the loop at 150.'),
    ('Road paint and felt','','Fit foam at the end.'),
    ('Cup and 2 flat steel plates','See hole 1 for cup','')],
-4:[('6 poles','Ø2 tube, 35 long','Check the bench clearance first. The poles go through the holes to the floor.'),
+4:[('6 poles','Ø2 tube, 35 long','The poles go through the holes to the floor.'),
    ('6 wood blocks','About 9 × 9 × 7\nØ2.1 hole','Cut from a fence post. Screw one under the deck at each pole. The 1.2 cm plywood alone will not hold a pole if it gets knocked.'),
    ('7 printed passengers','','Choose their places in the play test. Then screw them down.'),
    ('Floor and wall vinyl, seat covers','','Leave the seat covers off if time is short.'),
@@ -1018,7 +1018,7 @@ def team_page(h,n):
     y=375
     if h==4:
         txt(M,346,'Passenger positions are provisional. Choose them in the play test.',10.4,'s',grey)
-        note(355,'Before cutting, check the four Ø2.1 holes on the bench edges. The poles would hit the benches.',25)
+        note(355,'The four Ø2.1 holes near the benches clear them by about 11 cm.',25)
         y=402
     if h==8:
         txt(M,350,'Provisional layout. Test the bumper positions with loose posts.',10.8,'s',grey)

@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""One page to turn every hole round in 3D: the bare wood, the exploded frame, and the finished hole with the real print models.
+
+    pip install -r tools/requirements-3d.txt
+    python3 tools/make_3d_viewer.py
+
+Writes for-the-carpenter/skeleton/3d-viewer.html: one file, no internet or installs needed, works on a phone.
+The wood comes from make_skeleton_model.py, the simple add-ons from make_skeleton_pack.py, and the printed parts from the
+tools that make the print files (the statue from its 3MF files), so nothing here is drawn by hand. mm, z up.
+"""
+import base64, json, math, os, sys
+
+import manifold3d as mf
+import numpy as np
+import trimesh
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_skeleton_model as M     # noqa: E402
+import make_skeleton_pack as K      # noqa: E402
+import make_hole02_print as P2      # noqa: E402
+import make_hole03_print as P3      # noqa: E402
+import make_hole04_print as P4      # noqa: E402
+import make_hole07_print as P7      # noqa: E402
+
+OUT = os.path.join(M.OUT, "3d-viewer.html")
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "3d_viewer_page.html")
+STATUE = os.path.join(M.ROOT, "holes", "01-statue-of-liberty", "statue", "kracken-60cm", "liberty-kracken-60cm-{}.3mf")
+PLY, TEAL, GOLD, RED, STONE = (0.87, 0.74, 0.55), (0.44, 0.66, 0.59), (0.95, 0.75, 0.24), (0.84, 0.28, 0.25), (0.70, 0.66, 0.59)
+CLOTH = dict(R1=(0.88, 0.48, 0.25), R2=(0.31, 0.47, 0.65), R3=(0.69, 0.48, 0.63), W1=(0.35, 0.63, 0.31), D1=(0.93, 0.79, 0.28), S1=(0.88, 0.34, 0.35), S2=(0.46, 0.72, 0.70))
+
+
+# ------------------------------------------------------------------ meshes
+def of_solid(s):
+    """A Solid (outline pushed out along N) as vertices and triangles."""
+    rings = [np.asarray(s.outline, float)] + [np.asarray(c, float) for c in s.cuts]
+    body = mf.CrossSection([rings[0]], mf.FillRule.NonZero)
+    if body.area() == 0:
+        body = mf.CrossSection([rings[0][::-1]], mf.FillRule.NonZero)
+    for c in rings[1:]:
+        cut = mf.CrossSection([c], mf.FillRule.NonZero)
+        body -= cut if cut.area() else mf.CrossSection([c[::-1]], mf.FillRule.NonZero)
+    m = body.extrude(s.t).to_mesh()
+    v = np.asarray(m.vert_properties)[:, :3]
+    f = np.asarray(m.tri_verts)
+    w = s.o + v[:, :1] * s.U + v[:, 1:2] * s.V + v[:, 2:3] * s.N
+    if np.dot(np.cross(s.U, s.V), s.N) < 0:
+        f = f[:, ::-1]
+    return w, f
+
+
+def of_man(m, tol=0.0):
+    if tol:
+        m = m.simplify(tol)
+    q = m.to_mesh()
+    return np.asarray(q.vert_properties)[:, :3], np.asarray(q.tri_verts)
+
+
+def edges(v, f, deg=24):
+    t = trimesh.Trimesh(v, f, process=True)
+    sharp = t.face_adjacency_edges[t.face_adjacency_angles > math.radians(deg)]
+    return t.vertices[sharp].reshape(-1, 3)
+
+
+def part(name, vf, rgb, kind, smooth=False, push=(0, 0, 0), letter="", size="", lines=True):
+    """16-bit positions in the part's own box: small, and within 0.05 mm here."""
+    v, f = vf
+    lo, hi = v.min(0), v.max(0)
+    span = np.maximum(hi - lo, 1e-3)
+    q = lambda p: base64.b64encode(np.round((p - lo) / span * 65535).clip(0, 65535).astype("<u2").tobytes()).decode()
+    assert len(v) < 2 ** 32
+    e = edges(v, f) if lines else np.zeros((0, 3))
+    return dict(n=name, c=[round(x, 3) for x in rgb], k=kind, s=int(smooth), p=[round(float(x), 1) for x in push], l=letter, z=size,
+                lo=[round(float(x), 3) for x in lo], sp=[round(float(x), 3) for x in span], v=q(v), i=base64.b64encode(f.astype("<u4").tobytes()).decode(), e=q(e) if len(e) else "")
+
+
+# ------------------------------------------------------------------ the printed parts, put together
+def mid(cs):
+    x0, y0, x1, y1 = cs.bounds()
+    return np.array([(x0 + x1) / 2, (y0 + y1) / 2])
+
+
+def match(fixed, moving, guess, step=1.6):
+    """The (x, y) shift that lays one cut face best on the other."""
+    d = np.array(guess, float)
+    while step > 0.04:
+        tries = [d + step * np.array([i, j]) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+        best = max(tries, key=lambda t: ((fixed ^ moving.translate(tuple(t))).area(), -abs(t - d).sum()))
+        if np.allclose(best, d):
+            step /= 2
+        d = best
+    return d
+
+
+def load(path):
+    t = trimesh.load(path)
+    t = t.to_geometry() if hasattr(t, "to_geometry") else t
+    t.merge_vertices()
+    return mf.Manifold(mf.Mesh(np.asarray(t.vertices, np.float32), np.asarray(t.faces, np.uint32)))
+
+
+def statue():
+    """The three print files stacked back into one figure (the plates spread them out), base centred on (0, 0), facing the tee."""
+    low, upper, top = (load(STATUE.format(n)) for n in ("1-bottom", "2-top", "3-flame"))
+    H = low.bounding_box()[5]
+    body, tip = sorted(upper.decompose(), key=lambda m: -m.volume())[:2]
+    d = -mid(low.slice(3))
+    low = low.translate((*d, 0))
+    face, under = low.slice(H - 0.3), body.slice(0.3)
+    d = match(face, under, mid(face) - mid(under))
+    body = body.translate((*d, H))
+    assert (face ^ under.translate(tuple(d))).area() > 0.97 * face.area()
+    # the tablet's lower corner was printed upside down: turn it back and hang it under the rest of the tablet
+    tip = tip.rotate((180, 0, 0))
+    lid, gap = tip.slice(tip.bounding_box()[5] - 0.3), max((under.translate(tuple(d)) - face.offset(1.5)).decompose(), key=lambda c: c.area())
+    t = match(gap, lid, mid(gap) - mid(lid))
+    tip = tip.translate((*t, H - tip.bounding_box()[5]))
+    assert (gap ^ lid.translate(tuple(t))).area() > 0.8 * gap.area()
+    body += tip
+    zt = body.bounding_box()[5]
+    a, b = body.slice(zt - 0.3), top.slice(0.3)
+    top = top.translate((*match(a, b, mid(a) - mid(b)), zt))
+    return (low + body).rotate((0, 0, -90)), top.rotate((0, 0, -90))
+
+
+def loop():
+    e, mid = P3.P["phi"], (P3.P["phi"] + 180) / 2
+    B, Q1, Q2 = P3.base_half(), P3.arc(e, mid, ((1, 1), (1, 1))), P3.arc(mid, 180, ((-1, -1), (-1, 1)))
+    return P3.pk.union([B, Q1, Q2, P3.turned(Q2), P3.turned(Q1), P3.turned(B)])
+
+
+def tower():
+    return P7.pk.union([m for _, m in P7.tower()])
+
+
+def passengers():
+    """{id: (figure on the car's floor at its own spot in the car, plain figure)}; the car's floor is z = 0, y + = left."""
+    out = {}
+    for fid, _, x0, x1, y0, y1, _ in P4.CAST:
+        cx, cy = (x0 + x1) * 5, (y0 + y1) * 5
+        if fid[0] == "R":
+            near = min(P4.B["poles"], key=lambda p: (p[0] * 10 - cx) ** 2 + (p[1] * 10 - cy) ** 2)
+            arm = 1 if near[1] * 10 > cy else -1
+            m = P4.rider(fid, dict(R1="headphones", R2="beanie", R3="beret")[fid], arm)
+            out[fid] = (m.translate((near[0] * 10, near[1] * 10 - arm * 50, 0)), m)
+        elif fid[0] == "S":
+            a, b = P4.sitter(fid, "bun" if fid == "S1" else "headphones", fid == "S2")
+            m = a + b.translate((0, 0, P4.SEAT_TOP))
+            out[fid] = ((m if cy > 0 else m.rotate((0, 0, 180))).translate((cx, 210 if cy > 0 else -210, 0)), m)
+        else:
+            m = P4.walker() if fid == "W1" else P4.doorway()
+            out[fid] = (m.translate((cx, cy, 0)), m)
+    return out
+
+
+# ------------------------------------------------------------------ the scenes
+def wood(h, P):
+    shift = {6: {"Tee box": (-620, 0, 0), "Tunnel box": (0, 0, 0), "Green 1": (620, 0, 0), "Green 2": (620, -620, 0)}}.get(h)
+    out = []
+    for p in P:
+        off = shift[p.box] if shift else (K.GAPS[h].get(p.box, 0), 0, 0) if h in K.GAPS else ((int(p.box[-1]) - 1) * 620, 0, 0)
+        out.append(part(p.kind, of_solid(K.of_piece(p)), PLY, "w", push=[a + b for a, b in zip(p.push, off)], letter=p.letter,
+                        size=f"{max(p.L, p.W)} × {min(p.L, p.W)} mm"))
+    return out
+
+
+def add_ons(h, P, R):
+    """The team's parts: simple shapes from the team copy, with every printed part swapped for its real model."""
+    S = K.dressed(h, P)
+    paint = [[round(x, 3) for x in (s.rgb or PLY)] for s in S[:len(P)]]
+    rest = S[len(P):]
+    if h == 1:
+        rest = rest[:-6]                                     # keep the felt, grass and pipe; the blocky statue goes
+    if h == 3:
+        rest = [s for s in rest if s.rgb != (0.86, 0.27, 0.25)]
+    if h == 4:
+        rest = [s for s in rest if s.t != 6 and (s.t in (1, 350))]
+    if h == 7:
+        rest = [s for s in rest if s.t == 8]
+    out = [part("Add-on", of_solid(s), s.rgb or PLY, "a") for s in rest]
+    man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
+    if h == 1:
+        man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200)), TEAL, 0, True)
+        man("Flame, printed", R["statue"][1].translate((2850, 0, 200)), GOLD, 0, True)
+    if h == 3:
+        man("Loop, printed", R["loop"].translate((1720, 0, 100)), RED, 0.05)
+    if h == 4:
+        for fid, (m, _) in R["people"].items():
+            man("Passenger, printed", m.translate((0, 0, 100)), CLOTH[fid], 0.35, True)
+        for x, y in P4.B["poles"]:
+            man("Pole cap, printed", P4.pole_cap().rotate((180, 0, 0)).translate((x * 10, y * 10, 355)), (0.45, 0.47, 0.5), 0.1)
+            man("Pole flange, printed", P4.flange().translate((x * 10, y * 10, 101)), (0.45, 0.47, 0.5), 0.1)
+        for x0, x1 in P4.seat_runs():
+            n = int((x1 - x0) * 10 // 306)
+            seats, L = (4, 306) if n else (2, 153)
+            n = max(n, 1)
+            for i in range(n):
+                x = (x0 + x1) * 5 - n * L / 2 + i * L
+                c = P4.seat_cover(seats)
+                b = c.bounding_box()
+                c = c.translate((-b[0], -b[1], -b[2]))
+                for s in (1, -1):
+                    q = c.translate((x, 212, 200)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200))
+                    man("Seat cover, printed", q, (0.23, 0.43, 0.71), 0.15)
+    if h == 7:
+        for x in (640, 2560):
+            man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, 100)), STONE, 0.05)
+    return out, paint
+
+
+def main():
+    H = M.collect()
+    R = dict(statue=[m.simplify(0.25) for m in statue()], loop=loop(), tower=tower(), people=passengers())
+    scenes = []
+    for h, P in H.items():
+        add, paint = add_ons(h, P, R)
+        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=paint, parts=wood(h, P) + add))
+    one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
+    show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
+    show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
+    show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters.", [one("Loop", R["loop"], RED)])
+    row, x = [], 0
+    for fid, (_, m) in R["people"].items():
+        b = m.bounding_box()
+        row.append(one("Passenger " + fid, m.rotate((0, 0, 90)).translate((x, 0, 0)), CLOTH[fid], 0.35, True))
+        x += 190
+    show("Passengers", "Hole 4. Seven figures, about 28 cm standing. The two seated ones are shown without their bench.", row)
+    show("Bridge tower", "Hole 7. Print two. 36 cm wide, 46 cm above the deck, five pieces each.", [one("Tower", R["tower"], STONE)])
+    show("Small parts", "Hole 4: a seat cover, a pole cap and a flange. Hole 2: a wheel filler (made again once the real wheels are measured).",
+         [one("Seat cover", P4.seat_cover(4), (0.23, 0.43, 0.71)), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
+          one("Flange", P4.flange().translate((140, -70, 0)), (0.45, 0.47, 0.5)), one("Wheel filler", FILL().translate((230, -90, 0)), (0.35, 0.36, 0.4))])
+    html = open(PAGE, encoding="utf-8").read().replace("/*DATA*/null", json.dumps(scenes, separators=(",", ":")))
+    open(OUT, "w", encoding="utf-8").write(html)
+    print(f"{OUT}: {os.path.getsize(OUT) / 1e6:.1f} MB,", {s["t"]: len(s["parts"]) for s in scenes})
+
+
+def FILL():
+    m = P2.filler(*(P2.H2[k] * 10 for k in ("wheel_d", "wheel_t", "rail_gap")))[0]
+    b = m.bounding_box()
+    return m.translate((-b[0], -b[1], -b[2]))
+
+
+if __name__ == "__main__":
+    main()

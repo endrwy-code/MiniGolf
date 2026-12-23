@@ -21,6 +21,7 @@ TOOLS = os.path.join(ROOT, "tools")
 # Drawing tools in the order they must run (hole tools first, then what combines them). A new tool not listed here
 # runs before make_floorplan. Not re-run by the check: make_statue and the make_holeNN_print tools (they need
 # tools/requirements-3d.txt, and are slow: re-run them by hand when their hole's sizes change),
+# make_3d_viewer (needs tools/requirements-3d.txt too), make_print_manuals (needs Windows fonts),
 # video_sheets (needs the Kulnari videos), hole05_board_sim (a 3-minute simulation, no drawing) and
 # make_all_drawings (prints today's date, so it never matches; re-run it by hand before printing the bundle).
 ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole03_sheet", "make_hole04_build", "make_hole04_people",
@@ -29,7 +30,7 @@ ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole03_sheet", "make_ho
          "make_hole10_sheet", "make_hole10_template",
          "make_floorplan", "make_combined_cut_list", "make_skeleton_model", "make_skeleton_pack", "make_colour_order", "make_cutter_sheets", "make_cutter_shapes",
          "make_cut_list_by_hole", "make_rev10_pdf", "make_cut_list", "make_simple_plans", "make_all_drawings"]
-NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole07_print", "video_sheets", "hole05_board_sim", "make_all_drawings", "check"}
+NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole07_print", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "make_all_drawings", "check"}
 # Tools that read other tools' output files rather than importing them: re-run them after those.
 READS_OUTPUT_OF = {"make_rev10_pdf": {"make_combined_cut_list", "make_cutter_sheets", "make_cutter_shapes"},
                    "make_cut_list_by_hole": {"make_combined_cut_list", "make_colour_order", "make_cutter_shapes"}}

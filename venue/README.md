@@ -17,4 +17,4 @@ Confirmed by a team member on 15 Dec. Golf goes in **the main room** (the one wi
 
 - **Axes on the plan:** metres, with x across the main room from the HeartTots wall and y from the stage-end wall toward the entrance.
 - **Open:** is the External Meeting Room in? Do other activities share these rooms? What are the venue's fire rules for foam (XPS burns) and artificial turf?
-- `floor-plan.png`: every hole placed to scale (Claude's proposal, 17 Dec, not decided). Made by `tools/make_floorplan.py`: change a position there and re-run.
+- `floor-plan.png`: every hole placed to scale (Claude's proposal, 17 Dec, not decided; redrawn 23 Dec at the simple version's sizes). Made by `tools/make_floorplan.py`: change a position there and re-run.

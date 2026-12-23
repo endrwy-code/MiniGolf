@@ -7,7 +7,11 @@
 - [Carpenter, 18 pages](print/Mini-Golf-Carpenter.pdf) — Print page 1 separately, then pages 2–18 double-sided so Cut faces Build.
 - [Team, 26 pages](print/Mini-Golf-Team.pdf) — Print pages 1–2 together, then each three-page hole as a separate double-sided job.
 
-Before cutting hole 4, check the four Ø21 mm holes that overlap the bench edges. Dry-fit the ramp supports on holes 1, 5 and 6.
+Dry-fit the ramp supports on holes 1, 5 and 6. (23 Dec: a first print warned that four of hole 4's Ø21 mm holes run into the benches. That was a misreading: they clear them by 11 cm. If you printed pages 9–10 of the carpenter's copy, or 12–14 of the team's, before this, print them again.)
+
+## See it in 3D
+
+[`3d-viewer.html`](3d-viewer.html): download it and open it in any browser, phone included. Every hole finished, as bare wood, or pulled apart with its letters; plus the real 3D-print models. Tap a piece for its size. Made by `tools/make_3d_viewer.py`.
 
 Run `python tools/make_print_manuals.py` from the repository root on Windows to rebuild and verify both PDFs. The generator uses `skeleton-parts.json` and the original `MiniGolf-Team-Copy.pdf` in this folder.
 

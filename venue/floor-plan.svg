@@ -55,27 +55,29 @@
 <text x="556.6" y="958.0" font-size="13" fill="#4a5263" text-anchor="middle" font-weight="normal" >entrance</text>
 <text x="240.5" y="108.0" font-size="14" fill="#1d2433" text-anchor="middle" font-weight="bold" >HeartTots Room</text>
 <text x="985.8" y="958.0" font-size="14" fill="#1d2433" text-anchor="middle" font-weight="bold" >Main room</text>
-<rect x="904.6" y="284.7" width="301.0" height="187.9" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
-<rect x="695.8" y="305.6" width="163.6" height="375.3" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
+<rect x="904.6" y="294.0" width="304.5" height="185.6" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
+<rect x="695.8" y="305.6" width="163.6" height="372.4" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
 <rect x="510.2" y="305.6" width="128.2" height="285.4" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
 <rect x="150.6" y="131.6" width="128.8" height="302.8" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
 <rect x="170.9" y="738.3" width="140.4" height="193.7" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
-<rect x="411.6" y="601.4" width="239.0" height="239.0" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
-<rect x="904.6" y="497.0" width="302.8" height="168.2" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
-<rect x="951.0" y="370.0" width="130.5" height="36.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
-<circle cx="1111.7" cy="388.0" r="47.6" fill="#7fb8e6" stroke="#2f6fa8"/>
-<circle cx="1111.7" cy="388.0" r="34.8" fill="#6fb35a" stroke="#3f7f32"/>
-<circle cx="1009.0" cy="388.0" r="15" fill="#1d2433"/>
-<text x="1009.0" y="393.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
-<text x="1009.0" y="364.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Statue of Liberty</text>
-<rect x="742.2" y="352.0" width="70.8" height="282.5" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
-<rect x="742.8" y="415.2" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
-<rect x="767.7" y="463.4" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
-<rect x="792.7" y="509.8" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
-<rect x="742.8" y="556.2" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
+<rect x="411.6" y="601.4" width="233.2" height="239.0" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
+<rect x="904.6" y="497.0" width="302.8" height="140.4" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
+<rect x="684.2" y="679.7" width="140.4" height="233.2" rx="14" fill="#eef4ea" stroke="#c9dcc0" stroke-dasharray="5 4"/>
+<polygon points="1094.3,340.4 1138.3,340.4 1162.7,364.8 1162.7,408.8 1138.3,433.2 1094.3,433.2 1069.9,408.8 1069.9,364.8" fill="#7fb8e6" stroke="#2f6fa8"/>
+<polygon points="1098.9,352.0 1133.7,352.0 1151.1,369.4 1151.1,404.2 1133.7,421.6 1098.9,421.6 1081.5,404.2 1081.5,369.4" fill="#6fb35a" stroke="#3f7f32"/>
+<rect x="951.0" y="368.8" width="130.5" height="36.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
+<circle cx="1116.3" cy="386.8" r="4.6" fill="#6fa898" stroke="#1d2433"/>
+<circle cx="1009.0" cy="386.8" r="15" fill="#1d2433"/>
+<text x="1009.0" y="392.3" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >1</text>
+<text x="1009.0" y="362.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Statue of Liberty</text>
+<rect x="742.2" y="352.0" width="70.8" height="279.6" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
+<rect x="790.3" y="416.4" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
+<rect x="767.7" y="463.9" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
+<rect x="745.1" y="509.2" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
+<rect x="790.3" y="555.6" width="20.3" height="3.5" fill="#2b2f36" stroke="none" stroke-width="1.5" />
 <circle cx="777.6" cy="381.0" r="15" fill="#1d2433"/>
 <text x="777.6" y="386.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >2</text>
-<text x="777.6" y="656.5" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Bike Wheels</text>
+<text x="777.6" y="653.6" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Bike Wheels</text>
 <rect x="556.6" y="352.0" width="35.4" height="192.6" fill="#5a5f69" stroke="#3a3f4a" stroke-width="1.5" />
 <circle cx="574.3" cy="381.0" r="15" fill="#1d2433"/>
 <text x="574.3" y="386.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >3</text>
@@ -90,22 +92,31 @@
 <text x="241.1" y="816.3" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >5</text>
 <text x="289.1" y="865.9" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Arcade</text>
 <text x="289.1" y="882.9" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Board</text>
-<polygon points="475.4,647.8 604.2,647.8 604.2,683.8 494.0,683.8 494.0,794.0 458.0,794.0 458.0,665.2" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5"/>
+<polygon points="458.0,647.8 598.4,647.8 598.4,683.8 494.0,683.8 494.0,794.0 458.0,794.0" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5"/>
 <rect x="458.0" y="683.8" width="36.0" height="40.6" fill="#efe2cc" stroke="#a88b5c" stroke-width="1.5" />
 <circle cx="476.0" cy="763.8" r="15" fill="#1d2433"/>
 <text x="476.0" y="769.3" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >6</text>
 <text x="508.0" y="734.8" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Pipes</text>
-<rect x="992.2" y="543.4" width="104.4" height="75.4" fill="#7fb8e6" stroke="#2f6fa8" stroke-width="1.5" />
-<rect x="951.0" y="557.3" width="41.2" height="47.6" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
-<rect x="1096.6" y="551.5" width="64.4" height="59.2" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
-<rect x="992.2" y="575.3" width="104.4" height="11.6" fill="#9aa0ab" stroke="#4a5263" stroke-width="1.5" />
-<circle cx="971.3" cy="581.1" r="15" fill="#1d2433"/>
-<text x="971.3" y="586.6" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >7</text>
-<text x="1056.0" y="640.8" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Bridge</text>
-<rect x="661.0" y="700.0" width="174.0" height="145.0" fill="none" stroke="#8a8f9c" stroke-width="1.5" stroke-dasharray="8 6" stroke-width="2"/>
-<circle cx="748.0" cy="758.0" r="15" fill="#1d2433"/>
-<text x="748.0" y="763.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >8</text>
-<text x="748.0" y="792.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Hole 8: space kept</text>
+<rect x="951.0" y="543.4" width="210.0" height="47.6" fill="#cfd3d8" stroke="#4a5263" stroke-width="1.5" />
+<rect x="951.0" y="543.4" width="41.2" height="47.6" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
+<rect x="1096.6" y="543.4" width="64.4" height="47.6" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
+<rect x="992.2" y="561.4" width="104.4" height="11.6" fill="#6fb35a" stroke="#3f7f32" stroke-width="1.5" />
+<circle cx="971.3" cy="567.2" r="15" fill="#1d2433"/>
+<text x="971.3" y="572.7" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >7</text>
+<text x="1056.0" y="613.0" font-size="13" fill="#1d2433" text-anchor="middle" font-weight="bold" >Bridge</text>
+<rect x="730.6" y="726.1" width="47.6" height="140.4" fill="#6fb35a" stroke="#1f3a6e" stroke-width="1.5" stroke-width="2.5"/>
+<circle cx="763.1" cy="752.2" r="3.2" fill="#e8463c"/>
+<circle cx="742.8" cy="757.4" r="3.2" fill="#e8463c"/>
+<circle cx="768.9" cy="768.4" r="3.2" fill="#e8463c"/>
+<circle cx="747.4" cy="772.5" r="3.2" fill="#e8463c"/>
+<circle cx="761.3" cy="820.1" r="3.2" fill="#e8463c"/>
+<circle cx="739.9" cy="824.1" r="3.2" fill="#e8463c"/>
+<circle cx="766.0" cy="835.1" r="3.2" fill="#e8463c"/>
+<circle cx="745.7" cy="840.4" r="3.2" fill="#e8463c"/>
+<circle cx="754.4" cy="796.3" r="15" fill="#1d2433"/>
+<text x="754.4" y="801.8" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold" >8</text>
+<text x="784.2" y="795.7" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Midnight</text>
+<text x="784.2" y="812.7" font-size="13" fill="#1d2433" text-anchor="start" font-weight="bold" >Pinball</text>
 <line x1="371.0" y1="88.0" x2="1241.0" y2="88.0" stroke="#1d2433" stroke-width="1.2"/>
 <line x1="371.0" y1="83.0" x2="371.0" y2="93.0" stroke="#1d2433" stroke-width="1.2"/>
 <line x1="1241.0" y1="83.0" x2="1241.0" y2="93.0" stroke="#1d2433" stroke-width="1.2"/>
@@ -120,4 +131,5 @@
 <text x="94.0" y="526.0" font-size="13" fill="#b0552e" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.0 94.0 526.0)" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">≈ 14 m (estimated)</text>
 <text x="40.0" y="1032.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Claude’s proposal, not decided: it follows the team’s 15 Dec plan, with about 1 m round each hole and every door kept clear.</text>
 <text x="40.0" y="1054.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >Measured: 15 m and 4.5 m across. Estimated: the rooms’ depth (≈ 14 m) and the stage. Tape the depth before setting up.</text>
+<text x="40.0" y="1076.0" font-size="14" fill="#4a5263" text-anchor="start" font-weight="normal" >The holes are drawn at the simple version’s sizes (22 Dec). The team’s own plan had hole 8 in the External Meeting Room; here it’s in the main room.</text>
 </svg>

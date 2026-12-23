@@ -1,12 +1,12 @@
-# STATUS: the source of truth (updated Tue 22 Dec 2026)
+# STATUS: the source of truth (updated Wed 23 Dec 2026)
 
-**For the carpenter: the simple version (22 Dec), wood only.** Carpenters turned the old plans down as too much work this late, so the team cut them back to the bare wooden shape. **Give them one file: [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf)** (mm, two pages a hole). Ours is [`MiniGolf-Team-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Team-Copy.pdf), which adds what we fit ourselves. What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
+**For the carpenter: the simple version (22 Dec), wood only.** Carpenters turned the old plans down as too much work this late, so the team cut them back to the bare wooden shape. **Give them one file: [`print/Mini-Golf-Carpenter.pdf`](for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf)** (23 Dec, 18 pages, mm). Ours is [`print/Mini-Golf-Team.pdf`](for-the-carpenter/skeleton/print/Mini-Golf-Team.pdf) (26 pages), which adds what we fit ourselves. **See every hole in 3D: [`3d-viewer.html`](for-the-carpenter/skeleton/3d-viewer.html)** (download, open in a browser). What it is and why: [`for-the-carpenter/skeleton/`](for-the-carpenter/skeleton/README.md).
 - **163 pieces instead of 360,** one thickness (12 mm), **20 sheets, S$474.80.** Each hole has its own sheets, so different carpenters can take different holes.
 - **Nothing waits any more:** the wheel slots and the loop's notch are cut now, the bridge needs no grass measurement, and hole 8's frame needs no mock-up.
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
 - **Checked by a second reviewer (22 Dec): no blockers;** its fixes are in. On paper only: nothing is built or load-tested.
 - **Hole 6 has no pipes now (team, 22 Dec).** Its play is new and untested.
-- **The manual in GPT-6.3 Astra (team's choice):** the prompt and the files to attach are in [`ASTRA-PROMPT.md`](for-the-carpenter/skeleton/ASTRA-PROMPT.md).
+- **The print manuals are the Astra versions (23 Dec),** checked against the cut list; made from [`ASTRA-PROMPT.md`](for-the-carpenter/skeleton/ASTRA-PROMPT.md). [Claude's first copies](for-the-carpenter/skeleton/README.md) hold the same sizes.
 
 **For the printer: every print file is ready (22 Dec), in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the bridge towers, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. In all ≈ 107 h (test slice), and about 156 h are left before Tuesday's play test, so **start the loop tonight.** Only hole 2's fillers wait, for the real wheels.
 
@@ -16,7 +16,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 **How to keep it current:** when something happens in real life (wood bought, a sheet cut, the statue printed, a hole built, a receipt paid), tell Claude in any session, for example "hole 1 wood bought, S$59". Claude ticks the board, the to-do list and the spend, and pushes to `main`. You can also edit this file on GitHub. **Nothing counts as done until it's ticked here.**
 
-## Countdown: 9 days to go
+## Countdown: 8 days to go
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
@@ -80,7 +80,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Measure the External Meeting Room (the deck puts hole 8 there; not measured): it needs 242 × 82 for the frame, the sign at the cup end, and room to stand and swing along both sides | | Sat 19 |
 | ✅ | Holes 3, 4 and 7 released to the cutter before the loop test (22 Dec). The risk taken: about one sheet (S$23.74) wasted if hole 3 is dropped | | |
 | ✅ | ~~Give the cutter the three later cuts~~ Not needed: in the simple version nothing waits (22 Dec) | | |
-| ⬜ | **Send the simple version to the carpenters** (`for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf`). Ask each: which holes can you finish, by when, for how much? And has anyone cut from an old list? | | Tue 22 |
+| ⬜ | **Send the simple version to the carpenters** (`for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf`). Ask each: which holes can you finish, by when, for how much? And has anyone cut from an old list? | | Tue 22 |
 | ⬜ | Hole 6 without pipes: a new name, and a play test of the three mouths | | Tue 29 |
 | ⬜ | Hole 8: try loose posts, the ramp and the wedges on the finished frame, slow and firm putts, before fixing any (the frame no longer waits, 22 Dec) | | Mon 28 |
 | ✅ | OK hole 6's build (17 Dec) | | |
@@ -91,7 +91,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the hole that stays from 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
-| 🟡 | Room layout: Claude's proposal drawn 17 Dec (`venue/floor-plan.png`, follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
+| 🟡 | Room layout: Claude's proposal (`venue/floor-plan.png`, 17 Dec, redrawn 23 Dec at the simple version's sizes with hole 8 in the main room; follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
 
 ### Buying
@@ -241,8 +241,8 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
 
 ## Open questions for the whole course (the to-do list tracks the actions)
 
-1. **The room layout.** Claude's proposal (17 Dec, not decided): `venue/floor-plan.png` (made by `tools/make_floorplan.py`). Holes 4 and 5 in the HeartTots Room, the rest in the main room, a 3 × 2.5 m space kept for hole 8, about 1 m round each hole, doors clear.
-   - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 2.5 × 2.5 (round 4), hole 7 ≈ 3.6 × 1.3 plus standing room.
+1. **The room layout.** Claude's proposal (17 Dec, not decided): `venue/floor-plan.png` (made by `tools/make_floorplan.py`). Holes 4 and 5 in the HeartTots Room, the rest in the main room, hole 8 near the entrance (the deck had it in the External Meeting Room), about 1 m round each hole, doors clear.
+   - Rough footprints with standing room: hole 1 ≈ 3.6 × 1.6 m, hole 2 ≈ 6.1 × 2.8, hole 5 ≈ 3.5 × 2.8, hole 6 ≈ 2.5 × 2.5 (round 4), hole 7 ≈ 3.6 × 0.8 plus standing room.
    - The floor for golf is ≈ 150–170 m², and the room's depth is still an estimate (tape it).
 2. **Course rules still open:**
    - a stroke cap;
