@@ -14,7 +14,7 @@
 
 ## See it in 3D
 
-[`3d-viewer.html`](3d-viewer.html): download it and open it in any browser, phone included. Every hole finished, as bare wood, or pulled apart with its letters; plus the real 3D-print models. Tap a piece for its size. Made by `tools/make_3d_viewer.py`.
+[`3d-viewer.html`](3d-viewer.html): download it and open it in any browser, phone included. Every hole finished, as bare wood, or pulled apart with its letters; plus the real 3D-print models. Tap a piece for its size. Made by `tools/make_3d_viewer.py`. "Pull apart" works on the finished view too (23 Dec). Also a Claude artifact, private to the account that made it until shared: [Mini golf in 3D](https://claude.ai/artifact/Kq2wbFZESjnrgoaRnWjSjs); update it whenever this file is rebuilt.
 
 
 ## Source files
