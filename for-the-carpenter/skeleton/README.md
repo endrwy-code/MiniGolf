@@ -2,6 +2,17 @@
 
 **This replaces every earlier cutting list and manual.** The carpenter builds 163 plain pieces instead of 360, all 12 mm plywood, 20 sheets. The team fits everything else.
 
+## A4 print copies
+
+- [Carpenter, 18 pages](print/Mini-Golf-Carpenter.pdf) — Print page 1 separately, then pages 2–18 double-sided so Cut faces Build.
+- [Team, 26 pages](print/Mini-Golf-Team.pdf) — Print pages 1–2 together, then each three-page hole as a separate double-sided job.
+
+Before cutting hole 4, check the four Ø21 mm holes that overlap the bench edges. Dry-fit the ramp supports on holes 1, 5 and 6.
+
+Run `python tools/make_print_manuals.py` from the repository root on Windows to rebuild and verify both PDFs. The generator uses `skeleton-parts.json` and the original `MiniGolf-Team-Copy.pdf` in this folder.
+
+## Source files
+
 | For | File |
 |---|---|
 | **The carpenter** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): wood only, in mm. Two pages a hole: cut, then build |
