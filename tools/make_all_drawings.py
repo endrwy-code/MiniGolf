@@ -48,6 +48,9 @@ DRAWINGS = [
     ("10 Quarter pipe", "Round 1: Claude's reading", "holes/10-quarter-pipe/plan.png", "Round 1: keep or drop still open"),
     ("10 Quarter pipe", "Rib template", "holes/10-quarter-pipe/rib-template.png", "Full size on A4: holes/10-quarter-pipe/rib-template-A4.pdf"),
 ]
+# The carpenter builds the simple version (22 Dec). Every earlier plan and cutting diagram of holes 1-8 says so on its own page.
+DRAWINGS = [(h, d, p, "EARLIER VERSION, before 22 Dec: don't cut from this") if h[0] in "1234567H" or "cutting" in p and h[0] == "8" else (h, d, p, s)
+            for h, d, p, s in DRAWINGS]
 COMBINED = ("for-the-carpenter/combined-cutting-A.png", "for-the-carpenter/combined-cutting-B.png")   # tall: split by combined_pages()
 NOT_STARTED = "Hole 8 is Midnight Pinball (chosen 18 Dec); hole 9 is a proposal."
 OUT = os.path.join(ROOT, "docs", "all-drawings.pdf")
@@ -79,7 +82,7 @@ def combined_pages():
             r += 3
         cuts.append(1.0)
         n = len(cuts) - 1
-        out += [("Holes 1–7", f"Combined plywood order (proposal), batch {batch}, part {i + 1} of {n}", path, "Proposal 17 Dec, to OK",
+        out += [("Holes 1–7", f"Combined plywood order (proposal), batch {batch}, part {i + 1} of {n}", path, "EARLIER VERSION: don't cut from this",
                  (cuts[i], cuts[i + 1])) for i in range(n)]
     return out
 
@@ -91,7 +94,7 @@ def main():
     rows = "".join(f"<tr><td>{i + 2}</td><td>{e[0]}</td><td>{e[1]}</td><td>{e[3]}</td></tr>" for i, e in enumerate(DRAWINGS))
     pages = [f"""<section class="cover"><h1>Countdown party mini golf: every drawing</h1>
 <p class="sub">Compiled {today} from <code>main</code>. Holes 1–8, the ideas for 9 and 10, the floor plan and the combined wood order. {NOT_STARTED}
-Sizes in cm. Check each hole's status before cutting: only "cut now" holes are ready.</p>
+Sizes in cm. <b>To cut or build, use only <code>for-the-carpenter/skeleton/print/Mini-Golf-Carpenter.pdf</code></b> (the simple version, 22 Dec). The drawings here show how each hole looks and plays, and most have the earlier sizes.</p>
 <table><tr><th>Page</th><th>Hole</th><th>Drawing</th><th>Status</th></tr>{rows}</table></section>"""]
     for i, e in enumerate(DRAWINGS):
         h, d, p, s = e[:4]

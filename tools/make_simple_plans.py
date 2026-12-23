@@ -11,7 +11,7 @@ PNGs need node and Playwright (pre-installed in cloud sessions).
 import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_yard_sheets import (t, dim, render, wrap_svg, ROOT, INK, INK2, INK3, GRASS, GRASS_D,
+from make_yard_sheets import (EARLIER, t, dim, render, wrap_svg, ROOT, INK, INK2, INK3, GRASS, GRASS_D,
                               WATER, WATER_D, WOOD)
 
 LIGHT_WOOD, PALE_WOOD = "#efe2cc", "#f3ecdf"
@@ -87,7 +87,7 @@ class Frame:
 # ---------------------------------------------------------------- hole 2, bike wheels
 def hole2():
     L, Wd, half = 487.0, 122.0, 60.0
-    f = Frame("Hole 2  ·  cm", L, Wd, 2.0, 45)
+    f = Frame("Hole 2  ·  cm" + EARLIER, L, Wd, 2.0, 45)
     f.rect(0, -61, L, 61, WOOD)
     f.rect(1, -half, L - 1, half, GRASS)
     for j in (121.8, 243.6, 365.4):
@@ -127,7 +127,7 @@ def hole2():
 # ---------------------------------------------------------------- hole 3, loop
 def hole3():
     L, Wd, half = 332.0, 61.0, 29.2
-    f = Frame("Hole 3  ·  cm", L, Wd, 2.9, 55)
+    f = Frame("Hole 3  ·  cm" + EARLIER, L, Wd, 2.9, 55)
     f.rect(-1, -30.5, L - 1, 30.5, WOOD)
     f.rect(0, -half, 330, half, ROAD)
     for k in range(5):                                    # crosswalk at the tee
@@ -168,7 +168,7 @@ def hole3():
 # ---------------------------------------------------------------- hole 4, subway car
 def hole4():
     L, half = 360.0, 30.0
-    f = Frame("Hole 4  ·  cm", 362.4, 62.4, 2.6, 40)
+    f = Frame("Hole 4  ·  cm" + EARLIER, 362.4, 62.4, 2.6, 40)
     f.OX += 1.2 * f.S                                     # x = 0 at the inside of the tee wall
     f.rect(-1.2, -31.2, 361.2, 31.2, "#7d828b")
     f.rect(0, -half, L, half, FLOOR4)
@@ -220,7 +220,7 @@ def hole4():
 # ---------------------------------------------------------------- hole 5, arcade board
 def hole5():
     L, Wd, half = 253.5, 82.4, 40.0
-    f = Frame("Hole 5  ·  cm", L, Wd, 3.1, 100)
+    f = Frame("Hole 5  ·  cm" + EARLIER, L, Wd, 3.1, 100)
     foot, top, gut = 118.0, 240.3, 252.3
     f.rect(0, -41.2, L, 41.2, RED)
     f.rect(1.2, -half, foot, half, RAMP)
@@ -262,7 +262,7 @@ def hole5():
 # ---------------------------------------------------------------- hole 7, bridge
 def hole7():
     L, Wd = 362.4, 82.4                                    # one width end to end (18 Dec: no river)
-    f = Frame("Hole 7  ·  cm", L, Wd, 2.6, 60)
+    f = Frame("Hole 7  ·  cm" + EARLIER, L, Wd, 2.6, 60)
     d0, d1 = 71.2, 251.2
     f.rect(d0, -40, d1, 40, "#7a828e")                     # the drop: the floor between the side boards
     for s in (-1, 1):
@@ -307,7 +307,7 @@ def hole7():
 # ---------------------------------------------------------------- hole 6, pipes (round 4 build, OK'd 17 Dec)
 def hole6():
     S = 2.1
-    f = Frame("Hole 6  ·  cm", 440, 252, S, 40)
+    f = Frame("Hole 6  ·  cm" + EARLIER, 440, 252, S, 40)
     f.b[2] = t(30, f.SIDEY - 40 * S - 30, "SIDE, UNFOLDED FROM THE TEE", 12, INK3, weight="bold")
     P = lambda x, y: f"{f.X(x):.1f},{f.Y(y - 126):.1f}"
     lane = [(30, 0), (250, 0), (250, 60), (60, 60), (60, 250), (0, 250), (0, 30)]

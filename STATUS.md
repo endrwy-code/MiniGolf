@@ -184,7 +184,7 @@ Test-sliced 22 Dec in PrusaSlicer with H2C-like limits, 0.6 mm hotend; Bambu Stu
 
 ## What each started hole is (one line each)
 
-How they play. **Hole 6 below is the version with pipes: since 22 Dec it has none** (three mouths, one covered ramp down to the green, an angled board in the corner). Sheets and prices below are the old order's.
+How they play. **Hole 6 below is the version with pipes: since 22 Dec it has none** (three mouths, one covered ramp down to the green, an angled board in the corner). Sheets, prices and sizes below are the earlier version's. **The sizes being built (outside, cm):** 1: 345 × 120 (365 × 160 with the water) · 2: 482.4 × 122.4 · 3: 332.4 × 62.4 · 4: 362.4 × 62.4 · 5: 254 × 82.4 · 6: an L, 252.4 × 242.4 · 7: 362.4 × 82.4 · 8: 242.4 × 82.4. **All sizes checked again 23 Dec** (`for-the-carpenter/skeleton/README.md`).
 
 - **1 Statue of Liberty (367 × 164; 2 × 12 mm + 1 × 3.6 mm, S$59.23):**
   - putt along a lane and up a plywood ramp onto a hollow 10 cm island;
@@ -267,7 +267,7 @@ How they play. **Hole 6 below is the version with pipes: since 22 Dec it has non
 | Folder | What's in it |
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
-| `for-the-carpenter/` | The plywood order and every cut. **Hand over `cutter-sheets/MiniGolf-Cut-List-by-Hole.pdf` only**; the rest is what it's made from |
+| `for-the-carpenter/` | **Hand over `skeleton/print/Mini-Golf-Carpenter.pdf` only** (the simple version, 22 Dec). Everything outside `skeleton/` is the earlier order: don't cut from it |
 | `for-the-printer/` | Every 3D print file in printing order, with settings, hardware and assembly (22 Dec). The statue's own files stay in `holes/01-statue-of-liberty/statue/` |
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |

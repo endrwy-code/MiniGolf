@@ -31,4 +31,8 @@ Run `python tools/make_print_manuals.py` from the repository root on Windows to 
 
 **Checked by computer, not built:** no two pieces overlap, every deck is held up, and no cup, slot or pole hole is over a cross piece.
 
+**Checked again on 23 Dec, by a separate method:** every pair of the 163 pieces tested as solids (no overlaps); all 69 size rows in each PDF match the model; the ramp supports sit 0–0.9 mm under the ramps; at least 4 mm between pieces on every sheet. No wrong sizes found. On paper only.
+
+**Why some widths are 600 and some 624** (hole 1; 800 and 824 on hole 5): the ball always gets 600. Side boards are 12 thick. On the flat lane they stand *on top of* the base, so the base is 12 + 600 + 12 = 624. On the ramp and every deck they stand *outside*, so the board is 600. Both come out 624 outside, and the side boards line up.
+
 **To change a size:** edit `tools/make_skeleton_model.py`, then run it and `tools/make_skeleton_pack.py`.

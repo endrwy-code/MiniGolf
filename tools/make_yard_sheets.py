@@ -128,6 +128,10 @@ def wrap_svg(w, h, title, body):
 
 
 # =============================== the room =====================================================
+# 22 Dec: the carpenter builds the simple version (make_skeleton_model.py). Drawings of the version before it say so.
+EARLIER = "  ·  earlier version (before 22 Dec): don't cut from this"
+
+
 def room_plan():
     S, OX, OY = 46, 60 + 4.5 * 46, 160           # px per metre; origin = top of the HeartTots wall
     X = lambda m: OX + m * S
@@ -403,7 +407,7 @@ def hole1_simple():
     rx0, rx1, rise, bt, tt = h["ramp_x0"], h["ramp_x1"], h["rise"], h["base_t"], h["top_t"]
     sil = load_outline()
     n = lambda m: f"{m*100:.1f}".rstrip("0").rstrip(".")          # cm, no unit
-    b = [t(30, 36, "Hole 1  ·  cm", 18, INK, weight="bold"),
+    b = [t(30, 36, "Hole 1  ·  cm" + EARLIER, 18, INK, weight="bold"),
          t(30, TOPY - (r_o + e) * S - 52, "TOP", 12, INK3, weight="bold"),
          t(30, SIDEY - 250, "SIDE", 12, INK3, weight="bold")]
     # ---- top ----
