@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "colours")
 VIEWER = os.path.join(ROOT, "for-the-carpenter", "skeleton", "3d-viewer.html")
 NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
-FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 5: ["lightgrey"], 6: ["blue", "red", "yellow"], 7: ["lightgrey"], 8: ["yellow"]}
+FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 5: ["lightgrey"], 6: ["blue", "red", "yellow"], 7: ["lightgrey"], 8: ["yellow", "lightgrey"]}
 
 SHOOT = """
 const {chromium}=require('playwright');(async()=>{

@@ -16,8 +16,8 @@ PAINT = {                                          # key: (name, code, colour on
 }
 GRASS = ("Grass", "artificial turf, not paint", "#4F8737")      # a typical turf green, not matched: there's no photo of the team's rolls yet
 BORDER = {1: "brown", 2: "brown", 3: "lightgrey", 4: "lightgrey", 5: "red", 6: "brown", 7: "blue", 8: "blue"}
-FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey"}          # painted floors; the other holes have grass
-TURF = (1, 2, 6, 8)
+FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey", 8: "lightgrey"}          # painted floors; the other holes have grass
+TURF = (1, 2, 6)
 
 # What to show beside each hole: (colour, painted or not, where)
 KEY = {
@@ -31,7 +31,7 @@ KEY = {
     6: [("brown", "Paint", "side and end boards, angled board"), ("grass", "Grass", "tee, ramp and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("blue", "Paint", "side and end boards, cross pieces under the bridge"), ("lightgrey", "Paint", "both decks and the bridge")],
-    8: [("blue", "Paint", "side and end boards, centre ramp"), ("grass", "Grass", "the whole lane"), ("yellow", "Paint", "four wedges")],
+    8: [("blue", "Paint", "side and end boards, centre ramp"), ("lightgrey", "Paint", "the whole lane"), ("yellow", "Paint", "four wedges")],
 }
 
 

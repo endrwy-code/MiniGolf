@@ -8,7 +8,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Plywood (settled 18 Dec): one combined order for holes 1–8, 17 × 12 mm + 2 × 3.6 mm, S$427.08** (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
 
-**Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2, 6 and 8 with no seam on a long lane (hole 7 is painted since 23 Dec; the new length stays 5 m, and four of the rolls are spare): [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
+**Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2 and 6 with no seam on a long lane (holes 7 and 8 are painted since 23 Dec; the new length stays 5 m, because hole 2 is that long, and five of the rolls are spare). **Or 2 more S$20 rolls, each at least 120 × 120:** seams only where the boxes join, if the odd-shaped roll holds a 120 × 120 square: [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
 
 | Where | Grass | Price | 5 m × 2 m | How sure |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | EVA foam, 1 cm, and foam for the cup pads | 1 sheet, plus offcuts | craft shop or Daiso |
 | Non-slip rug underlay | ≈ 3 m² (hole 5, and under other modules) | home shop or Daiso |
 | Carpet tape and floor tape | 2 rolls each | hardware shop |
-| **Paint, all holes (23 Dec)** and varnish | Nippon Paint. Wooden Door NP N 3136 A ≈ 3.5 L; Jumbo Elephant NP N 3107 P ≈ 4 L; Tremont Blue NP PB 1519 A ≈ 2 L; Talk Of The Town NP AC 2070 A ≈ 1 L; Puritan Black NP N 1982 D ≈ 0.5 L; Deep Marigolds NP AC 2054 A and white, the smallest tins; ≈ 5 L primer; ≈ 1 L clear satin varnish. Estimates for 2 coats: [how they were worked out](colours/README.md). No green paint: those floors are grass | a paint shop that mixes Nippon colours |
+| **Paint, all holes (23 Dec)** and varnish | Nippon Paint. Wooden Door NP N 3136 A ≈ 3.5 L; Jumbo Elephant NP N 3107 P ≈ 4.5 L; Tremont Blue NP PB 1519 A ≈ 2 L; Talk Of The Town NP AC 2070 A ≈ 1 L; Puritan Black NP N 1982 D ≈ 0.5 L; Deep Marigolds NP AC 2054 A and white, the smallest tins; ≈ 5 L primer; ≈ 1 L clear satin varnish. Estimates for 2 coats: [how they were worked out](colours/README.md). No green paint: those floors are grass | a paint shop that mixes Nippon colours |
 | Filament (test slice, 22 Dec) | **≈ 1.4 kg PETG** (the loop) and **≈ 4.9 kg PLA** (towers 2.1, passengers 0.9, seat covers 0.7, statue 1.0, small parts 0.2); buy a little over. Colours: `for-the-printer/README.md` | the team's supplier |
 | 16-inch wheels | 4 | Shopee (found) |
 | LED strings (battery) | 2–3 | Daiso or Shopee |

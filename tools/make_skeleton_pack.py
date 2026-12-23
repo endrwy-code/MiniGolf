@@ -294,12 +294,12 @@ def dressed(h, P):
     if h == 8:
         cols = [RED, (0.95, 0.55, 0.16), (0.2, 0.66, 0.88), (0.6, 0.35, 0.8)] * 2
         for (x, y), c in zip([(440, 250), (530, 600), (720, 155), (790, 520), (1610, 280), (1680, 645), (1870, 200), (1960, 550)], cols):
-            S.append(named(post(x, 400 - y, 108, 258, 110, c, 48), "Cylinder, 3D printed"))
+            S.append(named(post(x, 400 - y, 100, 258, 110, c, 48), "Cylinder, 3D printed"))
         hump = [(600 * i / 24, 25 * (1 - math.cos(2 * math.pi * i / 24))) for i in range(25)][::-1]
-        S.append(named(Solid(hump, (900, 120, 108), M.X, M.Z, (0, -1, 0), 240, rgb=BLUE), "Centre ramp"))
+        S.append(named(Solid(hump, (900, 120, 100), M.X, M.Z, (0, -1, 0), 240, rgb=BLUE), "Centre ramp"))
         for x, y in ((300, 0), (1550, 0), (850, 800), (2100, 800)):
             s = -1 if y == 0 else 1
-            S.append(named(Solid([(0, 0), (200, 0), (100, s * 100)] if s > 0 else [(0, 0), (100, -100), (200, 0)], (x - 100, 400 - y, 108), M.X, M.Y, M.Z, 84,
+            S.append(named(Solid([(0, 0), (200, 0), (100, s * 100)] if s > 0 else [(0, 0), (100, -100), (200, 0)], (x - 100, 400 - y, 100), M.X, M.Y, M.Z, 84,
                                  rgb=YEL), "Wedge"))
         sky = [(0, 0), (824, 0), (824, 330), (740, 330), (740, 420), (650, 420), (650, 300), (560, 300), (560, 470), (500, 540), (440, 470), (440, 350),
                (330, 350), (330, 450), (240, 450), (240, 300), (120, 300), (120, 390), (0, 390)]
@@ -430,7 +430,8 @@ ADD = {
         ("Centre ramp", "60 × 24, 5 high", "Lifts off."),
         ("4 yellow wedges", "20 × 10 × 8", ""),
         ("Skyline sign", "82 × 30 or taller", "Foam board is enough: nothing hits it."),
-        ("Grass; cup; 2 flat steel plates", "80 × 240", "")],
+        ("Paint, no grass", "the whole lane", "Balls run much further on paint than on grass. Mix fine sand into the last coat for grip, and level the lane at set-up."),
+        ("Cup; 2 flat steel plates", "", "")],
 }
 CHANGED = {
     1: ["No long ribs under the island, no thin skirt round it, no triangular ribs under the ramp. Three plain supports do it.",
@@ -850,7 +851,7 @@ def page_team_front(D, H, S):
             f"Wood: {sh} sheets, S${sh * SHEET_PRICE:.2f} at Sing Mah Hup Kee's 15 Dec price. Mixing all the holes together would need about 16, but then one person has to do the lot.",
             "Tell the carpenter which holes are theirs if you split the work. If time runs out, hole 6 has the most different sizes and hole 8 the fewest.",
             "Buy hole 2's wheels to fit the slots: 38–42 across, tyre at most 5.5 wide.",
-            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2, 6 and 8 (docs/grass-cutting.png). Hole 7 is painted.")),
+            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2 and 6 (docs/grass-cutting.png). Holes 7 and 8 are painted.")),
                    ("On the night before", (
             "Join boxes with flat steel plates, about 10 long, 4 short screws each, on the outside of the side boards. At most 12 mm long screws: longer ones come through.",
             "Every cup is the same: a plastic tub about 12 across and 6 deep, taped or stapled under the hole, felt in the bottom.",

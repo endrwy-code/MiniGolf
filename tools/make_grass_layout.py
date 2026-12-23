@@ -4,7 +4,7 @@
 Usage:  python3 tools/make_grass_layout.py
 Writes: docs/grass-cutting.svg and .png
 
-Sizes in cm, from the simple version (22 Dec). Hole 7 has no grass since 23 Dec: its floor and bridge are painted. It fails if a piece doesn't fit its roll, two pieces overlap or one is missing.
+Sizes in cm, from the simple version (22 Dec). Holes 7 and 8 have no grass since 23 Dec: their floors are painted. It fails if a piece doesn't fit its roll, two pieces overlap or one is missing.
 """
 import os, sys
 
@@ -13,17 +13,18 @@ from make_yard_sheets import t, dim, render, wrap_svg, ROOT, INK, INK2  # noqa: 
 
 # every grass piece: (hole, what) -> (length, width)
 NEED = {(1, "lane"): (149, 60), (1, "ramp"): (77, 60), (1, "island"): (120, 120), (2, "whole lane"): (480, 120), (6, "tee"): (120, 60),
-        (6, "covered ramp"): (70, 60), (6, "green"): (240, 60), (8, "whole lane"): (240, 80)}
+        (6, "covered ramp"): (70, 60), (6, "green"): (240, 60)}
 # roll -> (length, width, [(piece, x, y, turned)]); measured sizes of the seven rolls as reported 18 Dec
-ROLLS = [("NEW: one 5 m length off a 2 m wide roll", 500, 200, [((2, "whole lane"), 0, 0, 0), ((8, "whole lane"), 0, 120, 0), ((6, "green"), 240, 120, 0)]),
-         ("Have: 150 × 199", 199, 150, [((1, "lane"), 0, 0, 1), ((1, "ramp"), 60, 0, 1), ((6, "covered ramp"), 60, 77, 1)]),
+ROLLS = [("NEW: one 5 m length off a 2 m wide roll", 500, 200, [((2, "whole lane"), 0, 0, 0), ((6, "green"), 0, 120, 0), ((6, "tee"), 240, 120, 0),
+                                                              ((6, "covered ramp"), 360, 120, 0)]),
+         ("Have: 150 × 199", 199, 150, [((1, "lane"), 0, 0, 1), ((1, "ramp"), 60, 0, 1)]),
          ("Have: 148 × 130", 148, 130, [((1, "island"), 0, 0, 0)]),
-         ("Have: 148 × 126", 148, 126, [((6, "tee"), 0, 0, 0)]),
+         ("Have: 148 × 126, spare", 148, 126, []),
          ("Have: 148 × 118, spare", 148, 118, []),
          ("Have: 148 × 108, spare", 148, 108, []),
          ("Have: 130 × 108, spare", 130, 108, []),
          ("Have: 170 × 147, odd shape, spare", 170, 147, [])]
-COL = {1: "#8fc7a0", 2: "#f3c76b", 6: "#b9a3dc", 8: "#f0a08c"}
+COL = {1: "#8fc7a0", 2: "#f3c76b", 6: "#b9a3dc"}
 
 
 def check():
@@ -41,8 +42,8 @@ def check():
 
 def main():
     check()
-    k, b = 2.0, [t(40, 44, "Cutting the grass, holes 1, 2, 6 and 8 (cm)", 24, INK, weight="bold"),
-                 t(40, 70, "One new 5 m length does every long lane with no seam. The seven rolls you have do the rest. Lay each hole's pile the same way.", 15, INK2)]
+    k, b = 2.0, [t(40, 44, "Cutting the grass, holes 1, 2 and 6 (cm)", 24, INK, weight="bold"),
+                 t(40, 70, "One new 5 m length does all of holes 2 and 6 with no seam on a long lane. Two of your rolls do hole 1. Lay each hole's pile the same way.", 15, INK2)]
     spots = [(70, 130), (70, 600), (520, 600), (870, 600), (70, 960), (420, 960), (770, 960), (70, 1265)]
     for (name, L, W, items), (ox, oy) in zip(ROLLS, spots):
         b.append(t(ox, oy - 10, name, 15, INK, weight="bold"))

@@ -11,10 +11,10 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
 | Puritan Black | NP N 1982 D | `#636770` | **3** the road | 1.8 | 0.4 |
 | Tremont Blue | NP PB 1519 A | `#224B89` | **4** seats; **6** left tunnel; **7** side and end boards, cross pieces under the bridge; **8** side and end boards, centre ramp | 9.7 | 1.9 |
 | Wooden Door | NP N 3136 A | `#6D4B3F` | **1** side boards, ramp sides, island edge and frame; **2** side and end boards; **6** side and end boards, angled board | 16.5 | 3.3 |
-| Jumbo Elephant | NP N 3107 P | `#ACB1B5` | **3** side and end boards, funnel boards; **4** floor, walls and bench fronts; **5** lane and ramp; **7** both decks and the bridge | 18.5 | 3.7 |
+| Jumbo Elephant | NP N 3107 P | `#ACB1B5` | **3** side and end boards, funnel boards; **4** floor, walls and bench fronts; **5** lane and ramp; **7** both decks and the bridge; **8** the whole lane | 20.4 | 4.1 |
 | White | no chip chosen | `#FFFFFF` | **3** road markings | 0.1 | 0.1 |
 
-- **Grass, not paint:** holes 1, 2, 6 and 8 (cutting plan: [`grass-cutting.png`](../grass-cutting.png)). The models show a typical turf green: with a photo of the team's rolls Claude can match it.
+- **Grass, not paint:** holes 1, 2 and 6 (cutting plan: [`grass-cutting.png`](../grass-cutting.png)). The models show a typical turf green: with a photo of the team's rolls Claude can match it.
 - **Not paint, but the same colours:** hole 1, bought mat: on the floor round the island; hole 3, 3D print: the loop, in the nearest red filament.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about 5 litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.

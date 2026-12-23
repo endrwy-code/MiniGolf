@@ -72,3 +72,14 @@ Questions:
 **The team member** (sketches on the team copy, and a list): "yellow triangle, grass, blue borders, blue ramp, 3d printed cylinders obstacles". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Grass: the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **No print file exists yet;** 110 mm pipe does the same job. Picture: `docs/colours/hole-08.png`; codes and amounts: `docs/colours/README.md`.
+
+## 23 Dec: light grey paint instead of grass (answers log)
+
+**The team member:** "Pinball replace the grass with light gray paint".
+
+**Claude's check (estimates, not measured):** it suits the hole, because bumpers want a lively ball. Three things change:
+- **Balls hardly slow down.** Painted plywood was taken as ≈ 0.15 m/s² of drag, against ≈ 1.0 for short grass. A gentle 1 m/s putt stops after about 0.5 m on grass and about 3.3 m on paint, longer than the 2.4 m lane. So most putts reach the end board and come back: how hard you hit matters less, and the angle matters more.
+- **It must stand level.** On paint a ball starts to roll by itself at about 1.2° (2 cm in a metre). Check with a spirit level at set-up.
+- **To slow it down:** mix fine sand into the last coat, as planned for hole 3's road. Paint an offcut and try both.
+
+Everything on the lane now stands on the wood itself, 0.8 lower than before. In the grass plan this leaves holes 1, 2 and 6.
