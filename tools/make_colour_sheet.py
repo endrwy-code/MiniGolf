@@ -20,7 +20,7 @@ FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 6: ["blue", "re
 SHOOT = """
 const {chromium}=require('playwright');(async()=>{
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const p=await b.newPage({viewport:{width:1500,height:950},deviceScaleFactor:1});p.setDefaultTimeout(90000);
+const p=await b.newPage({viewport:{width:1500,height:950},deviceScaleFactor:2});p.setDefaultTimeout(90000);
 const err=[];p.on('pageerror',e=>err.push(String(e)));
 await p.goto('file://'+process.argv[2]);
 await p.addStyleTag({content:'nav,footer,#key,#head,#pick,#tags{display:none!important}'});
@@ -32,7 +32,7 @@ for(let k=0;k<=8;k++){
 await b.close();if(err.length){console.error(err.join('\\n'));process.exit(1)}})()
 """
 PRINT = """
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:1000}});
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:1000},deviceScaleFactor:1});
 await p.goto('file://'+process.argv[2]);await p.locator('body').screenshot({path:process.argv[3]});await b.close()})()
 """
 
@@ -86,7 +86,7 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
     open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(text)
 
 
-def trim(im, pad=26):
+def trim(im, pad=60):
     """Crop to the model (the background is one flat colour)."""
     from PIL import Image, ImageChops
     bg = Image.new("RGB", im.size, im.getpixel((2, 2)))
