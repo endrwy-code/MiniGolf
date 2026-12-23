@@ -282,8 +282,8 @@ def page_ropes(D):
     D.text(MX, y, "What to buy", 13, True)
     y = D.table(MX, y - 14, [92, 150, 188], [
         ("2 main ropes", f"8 mm thick. {m1:.1f} m each, plus 30 cm to tie: buy 8 m", "Soft braided polyester or cotton, red. It hangs in a smooth curve. Avoid stiff, shiny plastic rope (polypropylene): it kinks."),
-        ("30 hangers", f"3 to 4 mm thick. {total:.1f} m, plus the knots: about 16 m, so buy 20 m or a 30 m bundle", "Paracord (nylon or polyester), red. It knots easily and doesn't stretch. Avoid elastic."),
-        ("4 big screw eyes", "12 mm or more inside", "One on top of each leg. Drill a small hole first, so the wood doesn't split."),
+        ("30 hangers", f"3 to 4 mm thick. {total:.1f} m, plus the knots: about 16 m, so buy 20 m or a 30 m bundle", "Paracord (nylon or polyester), red. It knots easily and hardly stretches. Avoid elastic."),
+        ("4 big screw eyes", "12 mm or more inside", "One on top of each leg. Drill a small hole first, 0.6 from one face, not in the glue line."),
         ("Can't find red?", "", "Buy white cotton rope and brush on the red paint you're already buying."),
         ("LED string, if you like", "two, about 3 m each, battery", "Wind one along each main rope.")], 10)
     y -= 26
@@ -362,18 +362,20 @@ def page_taxis(D):
                            "Glue two and two, face to face: two taxis, 2.4 thick.",
                            "We paint both yellow (Deep Marigolds): both faces and all the edges. Dark grey windows on the top part if you like.",
                            "Glue felt on the side of taxi 1 that faces the tee. It stops the ball that comes out of the loop.",
-                           "Stand them on the road and screw up from under the deck, two screws each."), 1):
+                           "Stand them on the road and screw up from under the deck, two screws each, 0.6 from one face: a screw in the glue line splits them."), 1):
         D.text(MX, yy, str(i), 11, True)
         yy = D.wrap(MX + 16, yy, s, 350, 10.5, 13.6) - 4
     # ---------------- where they go
     x = MX + 418
     D.image(K_PIC["taxi"], x, LH - 84, LW - MX - x, 215)
-    D.text(x, 262, "Where they stand (from above)", 13, True)
-    k = (LW - MX - x) / (3312 - 1900)
-    X, Y = (lambda v: x + (v - 1900) * k), (lambda v: 170 + v * k)
-    box(D, X(1900), Y(-300), 1400 * k, 600 * k, paint.rgb("darkgrey"))
+    D.text(x, 262, "Where they stand on the second box (from above)", 13, True)
+    j = 1720                                                       # where the second box starts: the notched end
+    k = (LW - MX - x) / (3312 - j)
+    X, Y = (lambda v: x + (v - j) * k), (lambda v: 170 + v * k)
+    box(D, X(j), Y(-300), (3300 - j) * k, 600 * k, paint.rgb("darkgrey"))
+    box(D, X(j), Y(-135), 230 * k, 270 * k, RED)
     for s in (1, -1):
-        box(D, X(1900), Y(300) if s > 0 else Y(-312), 1412 * k, 12 * k, GREY)
+        box(D, X(j), Y(300) if s > 0 else Y(-312), (3312 - j) * k, 12 * k, GREY)
     box(D, X(3300), Y(-312), 12 * k, 624 * k, GREY)
     for tx, ty in M.TAXIS:
         box(D, X(tx), Y(ty), 24 * k, 300 * k, YEL)
@@ -387,14 +389,14 @@ def page_taxis(D):
     c.drawString(X(2450) + 12, Y(-190), "taxi 1")
     c.drawRightString(X(2950) - 5, Y(170), "taxi 2")
     c.drawCentredString(X(cx), Y(cy) + (18 if cy < 0 else -26), "cup")
-    c.drawString(X(1920), Y(-10), "from the loop")
+    c.drawCentredString(X(j + 115), Y(-10), "loop")
     c.setStrokeGray(1)
     c.setLineWidth(1.2)
-    c.line(X(2220), Y(5), X(2400), Y(5))
+    c.line(X(2030), Y(5), X(2400), Y(5))
     c.line(X(2400), Y(5), X(2385), Y(20))
     c.line(X(2400), Y(5), X(2385), Y(-10))
-    K.dim(D, X(1900), Y(-312) - 14, X(2450), Y(-312) - 14, "245 from the tee end", -1, 9)
-    K.dim(D, X(2450), Y(-312) - 14, X(2950), Y(-312) - 14, "50", -1, 9)
+    K.dim(D, X(j), Y(-312) - 14, X(2450), Y(-312) - 14, "73", -1, 9)
+    K.dim(D, X(j), Y(-312) - 34, X(2950), Y(-312) - 34, "123 from the second box's notched end", -1, 9)
     D.done()
 
 
@@ -437,10 +439,10 @@ def page_pipes(D, gap):
     D.text(MX, y, "The three pipes (all 110 mm drainage pipe, about 2.3 m in total)", 12, True)
     y = D.table(MX, y - 14, [96, 110, 246], [
         ("Left mouth", "comes out in the middle", "Two straight lengths with one gentle bend. Runs nearly level, over the other pipe, then dips."),
-        ("Middle mouth", "comes out on the left: on paper, the best line to the cup", "Two straight lengths with one gentle bend. Dips first, then runs nearly level underneath. Cut its top half off after the first 12, or the pipes don't fit."),
+        ("Middle mouth", "comes out on the left", "Two straight lengths with one gentle bend. Dips first, then runs nearly level underneath. Cut its top half off after the first 12, or the pipes don't fit."),
         ("Right mouth", "comes out on the right", "One straight length.")], 10)
     y -= 20
-    D.wrap(MX, y, f"Each bend is about 18°. Join the two lengths with strong tape on the outside. Don't use elbow fittings: they're too sharp, and a ball can stop in them. The covered ramp comes out first (it isn't screwed down). The pipes rest on blocks of offcut wood, and offcuts fill the gaps between their ends, so no ball rolls back in. On paper the crossing pipes clear each other by about {gap / 10:.0f} cm. Test 20 balls down each before the lid goes on.", w, 10, 13)
+    D.wrap(MX, y, f"Each bend is about 19°. Join the two lengths with strong tape on the outside. Don't use elbow fittings: they're too sharp, and a ball can stop in them. The covered ramp comes out first (it isn't screwed down); the board that held its high end stays. The pipes rest on blocks of offcut wood, and offcuts fill the gaps between their ends, so no ball rolls back in. On paper the crossing pipes clear each other by about {gap / 10:.0f} cm. Test 20 balls down each before the lid goes on, and see which exit turns out best.", w, 10, 13)
     x = MX + 480
     D.text(x, 226, "What players see from the green", 12, True)
     D.image(K_PIC["green"], x, 218, LW - MX - x, 118)

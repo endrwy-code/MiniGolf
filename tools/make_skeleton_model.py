@@ -129,7 +129,7 @@ TAXI = [(0, 0), (300, 0), (300, 50), (240, 50), (210, 100), (90, 100), (60, 50),
 TAXIS = ((2450, -300), (2950, 0))                                                              # tee-side face, right end: by the right rail, then the left
 # hole 6: the board that hides where the balls come out, with a felt curtain under it. One plain strip across the top: posts between
 # three openings could hold a ball (review, 24 Dec). It clears the covered ramp, and 110 mm pipes if the team fits them.
-EXIT_Z = 293
+EXIT_Z = 305
 # hole 7: the San Francisco bridge
 TOWERS, TOWER_H, LEG_W, RIB = (1000, 2200), 600, 60, 60       # where the towers stand, how far above the deck, how deep a leg and a rib are
 BARS = (LEG - RIB - 40, DECK + 180, DECK + 350, DECK + 490)   # the bottom of each crossbar: one under the ribs, three above the deck
@@ -268,7 +268,7 @@ def hole7():
     P.append(Piece(h, bx, "Bridge", L, 200, (x0, -100, LEG), X, Y, push=(0, 0, 30)))
     P += [side(h, bx, x0, L, W, s, 200, "Long side board") for s in (1, -1)]       # 200 is enough: they only catch a ball that fell
     P += [crosspiece(h, bx, x, W) for x in (x0, x0 + L - T)]
-    P += [Piece(h, bx, "Bridge rib", L - 2 * T, RIB, (x0 + T, y, LEG - RIB), X, Z) for y in (100, -100 + T)]       # flush with the bridge's edges
+    P += [Piece(h, bx, "Bridge rib", L - 30, RIB, (x0 + 15, y, LEG - RIB), X, Z) for y in (100, -100 + T)]       # flush with the bridge's edges; 3 short of the end cross pieces, so it drops in
     for x in (TOWERS[0], (TOWERS[0] + TOWERS[1]) / 2, TOWERS[1]):                  # flat on the floor: they hold the long sides, out of sight
         P.append(Piece(h, bx, "Floor strip", W, 100, (x + 50, -W / 2, 0), Y, (-1, 0, 0)))
         P += [Piece(h, bx, "Corner block", 100, 100, (x + s * T / 2, s * W / 2, T), (0, -s, 0), Z, outline=[(0, 0), (100, 0), (0, 100)]) for s in (1, -1)]

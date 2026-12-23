@@ -9,7 +9,7 @@
 - **193 pieces instead of 360,** one thickness (12 mm), **21 sheets, S$498.54** (hole 7 takes one more, mostly left over). Each hole has its own sheets, so different carpenters can take different holes.
 - **Nothing waits any more:** the wheel slots and the loop's notch are cut now, the bridge needs no grass measurement, and hole 8's frame needs no mock-up.
 - **It replaces every earlier cutting list and manual** (`cutter-sheets/`, `docs/building-manuals/`). If anyone has cut from an old one, stop and tell Claude first.
-- **Checked by a second reviewer (22 Dec): no blockers;** its fixes are in. On paper only: nothing is built or load-tested.
+- **Checked by a second reviewer (22 Dec), and the new pieces by a fresh one (24 Dec): no blockers left;** the fixes are in. On paper only: nothing is built or load-tested.
 - **Hole 6 has no pipes now (team, 22 Dec), but a team member asked about them again on 23 Dec.** Claude's answer: they fit in the same box, one straight and two that cross with one gentle bend each (last page of the bridge and taxi plans). **To decide: pipes, or the covered ramp?** The carpenter's work is the same either way: one more plain board and a felt curtain hide the back, and the ramp isn't screwed down.
 - **Colours chosen (team, 23 Dec): six Nippon Paint colours and white,** which one goes where and about how many litres: [`docs/colours/`](docs/colours/README.md). Three things follow: holes 7 and 8 have no grass now (painted floors), hole 8's obstacles are to be 3D printed (no file yet), and hole 4 is painted, not vinyl (team, 23 Dec: "either painting or printing"; Claude picked paint, as print shops close over Christmas).
 - **The Astra print manuals are out of date** (decks 10 high): moved to `for-the-carpenter/skeleton/superseded-10cm-decks/`.
@@ -128,7 +128,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1 L, dark grey ≈ 0.6 L, yellow and white the smallest tins, ≈ 5 L primer.** No green paint: those floors are grass (team). Plus ≈ 1 L clear varnish for hole 5's bare wood. Codes: [`docs/colours/`](docs/colours/README.md). Check a real chip in the shop first | | Thu 24 |
 | ⬜ | Tell the carpenter: on hole 5 the lane base and the ramp stay bare wood on show, so better face up, no pencil marks | | Thu 24 |
 | ✅ | Hole 4 is painted, no vinyl (team, 23 Dec: either will do; Claude picked paint) | | |
-| ⬜ | Decide: print hole 8's eight cylinders (rough guess ≈ 14 h and ≈ 0.9 kg, on top of ≈ 107 h queued), or cut them from 110 mm pipe? | Team | Wed 23 |
+| ⬜ | Decide: print hole 8's eight cylinders (rough guess ≈ 14 h and ≈ 0.9 kg, on top of ≈ 75 h queued), or cut them from 110 mm pipe? | Team | Wed 23 |
 
 ### Printing (Bambu Lab H2C)
 
@@ -161,7 +161,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Who builds, where (a workshop?), on which days, and with whose tools | | Fri 18 |
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
-| ⬜ | Transport from the carpenter: **one covered 14 ft lorry** (worked out on paper 23 Dec: 23 parts, ≈ 300–420 kg of wood, ≈ 3.6 m of a 4.2 × 1.7 × 1.9 m bed, stacked by width up to ≈ 1.75 m; **since 24 Dec hole 7's bridge box is 76.5 high with its towers, so it rides on its own piece of floor or on top of a low stack, with nothing on it: not worked out again**). Lalamove's listed base fare was S$79 + S$0.75/km (search result, check the app). A 10 ft lorry needs two trips. Longest part: hole 7's bridge box, 180 × 82.4 × 76.5; widest: hole 2's boxes, 122.4 × 121.2 × 26.5 (carry on edge). **Ask the carpenter to leave hole 5's back board off** (98 tall): fit it here. Check the doors and lift for 125 × 125 | | Mon 28 |
+| ⬜ | Transport from the carpenter: **one covered 14 ft lorry** (worked out on paper 23 Dec: 23 parts, ≈ 300–420 kg of wood, ≈ 3.6 m of a 4.2 × 1.7 × 1.9 m bed, stacked by width up to ≈ 1.75 m; **since 24 Dec hole 7's bridge box is 76.5 high with its towers, so it goes on top of a stack no higher than about 1.1 m, with nothing on it: tell the driver**). Lalamove's listed base fare was S$79 + S$0.75/km (search result, check the app). A 10 ft lorry needs two trips. Longest part: hole 7's bridge box, 180 × 82.4 × 76.5; widest: hole 2's boxes, 122.4 × 121.2 × 26.5 (carry on edge). **Ask the carpenter to leave hole 5's back board off** (98 tall): fit it here. Check the doors and lift for 125 × 125 | | Mon 28 |
 
 ## Printer hours
 

@@ -473,14 +473,14 @@ STEPS = {
         "Ball tray [Ball tray]: level, behind the top of the ramp, its top face 192 above the floor. Screw through the sides.",
         "Back board [Back board]: upright between the sides at the far end. Screw through the sides. Leave the lane and the ramp separate."],
     6: ["High box: deck [Deck] on three [Tall cross piece], one [Tee side board] on each side, [Tee end board] across the tee end. The deck's top is 305 up.",
-        "Covered ramp: front [Tunnel front] between the two sides [Tunnel side], its holes 360 up. Stand [High ramp support] 12 behind the front, and one [Cross piece] 4 in from the low end. Lay the ramp [Tunnel ramp] on them, 301 high at the front, 165 at the low end: no screws, we may take it out. Exit board [Exit board]: upright between the sides, 4 in from the low end, level with their tops, so 293 stays open under it. Screw through the sides into its ends. The lid [Lid] just rests on top, no screws.",
+        "Covered ramp: front [Tunnel front] between the two sides [Tunnel side], its holes 360 up. Stand [High ramp support] 12 behind the front, and one [Cross piece] 4 in from the low end. Lay the ramp [Tunnel ramp] on them, 301 high at the front, 165 at the low end: no screws, we may take it out. Exit board [Exit board]: upright between the sides, 4 in from the low end, level with their tops, its bottom edge 305 up from the floor. Screw through the sides into its ends. The lid [Lid] just rests on top, no screws.",
         "Low boxes, the standard way: decks [Deck] and [Deck, green 2] on three [Cross piece] each. [Side board] goes along the outside of both and the inside of the second; [Short side board] inside the first, flush with the end that meets the second box, which leaves 612 open for the ramp: screw it to the last [Cross piece] and into the deck's edge. [Corner end board] at the corner, [End board] at the far end.",
         "[Angled board] stands on the first low deck at 45° across the corner, touching both sides 300 from the corner. Screw it on from underneath before the deck goes in. Leave the four parts separate."],
     7: ["First box: deck [Tee deck] on two [Cross piece], one [Tee side board] on each side, [End board] across the back.",
-        "Middle, the frame: one [Cross piece] flush at each end between the two long sides [Long side board] (200 high, lower than the other sides on purpose). Three [Floor strip] lie flat on the floor between the sides, their centres 300, 900 and 1500 from either end. Screw through the sides into their ends. A [Corner block] stands on each end of each strip, against the side board: glue, and screw from the side and from below.",
-        "The bridge, on a bench: both ribs [Bridge rib] on edge under [Bridge], flush with its long edges, 12 short of each end. Glue, and screw down through the bridge. Then one [Tower leg half] flat against the outside of each rib, its middle 300 from each end of the bridge, reaching 141 below the bridge's underside: glue and 4 screws, 20 long, from outside. Glue a second [Tower leg half] over each one, with 6 more screws, 20 long.",
+        "Middle, the frame: one [Cross piece] flush at each end between the two long sides [Long side board] (200 high, lower than the other sides on purpose). Three [Floor strip] lie flat on the floor between the sides, their centres 300, 900 and 1500 from either end. Glue their ends to the sides. A [Corner block] stands on each end of each strip, against the side board: glue, and screw into it from the side and from below. The blocks hold the strips.",
+        "The bridge, on a bench: both ribs [Bridge rib] on edge under [Bridge], flush with its long edges, 15 short of each end. Glue, and screw down through the bridge with 30 screws (longer ones hit our rope holes). Then two [Tower leg half] on the outside of each rib, four in all, their middles 300 from each end of the bridge, reaching 141 below its underside: glue and 4 screws each, 20 long, from outside. Glue the other four over them, with 4 screws 20 long and, where the rib is behind, 2 screws 30 long.",
         "Four [Tower bar] between each pair of legs: the lowest tight up under the ribs, the others with their bottom edges 180, 350 and 490 above the bridge's top. Glue, and one 50 screw through each leg into each end.",
-        "Lift the bridge into the frame: its ends on the two [Cross piece], its legs on the first and last [Floor strip]. Screw the ends down. Tip the box on its side and screw up through the strips, 2 screws into each leg.",
+        "Lift the bridge into the frame: its ends on the two [Cross piece], its legs on the first and last [Floor strip]. Screw the ends down. Tip the box on its side and screw up through the strips, 2 screws into each leg. Drill first, 6 from one face: a screw in the glue line splits the leg.",
         "Last box: deck [Goal deck] on three [Cross piece], near faces 0, 394 and 1088 from the bridge end, clear of the cup hole. One [Goal side board] on each side, [End board] across the back.",
         "Leave the three parts separate."],
     8: ["Make two boxes the standard way: three [Cross piece] under each deck, one [Side board] on each side.",
@@ -507,7 +507,7 @@ ADD = {
         ("Grass", "120 × 480", "Over the slots, with a slit for each wheel."),
         ("Cup; 6 flat steel plates", "", "Plates: outside, one each side of every joint.")],
     3: [("Loop, 3D printed", "42 across", "Its two base halves drop into the notch and screw into the two cross pieces under it (30 and 200 mm from the joint)."),
-        ("Place and paint the 2 taxis", "30 × 10, 2.4 thick", "The carpenter cuts and glues them now. Yellow. First at 245 from the tee end by the right rail, with felt on its tee side; second at 295 by the left rail. Screw up from under the deck."),
+        ("Place and paint the 2 taxis", "30 × 10, 2.4 thick", "The carpenter cuts and glues them now. Yellow. First at 245 from the tee end by the right rail, with felt on its tee side; second at 295 by the left rail (73 and 123 from the second box's notched end). Screw up from under the deck, 0.6 from one face, not into the glue line."),
         ("2 funnel boards", "60 × 10, trim to fit", "From the rails at 105 to the loop's mouth at 150."),
         ("Road paint, felt, foam at the end", "", "As before."),
         ("Cup; 2 flat steel plates", "", "")],
@@ -1005,7 +1005,7 @@ def page_sheets_front(D, H, S):
     for x, s in zip(X, ("Hole", "Pieces", "Sheets", "Since the 23 Dec pages")):
         D.text(x, y, s, 8.5, grey=0.35)
     news = {3: "4 more boards, for the two taxis", 6: "1 more plain board",
-            7: "A new bridge, all on sheet 3. 2 fewer cross pieces"}
+            7: "A new bridge, all on sheet 3. 7 cross pieces, not 9"}
     y -= 5
     for h in H:
         c.setStrokeGray(0.8)
@@ -1021,7 +1021,7 @@ def page_sheets_front(D, H, S):
     D.text(MX, y, "Before you cut", 13, True)
     y -= 18
     for s in (f"Use only pages marked {ISSUE}.",
-              "Already cut from our 23 Dec pages (decks 165 high)? All of it is still right, and no letter moved. Cut only what's new: hole 3's four taxi boards, hole 6's exit board and hole 7's sheet 3.",
+              "Already cut from our 23 Dec pages (decks 165 high)? All of it is still right, and no letter moved. Cut only what's new: hole 3's four taxi boards, hole 6's exit board and hole 7's sheet 3. Hole 7 now needs 7 cross pieces: if you cut 9, two are spare.",
               "Sizes are finished sizes. The layouts allow for a 3 mm saw cut.",
               "Mark each piece with its hole and letter, for example 7-A. Same letter = same piece.",
               "Each hole has its own sheets, so different people can each take a hole. Your own layout is fine too.",
@@ -1060,7 +1060,7 @@ def page_team_front(D, H, S):
     y -= 26
     for t_, ls in (("Why it still stands up", (
             "One side board now does three jobs: leg, rail and joining plate. It stands on the floor.",
-            "The cross pieces stand on the floor too, so weight goes straight down into the floor and not into the screws. They're at most 76 apart.",
+            "The cross pieces stand on the floor too, so weight goes straight down into the floor and not into the screws. They're at most 76 apart, except on hole 7, where the bridge hangs on its two towers.",
             "It's made for balls and leaning, not for standing on (worked out on paper, not load-tested). Keep the rule that nobody steps on a hole.")),
                    ("Before the carpenter starts", (
             "Has anyone already cut from an older list? If so, stop and compare first: most sizes changed.",

@@ -14,7 +14,7 @@
 - **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S), and hole 7's San Francisco bridge (J to N, all on sheet 3).
 - **Nothing already cut from the 23 Dec pages is wrong,** and no letter moved. Hole 7 needs two cross pieces fewer (7, was 9).
 - **Hole 7's bridge box is 76.5 high now** (was 20): nothing can be stacked on it.
-- **Checked:** no two pieces overlap, the ribs meet the bridge, and both towers stand on the floor and touch the ribs. On paper only: nothing is built or load-tested.
+- **Checked:** no two pieces overlap, the ribs meet the bridge, and both towers stand on the floor and touch the ribs. A fresh reviewer checked every count, layout, screw and rope length, and its fixes are in (ribs 3 short at each end so they drop in, screws clear of the rope holes, no posts under the exit board). On paper only: nothing is built or load-tested.
 
 ## 23 Dec: decks 16.5 high, ball holes 10.8
 

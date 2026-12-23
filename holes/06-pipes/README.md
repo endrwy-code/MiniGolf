@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-> **24 Dec: the exits are hidden.** A plain board 60 × 14.2 across the top of the low end, with a black felt curtain under it, so nobody sees which mouth leads where. 30 pieces, still 3 sheets. The covered ramp is laid in without screws. **Open: bring the crossing pipes back?** They fit in this box: right mouth straight, left and middle cross with one bend of about 18° each, 1.1 apart on paper ([plans, page 5](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)). No wood changes either way.
+> **24 Dec: the exits are hidden.** A plain board 60 × 13 across the top of the low end, with a black felt curtain under it, so nobody sees which mouth leads where. 30 pieces, still 3 sheets. The covered ramp is laid in without screws. **Open: bring the crossing pipes back?** They fit in this box: right mouth straight, left and middle cross with one bend of about 19° each, 1.1 apart on paper ([plans, page 5](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)). No wood changes either way.
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-06.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards, angled board; Grass: tee, ramp and green; Tremont Blue (NP PB 1519 A): left tunnel; Talk Of The Town (NP AC 2070 A): middle tunnel; Deep Marigolds (NP AC 2054 A): right tunnel. The three tunnels are blue, red and yellow from the left as you play: round each mouth and along the lid. This replaces the lid sign.
 >
