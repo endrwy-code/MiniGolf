@@ -109,7 +109,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Order the four 16-inch wheels on Shopee (front wheels, ask whether a tube is included, delivery by 18–20 Dec) | | Thu 17 |
 | ⬜ | **Buy the wood: 20 × 12 mm, S$474.80** at the 15 Dec price, delivered to whoever cuts it. By hole: 2, 4, 2, 3, 2, 3, 2, 2 | | Tue 22 |
 | ✅ | ~~Phone Garden Group for one ≈ 9.5 m cut of 8 mm~~ Replaced by the 5 m of 10 mm above (their 8 mm still shows only 2 pieces) | | |
-| ⬜ | Book a van or small lorry for 31 Dec (several m³ of modules, some 122 × 122; book early, it's New Year's Eve) | | Fri 18 |
+| ⬜ | Book a covered 14 ft lorry with a driver, for the carpenter's pick-up and, if built elsewhere, for the trip to The Yard (book early, it's New Year's Eve week; December rain) | | Wed 23 |
 | ⬜ | Putters, balls, scorecards: not costed yet (estimate S$200–600); look at Decathlon in person or borrow | | Tue 22 |
 | ⬜ | Holes 1 and 2's other parts: grass, lawn edging, blue felt (Garden Group, Kallang Pudding, for the grass and edging), a 160 mm PVC offcut | | Sat 19 |
 | ⬜ | 110 mm uPVC drainage pipe: hole 8's bumpers (≈ 1.3 m), and the pool pockets if chosen (≈ 0.9 m). Not for cups any more: it doesn't fit a 10.8 hole. About S$48 online; walk-in suppliers in `docs/shopping-list.md`; phone first and ask them to cut it to fit the car | | Sat 19 |
@@ -148,7 +148,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ⬜ | Who builds, where (a workshop?), on which days, and with whose tools | | Fri 18 |
 | ⬜ | Ask The Yard: when can the team set up; the fire rules for foam and turf; is the External Meeting Room in; do other activities share the rooms | | Fri 18 |
-| ⬜ | Transport: a van or small lorry for the volume (several m³: hole 2's four 122 × 122 × 20 modules, the 122 × 122 island, hole 5's 151 × 82 × 38 ramp box, hole 4's three car modules); the longest pieces are hole 7's bridge (180 × 20 × 11) and side boards (180 × 20.8) and hole 3's module 1 (173 × 61 × 20). Check The Yard's doors and lift for the 122 × 122 modules. The plywood itself is the merchant's delivery | | Mon 28 |
+| ⬜ | Transport from the carpenter: **one covered 14 ft lorry** (worked out on paper 23 Dec: 23 parts, ≈ 6.2 m³, ≈ 300–410 kg of wood, ≈ 3.6 m of a 4.2 × 1.7 × 1.9 m bed, stacked by width up to ≈ 1.75 m; the pool table still fits, tight). Lalamove's listed base fare was S$79 + S$0.75/km (search result, check the app). A 10 ft lorry needs two trips. Longest part: hole 7's bridge box, 180 × 82.4 × 20; widest: hole 2's boxes, 122.4 × 121.2 × 26.5 (carry on edge). **Ask the carpenter to leave hole 5's back board off** (98 tall): fit it here. Check the doors and lift for 125 × 125 | | Mon 28 |
 
 ## Printer hours
 
