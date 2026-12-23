@@ -202,7 +202,7 @@ def cover(p, rgb, t=8):
     """Grass (or road, or vinyl) lying on a deck."""
     s = of_piece(p, rgb=rgb)
     s.o = s.o + 12 * s.N
-    s.t, s.letter, s.fixed = t, None, True
+    s.t, s.letter, s.fixed, s.on = t, None, True, p
     return s
 
 

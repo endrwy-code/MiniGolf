@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini golf in 3D</title>
+<meta name="claude:search" content="An interactive 3D viewer of eight indoor mini golf holes. Choose a hole, turn and zoom it, switch between the finished hole and the bare plywood frame, pull the pieces apart (exploded view) and tap a piece for its size. Also shows the 3D-printed parts. Light grey-green page with buttons along the top and bottom.">
 <style>
-:root{--ink:#1c2321;--soft:#5d6864;--line:#cfd6d2;--ground:#e9eeeb;--card:#fbfcfb;--felt:#1f6b4a}
+:root{color-scheme:light;--ink:#1c2321;--soft:#5d6864;--line:#cfd6d2;--ground:#e9eeeb;--card:#fbfcfb;--felt:#1f6b4a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
 body{display:flex;flex-direction:column;height:100dvh}
@@ -47,7 +48,7 @@ input[type=range]{flex:1;accent-color:var(--felt);min-width:90px;height:32px}
   </div>
   <label id="pull">Pull apart <input id="ex" type="range" min="0" max="100" value="0" aria-label="Pull the pieces apart"></label>
   <button id="reset">Reset view</button>
-  <span class="hint">Drag to turn. Pinch or scroll to zoom. Two fingers or right-drag to move. Tap a piece for its size.</span>
+  <span class="hint">Drag to turn. Pinch or scroll to zoom. Two fingers or right-drag to move. Tap a piece for its size. Reset view fits everything on screen.</span>
 </footer>
 <script>
 const SCENES=/*DATA*/null;
@@ -78,7 +79,7 @@ function load(p){
   if(p.e){const e=new Uint16Array(bytes(p.e).buffer);p.ev=gl.createVertexArray();gl.bindVertexArray(p.ev);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,e,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);p.ec=e.length/3}
   gl.bindVertexArray(null);
 }
-let S,mode='done',ex=0,hot=-1,yaw,pitch,dist,at,need=true,MV,EYE;
+let S,mode='done',ex=0,hot=-1,moved3d=false,yaw,pitch,dist,at,need=true,MV,EYE;
 const vis=p=>S.g==='print'||p.k==='w'||mode==='done';
 const off=p=>p.p.map(x=>x*ex);
 function box(k){const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(const p of S.parts)if(vis(p))for(let i=0;i<3;i++){const o=p.p[i]*k;a[i]=Math.min(a[i],p.lo[i]+o);b[i]=Math.max(b[i],p.lo[i]+p.sp[i]+o)}return[a,b]}
@@ -110,22 +111,22 @@ function tags(){const T=$('tags');T.textContent='';if(ex<.35||S.g==='print')retu
 function say(i){hot=i;const e=$('pick');e.textContent='';if(i>=0){const p=S.parts[i],s=document.createElement('strong');s.textContent=(p.l&&S.g==='hole'?p.l+'  ':'')+(p.n==='Add-on'?'Fitted by us':p.n);e.append(s);if(p.z)e.append('  '+p.z)}need=true}
 function pick(x,y){draw(true);const d=cv.width/cv.clientWidth,b=new Uint8Array(4);gl.readPixels(Math.round(x*d),cv.height-Math.round(y*d),1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);say(b[0]-1)}
 function sync(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('modes').hidden=$('pull').hidden=S.g==='print';$('ex').value=ex*100}
-function go(k){S=SCENES[k];ex=0;$('title').textContent=S.g==='hole'?'Hole '+S.t.replace(/  /,': '):S.t;$('desc').textContent=S.d;document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));say(-1);sync();frame(true)}
+function go(k){S=SCENES[k];ex=0;moved3d=false;$('title').textContent=S.g==='hole'?'Hole '+S.t.replace(/  /,': '):S.t;$('desc').textContent=S.d;document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));say(-1);sync();frame(true)}
 let grp='';SCENES.forEach((s,k)=>{if(s.g!==grp){grp=s.g;const b=document.createElement('b');b.textContent=grp==='hole'?'Holes':'3D prints';$('nav').append(b)}const b=document.createElement('button');b.textContent=s.t;b.onclick=()=>{go(k);b.scrollIntoView({block:'nearest',inline:'center'})};$('nav').append(b)});
-document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;if(mode==='done')ex=0;say(-1);sync();frame()});
-$('ex').oninput=e=>{ex=e.target.value/100;if(ex>0&&mode!=='wood'){mode='wood';say(-1)}document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));frame()};
-$('reset').onclick=()=>frame(true);
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;say(-1);sync()});   // the camera and the slider stay where they are
+$('ex').oninput=e=>{ex=e.target.value/100;moved3d=true;need=true};   // never moves the camera
+$('reset').onclick=()=>{moved3d=false;frame(true)};   // fits whatever is showing, pulled apart or not
 const pts=new Map;let moved=0,gap=0;
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);moved=pts.size>1?99:0;gap=0};
+cv.onpointerdown=e=>{moved3d=true;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);moved=pts.size>1?99:0;gap=0};
 cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.offsetX-o[0],dy=e.offsetY-o[1];pts.set(e.pointerId,[e.offsetX,e.offsetY]);moved+=Math.abs(dx)+Math.abs(dy);
   const slide=(x,y)=>{const{r,u}=axes(),k=dist*2*Math.tan(.30)/cv.clientHeight;at=at.map((v,i)=>v-r[i]*x*k+u[i]*y*k)};
   if(pts.size>1){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)dist=Math.min(4e4,Math.max(120,dist*gap/g));gap=g;slide(dx/2,dy/2)}
   else if(e.buttons&2||e.shiftKey)slide(dx,dy);else{yaw-=dx*.008;pitch=Math.min(1.55,Math.max(-.35,pitch+dy*.008))}need=true};
 cv.onpointerup=cv.onpointercancel=e=>{const t=pts.size===1&&moved<7&&e.type==='pointerup';pts.delete(e.pointerId);gap=0;if(t)pick(e.offsetX,e.offsetY)};
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(4e4,Math.max(120,dist*Math.exp(e.deltaY*.0012)));need=true},{passive:false});
-addEventListener('resize',()=>frame());
-window.viewer={go,set:(m,x)=>{mode=m;ex=x||0;sync();frame()},n:SCENES.length};
+cv.addEventListener('wheel',e=>{e.preventDefault();moved3d=true;dist=Math.min(4e4,Math.max(120,dist*Math.exp(e.deltaY*.0012)));need=true},{passive:false});
+addEventListener('resize',()=>{if(moved3d)need=true;else frame()});
+window.viewer={go,set:(m,x)=>{mode=m;ex=x||0;sync();need=true},cam:()=>[yaw,pitch,dist,...at],n:SCENES.length};
 go(0);
 </script>
 </body>

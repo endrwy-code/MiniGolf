@@ -163,7 +163,7 @@ def wood(h, P):
     return out
 
 
-def add_ons(h, P, R):
+def add_ons(h, P, W, R):
     """The team's parts: simple shapes from the team copy, with every printed part swapped for its real model."""
     S = K.dressed(h, P)
     paint = [[round(x, 3) for x in (s.rgb or PLY)] for s in S[:len(P)]]
@@ -177,6 +177,7 @@ def add_ons(h, P, R):
     if h == 7:
         rest = [s for s in rest if s.t == 8]
     out = [part("Add-on", of_solid(s), s.rgb or PLY, "a") for s in rest]
+    on = [getattr(s, "on", None) for s in rest]              # what a sheet of grass, road or felt lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
         man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
@@ -204,7 +205,36 @@ def add_ons(h, P, R):
     if h == 7:
         for x in (640, 2560):
             man("Bridge tower, printed", R["tower"].rotate((0, 0, 90)).translate((x, 0, M.DECK)), STONE, 0.05)
+    lift(P, W, out, on)
     return out, paint
+
+
+def lift(P, W, out, on):
+    """Pulling the finished hole apart: each add-on rises off the board it sits on, grass first, then what stands on the grass."""
+    flat = [(p, w, [w["lo"][k] + w["sp"][k] for k in range(3)]) for p, w in zip(P, W) if abs(p.N[2]) > 0.9]
+    for i, a in enumerate(out):
+        lo, hi = a["lo"], [a["lo"][k] + a["sp"][k] for k in range(3)]
+        if i < len(on) and on[i] is not None:
+            w = W[next(j for j, p in enumerate(P) if p is on[i])]
+            a["p"] = [w["p"][0], w["p"][1], w["p"][2] + 130]
+            continue
+        size = max(a["sp"][0] * a["sp"][1], 1)
+        over = [(max(0, min(hi[0], h[0]) - max(lo[0], w["lo"][0])) * max(0, min(hi[1], h[1]) - max(lo[1], w["lo"][1])) / size, w, h) for _, w, h in flat]
+        over = [o for o in over if o[0] > 0.15]
+        if hi[2] < 5 and over:                                # the blue felt stays on the floor, under its island
+            w = max(over, key=lambda o: o[0])[1]
+            a["p"] = [w["p"][0], w["p"][1], 0]
+        elif over:
+            below = [o for o in over if o[2][2] <= lo[2] + 40]
+            top = max(o[2][2] for o in below) if below else min(o[2][2] for o in over)
+            use = [o for o in (below or over) if abs(o[2][2] - top) < 2]
+            s = sum(o[0] for o in use)
+            a["p"] = [round(sum(o[0] * o[1]["p"][k] for o in use) / s, 1) for k in range(3)]
+            a["p"][2] += 300
+        else:                                                 # the skyline: goes with the end board it stands against
+            mid = [(l + h) / 2 for l, h in zip(lo, hi)]
+            w = min(W, key=lambda w: sum((w["lo"][k] + w["sp"][k] / 2 - mid[k]) ** 2 for k in range(3)))
+            a["p"] = [w["p"][0] * 1.25, w["p"][1], w["p"][2]]
 
 
 def main():
@@ -212,8 +242,9 @@ def main():
     R = dict(statue=[m.simplify(0.25) for m in statue()], loop=loop(), tower=tower(), people=passengers())
     scenes = []
     for h, P in H.items():
-        add, paint = add_ons(h, P, R)
-        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=paint, parts=wood(h, P) + add))
+        W = wood(h, P)
+        add, paint = add_ons(h, P, W, R)
+        scenes.append(dict(t=f"{h}  {M.NAMES[h].replace(' (no pipes)', '')}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=paint, parts=W + add))
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
     show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
