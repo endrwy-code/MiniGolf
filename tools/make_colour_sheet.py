@@ -2,10 +2,11 @@
 """Photographs every painted hole in the 3D viewer, puts them on one sheet, and checks the colours against the chart.
 
 Usage:  python3 tools/make_3d_viewer.py && python3 tools/make_colour_sheet.py
-Writes, in docs/colours/: hole-01.png ... hole-08.png, all-8.png, colours.png (the sheet) and README.md (the table, and how much paint)
+Writes, in docs/colours/: hole-01.png ... hole-08.png, all-8.png, colours.png (the sheet), README.md (the table, and how much paint)
+and MiniGolf-Colour-Guide.pdf (A4, to print: the paint list for the shop, then every hole)
 It fails if any painted surface that faces up isn't exactly its colour on the chart. Needs node and Playwright.
 """
-import base64, html, json, os, subprocess, sys, tempfile
+import base64, html, json, math, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M          # noqa: E402
@@ -42,6 +43,71 @@ def node(code, *args):
     subprocess.run(["node", "-", *args], input=code, text=True, check=True)
 
 
+PDF = """
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://'+process.argv[2]);const over=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(e=>e.scrollHeight-e.clientHeight));
+if(over.some(v=>v>1)){console.error('a page overflows',over);process.exit(1)}
+await p.pdf({path:process.argv[3],format:'A4',printBackground:true,preferCSSPageSize:true});await b.close()})()
+"""
+COATS = {"red": 3, "yellow": 3}                              # bright red and yellow cover badly: allow a third coat
+TIPS = {                                                     # what the colour list alone doesn't say
+    1: "The statue prints in pale green, the flame in yellow.",
+    2: "Nothing else to paint: the wheels stay as they are.",
+    3: "Taxis: yellow all over, then Puritan Black windows, wheels and a row of checks.",
+    4: "Mask the windows, doors and stripe with tape. The passengers print in any colours.",
+    5: "Don't paint the lane or the ramp: 2 or 3 coats of clear varnish only.",
+    6: "Three stripes, each about 20 cm wide, round its hole and straight along the lid.",
+    7: "Paint it before the ropes go on. No red rope? Paint white rope red.",
+    8: "Cylinders: printed in four colours, or pipe painted red, yellow and white. Skyline sign: Tremont Blue (Claude's suggestion).",
+}
+
+
+def guide(pics, tmp):
+    """The A4 guide: page 1 for the paint shop, pages 2 and 3 for the painters."""
+    from PIL import Image
+    A = areas()
+    sw = lambda c, k="": f'<i class="{k}" style="background:{paint.css(c)}"></i>'
+
+    def litres(c):
+        v = A[c] * COATS.get(c, 2) / 10
+        return "smallest tin" if v < 0.4 else f"{math.ceil(v * 2 - 0.1) / 2:g} litre{'s' if v > 1.05 else ''}"
+    rows = "".join(
+        f"<tr><td>{sw(c, 'big')}</td><td><b>{n}</b><br><span>Nippon Paint</span><br>{code}</td><td class=l>{litres(c)}</td><td>" +
+        "<br>".join(f"<b>{h}</b> {html.escape(w)}" for h, K_ in paint.KEY.items() for k, how, w in K_ if k == c and how == "Paint") + "</td></tr>"
+        for c, (n, code, _) in paint.PAINT.items())
+    primer = math.ceil(sum(A[c] for c in paint.PAINT) / 10 * 2) / 2
+    first = f"""<div class=page><h1>Colour guide</h1><p>Mini golf, 8 holes. 24 Dec 2026. Take this page to the paint shop.</p>
+<table><tr><th></th><th>Colour</th><th>Buy about</th><th>Where it goes (hole number first)</th></tr>{rows}</table>
+<div class=two><div><h2>Also buy</h2><ul><li><b>Primer for bare wood:</b> about {primer:g} litres, one coat on everything you paint.</li>
+<li><b>Clear varnish:</b> 1 litre, for hole 5's lane and ramp.</li><li><b>Masking tape,</b> rollers, brushes and sandpaper.</li>
+<li><b>Fine sand:</b> a little, mixed into the last coat on the floors of holes 3 and 8. It slows the ball. Try it on an offcut first.</li></ul></div>
+<div><h2>Tell the shop</h2><ul><li>It's for plywood, indoors.</li><li>Puritan Black is a dark grey on the chart, not black. That's the one we want.</li><li>Compare these colours with a real paint chip first. Printed and screen colours are never exact.</li>
+<li>The amounts are an estimate: 2 coats, or 3 for red and yellow, at 10 m² a litre. Check the tin.</li></ul></div></div>
+<footer>Mini golf · colour guide · 24 Dec · 1</footer></div>"""
+
+    def card(h):
+        im = Image.open(pics[h]).convert("RGB")
+        im.thumbnail((1500, 1000))
+        f = os.path.join(tmp, f"g{h}.jpg")
+        im.save(f, quality=88)
+        items = "".join(f"<li>{sw(c)}<span><b>{html.escape(paint.PAINT[c][0] if how == 'Paint' else how)}</b> {html.escape(w)}</span></li>" for c, how, w in paint.KEY[h])
+        return f'<section><h2>{h}&ensp;{NAMES[h]}</h2><div class=r><img src="file://{f}"><div><ul>{items}</ul><p>{html.escape(TIPS[h])}</p></div></div></section>'
+    rest = "".join(f'<div class=page><h1 class=s>What goes where{", continued" if n else ""}</h1>{"".join(card(h) for h in hs)}<footer>Mini golf · colour guide · 24 Dec · {n + 2}</footer></div>'
+                   for n, hs in enumerate(((1, 2, 3, 4), (5, 6, 7, 8))))
+    css = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#1c2321;font:10.5pt/1.32 "Liberation Sans",Arial,sans-serif}
+.page{width:210mm;height:296.5mm;padding:13mm 14mm 11mm;position:relative;overflow:hidden;page-break-after:always}.page:last-child{page-break-after:auto}
+h1{font-size:25pt;margin:0 0 1mm}h1.s{font-size:18pt;margin-bottom:3mm}h2{font-size:12.5pt;margin:0 0 1.5mm}p{margin:0 0 4mm;color:#4c5753}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:400;color:#4c5753;font-size:9pt;padding:0 3mm 1.5mm 0}td{border-top:.3mm solid #cfd6d2;padding:2.2mm 3mm 2.2mm 0;vertical-align:top;font-size:9.8pt}
+td span{color:#4c5753}td.l{font-weight:700;white-space:nowrap}i{display:block;border:.25mm solid #9aa5a0;border-radius:1mm}.big{width:27mm;height:15mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:6mm}ul{margin:0;padding-left:4.5mm}li{margin-bottom:1.4mm}
+section{border-top:.3mm solid #cfd6d2;padding:2.6mm 0 0;height:64mm}.r{display:grid;grid-template-columns:101mm 1fr;gap:6mm}section img{width:101mm;height:51.5mm;object-fit:contain;background:#e9eeeb;border-radius:1.5mm}
+section ul{list-style:none;padding:0}section li{display:flex;gap:2.4mm;font-size:9.8pt;line-height:1.27}section li i{flex:none;width:6mm;height:6mm}section p{margin-top:2mm;font-size:9.4pt}
+footer{position:absolute;left:14mm;bottom:6mm;font-size:8pt;color:#6b7571}"""
+    page = os.path.join(tmp, "guide.html")
+    open(page, "w", encoding="utf-8").write(f'<!DOCTYPE html><meta charset="utf-8"><title>Mini golf colour guide</title><style>{css}</style>{first}{rest}')
+    node(PDF, page, os.path.join(OUT, "MiniGolf-Colour-Guide.pdf"))
+
+
 def ring(o):
     return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(o, o[1:] + o[:1]))) / 2e6
 
@@ -75,7 +141,7 @@ def readme():
 
 ![The eight holes in our colours](colours.png)
 
-Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-viewer.html) (download it, open it in a browser). All eight together: [`all-8.png`](all-8.png).
+**To print: [`MiniGolf-Colour-Guide.pdf`](MiniGolf-Colour-Guide.pdf)** (3 pages: the paint list for the shop, then every hole). Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-viewer.html) (download it, open it in a browser). All eight together: [`all-8.png`](all-8.png).
 
 | Colour | Nippon Paint code | On screen | Goes on (hole number first) | m², at most | Litres, 2 coats (estimate) |
 |---|---|---|---|---|---|
@@ -130,11 +196,12 @@ main{{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}}section{{border
 section img{{display:block;width:100%;height:440px;object-fit:contain;background:#e9eeeb}}h2{{font-size:23px;margin:14px 20px 6px}}
 ul{{list-style:none;margin:0;padding:0 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}}li{{display:flex;gap:9px;font-size:16px}}
 li i{{flex:none;width:22px;height:22px;border-radius:4px;border:1px solid #b9c1bd}}</style>
-<h1>The eight holes in our colours</h1><p>From the 3D models, 23 Dec. Swatches are read off the Nippon Paint chart pictures; check a real chip in the shop.</p>
+<h1>The eight holes in our colours</h1><p>From the 3D models, 24 Dec. Swatches are read off the Nippon Paint chart pictures; check a real chip in the shop.</p>
 <div class="chips">{chips}</div><main>{cards}</main>"""
         page = os.path.join(tmp, "sheet.html")
         open(page, "w", encoding="utf-8").write(doc)
         node(PRINT, page, os.path.join(OUT, "colours.png"))
+        guide(pics, tmp)
     readme()
     print("wrote", OUT, sorted(os.listdir(OUT)))
 

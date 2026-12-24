@@ -2,7 +2,7 @@
 
 ![The eight holes in our colours](colours.png)
 
-Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-viewer.html) (download it, open it in a browser). All eight together: [`all-8.png`](all-8.png).
+**To print: [`MiniGolf-Colour-Guide.pdf`](MiniGolf-Colour-Guide.pdf)** (3 pages: the paint list for the shop, then every hole). Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-viewer.html) (download it, open it in a browser). All eight together: [`all-8.png`](all-8.png).
 
 | Colour | Nippon Paint code | On screen | Goes on (hole number first) | m², at most | Litres, 2 coats (estimate) |
 |---|---|---|---|---|---|
