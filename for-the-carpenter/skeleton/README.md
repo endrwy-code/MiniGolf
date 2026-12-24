@@ -1,21 +1,21 @@
 # The simple version (22 Dec): wooden frames only
 
-**This replaces every earlier cutting list and manual.** The carpenter builds 198 pieces instead of 360, all 12 mm plywood, 21 sheets. The team fits everything else.
+**This replaces every earlier cutting list and manual.** The carpenter builds 188 pieces instead of 360, all 12 mm plywood, 20 sheets. The team fits everything else.
 
-## 24 Dec, issue 2: the current issue (it says so at the foot of every page)
+## 24 Dec, issue 3: the current issue (it says so at the foot of every page)
 
 | For | File |
 |---|---|
 | **Cutting** | [`MiniGolf-Woodcut-Sheets.pdf`](MiniGolf-Woodcut-Sheets.pdf): 11 pages, mm. Page 1 says what's new |
-| **Cutting, if they already have earlier 24 Dec sheets** | [`MiniGolf-Hole-6-Extra-Boards.pdf`](MiniGolf-Hole-6-Extra-Boards.pdf): 1 page, hole 6's seven new boards, out of what's left of hole 7's sheet 3 |
+| **Cutting, if they already have earlier 24 Dec sheets** | [`MiniGolf-Extra-Boards.pdf`](MiniGolf-Extra-Boards.pdf): 1 page, what was added since. **Instead of** the new set, not with it |
 | **The carpenter, if they also build** | [`MiniGolf-Carpenter-Copy.pdf`](MiniGolf-Carpenter-Copy.pdf): 20 pages, the same cutting pages plus the build steps |
 | **The team's building manual** | [`MiniGolf-Team-Copy.pdf`](MiniGolf-Team-Copy.pdf): 28 pages, everything |
 | **Plans for the bridge, the taxis and hole 6's pipes** | [`MiniGolf-Bridge-and-Taxi-Plans.pdf`](MiniGolf-Bridge-and-Taxi-Plans.pdf): 7 pages, cm |
 
-- **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S) and the seven boards for its crossing pipes (T to Z), and hole 7's San Francisco bridge (J to N, all on sheet 3).
-- **Nothing already cut from the 23 Dec or first 24 Dec pages is wrong,** and no letter moved. Hole 6's E and L aren't needed any more. Hole 7 needs two cross pieces fewer (7, was 9).
-- **Hole 7's bridge box is 76.5 high now** (was 20): nothing can be stacked on it.
-- **Checked:** no two pieces overlap, the ribs meet the bridge, and both towers stand on the floor and touch the ribs. A fresh reviewer checked every count, layout, screw and rope length, and its fixes are in (ribs 3 short at each end so they drop in, screws clear of the rope holes, no posts under the exit board). On paper only: nothing is built or load-tested.
+- **New pieces:** hole 3's four taxi boards (G), hole 6's exit board (S) and the seven boards for its crossing pipes (T to Z), and hole 7's San Francisco bridge (L, N and P).
+- **Nothing already cut from the 23 Dec or first 24 Dec pages is wrong,** and no letter moved. Not needed any more: hole 6's E and L; hole 7's D, J, K and M, four H and two N.
+- **Hole 7 is platform, bridge, platform.** The bridge is one light piece, 180 × 25 × 75. Screw it to both platforms at the venue: alone it tips over.
+- **Checked:** no two pieces overlap, the bridge's supports are as wide as it is and at most 30 apart, and both towers stand on the floor against its edges. A fresh reviewer checked every count, layout, screw and rope length, and its fixes are in (the box floor lifts out, no posts under the exit board). The bridge without ribs or side boards (issue 3) came after that review: checked by computer only. On paper only: nothing is built or load-tested.
 
 ## 23 Dec: decks 16.5 high, ball holes 10.8
 

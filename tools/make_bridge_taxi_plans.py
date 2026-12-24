@@ -189,13 +189,13 @@ def pipes_from_green():
 
 # ================================================================== pages ======================================
 def page_bridge(D):
-    D.head("7", "The bridge: San Francisco, in plywood", "What it will look like. Nothing here is 3D printed, and nothing sticks out beside the bridge any more.")
+    D.head("7", "The bridge: San Francisco, in plywood", "Platform, bridge, platform. Nothing beside the bridge, no ribs, and nothing 3D printed.")
     D.image(K_PIC["bridge"], MX, LH - 78, LW - 2 * MX, 372)
     y = 128
     w = (LW - 2 * MX - 40) / 3
-    for i, (t_, s) in enumerate((("How it plays", "Same as before: putt from the first deck, across a bridge 20 wide and 180 long, to the cup. A ball that falls off costs 1 stroke and is played again."),
-                                 ("What holds it up", "Two ribs under the bridge's edges, and the towers. Three flat strips on the floor keep the long blue sides in place. They're 1.2 thick, so you hardly see them."),
-                                 ("Colours", "Towers, ribs and ropes: Talk Of The Town red. Bridge and decks: light grey. Sides and floor strips: blue. All paints you already chose."))):
+    for i, (t_, s) in enumerate((("How it plays", "Putt from the first platform, across a bridge 20 wide and 180 long, to the cup on the second. A ball that falls off runs onto the room's floor: 1 extra stroke, play it again."),
+                                 ("What holds it up", "Seven supports, exactly as wide as the bridge, one every 30. The towers are fixed to two of them. At the venue you screw the bridge's ends to the platforms: alone, it tips over easily."),
+                                 ("Colours", "Towers, supports, the bridge's edges and the ropes: Talk Of The Town red. The top of the bridge and both decks: light grey. The platforms' sides: blue."))):
         x = MX + i * (w + 20)
         D.text(x, y, t_, 12, True)
         D.wrap(x, y - 16, s, w, 10.5, 13.8)
@@ -203,18 +203,17 @@ def page_bridge(D):
 
 
 def page_bridge_sizes(D):
-    P = [p for p in M.HOLES[7]() if p.box == "Bridge box"]
-    D.head("7", "The bridge: sizes", "In cm. Left: from the side, with the near blue side board taken away. Right: from the tee.")
-    k, x0, y0 = 0.255, MX + 30, 246
+    P = [p for p in M.HOLES[7]() if p.box == "Bridge"]
+    D.head("7", "The bridge: sizes", "In cm. Left: from the side, between the two platforms. Right: from the tee.")
+    k, x0, y0 = 0.255, MX + 40, 246
     X, Z = (lambda v: x0 + (v - 700) * k), (lambda v: y0 + v * k)
     c = D.c
-    box(D, X(700), Z(0), 1800 * k, 200 * k, [v * 0.45 + 0.55 for v in BLUE])
-    order = {"Cross piece": 0, "Floor strip": 1, "Corner block": 2, "Tower bar": 3, "Bridge rib": 4, "Bridge": 5, "Tower leg half": 6}
-    for p in sorted(P, key=lambda p: order.get(p.kind, -1)):
-        if p.kind not in order or p.kind == "Corner block":
-            continue
+    for a, b in ((600, 700), (2500, 2600)):                       # the ends of the platforms
+        box(D, X(a), Z(0), (b - a) * k, 265 * k, BLUE)
+    order = {"Bridge support": 0, "Tower bar": 1, "Bridge": 2, "Tower leg half": 3}
+    for p in sorted(P, key=lambda p: order[p.kind]):
         (a, b), _, (e, f) = M.bbox(p)
-        box(D, X(a), Z(e), (b - a) * k, (f - e) * k, paint.rgb(paint.on_wood(7, p)))
+        box(D, X(a), Z(e), (b - a) * k, (f - e) * k, GREY if p.kind == "Bridge" else RED)
     main, hang = K.bridge_ropes()
     c.setStrokeColorRGB(*RED)
     for lines, lw in ((main[:1], 2.2), (hang[:15], 0.8)):
@@ -224,55 +223,45 @@ def page_bridge_sizes(D):
                 c.line(X(a[0]), Z(a[2]), X(b[0]), Z(b[2]))
     c.setStrokeGray(0.3)
     c.setLineWidth(1)
-    c.line(X(700) - 26, Z(0), X(2500) + 26, Z(0))
-    top, t0, t1 = M.DECK + M.TOWER_H, *M.TOWERS
-    K.dim(D, X(700), Z(0) - 16, X(t0), Z(0) - 16, cm(t0 - 700), -1, 9)
-    K.dim(D, X(t0), Z(0) - 16, X(t1), Z(0) - 16, f"{cm(t1 - t0)} between the towers", -1, 9)
-    K.dim(D, X(t1), Z(0) - 16, X(2500), Z(0) - 16, cm(2500 - t1), -1, 9)
-    K.dim(D, X(700), Z(0) - 38, X(2500), Z(0) - 38, "180", -1, 9)
-    K.dim(D, X(700) - 14, Z(0), X(700) - 14, Z(M.DECK), cm(M.DECK), -1, 9)
-    K.dim(D, X(1600) + 12, Z(M.DECK), X(1600) + 12, Z(M.DECK + 100), "10", 1, 9)
+    c.line(X(600) - 10, Z(0), X(2600) + 10, Z(0))
+    top, t0, t1 = M.LEG_L, *M.TOWERS
+    at = [700, *M.PIERS[1:-1], 2500]
+    for a, b in zip(at, at[1:]):
+        K.dim(D, X(a), Z(0) - 14, X(b), Z(0) - 14, cm(b - a), -1, 9)
+    K.dim(D, X(700), Z(0) - 36, X(2500), Z(0) - 36, "180", -1, 9)
+    K.dim(D, X(1450), Z(0), X(1450), Z(M.LEG), cm(M.LEG), 1, 9)
+    K.dim(D, X(1600) + 14, Z(M.DECK), X(1600) + 14, Z(M.DECK + 100), "10", 1, 9)
     K.dim(D, X(t0) - M.LEG_W / 2 * k, Z(top) + 14, X(t0) + M.LEG_W / 2 * k, Z(top) + 14, cm(M.LEG_W), 1, 9)
-    c.setFillGray(1)
-    c.setFont("B", 9)
-    c.drawCentredString(X(1600), Z(110), "rib, 6 high, one under each edge")
-    D.text(X(1600), Z(30), "flat strip on the floor, 10 wide", 9, True, align="c")
+    D.text(X(650), Z(285), "platform", 9, align="c")
+    D.text(X(2550), Z(285), "platform", 9, align="c")
     # ---------------- from the tee
-    fx = LW - MX - 412 * k
+    fx = LW - MX - 210 * k - 70
     Y = lambda v: fx - v * k
     for p in P:
-        if p.kind in ("Long side board", "Floor strip", "Corner block", "Bridge rib", "Bridge") or (p.kind.startswith("Tower") and M.bbox(p)[0][0] < 1300):
-            if p.kind == "Corner block":
-                s = 1 if p.o[1] > 0 else -1
-                pa = c.beginPath()
-                pa.moveTo(Y(s * 400), Z(12)); pa.lineTo(Y(s * 300), Z(12)); pa.lineTo(Y(s * 400), Z(112)); pa.close()
-                c.setFillColorRGB(*BLUE); c.setStrokeGray(0.12); c.setLineWidth(0.8); c.drawPath(pa, stroke=1, fill=1)
-                continue
+        if p.kind in ("Bridge support", "Bridge") or M.bbox(p)[0][0] < 1300:
             _, (a, b), (e, f) = M.bbox(p)
-            box(D, Y(b), Z(e), (b - a) * k, (f - e) * k, paint.rgb(paint.on_wood(7, p)))
+            box(D, Y(b), Z(e), (b - a) * k, (f - e) * k, GREY if p.kind == "Bridge" else RED)
     c.setStrokeGray(0.3)
     c.setLineWidth(1)
-    c.line(Y(412) - 12, Z(0), Y(-412) + 12, Z(0))
-    K.dim(D, Y(412), Z(0) - 16, Y(-412), Z(0) - 16, "82.4", -1, 9)
+    c.line(Y(210), Z(0), Y(-210), Z(0))
+    K.dim(D, Y(124), Z(0) - 14, Y(-124), Z(0) - 14, "24.8", -1, 9)
     K.dim(D, Y(100), Z(M.DECK) + 8, Y(-100), Z(M.DECK) + 8, "20", 1, 9)
-    K.dim(D, Y(-124) + 60, Z(0), Y(-124) + 60, Z(top), cm(top), 1, 10)
-    K.dim(D, Y(-124) + 30, Z(M.DECK), Y(-124) + 30, Z(top), cm(M.TOWER_H), 1, 9)
-    for z in M.BARS[1:]:
+    K.dim(D, Y(-124) + 52, Z(0), Y(-124) + 52, Z(top), cm(top), 1, 10)
+    K.dim(D, Y(-124) + 22, Z(M.DECK), Y(-124) + 22, Z(top), cm(M.TOWER_H), 1, 9)
+    for z in M.BARS:
         K.dim(D, Y(124) - 8, Z(z), Y(124) - 8, Z(z + 40), "", -1)
         D.text(Y(124) - 14, Z(z + 20) - 3, cm(z - M.DECK), 9, True, align="r")
-    D.wrap(Y(124) - 104, Z(top) + 30, "Bottom of each bar, measured from the bridge", 92, 8.5, 10.5, grey=0.3)
-    K.dim(D, Y(124), Z(top) + 10, Y(100), Z(top) + 10, "2.4", 1, 9)
-    y = 158
+    D.wrap(Y(124) - 86, Z(top) + 30, "Bottom of each bar, measured from the bridge", 92, 8.5, 10.5, grey=0.3)
+    y = 172
     w = (LW - 2 * MX - 30) / 2
-    D.text(MX, y, "New plywood pieces (they all fit on one extra sheet)", 12, True)
-    D.table(MX, y - 14, [130, 90, 140], [(f"{q} × {kind.lower()}", f"{cm(a)} × {cm(b)}", use) for L_, kind, q, a, b, p in M.table(M.collect()[7])
-                                        for use in [{"Bridge rib": "", "Floor strip": "", "Tower leg half": "glued in pairs: 4 legs", "Corner block": "triangles, hold the sides up", "Tower bar": "4 a tower"}.get(kind)]
-                                        if kind in K.NEW_BRIDGE], 10)
+    D.text(MX, y, "The bridge's plywood pieces", 12, True)
+    use = {"Bridge": "the part the ball rolls on", "Tower leg half": "glued in pairs: 4 legs", "Tower bar": "3 a tower", "Bridge support": "under the bridge, one every 30"}
+    D.table(MX, y - 14, [130, 90, 150], [(f"{q} × {kind.lower()}", f"{cm(a)} × {cm(b)}", use[kind]) for L_, kind, q, a, b, p in M.table(M.collect()[7]) if kind in use], 10)
     D.text(MX + w + 30, y, "Good to know", 12, True)
-    D.bullets(MX + w + 30, y - 18, ("Worked out on paper: pushing down 20 kg in the middle bends the bridge about 1 mm. It isn't built or tested, so nobody stands on it.",
-                                    "The towers are for looks as well as support, not for leaning on.",
-                                    "It's 76.5 high now. In the lorry it goes on top, with nothing stacked on it.",
-                                    "Don't print the old towers: that frees about 32 printer hours."), w - 10, 10, 13)
+    D.bullets(MX + w + 30, y - 18, ("Worked out on paper: pushing down 20 kg between two supports bends the bridge less than 1 mm. It isn't built or tested, so nobody stands on it.",
+                                    "The bridge is light and only 25 wide, so alone a small knock tips it over. Screwed to both platforms, it should stand steady.",
+                                    "Nothing catches a ball that falls. If too many do, screw boards 30 × 10 along the platforms' open edges, beside the bridge.",
+                                    "It travels as one piece, lying on its side."), w - 10, 10, 13)
     D.done()
 
 
@@ -285,7 +274,7 @@ def page_ropes(D):
     D.text(MX, y, "What to buy", 13, True)
     y = D.table(MX, y - 14, [92, 150, 188], [
         ("2 main ropes", f"8 mm thick. {m1:.1f} m each, plus 30 cm to tie: buy 8 m", "Soft braided polyester or cotton, red. It hangs in a smooth curve. Avoid stiff, shiny plastic rope (polypropylene): it kinks."),
-        ("30 hangers", f"3 to 4 mm thick. {total:.1f} m, plus the knots: about 16 m, so buy 20 m or a 30 m bundle", "Paracord (nylon or polyester), red. It knots easily and hardly stretches. Avoid elastic."),
+        ("30 hangers", f"3 to 4 mm thick. {total:.1f} m, plus the knots: about 15 m, so buy 20 m or a 30 m bundle", "Paracord (nylon or polyester), red. It knots easily and hardly stretches. Avoid elastic."),
         ("4 big screw eyes", "12 mm or more inside", "One on top of each leg. Drill a small hole first, 0.6 from one face, not in the glue line."),
         ("Can't find red?", "", "Buy white cotton rope and brush on the red paint you're already buying."),
         ("LED string, if you like", "two, about 3 m each, battery", "Wind one along each main rope.")], 10)
@@ -293,11 +282,11 @@ def page_ropes(D):
     D.text(MX, y, "How to put them on", 13, True)
     y -= 18
     for i, s in enumerate(("Paint the bridge first, and let it dry.",
-                           "Put a screw eye on top of each leg. Drill a 10 mm hole in each rib, 5 from each end of the bridge and 3 below its underside.",
-                           "Thread each main rope: in through one end hole, over both towers, in through the other end hole. Knot one end inside.",
+                           "Put a screw eye on top of each leg. Drill four 10 mm holes down through the bridge, one near each corner: 5 from the end, 1.5 from the edge.",
+                           "Thread each main rope: up through one end hole, over both towers, down through the other. Knot one end under the bridge.",
                            "Pull until the lowest point hangs 10 above the bridge, then knot the other end. Don't pull it tight: that would bend the towers in.",
-                           "Drill 5 mm holes along both ribs, one every 10 and 2.5 below the bridge's underside: 11 between the towers and 2 outside each.",
-                           "Hangers, from the middle outwards: tie to the main rope, pass through the hole, knot inside. Just straight, not tight."), 1):
+                           "Mark the bridge's edges every 10: 11 marks between the towers and 2 outside each.",
+                           "Hangers, from the middle outwards: tie to the main rope, bring the cord round the bridge's edge and staple it underneath, with 10 mm staples. Just straight, not tight."), 1):
         D.text(MX, y, str(i), 11, True)
         y = D.wrap(MX + 16, y, s, 410, 10.5, 13.4) - 3.5
     # ---------------- two details
@@ -321,19 +310,26 @@ def page_ropes(D):
     D.text(x, LH - 306, "A hanger, seen from the end of the bridge", 13, True)
     k, ox, oy = 1.5, x + 210, LH - 482
     box(D, ox - 110 * k, oy + 60 * k, 110 * k, 12 * k, GREY)
-    box(D, ox - 12 * k, oy, 12 * k, 60 * k, RED)
-    c.setStrokeColorRGB(*[v * 0.8 for v in RED])
-    hy = oy + (128 - 93) * k
+    box(D, ox - 110 * k, oy, 110 * k, 60 * k, [0.45 * v + 0.55 for v in RED])
+    red = [v * 0.8 for v in RED]
+    c.setStrokeColorRGB(*red)
     c.setLineWidth(2.6)
-    c.line(ox - 17 * k, hy, ox + 2, hy)
-    c.line(ox + 2, hy, ox + 12 * k, oy + 150)
-    c.setFillColorRGB(*[v * 0.8 for v in RED])
-    c.circle(ox - 18 * k, hy, 4.5, stroke=0, fill=1)
+    pa = c.beginPath()
+    pa.moveTo(ox - 26 * k, oy + 60 * k - 2.4)
+    pa.lineTo(ox + 2, oy + 60 * k - 2.4)
+    pa.lineTo(ox + 2, oy + 72 * k)
+    pa.lineTo(ox + 12 * k, oy + 150)
+    c.drawPath(pa, stroke=1, fill=0)
+    c.setFillColorRGB(*red)
     c.circle(ox + 12 * k, oy + 152, 7, stroke=0, fill=1)
+    c.setStrokeGray(0.1)
+    c.setLineWidth(1.6)
+    for d in (-20, -12):
+        c.line(ox + d * k, oy + 60 * k - 5, ox + d * k, oy + 60 * k + 7)
     D.text(ox - 60 * k, oy + 63.5 * k, "bridge", 9.5, align="c")
-    note(D, ox - 6 * k, oy + 10, ox + 24, oy + 6, "rib")
-    D.text(ox - 24 * k, hy - 3, "knot inside", 9.5, align="r")
-    note(D, ox + 5, hy + 16, ox + 34, hy + 12, "hanger")
+    D.text(ox - 70 * k, oy + 24 * k, "support, further back", 9, align="c")
+    note(D, ox - 16 * k, oy + 60 * k - 4, ox + 24, oy + 40, "staple underneath")
+    note(D, ox + 7, oy + 118, ox + 34, oy + 112, "hanger")
     note(D, ox + 12 * k, oy + 152, ox + 34, oy + 149, "main rope")
     D.text(x, 78, "When a ball stops on the bridge", 12, True)
     D.wrap(x, 62, "The ropes get in the way of a putter. Claude's suggestion: put the ball back at the start of the bridge, no extra stroke.", LW - MX - x, 10.5, 13.4)

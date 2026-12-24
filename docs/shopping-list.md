@@ -124,13 +124,14 @@ No grass: hole 5 is varnished wood. No uPVC: its cups are plywood boxes.
 | 8 mm artificial grass | goal 110 × 80 and tee 80 × 70, from the single ≈ 9.5 m cut (§3) | in the single cut |
 | Dark felt strip between the side boards (optional; no river since 18 Dec) | 180 × 80 | ≈ 5–10 |
 | 110 mm uPVC (cup) and a 4.4 cm foam pad | 10 cm | shared |
-| L-brackets (4 for the bridge ends, 8 for the side boards) | 12 | ≈ 15 |
+| ~~L-brackets~~ none: 8 screws join the bridge to the platforms (24 Dec) | – | – |
 | Paint: light grey (decks and bridge), blue (sides): see the whole-course line below | | |
 | ~~Filament for the two towers~~ plywood now, on the carpenter's sheets | – | – |
 | 8 mm wooden dowel (seated passengers 4, statue 2, each 39 mm: 0.3 m is enough without the towers); two-part epoxy | 1.2 m; 1 pack | ≈ 5–12 (estimate) |
 | **Main ropes:** soft braided polyester or cotton, 8 mm, red (or white, painted). Not stiff polypropylene | 2 × 3.3 m: buy 8 m | not priced |
 | **Hangers:** paracord, 3–4 mm, red. Not elastic | 16 m with knots: buy 20 m or a 30 m bundle | not priced |
 | Screw eyes, 12 mm or more inside | 4 | not priced |
+| 10 mm staples (for a staple gun); strong double-sided tape for the tower feet; 4 × 20 mm wood screws | 1 box; 1 roll; 8 | not priced |
 | Battery LED strings, if wanted | 2 × 3 m | ≈ 10–20 |
 
 ### Hole 10, Quarter pipe (estimate: keep or drop still open)

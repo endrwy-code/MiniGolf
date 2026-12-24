@@ -5,7 +5,7 @@ Usage:  python3 tools/make_skeleton_pack.py
 Writes, in for-the-carpenter/skeleton/:
   MiniGolf-Carpenter-Copy.pdf   wood only, mm: how every box goes together, then two pages a hole (cut, build)
   MiniGolf-Team-Copy.pdf        the same, plus a page a hole of what the team adds, in cm: the team's building manual
-  MiniGolf-Hole-6-Extra-Boards.pdf  one page for a carpenter who already has earlier sheets
+  MiniGolf-Extra-Boards.pdf     one page for a carpenter who already has earlier 24 Dec sheets
   MiniGolf-Woodcut-Sheets.pdf   only the cutting: what changed, then each hole's cut list, shapes and sheet layouts, in mm
   pictures/hole-NN-build.png, hole-NN-finished.png     the line drawings
 Every picture is a render of the real 3D sizes, so a drawing can't disagree with the cut list. Needs numpy, Pillow, reportlab.
@@ -33,7 +33,7 @@ pdfmetrics.registerFont(TTFont("B", FD + "Bold.ttf"))
 PW, PH, MM = 595.28, 841.89, 72 / 25.4
 MX = 40
 SHEET_PRICE = 23.74
-ISSUE = "24 Dec, issue 2"                     # printed on every page: raise it whenever a size or a letter changes
+ISSUE = "24 Dec, issue 3"                     # printed on every page: raise it whenever a size or a letter changes
 
 
 # ================================================================== the renderer ===============================
@@ -244,17 +244,17 @@ def rope(pts, r, rgb, name):
 def bridge_ropes(gap=100):
     """Hole 7's ropes, as lines of points: (main ropes, hangers). Every rope starts and ends on the bridge box, so it travels in one piece."""
     x0, x1 = M.TOWERS
-    top, low, eye, knot = M.DECK + M.TOWER_H + 6, M.DECK + 100, M.LEG - 30, M.LEG - 25      # leg tops, lowest point, and the holes in the ribs: main ropes, hangers
+    top, low, eye, knot = M.DECK + M.TOWER_H + 6, M.DECK + 100, M.DECK, M.DECK - 6      # leg tops, lowest point, the holes in the bridge for the main ropes, its edge for the hangers
     a0, a1, mid, half = 750, 2450, (x0 + x1) / 2, (x1 - x0) / 2
     span = lambda x: low + (top - low) * ((x - mid) / half) ** 2
     back = lambda x: eye + (top - eye) * ((x - a0) / (x0 - a0) if x < mid else (a1 - x) / (a1 - x1))
     main, hang = [], []
     for y in (112, -112):
-        rib = math.copysign(100, y)
-        main.append([(a0, rib, eye), (x0, y, top)] + [(x, y, span(x)) for x in np.linspace(x0, x1, 25)[1:]] + [(a1, rib, eye)])
+        in_ = math.copysign(85, y)
+        main.append([(a0, in_, eye), (x0, y, top)] + [(x, y, span(x)) for x in np.linspace(x0, x1, 25)[1:]] + [(a1, in_, eye)])
         side_ = [a0 + (x0 - a0) * k / 3 for k in (1, 2)]
         for x in side_ + list(np.arange(x0 + gap, x1 - 1, gap)) + [2 * mid - x for x in side_[::-1]]:
-            hang.append([(x, y, span(x) if x0 < x < x1 else back(x)), (x, math.copysign(100, y), knot)])
+            hang.append([(x, y, span(x) if x0 < x < x1 else back(x)), (x, math.copysign(101, y), knot)])
     return main, hang
 
 
@@ -478,8 +478,7 @@ def dressed(h, P):
 
 
 # ================================================================== sheet layouts, hole by hole ================
-BLANKS = {(1, "Ramp side"): (750, 112 + M.RAIL + 3), (5, "Ramp side"): (1360, 487),      # two from one blank, one slanted cut
-          (7, "Corner block"): (103, 100)}
+BLANKS = {(1, "Ramp side"): (750, 112 + M.RAIL + 3), (5, "Ramp side"): (1360, 487)}      # two from one blank, one slanted cut
 
 
 def cut_pieces(h, P):
@@ -496,28 +495,9 @@ def cut_pieces(h, P):
     return out
 
 
-NEW_BRIDGE = ("Bridge rib", "Floor strip", "Corner block", "Tower leg half", "Tower bar")      # hole 7's last sheet holds these and nothing else
-
-
-def rip(h, P):
-    """Long strips the full length of the sheet, one width each: easy to saw, and the rest of the sheet stays whole."""
-    sh = C.Sheet()
-    for pc in sorted(cut_pieces(h, P), key=lambda c: (-c["W"], -c["L"])):
-        st = next((t for t in sh.strips if t["h"] == pc["W"] and t["x_used"] + C.K + pc["L"] <= 244), None)
-        if not st:
-            st = dict(y=sh.y_used + (C.K if sh.strips else 0.0), h=pc["W"], x_used=-C.K, stacks=[])
-            sh.strips.append(st)
-            sh.y_used = st["y"] + st["h"]
-        x = st["x_used"] + C.K
-        st["stacks"].append(dict(x=x, w=pc["L"], h_used=pc["W"], items=[(pc, x, st["y"], pc["L"], pc["W"])]))
-        st["x_used"] = x + pc["L"]
-    assert sh.y_used <= 122
-    return [sh]
 
 
 def nest(h, P):
-    if h == 7 and any(p.kind in NEW_BRIDGE for p in P) and any(p.kind not in NEW_BRIDGE for p in P):
-        return nest(h, [p for p in P if p.kind not in NEW_BRIDGE]) + rip(h, [p for p in P if p.kind in NEW_BRIDGE])
     rng, best = random.Random(5), None
     for _ in range(700):
         sh = C._pack(cut_pieces(h, P), rng, rng.choice((0, 0.05, 0.15, 0.3, 0.6)), rng.choice((0.0, 0.3, 0.6, 0.8, 1.0)))
@@ -534,9 +514,9 @@ def nest(h, P):
 
 # ================================================================== words ======================================
 SIZE = {1: "3450 × 1200 × 265", 2: "4824 × 1224 × 265", 3: "3324 × 624 × 265", 4: "3624 × 624 × 415", 5: "2540 × 824 × 980", 6: "L-shape, 2524 × 2424 × 447",
-        7: "3624 × 824 × 765", 8: "2424 × 824 × 265"}
+        7: "3624 × 824 × 753", 8: "2424 × 824 × 265"}
 IS = {1: "A flat lane, a ramp and an eight-sided island", 2: "Four square boxes in a row", 3: "Two long boxes in a row", 4: "Three boxes in a row, with walls and benches",
-      5: "A flat lane and a ramp with six ball holes", 6: "A high box, a pipe box and two low boxes round a corner", 7: "Two boxes joined by a bridge between two towers",
+      5: "A flat lane and a ramp with six ball holes", 6: "A high box, a pipe box and two low boxes round a corner", 7: "Two platforms with a free-standing bridge between them",
       8: "Two boxes in a row"}
 VIEW = {1: dict(), 2: dict(), 3: dict(), 4: dict(el=40), 5: dict(az=-128), 6: dict(az=-140, el=36), 7: dict(), 8: dict()}
 # [Piece name] becomes that piece's letter, looked up in the model, so the words can't drift from the cut list.
@@ -569,10 +549,8 @@ STEPS = {
         "Leave [Stop board], [Wall], [Kicker], [Bank] and [Bank back] loose: we fit them.",
         "[Angled board] stands on the first low deck at 45° across the corner, touching both sides 300 from the corner. Screw it on from underneath before the deck goes in. Leave the four parts separate."],
     7: ["First box: deck [Tee deck] on two [Cross piece], one [Tee side board] on each side, [End board] across the back.",
-        "Middle, the frame: one [Cross piece] flush at each end between the two long sides [Long side board] (200 high, lower than the other sides on purpose). Three [Floor strip] lie flat on the floor between the sides, their centres 300, 900 and 1500 from either end. Glue their ends to the sides. A [Corner block] stands on each end of each strip, against the side board: glue, and screw into it from the side and from below. The blocks hold the strips.",
-        "The bridge, on a bench: both ribs [Bridge rib] on edge under [Bridge], flush with its long edges, 15 short of each end. Glue, and screw down through the bridge with 30 screws (longer ones hit our rope holes). Then two [Tower leg half] on the outside of each rib, four in all, their middles 300 from each end of the bridge, reaching 141 below its underside: glue and 4 screws each, 20 long, from outside. Glue the other four over them, with 4 screws 20 long and, where the rib is behind, 2 screws 30 long.",
-        "Four [Tower bar] between each pair of legs: the lowest tight up under the ribs, the others with their bottom edges 180, 350 and 490 above the bridge's top. Glue, and one 50 screw through each leg into each end.",
-        "Lift the bridge into the frame: its ends on the two [Cross piece], its legs on the first and last [Floor strip]. Screw the ends down. Tip the box on its side and screw up through the strips, 2 screws into each leg. Drill first, 6 from one face: a screw in the glue line splits the leg.",
+        "The bridge, on a bench, upside down: stand the seven [Bridge support] across [Bridge], exactly as wide as it is. One flush with each end, the other five with their middles 300, 600, 900, 1200 and 1500 from one end. Glue, and 2 screws into each through the bridge.",
+        "The towers: glue the [Tower leg half] face to face in pairs: four legs, 24 thick. Two stand tight against the bridge's edges at the support 300 from one end, two at the support 300 from the other end, their feet level with the bottom of the supports. Glue, three 50 screws through each leg into the end of its [Bridge support], and one into the edge of the bridge. Three [Tower bar] between each pair of legs, their bottom edges 180, 350 and 490 above the bridge's top: glue, and one 50 screw through each leg into each end.",
         "Last box: deck [Goal deck] on three [Cross piece], near faces 0, 394 and 1088 from the bridge end, clear of the cup hole. One [Goal side board] on each side, [End board] across the back.",
         "Leave the three parts separate."],
     8: ["Make two boxes the standard way: three [Cross piece] under each deck, one [Side board] on each side.",
@@ -621,12 +599,11 @@ ADD = {
         ("Black felt curtain", "60 × 15, cut into strips 3 wide", "Stapled behind the exit board, down to just above the grass."),
         ("Cup; 5 flat steel plates, 1 angle bracket", "", "The bracket goes in the inside corner, where the green meets the pipe box."),
         ],
-    7: [("Paint, no grass", "both decks and the bridge", "All one level, so the ball meets no step. Painted wood rolls faster than grass: try it in the play test."),
-        ("2 main ropes", "8 mm, 3.4 m each: buy 8 m", "Red, soft and braided. Through a big screw eye on top of each leg. Each end goes through a 10 mm hole in the rib, 5 from the bridge's end, and is knotted inside. Let them hang: lowest point 10 above the bridge."),
-        ("30 hangers", "3 to 4 mm cord, 16 m in all: buy 20 m or more", "Red paracord, one every 10. Tie it to the main rope, pass it through a 5 mm hole in the rib, 2.5 below the bridge's underside, and knot it inside."),
-        ("4 big screw eyes; LED string if you like", "12 mm or more inside", "Wind the lights along the main ropes."),
-        ("A rule for a ball that stops on the bridge", "", "The ropes are in the way of a putter: put it back at the start of the bridge, no extra stroke (Claude's suggestion)."),
-        ("Cup; 4 flat steel plates", "", "")],
+    7: [("Paint, no grass", "both decks and the bridge", "All one level, so the ball meets no step. Paint is faster than grass: try it in the play test."),
+        ("2 main ropes, 30 hangers, 4 screw eyes", "8 m of 8 mm rope, 20 m of 3 to 4 mm cord", "How to hang them: page 3 of the bridge, taxi and pipe plans. LED string along the ropes if you like."),
+        ("Join the three parts", "8 screws, 4 × 20", "Do this first at the venue: alone, the bridge tips over easily. Screw each end support to the platform behind it, 4 an end, from under the bridge. Double-sided tape under the tower feet."),
+        ("Rules (Claude's suggestion)", "", "Ball falls off: 1 extra stroke, play it again. Ball stops on the bridge: back to its start, no extra stroke, because the ropes block a putter."),
+        ("Cup", "", "")],
     8: [("8 cylinders, 3D printed", "11 across, 15.8 tall", "Not modelled yet; 110 mm pipe does the same job. Find their places with loose posts first; the frame no longer waits for that."),
         ("Centre ramp", "60 × 24, 5 high", "Lifts off."),
         ("4 yellow wedges", "20 × 10 × 8", ""),
@@ -651,9 +628,9 @@ CHANGED = {
     6: ["24 Dec: the full crossing pipes are back, as the team approved on 17 Dec. All three cross. Left comes out in the middle, middle on the right, right on the far left.",
         "The right mouth's ball drops 7.5 and runs back under the other two. The wall, kicker and bank are back too, so the exits aren't equal.",
         "It's the fiddliest box on the course: allow most of a day. On paper only, so test 20 balls down each pipe before the lid goes on."],
-    7: ["24 Dec: a San Francisco bridge in plywood. The two boards that stuck out on both sides are gone: two ribs under the bridge's edges and the towers carry it, and three flat strips on the floor hold the long sides.",
-        "The towers are plywood, so don't print them: that saves about 32 hours. The bridge box is now 76.5 high, so nothing can stack on top of it in the lorry.",
-        "The four short front rails (22 long) are gone. If too many balls roll off beside the bridge, screw on boards 30 × 10."],
+    7: ["24 Dec: a San Francisco bridge in plywood. Platform, bridge, platform: it stands on seven supports exactly as wide as itself, one every 30. No ribs, and no side boards beside it.",
+        "The towers are plywood, so don't print them: that saves about 32 hours. The bridge is one piece, 180 × 25 × 75 high: lay it on its side in the lorry.",
+        "A ball that falls now runs onto the room's floor, because no side boards catch it. If too many fall beside the bridge, screw four boards, 30 × 10, along the platforms' open edges."],
     8: ["Three cross pieces a box instead of five.",
         "The bumpers, ramp and wedges are all ours, so the frame can be built now without waiting for the mock-up. Only the cup hole is fixed, 20 from the far end."],
 }
@@ -872,10 +849,6 @@ def back_draw(D, p, x, y_top, w):
     return D.wrap(x, y - 11, "Two slanted cuts from the middle of the top. Sides 800 tall, point 980.", w, 8, 10)
 
 
-BRIDGE_USE = {"Bridge rib": "under the bridge's two long edges", "Floor strip": "flat on the floor, between the long sides", "Corner block": "",
-              "Tower leg half": "glued in pairs: 4 legs, 24 thick", "Tower bar": "between the legs, 4 a tower"}
-
-
 def dim(D, x0, y0, x1, y1, s, off=0, size=8):
     """A measuring line with end ticks and its number beside it (level or upright)."""
     c = D.c
@@ -941,7 +914,7 @@ def page_cut(D, h, P, sheets):
         D.text(cols[4], y + rh / 2 - 3.8, shape or "plain", 9, grey=0.0 if shape else 0.55)
     y -= 22
     own = {"Back board": back_draw, "Taxi half": taxi_draw, }
-    shaped = [p for *_, s, p in rows if s and p.kind not in (*own, "Ramp side", "Corner block")]
+    shaped = [p for *_, s, p in rows if s and p.kind not in (*own, "Ramp side")]
     extra = [p for *_, p in rows if p.kind in (*own, "Ramp side")]
     if shaped or extra:
         D.text(MX, y, "Pieces with a shape or a hole", 12, True)
@@ -958,8 +931,13 @@ def page_cut(D, h, P, sheets):
             low = min(low, f)
             x += w + gap
         y = low - 14
-    big = sheets[-1] if h == 7 else None                 # hole 7's new bridge parts are small: their sheet gets its own page
-    sheets = sheets[:-1] if big else sheets
+    if h == 7:                                           # many small pieces: a page of their own, twice the size
+        D.done()
+        D.head(str(h), f"{M.NAMES[h]}: sheets", f"One way to lay out the {len(sheets)} sheets. 2440 × 1220 each, grey = left over. Your own layout is fine.")
+        for i, sh in enumerate(sheets):
+            sheet_draw(D, sh, MX, PH - 120 - (i + 1) * ((PW - 2 * MX) / 2 + 26) + 18, PW - 2 * MX, f"Sheet {i + 1}")
+        D.done()
+        return
     w = (PW - 2 * MX - 20) / 2
     rowsn = (len(sheets) + 1) // 2
     need = rowsn * (w / 2 + 18) + 18
@@ -979,24 +957,6 @@ def page_cut(D, h, P, sheets):
         yy = y - (i // 2 + 1) * (w / 2 + 18) + 6
         sheet_draw(D, sh, x, yy, w, f"Sheet {i + 1}")
     D.done()
-    if big:
-        n = len(sheets) + 1
-        D.head(str(h), f"{M.NAMES[h]}: sheet {n}, the bridge", f"All the new bridge parts. Already cut hole {h} from the 23 Dec pages? Then cut only this one.")
-        w = PW - 2 * MX
-        sheet_draw(D, big, MX, PH - 120 - w / 2, w, f"Sheet {n}")
-        y = PH - 120 - w / 2 - 24
-        c = D.c
-        for L_, kind, q, a, b, shape, p in [r for r in rows if r[1] in NEW_BRIDGE]:
-            c.setStrokeGray(0.8)
-            c.setLineWidth(0.5)
-            c.line(MX, y, PW - MX, y)
-            y -= 19
-            for x, t_, size, bold in ((cols[0], L_, 13, True), (cols[1], kind, 10.5, False), (cols[2] + 12, str(q), 11, True), (cols[3], f"{a} × {b}", 11, True),
-                                      (cols[4] + 6, shape or BRIDGE_USE[kind], 9.5, False)):
-                D.text(x, y + 6, t_, size, bold)
-        y -= 20
-        D.wrap(MX, y, "Grey is left over. Please leave it for us in one piece.", w, 10.5, 14)
-        D.done()
 
 
 def page_build(D, h, P, pics):
@@ -1100,7 +1060,7 @@ def page_sheets_front(D, H, S):
     for x, s in zip(X, ("Hole", "Pieces", "Sheets", "Since the 23 Dec pages")):
         D.text(x, y, s, 8.5, grey=0.35)
     news = {3: "4 more boards, for the two taxis", 6: "S to Z are new. E and L aren't needed any more",
-            7: "A new bridge, all on sheet 3. 7 cross pieces, not 9"}
+            7: "New bridge: L, N and P. Side boards D are gone"}
     y -= 5
     for h in H:
         c.setStrokeGray(0.8)
@@ -1116,7 +1076,8 @@ def page_sheets_front(D, H, S):
     D.text(MX, y, "Before you cut", 13, True)
     y -= 18
     for s in (f"Use only pages marked {ISSUE}.",
-              "Already cut from our 23 Dec pages, or the first 24 Dec pages? All of it is still right, and no letter moved. From the 23 Dec pages, you still need hole 3's G, hole 6's S to Z and hole 7's sheet 3. From the first 24 Dec pages, only hole 6's T to Z. Spare if you've cut them: hole 6's E and L, and two of hole 7's cross pieces.",
+              "Already cut from earlier pages that say decks 165 high? All of it is still right, and no letter moved. From the 23 Dec pages, you still need hole 3's G, hole 6's S to Z and hole 7's L, N and P. From earlier 24 Dec pages, use our one-page Extra Boards sheet instead of this set.",
+              "Spare if you've cut them: hole 6's E and L; hole 7's D, J, K and M, four of its H and two of its N.",
               "Sizes are finished sizes. The layouts allow for a 3 mm saw cut.",
               "Mark each piece with its hole and letter, for example 7-A. Same letter = same piece.",
               "Each hole has its own sheets, so different people can each take a hole. Your own layout is fine too.",
@@ -1155,7 +1116,7 @@ def page_team_front(D, H, S):
     y -= 26
     for t_, ls in (("Why it still stands up", (
             "One side board now does three jobs: leg, rail and joining plate. It stands on the floor.",
-            "The cross pieces stand on the floor too, so weight goes straight down into the floor and not into the screws. They're at most 76 apart, except on hole 7, where the bridge hangs on its two towers.",
+            "The cross pieces stand on the floor too, so weight goes straight down into the floor and not into the screws. They're at most 76 apart, and 30 under hole 7's bridge.",
             "It's made for balls and leaning, not for standing on (worked out on paper, not load-tested). Keep the rule that nobody steps on a hole.")),
                    ("Before the carpenter starts", (
             "Has anyone already cut from an older list? If so, stop and compare first: most sizes changed.",
@@ -1176,55 +1137,65 @@ def page_team_front(D, H, S):
     D.done()
 
 
-def page_extra(D, H, S):
-    """One page for a carpenter who already has earlier sheets: hole 6's new boards, out of what's left of hole 7's sheet 3."""
-    D.head("6", "Pipes: 7 extra boards", f"{ISSUE}. In mm. Your other pages stay right: just add these.")
-    P = {p.letter: p for p in H[6] if p.kind in M.LATER}
-    k, x0, y0 = (PW - 2 * MX) / 2440, MX, PH - 112
+OLD_SHEET = 568                      # how much of hole 7's sheet 3 its own parts took on the earlier 24 Dec pages
+
+
+def page_extra(D, H):
+    """One page for a carpenter who already has earlier 24 Dec sheets: the boards added since, out of what was left of hole 7's sheet 3."""
+    D.text(MX, PH - 58, "Extra boards, holes 7 and 6", 25, True)
+    D.text(MX, PH - 77, f"{ISSUE}. In mm. Only if you already have our earlier 24 Dec sheets. What you cut from them is still right.", 9.8, grey=0.25)
+    six = {p.letter: p for p in H[6] if p.kind in M.LATER}
+    pier = [p for p in H[7] if p.kind == "Bridge support"]
+    k, x0, y0 = (PW - 2 * MX) / 2440, MX, PH - 106
     c = D.c
     D.text(x0, y0 + 5, "Cut them from what's left of hole 7's sheet 3 (yes, use the piece we asked you to keep)", 10, True)
-    c.setFillGray(0.93)
     c.setStrokeGray(0.2)
     c.setLineWidth(0.7)
+    c.setFillGray(0.93)
     c.rect(x0, y0 - 1220 * k, 2440 * k, 1220 * k, stroke=1, fill=1)
-    used = 0
-    for st in S[7][-1].strips:
-        for sk in st["stacks"]:
-            for _, px, py, l, h_ in sk["items"]:
-                c.setFillGray(0.78)
-                c.rect(x0 + px * 10 * k, y0 - (py + h_) * 10 * k, l * 10 * k, h_ * 10 * k, stroke=1, fill=1)
-                used = max(used, (py + h_) * 10)
-    D.text(x0 + 2150 * k, y0 - 300 * k, "dark: hole 7's own parts", 9, align="c")
-    top, g = used + 6, 3
-    T = P["T"]
-    spots = {"T": (0, 0), "U": (T.L + g, 0), "W": (T.L + g, 218), "Z": (T.L + 363 + g, 218), "Y": (T.L + g, 311), "X": (T.L + 314 + g, 311), "V": (T.L + g, 404)}
-    assert set(spots) == set(P)
+    c.setFillGray(0.78)
+    c.rect(x0, y0 - OLD_SHEET * k, 2440 * k, OLD_SHEET * k, stroke=1, fill=1)
+    D.text(x0 + 1220 * k, y0 - OLD_SHEET / 2 * k - 3, "already used: hole 7's bridge parts", 10, align="c")
+    top, g, T, q = OLD_SHEET + 3, 3, six["T"], pier[0]
+    spots = [("T", T, 0, 0), ("U", six["U"], T.L + g, 0), ("W", six["W"], T.L + g, 218), ("Z", six["Z"], T.L + 363 + g, 218), ("Y", six["Y"], T.L + g, 311),
+             ("X", six["X"], T.L + 314 + g, 311), ("V", six["V"], T.L + g, 404)] + [("P", q, T.L + 606 + i % 5 * 203, i // 5 * 156) for i in range(len(pier))]
+    assert {n for n, *_ in spots} == {*six, "P"}
     done = []
-    for l, (px, py) in spots.items():
-        p = P[l]
+    for l, p, px, py in spots:
         a = (px, top + py, px + p.L, top + py + p.W)
-        assert a[2] <= 2440 and a[3] <= 1220 and all(a[0] >= q[2] + g - 0.01 or q[0] >= a[2] + g - 0.01 or a[1] >= q[3] + g - 0.01 or q[1] >= a[3] + g - 0.01 for q in done), (l, a)
+        assert a[2] <= 2440 and a[3] <= 1220 and all(a[0] >= r[2] + g - 0.01 or r[0] >= a[2] + g - 0.01 or a[1] >= r[3] + g - 0.01 or r[1] >= a[3] + g - 0.01 for r in done), (l, a)
         done.append(a)
         c.setFillGray(1)
         c.rect(x0 + a[0] * k, y0 - a[3] * k, p.L * k, p.W * k, stroke=1, fill=1)
-        D.text(x0 + (a[0] + a[2]) / 2 * k, y0 - (a[1] + a[3]) / 2 * k - 3, f"{l}  {p.L} × {p.W}" if l != "X" else f"X {p.L}×{p.W}", 8 if l in "TU" else 6.6 if l != "X" else 5.4, True, align="c")
-    y = y0 - 1220 * k - 26
+        D.text(x0 + (a[0] + a[2]) / 2 * k, y0 - (a[1] + a[3]) / 2 * k - 3, l if l == "P" else f"{l}  {p.L} × {p.W}" if l != "X" else f"X {p.L}×{p.W}", 9 if l in "TUP" else 6.6 if l != "X" else 5.4, True, align="c")
+    y = y0 - 1220 * k - 24
+
+    def rows(y, items):
+        for l, name, n, size, use in items:
+            c.setStrokeGray(0.8)
+            c.setLineWidth(0.5)
+            c.line(MX, y, PW - MX, y)
+            y -= 18
+            for x, t_, z, bold in ((MX, l, 13, True), (MX + 30, name, 10.5, False), (MX + 130, str(n), 11, True), (MX + 160, size, 11.5, True), (MX + 245, use, 9.8, False)):
+                D.text(x, y + 5, t_, z, bold)
+        return y
+
+    def notes(y, items):
+        for t_ in items:
+            D.text(MX, y, "•", 10.5)
+            y = D.wrap(MX + 12, y, t_, PW - 2 * MX - 12, 10.5, 13.6) - 3
+        return y
+    D.text(MX, y, "Hole 7, the bridge: for everyone with earlier 24 Dec sheets", 12.5, True)
+    y = rows(y - 9, [("P", "Bridge support", len(pier), f"{q.L} × {q.W}", "under the bridge, exactly as wide as it is")]) - 16
+    y = notes(y, ("Not needed any more: the long side boards D, and J, K and M. Only 5 of the H and 6 of the N are used.",
+                  "Is a D (1800 × 200) already cut? All seven P come out of one D."))
+    y -= 14
+    D.text(MX, y, "Hole 6, the pipes: only if your sheets don't say \"issue 2\"", 12.5, True)
     use = {"Box floor": "slopes under the pipes; no screws, we take it out", "Floor support": "12 behind the front board, screwed through the sides"}
-    for l in sorted(P):
-        p = P[l]
-        c.setStrokeGray(0.8)
-        c.setLineWidth(0.5)
-        c.line(MX, y, PW - MX, y)
-        y -= 21
-        for x, t_, size, bold in ((MX, l, 14, True), (MX + 30, p.kind, 11, False), (MX + 130, "1", 11, True), (MX + 160, f"{p.L} × {p.W}", 12, True), (MX + 245, use.get(p.kind, "loose, for us"), 10, False)):
-            D.text(x, y + 6, t_, size, bold)
-    y -= 26
-    for s in ("Only for you if your sheets say 24 Dec without \"issue 2\". In issue 2 these boards are already on hole 6's own sheets: don't cut them twice.",
-              "All plain rectangles, 12 mm plywood, one of each. Mark them 6-T to 6-Z.",
-              "Hole 6's E (698 × 600) and L (600 × 284) aren't needed any more. Already cut? Then trim them instead: E down to T, and L down to U.",
-              "If you also build the boxes: in hole 6's pipe box, U goes where L was and T goes where E was."):
-        D.text(MX, y, "•", 11)
-        y = D.wrap(MX + 12, y, s, PW - 2 * MX - 12, 11, 14.5) - 4
+    y = rows(y - 9, [(l, p.kind, 1, f"{p.L} × {p.W}", use.get(p.kind, "loose, for us")) for l, p in sorted(six.items())]) - 16
+    y = notes(y, ("E (698 × 600) and L (600 × 284) aren't needed any more. Already cut? Trim them instead: E down to T, and L down to U.",
+                  "If you also build the boxes: in the pipe box, U goes where L was and T goes where E was."))
+    assert y > 30, y
     D.done()
 
 
@@ -1256,7 +1227,7 @@ def page_team(D, h, P, pics):
 
 # ================================================================== go =========================================
 GAPS = {1: {"Lane": -330, "Ramp": 0, "Island": 330}, 3: {"Box 1": -200, "Box 2": 200, "Taxis": 200}, 5: {"Lane": -260, "Ramp box": 120},
-        7: {"Tee box": -300, "Bridge box": 0, "Goal box": 300}, 8: {"Box 1": -200, "Box 2": 200}}
+        7: {"Tee box": -300, "Bridge": 0, "Goal box": 300}, 8: {"Box 1": -200, "Box 2": 200}}
 
 
 def one(job):
@@ -1306,7 +1277,7 @@ def overview(H, S, pics):
     note = {1: "Island 16.5 high. Lane on the floor, ramp 75 long", 2: "Deck 16.5 high. Lane 120 wide, wheel slots 37 × 6",
             3: "Deck 16.5 high. Road 60 wide, loop about 42 across", 4: "Floor 16.5 high. Aisle 42 wide, walls 25 above the floor",
             5: "Heights not changed: lane on the floor, ramp climbs to 27", 6: "Green 16.5 high, tee 30.5 high. Lane 60 wide",
-            7: "Decks and bridge 16.5 high. Bridge 180 × 20, towers 60 above it", 8: "Deck 16.5 high. Lane 80 wide"}
+            7: "Decks and bridge 16.5 high. Bridge 180 × 20, towers 59 above it", 8: "Deck 16.5 high. Lane 80 wide"}
     f = lambda z, b=False: ImageFont.truetype(FD + ("Bold.ttf" if b else "Regular.ttf"), z)
     cw, ch = 1150, 830
     im = Image.new("RGB", (2 * cw + 60, 4 * ch + 190), "white")
@@ -1356,8 +1327,8 @@ def main():
     for h, P in H.items():
         page_cut(W, h, P, S[h])
     W.save()
-    X = Doc(os.path.join(OUT, "MiniGolf-Hole-6-Extra-Boards.pdf"), "Mini golf: hole 6, extra boards", f"Mini golf  ·  hole 6, extra boards  ·  {ISSUE}, decks 165 high  ·  all sizes in mm")
-    page_extra(X, H, S)
+    X = Doc(os.path.join(OUT, "MiniGolf-Extra-Boards.pdf"), "Mini golf: extra boards, holes 7 and 6", f"Mini golf  ·  extra boards  ·  {ISSUE}, decks 165 high  ·  all sizes in mm")
+    page_extra(X, H)
     X.save()
     print("pages", A.n, B.n, W.n, X.n)
 

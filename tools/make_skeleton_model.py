@@ -14,8 +14,8 @@ There are no lengthwise ribs, end caps, splice plates, cleats, skins or boxes un
 
 Axes in every hole: x along the way you play, y to the player's left, z up. All plywood is 12 mm.
 The script fails if two pieces overlap, a deck has no support, a span is over 757, or a cup, slot or wheel hits a cross piece.
-Hole 7's bridge is the other exception (the team, 23 Dec: a San Francisco bridge in plywood, nothing sticking out beside it): it hangs
-on two ribs under its edges, and the ribs hang on two towers that stand on the floor.
+Hole 7's bridge is the other exception (the team, 23 and 24 Dec: a San Francisco bridge in plywood, nothing sticking out beside it): it
+stands on supports exactly as wide as itself between two platforms, with no side boards beside it.
 """
 import csv, json, math, os
 
@@ -133,8 +133,10 @@ EXIT_Z = 305
 FLOOR_FALL = 5.4 / 65                                         # how the box floor falls, per mm along the box: under the low half pipe all the way
 FLOOR_TOP = lambda x: DECK + 61.8 - (x - 1250) * FLOOR_FALL   # its top face: 3 under the inside of that pipe
 # hole 7: the San Francisco bridge
-TOWERS, TOWER_H, LEG_W, RIB = (1000, 2200), 600, 60, 60       # where the towers stand, how far above the deck, how deep a leg and a rib are
-BARS = (LEG - RIB - 40, DECK + 180, DECK + 350, DECK + 490)   # the bottom of each crossbar: one under the ribs, three above the deck
+TOWERS, LEG_L, LEG_W = (1000, 2200), 753, 60                  # where the towers stand, how tall a leg is (from the floor), how deep
+TOWER_H = LEG_L - DECK                                        # 588 above the bridge
+BARS = (DECK + 180, DECK + 350, DECK + 490)                   # the bottom of each crossbar
+PIERS = (706, 1000, 1300, 1600, 1900, 2200, 2494)             # a support under the bridge every 300: one at each end, one in each tower
 
 
 # ------------------------------------------------------------------ the eight holes -----------------------------
@@ -272,17 +274,12 @@ def hole7():
     h, W, P = 7, 800, []
     P += std(h, "Tee box", 0, 700, W, (0, 688), (), side_name="Tee side board", deck_name="Tee deck")
     P.append(end(h, "Tee box", 0, W, True))
-    bx, x0, L = "Bridge box", 700, 1800
+    bx, x0, L = "Bridge", 700, 1800                                                # platform, bridge, platform (the team, 24 Dec): nothing beside it
     P.append(Piece(h, bx, "Bridge", L, 200, (x0, -100, LEG), X, Y, push=(0, 0, 30)))
-    P += [side(h, bx, x0, L, W, s, 200, "Long side board") for s in (1, -1)]       # 200 is enough: they only catch a ball that fell
-    P += [crosspiece(h, bx, x, W) for x in (x0, x0 + L - T)]
-    P += [Piece(h, bx, "Bridge rib", L - 30, RIB, (x0 + 15, y, LEG - RIB), X, Z) for y in (100, -100 + T)]       # flush with the bridge's edges; 3 short of the end cross pieces, so it drops in
-    for x in (TOWERS[0], (TOWERS[0] + TOWERS[1]) / 2, TOWERS[1]):                  # flat on the floor: they hold the long sides, out of sight
-        P.append(Piece(h, bx, "Floor strip", W, 100, (x + 50, -W / 2, 0), Y, (-1, 0, 0)))
-        P += [Piece(h, bx, "Corner block", 100, 100, (x + s * T / 2, s * W / 2, T), (0, -s, 0), Z, outline=[(0, 0), (100, 0), (0, 100)]) for s in (1, -1)]
+    P += [Piece(h, bx, "Bridge support", 200, LEG, (x - T / 2, -100, 0), Y, Z) for x in PIERS]
     for x in TOWERS:                                                               # a leg is two strips glued face to face, against the bridge's edge
         for y, out in ((100, 1), (100 + T, 1.6), (-100 - T, -1), (-100 - 2 * T, -1.6)):
-            P.append(Piece(h, bx, "Tower leg half", DECK - T + TOWER_H, LEG_W, (x - LEG_W / 2, y, T), Z, X, push=(0, out * 90, 0)))
+            P.append(Piece(h, bx, "Tower leg half", LEG_L, LEG_W, (x - LEG_W / 2, y, 0), Z, X, push=(0, out * 90, 0)))
         P += [Piece(h, bx, "Tower bar", 200, 40, (x - T / 2, -100, z), Y, Z) for z in BARS]
     P += std(h, "Goal box", 2500, 1100, W, (0, 394, 1088), [hole_(550, 400)], side_name="Goal side board", deck_name="Goal deck")
     P.append(end(h, "Goal box", 3600, W, False))
@@ -322,19 +319,20 @@ def bbox(p):
 
 
 def check_bridge(P, br):
-    """The ribs touch the bridge's underside and its edges, and each tower's legs touch both ribs and stand on a floor strip."""
+    """The supports are as wide as the bridge and touch its underside, no gap is over 300, and each tower's legs touch its edges and one support."""
     of = lambda k: [bbox(q) for q in P if q.kind == k]
-    ribs, legs, strips, bars, b = of("Bridge rib"), of("Tower leg half"), of("Floor strip"), of("Tower bar"), bbox(br)
+    b, piers, legs = bbox(br), of("Bridge support"), of("Tower leg half")
     ok = lambda u, v: abs(u - v) < 0.5
-    bad = [] if len(ribs) == 2 and all(ok(r[2][1], b[2][0]) for r in ribs) and ok(ribs[0][1][1], b[1][1]) and ok(ribs[1][1][0], b[1][0]) else ["the ribs don't meet the bridge"]
+    bad = [] if all(ok(q[2][1], b[2][0]) and ok(q[2][0], 0) and ok(q[1][0], b[1][0]) and ok(q[1][1], b[1][1]) for q in piers) else ["a support doesn't match the bridge"]
+    at = [b[0][0]] + sorted(sum(q[0]) / 2 for q in piers) + [b[0][1]]
+    if max(v - u for u, v in zip(at, at[1:])) > 300.5:
+        bad.append(f"the bridge's supports are too far apart: {at}")
     for x in TOWERS:
         mine = [g for g in legs if g[0][0] < x < g[0][1]]
-        if not (len(mine) == 4 and any(ok(g[1][0], ribs[0][1][1]) for g in mine) and any(ok(g[1][1], ribs[1][1][0]) for g in mine)):
-            bad.append(f"the tower at {x} doesn't touch both ribs")
-        if not all(ok(g[2][0], T) for g in mine) or not any(s[0][0] < x - LEG_W / 2 and s[0][1] > x + LEG_W / 2 for s in strips):
-            bad.append(f"the tower at {x} doesn't stand on its floor strip")
-        if not any(ok(a[2][1], ribs[0][2][0]) for a in bars if a[0][0] < x < a[0][1]):
-            bad.append(f"no crossbar under the ribs at {x}")
+        if len(mine) != 4 or not all(ok(g[2][0], 0) for g in mine) or not any(ok(g[1][0], b[1][1]) for g in mine) or not any(ok(g[1][1], b[1][0]) for g in mine):
+            bad.append(f"the tower at {x} doesn't stand against the bridge")
+        if not any(ok(sum(q[0]) / 2, x) for q in piers):
+            bad.append(f"no support between the legs at {x}")
     return bad
 
 
@@ -391,9 +389,9 @@ def check(h, P):
 
 
 # ------------------------------------------------------------------ letters: same letter = same piece -----------
-LETTERS, GONE = "ABCDEFGHJKLMNPQRSTUVWXYZ", {6: "EL"}       # letters of pieces that aren't needed any more are never used again
-LATE = ("Taxi half", "Exit board", "Bridge rib", "Floor strip", "Tower leg half", "Corner block", "Tower bar")      # added 24 Dec: last, so no older letter moved
-LATER = ("Box floor", "Floor support", "Stop board", "Wall", "Kicker", "Bank", "Bank back")            # and hole 6's crossing pipes, the same day
+LETTERS, GONE = "ABCDEFGHJKLMNPQRSTUVWXYZ", {6: "EL", 7: "DJKM"}       # letters of pieces that aren't needed any more are never used again
+LATE = ("Taxi half", "Exit board", "Tower leg half", "Tower bar")      # added 24 Dec: last, so no older letter moved
+LATER = ("Box floor", "Floor support", "Stop board", "Wall", "Kicker", "Bank", "Bank back", "Bridge support")      # then hole 6's crossing pipes, and hole 7's supports in place of ribs
 
 
 def key(p):
@@ -424,7 +422,7 @@ def table(P):
 
 SHAPE = {(1, "Island top"): "cut the 4 corners off, 1 cup hole", (1, "Ramp side"): "1 slanted cut", (5, "Ramp side"): "1 slanted cut",
          (5, "Back board"): "2 slanted cuts (pointed top)", (3, "Taxi half"): "taxi shape, straight cuts",
-         (7, "Corner block"): "triangle: cut a square corner to corner"}
+         }
 
 
 def shape_text(h, p):

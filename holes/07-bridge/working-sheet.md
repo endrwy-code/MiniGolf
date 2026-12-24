@@ -253,3 +253,13 @@ No blockers: every length and height checks, the front rails close the platform 
 **The team member:** the bridge looks basic; use the San Francisco bridge, with ropes; the ribs sticking out on both sides look out of place, keep them under the bridge; wood, not the 3D printer.
 
 **What Claude did:** the two middle cross pieces are gone. The bridge has two ribs under its edges and hangs between two towers standing on flat floor strips; six corner blocks keep the long sides upright. Worked out on paper: 20 kg in the middle of the 120 span bends it about 1 mm. The towers have to touch the bridge's edges, so the ball still has the full 20. A fresh reviewer caught that a drill doesn't fit between the ribs and that screw eyes would poke through the end boards: the legs are now screwed on from outside, and the rope ends are knotted inside the ribs. Ropes: `bridge_ropes` in `tools/make_skeleton_pack.py`. The ropes stop a putter on the bridge, so a ball that stops there needs a rule.
+
+## 24 Dec: no ribs, no side boards (answers log)
+
+**The team member:** "Why not you just add supports under the bridge without having to extend to the sides? I don't get the point of ribs. Just add supports that are equally as wide as the bridge." Then: "you can also remove the borders at the side of the bridge … platform, bridge, platform."
+
+**Claude's check: right.** Ribs only matter over a long gap. With a support every 30, 20 kg between two of them bends the 12 mm board less than 1 mm (on paper). It's also fewer pieces (35, was 45) and one sheet less.
+
+**What it costs:** nothing catches a ball that falls; it runs onto the room's floor. And without the side boards the bridge is a free-standing piece 25 wide and 75 tall, about 7 kg: a push of roughly 1 kg at the top of a tower would tip it (estimate). So its end supports get screwed to the platforms' boards behind them, 4 screws an end, and the tower feet get double-sided tape.
+
+**The ropes** no longer have ribs to knot into: the hangers go round the bridge's edge and are stapled underneath; the main ropes go down through four 10 mm holes near its corners.

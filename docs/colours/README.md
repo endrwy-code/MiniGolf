@@ -6,10 +6,10 @@ Turn them round in 3D: [`3d-viewer.html`](../../for-the-carpenter/skeleton/3d-vi
 
 | Colour | Nippon Paint code | On screen | Goes on (hole number first) | m², at most | Litres, 2 coats (estimate) |
 |---|---|---|---|---|---|
-| Talk Of The Town | NP AC 2070 A | `#CF3E43` | **5** side boards and back board; **6** middle tunnel; **7** both towers and the bridge's two ribs | 4.8 | 1.0 |
+| Talk Of The Town | NP AC 2070 A | `#CF3E43` | **5** side boards and back board; **6** middle tunnel; **7** both towers, the bridge's edges and its supports | 4.8 | 1.0 |
 | Deep Marigolds | NP AC 2054 A | `#FFBA00` | **3** both taxis; **4** two headlights; **6** right tunnel; **8** four wedges | 0.6 | 0.1 |
 | Puritan Black | NP N 1982 D | `#636770` | **3** the road; **4** windows | 3.1 | 0.6 |
-| Tremont Blue | NP PB 1519 A | `#224B89` | **4** seats and the stripe; **6** left tunnel; **7** side and end boards, floor strips; **8** side and end boards, centre ramp | 9.7 | 1.9 |
+| Tremont Blue | NP PB 1519 A | `#224B89` | **4** seats and the stripe; **6** left tunnel; **7** both platforms' sides and ends, the open end too; **8** side and end boards, centre ramp | 8.0 | 1.6 |
 | Wooden Door | NP N 3136 A | `#6D4B3F` | **1** side boards, ramp sides, island edge and frame; **2** side and end boards; **6** side and end boards, angled board, wall, kicker, bank, wedges | 16.8 | 3.4 |
 | Jumbo Elephant | NP N 3107 P | `#ACB1B5` | **3** side and end boards, funnel boards; **4** floor, walls and bench fronts; **7** both decks and the top of the bridge; **8** the whole lane | 18.5 | 3.7 |
 | White | no chip chosen | `#FFFFFF` | **3** road markings; **4** doors | 1.0 | 0.2 |

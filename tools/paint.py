@@ -33,7 +33,7 @@ KEY = {
     5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
     6: [("brown", "Paint", "side and end boards, angled board, wall, kicker, bank, wedges"), ("grass", "Grass", "tee and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
-    7: [("red", "Paint", "both towers and the bridge's two ribs"), ("blue", "Paint", "side and end boards, floor strips"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
+    7: [("red", "Paint", "both towers, the bridge's edges and its supports"), ("blue", "Paint", "both platforms' sides and ends, the open end too"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
         ("red", "Rope", "the main ropes and the hangers")],
     8: [("blue", "Paint", "side and end boards, centre ramp"), ("lightgrey", "Paint", "the whole lane"), ("yellow", "Paint", "four wedges")],
 }
@@ -72,8 +72,10 @@ def on_wood(h, p):
         return BORDER[h]                           # their edges show under the grass
     if k == "Taxi half":
         return "yellow"
-    if h == 7 and p.box == "Bridge box":           # everything beside the bridge shows; the towers and ribs are San Francisco red (team, 23 Dec)
-        return "red" if k.startswith("Tower") or k == "Bridge rib" else BORDER[h]
+    if h == 7 and p.box == "Bridge":               # San Francisco red (team, 23 Dec); its top is a floor, above
+        return "red"
+    if h == 7 and k == "Cross piece" and round(p.o[0]) in (688, 2500):
+        return BORDER[h]                           # the platforms' open ends, either side of the bridge
     if "ross piece" in k or "support" in k or "eck" in k or k in ("Ramp", "Box floor", "Stop board"):
         return None
     return BORDER[h]

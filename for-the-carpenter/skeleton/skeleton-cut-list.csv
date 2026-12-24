@@ -65,16 +65,13 @@ hole,name,letter,piece,qty,length_mm,width_mm,thickness_mm,shape or hole
 7,Bridge,A,Goal deck,1,1100,800,12,1 cup
 7,Bridge,B,Tee deck,1,800,700,12,
 7,Bridge,C,Bridge,1,1800,200,12,
-7,Bridge,D,Long side board,2,1800,200,12,
 7,Bridge,E,Goal side board,2,1100,265,12,
 7,Bridge,F,End board,2,824,265,12,
 7,Bridge,G,Tee side board,2,700,265,12,
-7,Bridge,H,Cross piece,7,800,153,12,
-7,Bridge,J,Bridge rib,2,1770,60,12,
-7,Bridge,K,Floor strip,3,800,100,12,
+7,Bridge,H,Cross piece,5,800,153,12,
 7,Bridge,L,Tower leg half,8,753,60,12,
-7,Bridge,M,Corner block,6,100,100,12,triangle: cut a square corner to corner
-7,Bridge,N,Tower bar,8,200,40,12,
+7,Bridge,N,Tower bar,6,200,40,12,
+7,Bridge,P,Bridge support,7,200,153,12,
 8,Midnight Pinball,A,"Deck, box 1",1,1200,800,12,
 8,Midnight Pinball,B,"Deck, box 2",1,1200,800,12,1 cup
 8,Midnight Pinball,C,Side board,4,1200,265,12,
