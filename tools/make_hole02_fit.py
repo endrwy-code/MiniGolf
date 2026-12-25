@@ -25,9 +25,12 @@ GRASS = 1.0                                       # the 10 mm pile on the buying
 GUIDE_L, GUIDE_H = 28.0, 8.0                      # eight strips, all from sheet 4's two leftover strips (11.5 and 14.6 x 120)
 FLAP = 18.0                                       # the middle of the grass cut, where only spokes pass
 SPARE = 0.3                                       # the least room wanted at each end of the slot
+UP_OK = (6.0, 7.0)                                # what else the wheel can stand on
+HELD = DECK - (UP + TYRE / 2)                      # with guides the tyre is held from its widest point, low down, to the top of the deck
+SMALL, BIG = 38.0, 42.0                           # the wheel to buy: smaller leaves holes at the slot's ends, bigger rubs the side board
 # name on the tyre -> (across, tyre width). Across = the rim's standard seat + 2 x the tyre's width, so a real one can differ by a cm
-TYRES = [("16 × 1.75  (47-305)", 39.9, 4.7), ("16 × 2.125  (54-305), the plan", WHEEL, TYRE), ("16 × 2.125  (57-305)", 41.9, 5.7),
-         ("16 × 1 3/8  (37-349), folding bike", 42.3, 3.7), ("14 × 2.125", 36.2, 5.4), ("18 × 2.125", 46.3, 5.4)]
+TYRES = [("16 × 1.75 (47-305)", 39.9, 4.7), ("16 × 2.125, the plan", WHEEL, TYRE), ("16 × 2.125 marked 57-305", 41.9, 5.7),
+         ("16 × 1 3/8 (37-349), folding bike", 42.3, 3.7), ("14 × 2.125", 36.2, 5.4), ("18 × 2.125", 46.3, 5.4)]
 
 
 def slots():
@@ -57,11 +60,13 @@ def verdict(D, w, sl, sw, rail):
         return False, end, "no: too wide for the slot"
     if D / 2 > rail + end:
         return False, end, "no: it hits the side board"
-    if end < SPARE or w > sw:
+    if end < SPARE or w > sw - 0.2:
         return False, end, "no: too tight"
-    if w > sw - 0.5:
-        return True, end, "tight: let some air out"
-    return True, end, "yes" + (": touches the side board" if D / 2 > rail else "")
+    if D < SMALL:
+        return False, end, "no: too small, gaps at the ends"
+    if D > BIG:
+        return True, end, "just: it rubs the side board"
+    return True, end, "yes, if you let some air out" if w > sw - 0.5 else "yes"
 
 
 def lean(h, w, sw):
@@ -83,6 +88,10 @@ def check():
     ok, end, words = verdict(WHEEL, TYRE, sl, sw, rail)
     assert ok, words
     assert width(WHEEL, DECK, 0) > sl                                # so it does need something under it
+    for up in UP_OK:                                                 # the wheels to buy still fit on a lower or higher support
+        assert all((sl - width(D, DECK, up)) / 2 >= SPARE for D in (SMALL, WHEEL, BIG)) and up < UNDER - GUIDE_H, up
+    for box, x, _, _, _ in S:                                        # a brick with its long side along the slot misses the cross pieces
+        assert all(x + sw / 2 + BRICK_W / 2 <= c or x + sw / 2 - BRICK_W / 2 >= c + 1.2 for c in (0, 59.4, 118.8)), box
     # the guides stay clear of the cross pieces (0, 59.4 and 118.8 in every box, 1.2 thick) and of the brick
     for box, x, _, _, _ in S:
         for g in (x - 1.2, x + sw):
@@ -133,7 +142,8 @@ def front(ox, floor, k, sl, rail):
     b.append(f'<circle cx="{X(c):.1f}" cy="{Z(hub):.1f}" r="{(RIM_IN + 0.6) * k:.1f}" fill="none" stroke="{STEEL}" stroke-width="{1.2 * k:.1f}"/>')
     b.append(f'<circle cx="{X(c):.1f}" cy="{Z(hub):.1f}" r="{1.9 * k:.1f}" fill="{STEEL}" stroke="{INK2}"/>')
     # the grass flap in front of the spokes, on its foam
-    b.append(rect(X(c - FLAP / 2), Z(DECK - 1.6), X(c + FLAP / 2), Z(DECK), FOAM, "#b2962a", 0.8, 'fill-opacity="0.9"'))
+    pad = [(-8, DECK), (8, DECK)] + [(x, max(DECK - 3.2, hub - math.sqrt(RIM_IN ** 2 - x * x))) for x in range(8, -9, -1)]
+    b.append(f'<polygon points="{" ".join(f"{X(c + x):.1f},{Z(z):.1f}" for x, z in pad)}" fill="{FOAM}" stroke="#b2962a" stroke-width="0.8" fill-opacity="0.9"/>')
     b.append(rect(X(c - FLAP / 2), Z(DECK), X(c + FLAP / 2), Z(DECK + 0.3), TURF) + tufts(X(c - FLAP / 2), X(c + FLAP / 2), Z(DECK), k))
     for x0, x1 in ((0, s0), (s1, end)):
         b.append(rect(X(x0), Z(UNDER), X(x1), Z(DECK), WOOD, WOOD_D))
@@ -181,9 +191,9 @@ def edge(ox, floor, k, sw):
         b.append(line(X(s * h), Z(21.6), X(s * h), Z(DECK + 1.1), WOOD_D, 0.8, 'stroke-dasharray="3 4"'))
     L = X(-e) - 4
     b.append(note(L, Z(20.4), "Grass flap", X(-1.8), Z(DECK + 0.6), anchor="end"))
-    b.append(note(L, Z(14.0), "Foam", X(-1.8), Z(15.0), anchor="end"))
+    b.append(note(L, Z(14.0), "Foam, soft", X(-1.8), Z(15.0), anchor="end"))
     b.append(note(L, Z(9.6), "Guide, two screws", X(-h - 0.6), Z(9.6), anchor="end"))
-    b.append(note(L, Z(3.4), "Brick, laid flat", X(-3.6), Z(3.4), anchor="end"))
+    b.append(note(L, Z(3.4), "Brick, end on", X(-3.6), Z(3.4), anchor="end"))
     return b
 
 
@@ -221,7 +231,7 @@ def table(x, y, sl, sw, rail):
 
 
 def page(sl, sw, rail):
-    lean0, lean1 = lean(M.T / 10, TYRE, sw), lean(DECK - (UNDER - GUIDE_H), TYRE, sw)
+    lean0, lean1 = lean(M.T / 10, TYRE, sw), lean(HELD, TYRE, sw)
     w, h = 1240, 1754
     b = [t(50, 56, "Hole 2: putting in the wheels and the grass", 32, INK, weight="bold"),
          t(50, 86, "All in cm. No wheel is cut, and the carpenter's slots don't change. Drawn for a 16 × 2.125 wheel: PLAN SIZES, nobody has measured a real one yet.", 15, INK2),
@@ -237,29 +247,33 @@ def page(sl, sw, rail):
           t(760, 900, f"the tyre is {TYRE} and the slot {sw:g}, so grass folded", 15, INK), t(760, 920, "down into the slot would jam the wheel.", 15, INK),
           t(760, 952, "Why the flaps matter:", 15, INK, weight="bold"), t(760, 974, "without them the slot is open beside the spokes,", 15, INK),
           t(760, 994, "and a ball stops in it.", 15, INK),
-          t(760, 1026, f"The {(sl - FLAP) / 2:g} is worked out from a guess at the rim: cut 8", 15, INK), t(760, 1046, "first, then trim to the real tyre.", 15, INK)]
-    y = 1128
+          t(760, 1026, f"Cut each end opening 8 long first, then trim it to the", 15, INK), t(760, 1046, f"real tyre: the {(sl - FLAP) / 2:g} comes from a guess at the rim.", 15, INK)]
+    y = 1126
     b.append(t(50, y, "At the workshop", 18, INK, weight="bold"))
-    shop = ["1  Measure a real wheel: 38 to 42 across, tyre 5.5 at most, and 36 at most across at 10 up from the floor. Then drop it into a real slot.",
+    shop = ["1  Measure a real wheel: 38 to 42 across, tyre 5.5 at most (5.8 with some air let out), and 36 at most across at 10 up from the floor.",
             f"2  Cut 8 guides, {GUIDE_L:g} × {GUIDE_H:g}, from hole 2's leftover. Stand each box on its side. Hold a guide under the deck along each long side of every slot,",
-            "    level with the slot's edge, and put two screws through the deck into it, heads sunk. Try a wheel on a brick. Lift the wheels out to travel."]
-    b += [t(50, y + 26 + 23 * i, s, 15, INK) for i, s in enumerate(shop)]
-    y += 116
+            "    0.1 back from its edge. Drill first, then two 4 × 40 screws down through the deck into it, heads sunk. (Any 12 mm offcut will do.)",
+            "3  Try every wheel in its slot, on a brick: about 31 should show. Lift them out to travel.",
+            "4  With a wheel in place, measure the gap from the tyre to the side board at hub height. Give Claude that, the width across and the tyre's width:",
+            "    it re-makes the file for the three fillers. Print them (about 2 hours)."]
+    b += [t(50, y + 25 + 21 * i, s, 15, INK) for i, s in enumerate(shop)]
+    y += 170
     b.append(t(50, y, "At the venue", 18, INK, weight="bold"))
-    venue = ["3  Set the boxes down. Two people tip each one, a third slides a brick under each slot (6.5 high; 5.5 to 7 is fine). Look down the slot to centre it. Join the boxes.",
-             "4  Roll the grass over the whole lane, slots too. Carpet tape under it all round every slot, right up to the edge.",
-             "5  Feel for the slot. Cut the middle line first, then cut out the two ends. Fold the two flaps back onto the lane and hold them with tape.",
-             "6  Drop the wheel in until it sits on the brick. Push foam down both sides of the spokes, level with the wood, until the wheel stands straight.",
-             "7  Fold the flaps down onto the foam, up to the spokes, and stick them with carpet tape.",
-             "8  Wheels 1, 3 and 4: fix the filler between the tyre and the side board. Push a ball at the spokes: if it sticks, weave in black zip ties.",
-             "9  Shake each wheel, then putt 10 balls at it. None should stop in the slot or go through."]
-    b += [t(50, y + 26 + 23 * i, s, 15, INK) for i, s in enumerate(venue)]
-    y += 226
+    venue = ["5  Set the boxes down. Two people tip each one, a third slides a brick under each slot (6.5 high; 6 to 7 is fine), its long side along the slot.",
+             "    Turned the other way it hits a cross piece and the box can't sit down. Look down each slot, nudge the brick to the middle, then join the boxes.",
+             "6  Roll the grass over the whole lane, slots too. Carpet tape under it all round every slot, 0.5 back from the edge so a tyre can't catch it.",
+             "7  Feel for the slot. Cut the middle line first, then cut out the two ends. Fold the two flaps back onto the lane and hold them with tape.",
+             "8  Drop the wheel in until it sits on the brick. Squash soft foam, about 16 × 3 × 3, down each side of the spokes, level with the wood, until it stands straight.",
+             "9  Fold the flaps down onto the foam, up to the spokes, and stick them with carpet tape.",
+             "10  Wheels 1, 3 and 4: fix each filler with two 4 × 30 screws through the side board. Push a ball at the spokes: if it sticks, weave in black zip ties.",
+             "11  Shake each wheel, then putt 10 balls at it. None should stop in the slot or go through."]
+    b += [t(50, y + 25 + 21 * i, s, 15, INK) for i, s in enumerate(venue)]
+    y += 212
     b.append(t(50, y, "Will our wheel fit? Read the size on the tyre's side", 18, INK, weight="bold"))
     b += table(50, y + 28, sl, sw, rail)
     b += [t(820, y + 53 + 22 * i, s, 14, INK2) for i, s in enumerate((
         "Worked out from the size on the tyre (the rim's", "standard seat plus two tyres). Real tyres can differ", "by about 1 cm (estimate), so measure.",
-        "Front or rear wheel both fit: the hub is about 10", "above the deck. Keep the tyre on and pumped up."))]
+        "Front wheels are best: no cog or brake arm. Keep the", "tyre on, firm enough to hold its shape."))]
     b.append(t(50, h - 40, "Guides, foam and grass cut: Claude's proposal, 25 Dec, for the team to OK. Sizes: tools/make_hole02_fit.py.", 13, INK3))
     return wrap_svg(w, h, "Hole 2: putting in the wheels and the grass", b), w, h
 
@@ -276,7 +290,7 @@ def main():
     for name, D, w in TYRES:
         print(name, "|", *verdict(D, w, sl, sw, rail))
     big = max(d / 10 for d in range(360, 460) if verdict(d / 10, 5.0, sl, sw, rail)[0])
-    print(f"slot {sl:g} x {sw:g}; biggest wheel that fits {big}; lean without guides {lean(M.T / 10, TYRE, sw):.1f}, with {lean(DECK - UNDER + GUIDE_H, TYRE, sw):.1f}; "
+    print(f"slot {sl:g} x {sw:g}; biggest wheel that fits {big}; lean without guides {lean(M.T / 10, TYRE, sw):.1f}, with {lean(HELD, TYRE, sw):.1f}; "
           f"grass openings {inner(WHEEL, DECK) / 2:.1f} to {width(WHEEL, DECK + GRASS) / 2:.1f} from the middle")
 
 

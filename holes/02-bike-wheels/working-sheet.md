@@ -478,14 +478,16 @@ The team member's round 2 answers are in the answers log (section 5). This secti
   |---|---|---|---|
   | 16 × 1.75 (47-305) | 39.9 | 34.6 | Yes |
   | 16 × 2.125 (the plan) | 41.3 | 35.4 | Yes, 0.8 spare at each end |
-  | 16 × 2.125 marked 57-305 | 41.9 | 35.7 | Tight: the tyre is 5.7, let some air out |
-  | 16 × 1 3/8 (37-349), folding bike | 42.3 | 35.9 | Yes, touching the side board |
-  | 18 × 2.125 | 46.3 | 38.1 | No |
+  | 16 × 2.125 marked 57-305 | 41.9 | 35.7 | Yes, if you let some air out: the tyre is 5.7 |
+  | 16 × 1 3/8 (37-349), folding bike | 42.3 | 35.9 | Just: it rubs the side board |
+  | 14 × 2.125 | 36.2 | 32.4 | No: too small, a ball can drop in at the slot's ends |
+  | 18 × 2.125 | 46.3 | 38.1 | No: too wide |
 
   - These come from the size on the tyre (rim seat plus two tyres), not from a real wheel. [Cycling UK's table](https://www.cyclinguk.org/cyclists-library/components/wheels-tyres/tyre-sizes) gives 39.9 for 47-305 and the same rule.
   - Straight on the floor it would be 40.5 wide at the wood, so it would jam. That's why it needs the brick.
 - **A gap in the 22 Dec version:** it dropped the guide strips, so only the deck's 1.2 holds the wheel upright. **Proposed:** eight guides, 28 × 8, cut by the team from sheet 4's leftover.
 - **A gap in the grass step:** "a slit for the wheel" isn't enough. The tyre leaves only 0.6 of room in the slot, so flaps pushed down would jam it. **Proposed:** fold them back, drop the wheel in, pack foam, fold them down.
+- **Checked by a fresh reviewer (25 Dec):** the fit is confirmed. Fixed after it: the brick's long side goes along the slot, or it hits a cross piece in boxes 1 and 3; the support can be 6 to 7 high, not 5.5; every wheel is tried on its brick before the grass; the filler steps are written in.
 - **Not decided:** the guides, the foam and the grass cut wait for the team's OK. **Not known:** whether the wheels are bought, and their real size.
 
 ## 23 Dec: the colours (answers log)

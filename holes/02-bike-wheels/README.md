@@ -57,9 +57,9 @@ Drawing: `plan.png`. Cutting: `for-the-carpenter/hole-02-cutting.png`.
 
 The wood doesn't change. The guides, the foam and the grass cut are **Claude's proposal, for the team to OK.** Page to print: [`wheel-fit.png`](wheel-fit.png).
 
-1. **Measure a real wheel:** 38–42 across, tyre 5.5 at most, and 36 at most across at 10 up from the floor. For a yes or no: `python3 tools/make_hole02_fit.py 41.0 5.2` (across, tyre). Then drop it into a real slot.
-2. **At the workshop, screw two guides under each slot** (eight, 28 × 8, all from hole 2's leftover on sheet 4). The 22 Dec version dropped them to save the carpenter work. Without them only the 1.2 of the deck holds the wheel, and it could lean about 17°; with them about 4°, and foam takes up the rest (worked out, not tested).
-3. **At the venue, slide a brick (6.5 high) under each slot** before the boxes are joined.
+1. **Measure a real wheel:** 38–42 across, tyre 5.5 at most, and 36 at most across at 10 up from the floor. For a yes or no: `python3 tools/make_hole02_fit.py 41.0 5.2` (across, tyre). Up to 5.8 of tyre goes in if you let some air out.
+2. **At the workshop, screw two guides under each slot** (eight, 28 × 8, all from hole 2's leftover on sheet 4). The 22 Dec version dropped them to save the carpenter work. Without them only the 1.2 of the deck holds the wheel, and it could lean about 17°; with them about 5°, and foam takes up the rest (worked out, not tested). Then try every wheel in its slot, on a brick: about 31 should show.
+3. **At the venue, slide a brick (6.5 high; 6 to 7 works) under each slot, its long side along the slot,** before the boxes are joined. Turned the other way it hits a cross piece in boxes 1 and 3, and the box can't sit down.
 4. **Lay the grass over everything, then cut it at each slot:** a slit down the middle, and an opening at each end for the tyre. Fold the two middle flaps **back onto the lane**, not down into the slot: the tyre is 5.4 and the slot 6, so grass in between would jam it.
 5. **Drop the wheel in, push foam down both sides of the spokes, and fold the flaps onto the foam.** That closes the slot, so no ball stops beside the spokes.
 6. **Fit the three fillers,** then shake each wheel and putt 10 balls at it.

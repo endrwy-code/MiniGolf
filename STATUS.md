@@ -97,7 +97,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | ~~Give the cutter the three later cuts~~ Not needed: in the simple version nothing waits (22 Dec) | | |
 | ⬜ | **Send the carpenter the 24 Dec woodcut sheets** (`for-the-carpenter/skeleton/MiniGolf-Woodcut-Sheets.pdf`, plus the Carpenter Copy if they build). **First ask what's already cut:** anything from the 23 Dec pages is fine; side boards at 20 and cross pieces at 8.8 (older pages) are too short. Confirm 16.5 is the deck's height, and how long hole 1's ramp is | | Thu 24, first thing |
 | ⬜ | Hole height: putt a ball off something 16.5 high, standing on the floor, with a shorter player too | | Thu 24 |
-| ⬜ | Hole 2: four supports 6.5 high for the wheels (clay bricks laid flat: measure them; 5.5 to 7 works) | | Sat 26 |
+| ⬜ | Hole 2: four supports 6.5 high for the wheels (clay bricks laid flat: measure them; 6 to 7 works; long side along the slot) | | Sat 26 |
 | ⬜ | **Hole 2: OK Claude's way of holding the wheels and cutting the grass (25 Dec):** eight guides, 28 × 8, screwed under the slots, from sheet 4's leftover; foam beside the spokes; grass flaps folded back while the wheel goes in ([one page](holes/02-bike-wheels/wheel-fit.png)). The slots don't change. **Ask the carpenter to keep sheet 4's leftover** | Team | Sat 26 |
 | ⬜ | Plastic tubs under every cup, about 12 across and 6 deep: 13 for holes 1–8 (they replace the pipe cups) | | Sat 26 |
 | ⬜ | Hole 6: cut and fit the pipes, then test 20 balls down each with the lid off, then place the wall, kicker and bank (most of a day) | | Sun 27 |

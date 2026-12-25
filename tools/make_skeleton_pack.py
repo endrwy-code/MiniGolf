@@ -572,7 +572,7 @@ ADD = {
         ("Blue mat and lawn edging", "a ring 20 wide", "On the floor round the island: water, +1."),
         ("Cup", "plastic tub, about 12 across, 6 deep", "Taped or stapled under the hole, felt in the bottom, as on hole 5. The holes are now 108, so 110 mm pipe no longer fits through."),
         ("4 flat steel plates", "about 10 long", "Lane to ramp: on the outside of the side boards. Ramp to island: on top, bent to the slope, under the grass.")],
-    2: [("4 bike wheels, 16 inch", "38–42 across, tyre at most 5.5", "Stand each on something 6.5 high under the slot (a clay brick laid flat is about 6.5: measure it). On the floor they would jam in the slot, now the deck is higher. Suggested: two guides, 28 × 8, under each slot, from sheet 4's leftover. Every step: holes/02-bike-wheels/wheel-fit.png."),
+    2: [("4 bike wheels, 16 inch", "38–42 across, tyre at most 5.5", "Stand each on something 6.5 high under the slot (a clay brick laid flat is about 6.5: measure it), long side along the slot. On the floor they would jam in the slot, now the deck is higher. Suggested: two guides, 28 × 8, under each slot, from sheet 4's leftover. Every step: holes/02-bike-wheels/wheel-fit.png."),
         ("3 printed fillers", "as already designed", "Between wheel and rail on wheels 1, 3 and 4. Measure the real wheels before printing."),
         ("Grass", "120 × 480", "Lay it before the wheels, over the slots. Cut an opening for the tyre at each end of a slot and a slit between them. Fold the two flaps back, drop the wheel in, pack foam beside the spokes, fold the flaps down."),
         ("Cup; 6 flat steel plates", "", "Plates: outside, one each side of every joint.")],
