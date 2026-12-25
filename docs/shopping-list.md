@@ -10,7 +10,7 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Holes 3 and 8 in wood (a trial, 25 Dec):** one sheet of 3 mm plywood that bends easily (S$10.79 on the 15 Dec list), a 9 × 9 timber post of 1.8 m (hole 4's blocks too), 250 screws 4 × 40, and the small items on page 3 of [hole 3's manual](wood-version/Hole-3-Loop-in-wood.pdf) and page 2 of [hole 8's](wood-version/Hole-8-Pinball-in-wood.pdf). If the wood works, hole 8's 1.2 kg of filament isn't needed.
 
-**25 Dec: measure the 7 rolls first.** In the team's photo they look like long garden grass (≈ 2 cm or more by eye, not measured). If they're over about 1.2 cm, don't putt on them: buy 7 m instead of 5 (S$138.60 at Garden Group's price), which covers hole 1 too, and skip the S$20 rolls if they're the same grass. Slit into 120 and 80 strips, 6 m is the bare minimum: hole 2 and hole 1's island off the 120, hole 6 and hole 1's ramp and lane off the 80.
+**25 Dec: measure the 7 rolls first.** In the team's photo they look like long garden grass (≈ 2 cm or more by eye, not measured). If they're over about 1.2 cm, don't putt on them: buy 7 m instead of 5 (S$138.60 at Garden Group's price), which covers hole 1 too, and skip the S$20 rolls if they're the same grass. Slit into 120 and 80 strips, it lays out as hole 2 and hole 1's island off the 120 (605 long, now that hole 2's lane needs 485 over its hump, so 6 m is just too short), hole 6 and hole 1's ramp and lane off the 80.
 
 **Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2 and 6 with no seam on a long lane (holes 7 and 8 are painted since 23 Dec; the new length stays 5 m, because hole 2 is that long, and five of the rolls are spare). **Or 2 more S$20 rolls, each at least 120 × 120:** seams only where the boxes join, if the odd-shaped roll holds a 120 × 120 square: [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
 
@@ -67,6 +67,8 @@ Skip 20–35 mm garden grass, however cheap: balls crawl and bounce on it.
 | Screws: 100, 40 and 25 mm | a box of each | ≈ 15–25 |
 | Printed fillers (designed 22 Dec; wait for the real wheels), six 4 × 30 wood screws | 3, ≈ 0.1 kg PLA | filament |
 | Zip ties (if a ball pokes through the spokes) | a pack | ≈ 3 |
+| **Humps (25 Dec): firm EVA foam floor mats, 60 × 60, 1 to 1.2 cm thick** ([cutting](../holes/02-bike-wheels/humps.png)); the offcuts pack the wheels too | 8 (6 used), usually sold in fours | ≈ 58: LiveUp grey, 4 for S$29 at [Sole Fitness](https://www.solefitness.sg/products/liveup-grey-eva-foam-mat-set-of-4-pieces) (search result only, stock not confirmed) |
+| Humps: double-sided carpet tape; 10 mm staples; 4 × 20 screws with washers | 1 roll; a box; ≈ 20 | not priced |
 
 ### Hole 3, Loop (draft)
 

@@ -1,5 +1,7 @@
 # Hole 2: Bike wheels
 
+> **25 Dec: humps (team). Two long-grass ridges and one low hump: [`humps.png`](humps.png).** The sizes and places are Claude's proposal, not tested. See "The humps" below.
+>
 > **25 Dec: how the wheels and the grass go in, on one page to print: [`wheel-fit.png`](wheel-fit.png).** The slots as cut (37 × 6) fit a 16-inch wheel, and no wheel is cut. A 16 × 2.125 wheel is about 41.3 across and 35.4 wide where it goes through the wood, so 0.8 is spare at each end (**worked out, not measured: try a real wheel first**). The grass goes on before the wheels. See "How the wheels and the grass go in" below.
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-02.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards; Grass: the whole lane.
@@ -53,6 +55,25 @@ The full reasoning, every round and the answers log are in `working-sheet.md`; s
 
 Drawing: `plan.png`. Cutting: `for-the-carpenter/hole-02-cutting.png`.
 
+## The humps (25 Dec)
+
+The team member wants grooves like a real backyard course: humps built on the wood, with the low parts between them as the grooves. Picture, sizes and foam cutting: [`humps.png`](humps.png). **The wood doesn't change.** Claude's proposal:
+
+| | Where (cm from the tee end) | Foam | Grass |
+|---|---|---|---|
+| Ridge A | left side, 134–234 | 3 layers, 24, 16 and 8 wide: 3.6 high | the long grass the team has |
+| Ridge B | right side, 294–350 | the same | the long grass |
+| Hump C | wall to wall, 364–404 | 2 layers, 40 and 18 wide: 2.4 high | the lane's short grass, in one piece |
+
+1. **At the workshop,** cut the foam (six firm EVA floor mats, 60 × 60 × 1 to 1.2; buy 8) and stick the layers together with carpet tape. Stick C to box 4.
+2. **Try it loose first:** a scrap of short grass over C, A and B held by hand, 20 putts. Change it there, not at the venue.
+3. **At the venue, lay the short grass** over everything, C included. Staple C's two feet first (10 mm staples, 22 from its middle), smooth away from it both ways, and do the edges last. Cut the lane's grass 485 long, not 480.
+4. **Fit the wheels** (below).
+5. **Ridges last, on top of the short grass:** foam against the side board, long grass over it. Turn its back edge up 2 and staple it to the board; hold its foot with 4 × 20 screws and washers, one every 15 (about 20). Cut a V where it puckers at the corners. They unscrew to go home.
+
+- **Keep the right side clear from the tee to wheel 3:** the main putt bounces off it.
+- **Don't move a ridge closer to a wheel:** a putter needs the ≈ 14 left there.
+
 ## How the wheels and the grass go in (25 Dec)
 
 The wood doesn't change. The guides, the foam and the grass cut are **Claude's proposal, for the team to OK.** Page to print: [`wheel-fit.png`](wheel-fit.png).
@@ -74,6 +95,8 @@ The wood doesn't change. The guides, the foam and the grass cut are **Claude's p
 - **Printed fillers:** three small ones (≈ 6 × 4 × 10) between the rail and the tyre of W1, W3 and W4, so a ball can't wedge there. **Designed 22 Dec for the plan's wheel size** (`for-the-printer/hole-02-wheels/`: a wedge shaped to the tyre, held by two 4 × 30 screws through the rail). **Don't print it until the real wheels are measured:** give Claude three numbers in cm (the wheel's width across, the tyre's width, and the gap from the rail to the tyre at hub height) and it re-makes the file.
 
 ## Still to do
+
+0. Buy the foam, and try the humps loose (above).
 
 1. Order the four wheels on Shopee (who, and by when?).
 2. Measure them, then cut the slots (37 × 6 as drawn) and fit the guides.

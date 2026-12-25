@@ -466,6 +466,29 @@ The team member's round 2 answers are in the answers log (section 5). This secti
 
 **What Claude did here:** 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–42 across, tyre at most 5.5.** Overall 482.4 × 122.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
 
+## 25 Dec: humps (answers log)
+
+**The team member** sent two photos of a backyard putting course and asked how to get grooves like that when nailing the grass on; then: "Humps on hole 2", and "what foam should I buy".
+
+**Claude's answer, drawn in `humps.png`** (tool: `tools/make_hole02_humps.py`, which fails if foam crosses a box joint, crowds a wheel or the cup, or doesn't fit its mat):
+
+- **Right idea, with one correction:** the nailing doesn't make the shape. Flat board plus grass stays flat; the humps go on first, and the low spots are fixed before the edges, or the grass bridges them.
+- **Two grasses, as in the photos:** long on the ridges, short where the ball rolls. The team's rolls look long (photo, not measured), so they suit the ridges.
+- **How it plays (a scratch simulation, not kept; drag, bounce and skill are estimates, so only the comparison counts):**
+
+  | Average strokes, players who always pick the best shot | Good | Average | Beginner |
+  |---|---|---|---|
+  | Flat | 2.06 | 2.31 | 2.72 |
+  | With A, B and C | 2.05 | 2.31 | 2.73 |
+  | Flat, but long garden grass everywhere | 2.76 | 3.14 | 3.73 |
+
+  - So the humps are mostly for the look; they don't make the hole harder. Few putts stop on a ridge (about 1% on A, when aimed at the left gap).
+  - The putt drawn (29° off the right side, 2.7 m/s) passes wheel 3 and stops at ≈ 300. In the same model about a quarter of such putts get past wheel 3 on the first try.
+  - With C at 3.6 high the scores rose a little (2.35, 2.78), so it stays at 2.4.
+- **Checked by a fresh reviewer (25 Dec), fixed after it:** 14 mm staples through two grasses barely reach the wood, so the ridges are screwed; the ridges moved away from wheels 1 and 3 (a ball could sit where no putter fits); C reaches both sides and has no seam on the line to the cup; its staples clear the box joint.
+- **Not decided:** the sizes and places; and a free move of one putter head for a ball stuck against a wheel (Claude's suggestion: 8.5 is left between wheel 4 and C).
+- **Foam:** firm EVA floor mat, 1 to 1.2 thick. Not sponge, packing foam or white polystyrene: they squash or crumble. All foam burns, so it waits on the venue's fire rules.
+
 ## 25 Dec: how the wheel goes into the wood, and the grass over it (answers log)
 
 **The team member asked:** how does the 16-inch wheel fit inside, do the cuts fit it, is it slotted in or cut, and how does the grass lie over it?
