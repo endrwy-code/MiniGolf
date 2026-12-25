@@ -7,8 +7,11 @@ import make_skeleton_model as M      # noqa: E402
 import wood_parts as W               # noqa: E402
 
 L, P8, T, t = W.L, W.P8, W.T, W.t
-cm = lambda mm: f"{mm / 10:.1f}".rstrip("0").rstrip(".")
-WHEN = "Sat 26 Dec"
+UNIT, PLAIN = "cm", False            # the carpenter's version: "mm", and drawings with numbers instead of words
+
+
+def cm(mm):
+    return f"{mm:.0f}" if UNIT == "mm" else f"{mm / 10:.1f}".rstrip("0").rstrip(".")
 
 
 # ================================================================== drawings to scale
@@ -72,8 +75,8 @@ def grain(d, x, y, ln=260, up=False, s="grain of the outside layer"):
     d.o.append('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#b3261e" stroke-width=".5" marker-start="url(#a)" marker-end="url(#a)"/>' % (*d.pt(*a), *d.pt(*b)))
 
 
-def sheet(items, own, mine, thin):
-    d = Dr(-10, -20, 2450, 1310, 13.6)
+def sheet(items, own, mine, thin, tan="#f3d9a8", cut=None):
+    d = Dr(-10, -20, 2450, 1310 if thin or not PLAIN else 1240, 13.6)
     d.rect(0, 0, 2440, 1220, fill="#f6f4ef", w=0.45)
     for c, x, y, w, h in own:
         d.rect(x, 1220 - y - h, w, h, fill="#e4e5e6", line="#a7abb0", w=0.25)
@@ -82,8 +85,10 @@ def sheet(items, own, mine, thin):
     for c, x, y, w, h in items:
         code, spare = c.split()[0], "spare" in c
         on = code[0] == mine
-        d.rect(x, 1220 - y - h, w, h, fill="#fff" if spare else "#f3d9a8" if on else "#dbe6f2", w=0.25 if min(w, h) < 20 else 0.35, dash="1.4 1" if spare else "")
+        d.rect(x, 1220 - y - h, w, h, fill="#fff" if spare else tan if on or PLAIN else "#dbe6f2", w=0.25 if min(w, h) < 20 else 0.35, dash="1.4 1" if spare else "")
         done[code] = done.get(code, 0) + 1
+        for P in (cut or {}).get(code, []):                       # what is sawn out of the piece: drawn along its long side, turned with it
+            d.poly([(x + v, 1220 - y - u) if h > w else (x + u, 1220 - y - h + v) for u, v in P], line="#b3261e", w=0.3, close=False)
         cx, cy = x + w / 2, 1220 - y - h / 2
         if min(w, h) < 20:
             continue
@@ -92,16 +97,19 @@ def sheet(items, own, mine, thin):
         a, b = (cm(max(w, h)), cm(min(w, h)))
         one = f"{code}{' spare' if spare else ''}  {a} × {b}"
         size = min(3.5, deep / d.k * 0.72, room / d.k / (len(one) * 0.57))
+        n0 = len(d.o)
         if deep / d.k > 9 and room / d.k > 12:
             d.text(cx, cy, code + (" spare" if spare else ""), min(5, room / d.k / 4), True, turn=turn, dy=0 if turn else -2.1, dx=-2.1 if turn else 0)
             d.text(cx, cy, f"{a} × {b}", min(3.2, room / d.k / 7), turn=turn, dy=0 if turn else 2.5, dx=2.5 if turn else 0)
         else:
             d.text(cx, cy, one if size > 1.7 else code, max(size, 1.9), True, turn=turn)
+        if PLAIN:                                                 # the letters stay readable over the red cutting lines
+            d.o[n0:] = [o.replace("<text ", f'<text paint-order="stroke" stroke="{"#fff" if spare else tan}" stroke-width="1" ', 1) for o in d.o[n0:]]
     if thin:
         d.text(2348, 1220 + 28, "L7", 3.4, True)
         d.text(2062, 640, "L8", 3.4, True, at="start")
         grain(d, 1220, 1262, 520)
-        d.text(1220 - 290, 1262, "grain of the outside layer runs this way", 3.1, at="end", col="#b3261e")
+        d.text(1220 - 290, 1262, "GRAIN" if PLAIN else "grain of the outside layer runs this way", 3.6 if PLAIN else 3.1, PLAIN, at="end", col="#b3261e")
     d.dim(0, 0, 2440, 0, "244", off=0.01, side=-1) if False else None
     return d.svg()
 
@@ -122,8 +130,10 @@ def side_drawing(lip):
         d.poly([(-o + 1, 0), (o - 1, 0)], line="#fff", w=0.8, close=False)
         d.dim(-o, 0, o, 0, cm(2 * o), off=-5)
     d.o.append('<path d="M%.2f,%.2f h4 M%.2f,%.2f v4" stroke="#1d2126" stroke-width=".3"/>' % (d.pt(0, zc)[0] - 2, d.pt(0, zc)[1], d.pt(0, zc)[0], d.pt(0, zc)[1] - 2))
+    if PLAIN and not lip:
+        d.text(0, zc - 75, "KEEP", 4.2, True, col="#8a6d3b")       # the disc: the skins are bent round it
     k = r * math.sqrt(0.5)
-    d.dim(0, zc, k, zc + k, f"radius {cm(r)}", off=0.01)
+    d.dim(0, zc, k, zc + k, f"R {cm(r)}" if PLAIN else f"radius {cm(r)}", off=0.01)
     d.dim(-w / 2, 0, -w / 2, zc, f"{cm(zc)}", off=5)
     d.dim(w / 2, h - c, w / 2, 0, cm(h - c), off=5)
     d.dim(-w / 2 + c, h, w / 2 - c, h, cm(w - 2 * c), off=4.5)
@@ -137,7 +147,7 @@ def side_drawing(lip):
 def skin_drawing(which):
     """One skin seen from the ball's side, flat: its flat tongue at the left, the cut-out at the bottom."""
     s0, half, w = -L["tongue"], W.HALF, L["w"] / 2
-    d = Dr(s0 - 62, -205, half + 62, 205, 5.35)
+    d = Dr(s0 - 58, -166, half + 84, 166, 5.6) if PLAIN else Dr(s0 - 62, -205, half + 62, 205, 5.35)
     out = [(s0, 0), (L["notch"], 0), (L["notch"], -w), (half, -w), (half, w), (0, w), (0, L["tongue_w"]), (s0, L["tongue_w"])]
     d.poly(out)
     d.poly([(s0, w), (half, w)], line="#9aa0a6", w=0.2, dash="1 1", close=False)
@@ -157,15 +167,22 @@ def skin_drawing(which):
         band([(s1, b), (half, y1), (half, y1 - e), (s1, b - e)])
         d.dim(half, y1, half, w, cm(w - y1), off=-5)
     d.dim(s0, w, 0, w, cm(L["tongue"]), off=5)
-    d.dim(0, w, half, w, f"{cm(half)}: trim to fit", off=5)
+    d.dim(0, w, half, w, cm(872 + s0) + " (trim)" if PLAIN else f"{cm(half)}: trim to fit", off=5)
     d.dim(s0, -w, L["notch"], -w, cm(L["notch"] - s0), off=-5)
-    d.dim(L["notch"], -w, half, -w, cm(872 + s0 - L["notch"]) + " as cut", off=-5)
+    d.dim(L["notch"], -w, half, -w, cm(872 + s0 - L["notch"]) + ("" if PLAIN else " as cut"), off=-5)
     d.dim(half, w, half, -w, cm(2 * w), off=11.5) if False else d.dim(L["notch"], 0, L["notch"], -w, cm(w), off=5)
     d.dim(s0, 0, s0, L["tongue_w"], cm(L["tongue_w"]), off=5)
-    d.dim(half, -w, half, w, cm(2 * w), off=-10.5) if False else None
-    d.text(-115, 62, "tongue: stays flat", 3.1)
-    d.text(400, -88 if which == "A" else 70, "curve", 3.1)
-    d.text(s0 + 80, -62, "cut away", 3.1, col="#8a8f95")
+    if PLAIN:
+        d.text(330, -70 if which == "A" else 70, which, 9, True, col="#8a6d3b")
+        d.text(s0 + 90, 26, "L8", 3.2, True)
+        d.text(330, 92 if which == "A" else -96, "L7", 3.2, True)
+        grain(d, 545, -58 if which == "A" else 62, 100, up=True)
+        d.text(520, -58 if which == "A" else 62, "GRAIN", 3, True, turn=-90, col="#b3261e")
+        d.dim(half, w, half, -w, cm(2 * w), off=12)
+    else:
+        d.text(-115, 62, "tongue: stays flat", 3.1)
+        d.text(400, -88 if which == "A" else 70, "curve", 3.1)
+        d.text(s0 + 80, -62, "cut away", 3.1, col="#8a8f95")
     return d.svg()
 
 
@@ -238,12 +255,17 @@ def rib_drawing():
         a = [p for p in P if (p[0] - m) * s > 0 and p[1] > h * 0.6]
         k = sorted(a, key=lambda p: abs(p[0] - m))
         d.poly([(k[0][0], h), (m + s * f, h), k[1]], fill="#fff", line="#8a8f95", w=0.2, dash=".8 .8")
-    d.dim(20, 0, 580, 0, "56", off=-5)
-    d.dim(m - f, h, m + f, h, "10", off=5)
-    d.dim(20, h, m - f, h, "23", off=5)
-    d.dim(m + f, h, 580, h, "23", off=5)
+    d.dim(20, 0, 580, 0, cm(560), off=-5)
+    d.dim(m - f, h, m + f, h, cm(100), off=5)
+    d.dim(20, h, m - f, h, cm(230), off=5)
+    d.dim(m + f, h, 580, h, cm(230), off=5)
     d.dim(m, 0, m, h, cm(h), off=0.01)
-    d.text(6, 14, "0.4", 3, col="#1b5fa8")
+    d.text(6, 14, cm(4), 3, col="#1b5fa8")
+    if PLAIN:
+        for s in (-1, 1):                                        # the two top corners planed off
+            d.text(m + s * (f - 17), h - 9, "34", 2.6, True, col="#b3261e")
+            d.text(m + s * (f + 19), h - 14, "34", 2.6, True, col="#b3261e")
+            d.poly([(m + s * f, h - 2), (m + s * f, h - 16)], line="#b3261e", w=0.25, close=False)
     return d.svg()
 
 
@@ -258,20 +280,27 @@ def wedge_drawing():
         d.poly(q)
         d.text(sum(a for a, _ in q) / len(q), sum(b for _, b in q) / len(q), c, 3.2, True, turn=-45 if c == "P4" else 45)
     d.poly([(-130, 0), (130, 0)], line="#224b89", w=1, close=False)
-    d.text(0, 10, "rail", 3.1, col="#224b89")
+    d.text(0, 10, "" if PLAIN else "rail", 3.1, col="#224b89")
     d.dim(-100, 0, 100, 0, "20", off=-0.01) if False else None
-    d.text(0, -30, "lid P6 on top", 3.1)
-    d.dim(0, -100, 100, 0, "14.1", off=-6)
-    d.dim(-100, 0, 0, -100, "14.1", off=-6)
+    d.text(0, -30, "P6" if PLAIN else "lid P6 on top", 3.1, PLAIN)
+    d.dim(0, -100, 100, 0, cm(141), off=-6)
+    d.dim(-100, 0, 0, -100, cm(141), off=-6)
     return d.svg()
 
 
 def sign_drawing():
-    d = Dr(-55, -45, 880, 440, 5.1)
+    d = Dr(-55, -55, 880, 440, 6.0) if PLAIN else Dr(-55, -45, 880, 440, 5.1)
     pts = [(824 - u, v) for u, v in W.SKY]                    # as the player sees it: the model's right end is on the left
     d.poly(pts)
     d.poly([(0, 60), (824, 60)], line="#1b5fa8", w=0.25, dash="1.2 .8", close=False)
-    d.text(412, 30, "this 6 cm goes behind the end board", 3.1, col="#1b5fa8")
+    if PLAIN:
+        d.dim(824, 60, 824, 0, cm(60), off=5)
+        for y, u in zip((95, 130), sorted((824 - u - 60 for u in W.BATTENS))):
+            d.dim(0, y, u, y, cm(u), off=0.01)
+            d.text(u + 30, 180, "P7", 3.4, True, col="#b3261e")
+        d.text(700, 30, "FRONT", 3.6, True, col="#8a6d3b")
+    else:
+        d.text(412, 30, "this 6 cm goes behind the end board", 3.1, col="#1b5fa8")
     for u in W.BATTENS:
         d.rect(824 - u - 60, 0, 60, 300, fill="none", line="#b3261e", w=0.25, dash="1 .8")
     xs = sorted({824 - u for u, _ in W.SKY})
@@ -281,7 +310,7 @@ def sign_drawing():
             hs[(824 - max(u0, u1), 824 - min(u0, u1))] = v0
     for (a, b), v in hs.items():
         d.text((a + b) / 2, v + 14, cm(v), 3, True, col="#1b5fa8")
-    d.text(824 - 500, 414, "40", 3, True, col="#1b5fa8")
+    d.text(824 - 500, 414, cm(400), 3, True, col="#1b5fa8")
     prev = 0
     for x in xs[1:]:
         if x in (824 - 500,):
@@ -295,10 +324,10 @@ def post_drawing():
     d = Dr(-75, -62, 75, 62, 1.9)
     d.rect(-45, -45, 90, 90, fill="#fff", dash="1.2 .8", line="#8a8f95")
     d.poly(W.octagon(90))
-    d.dim(-45, 45, 45, 45, "9", off=5)
+    d.dim(-45, 45, 45, 45, cm(90), off=5)
     b = 45 * math.tan(math.pi / 8)
-    d.dim(b, -45, 45, -45, "2.6", off=-5)
-    d.dim(45, -45, 45, -b, "2.6", off=-5)
+    d.dim(b, -45, 45, -45, cm(26), off=-5)
+    d.dim(45, -45, 45, -b, cm(26), off=-5)
     return d.svg()
 
 

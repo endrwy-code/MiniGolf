@@ -1,6 +1,6 @@
 # For the carpenter: the plywood order and every cut
 
-**Since 22 Dec, use the simple version (decks 16.5 high since 23 Dec): [`skeleton/`](skeleton/README.md).** Give the carpenter [`MiniGolf-Woodcut-Sheets.pdf`](skeleton/MiniGolf-Woodcut-Sheets.pdf) to cut from, and [`MiniGolf-Carpenter-Copy.pdf`](skeleton/MiniGolf-Carpenter-Copy.pdf) if they also build: 24 Dec, issue 3, 188 pieces, 20 sheets of 12 mm, S$474.80. **Everything below on this page is the earlier, superseded order,** kept for reference. Don't hand it out.
+**Since 22 Dec, use the simple version (decks 16.5 high since 23 Dec): [`skeleton/`](skeleton/README.md).** Give the carpenter [`MiniGolf-Woodcut-Sheets.pdf`](skeleton/MiniGolf-Woodcut-Sheets.pdf) to cut from, and [`MiniGolf-Carpenter-Copy.pdf`](skeleton/MiniGolf-Carpenter-Copy.pdf) if they also build: 24 Dec, issue 3, 188 pieces, 20 sheets of 12 mm, S$474.80. **For holes 3 and 8 in wood (the 25 Dec trial), send [`wood-version/Holes-3-and-8-Carpenter.pdf`](wood-version/Holes-3-and-8-Carpenter.pdf) instead of those two holes' pages:** 10 pages, almost no words. The frames in it are the same pieces as issue 3, so don't cut them twice. **Everything below on this page is the earlier, superseded order,** kept for reference. Don't hand it out.
 
 ## Superseded: the 360-piece order
 

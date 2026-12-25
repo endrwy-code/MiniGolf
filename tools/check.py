@@ -32,7 +32,7 @@ ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole02_fit", "make_hole
          "make_hole10_sheet", "make_hole10_template",
          "make_floorplan", "make_combined_cut_list", "make_skeleton_model", "make_skeleton_pack", "make_bridge_taxi_plans", "make_colour_order", "make_cutter_sheets", "make_cutter_shapes",
          "make_cut_list_by_hole", "make_rev10_pdf", "make_cut_list", "make_simple_plans", "make_all_drawings"]
-NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole07_print", "make_hole08_print", "make_print_zip", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "hole09_pool_sim", "make_all_drawings", "check", "paint", "make_colour_sheet", "make_poster", "make_wood_manuals", "wood_pages", "wood_parts", "wood_pictures", "hole03_wood_loop_sim"}
+NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole07_print", "make_hole08_print", "make_print_zip", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "hole09_pool_sim", "make_all_drawings", "check", "paint", "make_colour_sheet", "make_poster", "make_wood_manuals", "make_wood_carpenter", "wood_carpenter_pages", "wood_pages", "wood_parts", "wood_pictures", "hole03_wood_loop_sim"}
 # Tools that read other tools' output files rather than importing them: re-run them after those.
 READS_OUTPUT_OF = {"make_rev10_pdf": {"make_combined_cut_list", "make_cutter_sheets", "make_cutter_shapes"},
                    "make_cut_list_by_hole": {"make_combined_cut_list", "make_colour_order", "make_cutter_shapes"}}
