@@ -1,4 +1,4 @@
-# STATUS: the source of truth (updated Thu 24 Dec 2026)
+# STATUS: the source of truth (updated Fri 25 Dec 2026)
 
 **For the carpenter: the simple version, wood only, 24 Dec, issue 3** (every page says so at its foot). What was cut from earlier pages that say "decks 165 high" is still right, but those pages aren't complete; anything older is out of date. Decks 16.5 high, ball holes 10.8.
 - **To cut from:** [`MiniGolf-Woodcut-Sheets.pdf`](for-the-carpenter/skeleton/MiniGolf-Woodcut-Sheets.pdf) (11 pages, mm). **If they also build:** [`MiniGolf-Carpenter-Copy.pdf`](for-the-carpenter/skeleton/MiniGolf-Carpenter-Copy.pdf) (20 pages: the same cutting pages plus how it goes together).
@@ -17,13 +17,15 @@
 
 **For the printer: every print file is ready and was checked again on 24 Dec, in the order to print them: [`for-the-printer/README.md`](for-the-printer/README.md).** `tools/make_print_zip.py` packs them into one zip with a start-here page. The statue is now smooth: the first version was too detailed and bumpy, so **delete its old files.** The loop, the subway passengers, seat covers, pole caps and flanges are new, all plain and smooth, needing no supports. **Don't print the bridge towers: they're plywood now (team, 23 Dec).** In all ≈ 76 h (test slice), or ≈ 93 h with hole 8's cylinders, so **start the loop now.** Only hole 2's fillers wait, for the real wheels.
 
+**Trying holes 3 and 8 with no 3D printing (team, 25 Dec):** two building manuals, [hole 3 with a wooden loop](docs/wood-version/Hole-3-Loop-in-wood.pdf) (15 pages) and [hole 8 with wooden bumpers, ramp, wedges and sign](docs/wood-version/Hole-8-Pinball-in-wood.pdf) (12 pages). The frames don't change. New wood: **one 3 mm sheet** (S$10.79 on the 15 Dec list) for both, and a 9 × 9 timber post; the 12 mm pieces come out of hole 8's second sheet. **It's a trial: keep printing the loop as the spare** until the wooden one gets 15 of 20 balls round. On paper and in a simulation only; a fresh reviewer's blockers are fixed.
+
 **The first building manuals** ([`docs/building-manuals/`](docs/building-manuals/), 20 Dec) are superseded by the two files above.
 
 Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds it (DIY, budget S$3–4k). **This file says what is done and what isn't.** Both team members' Claude sessions read it from `main` and push every change straight back (`CLAUDE.md`, Git). Each hole's details are in its folder's `README.md`.
 
 **How to keep it current:** when something happens in real life (wood bought, a sheet cut, the statue printed, a hole built, a receipt paid), tell Claude in any session, for example "hole 1 wood bought, S$59". Claude ticks the board, the to-do list and the spend, and pushes to `main`. You can also edit this file on GitHub. **Nothing counts as done until it's ticked here.**
 
-## Countdown: 7 days to go
+## Countdown: 6 days to go
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
@@ -56,7 +58,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Statue of Liberty | ✅ 16 Dec | ✅ | ⬜ | ⬜ grass, felt, edging, PVC | ⬜ statue, ≈ 18 h: **files smoothed 22 Dec** | ⬜ | ⬜ | ⬜ | Wood: simple version. Print the statue straight after hole 3's loop |
 | 2 | Bike wheels | ✅ 16 Dec | ✅ | ⬜ | ⬜ 4 wheels (Shopee), grass | ⬜ 3 fillers, ≈ 2 h: designed 22 Dec, re-made once the wheels are measured | ⬜ | ⬜ | ⬜ | Order the wheels today, to fit the slots: 38–42 across, tyre at most 5.5. Wood: simple version |
-| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** | ⬜ | ⬜ taxis (cut by the carpenter, painted by us) | ⬜ | Test the paint on an offcut; print and test the loop. Wood: simple version, the notch included |
+| 3 | Loop | ✅ 17 Dec | ✅ | ⬜ | ⬜ paint, felt, pool noodle, cup sleeve | ⬜ loop with its 2 base halves, ≈ 26 h: **files ready 22 Dec; print it first** (the spare, if the wooden loop works) | ⬜ | ⬜ taxis (cut by the carpenter, painted by us) | ⬜ | Try the wooden loop (`docs/wood-version/`): bend a spare skin first. Test the paint on an offcut. Wood: simple version, the notch included |
 | 4 | Subway Car (replaces Broadway) | ✅ 17 Dec: 60 × 360, six-pole slalom. 23 Dec: light grey, blue seats | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ 20 mm aluminium tube ≈ 2.6 m, paint | ⬜ passengers ≈ 16 h, seat covers ≈ 12 h, caps and flanges ≈ 1 h: **files ready 22 Dec** | ⬜ | ⬜ painted windows, doors, stripe and front (23 Dec) | ⬜ | Wood: simple version, plus 6 wood blocks for the poles. **18 Dec:** 7 printed passengers as obstacles (`people-proposal.png`, drawn into `plan.png`): modelled 22 Dec; set positions in the play test |
 | 5 | Arcade Board | ✅ 17 Dec (who builds still open) | ✅ | ⬜ | ⬜ | – | ⬜ | ⬜ | ⬜ | Wood: simple version. Six plastic tubs for the ball holes |
 | 6 | Pipes | ✅ 24 Dec: the full crossing pipes of 17 Dec are back (team), exits hidden. Not tested | ✅ 3 × 12 mm, S$71.22 | ⬜ | ⬜ grass, 1.7 m of 110 mm pipe, black felt, 1 cm foam | ⬜ 4 pipe stands and 4 wedges, ≈ 5 h: **file ready 24 Dec** | ⬜ | ⬜ | ⬜ | Wood: issue 3, or the Extra Boards page. Fit the pipes (most of a day), then 20 balls down each, lid off |
@@ -129,6 +131,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | For the simple version: about 30 flat steel plates ≈ 10 long and one angle bracket, with 12 mm screws, and a fence post for hole 4's six pole blocks (≈ 9 × 9 × 7, a 21 mm hole) | | Wed 23 |
 | ⬜ | For the whole course: putters, balls, LED glow strips, screws, glue | | Tue 22 |
 | ⬜ | **Paint (estimate, 2 coats): brown ≈ 3.5 L, light grey ≈ 4 L, blue ≈ 2 L, red ≈ 1.5 L (3 coats), dark grey ≈ 1 L, yellow and white the smallest tins, ≈ 5 L primer.** No green paint: those floors are grass (team). Plus ≈ 1 L clear varnish for hole 5's bare wood. **To print and take to the shop: [`MiniGolf-Colour-Guide.pdf`](docs/colours/MiniGolf-Colour-Guide.pdf)** (3 pages). Check a real chip in the shop first | | Thu 24 |
+| ⬜ | **For the wooden trial: 1 sheet of 3 mm plywood that bends easily, a 9 × 9 timber post (1.8 m does hole 8's bumpers and hole 4's blocks), a box of 250 screws 4 × 40, wood glue.** Phone first: no shop's stock or Christmas hours are confirmed | | Sat 26 |
 | ⬜ | Tell the carpenter: on hole 5 the lane base and the ramp stay bare wood on show, so better face up, no pencil marks | | Thu 24 |
 | ✅ | Hole 4 is painted, no vinyl (team, 23 Dec: either will do; Claude picked paint) | | |
 | ⬜ | Decide: print hole 8's eight cylinders (≈ 17 h and ≈ 1.2 kg, on top of ≈ 76 h), or cut them from the leftover of hole 6's pipe? Claude would cut them: the pipe is bought anyway | Team | Sat 26 |
@@ -139,13 +142,13 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 |---|---|---|---|
 | ✅ | Model every printed part and smooth the statue (22 Dec): `for-the-printer/README.md` | Claude | Tue 22 |
 | ⬜ | Say which hotend the printer has (0.6 mm is what the hours assume; 0.4 mm takes 1.5–1.8 times as long), and which filament is in hand: ≈ 1.4 kg PETG and 4.9 kg PLA are needed | | Tue 22 |
-| ⬜ | 1. Hole 3's loop (≈ 26 h, PETG): print it and test it with a ball | | Start Tue 22 |
+| ⬜ | 1. Hole 3's loop (≈ 26 h, PETG): print it and test it with a ball. **Still first in the queue on 25 Dec,** as the spare for the wooden one | | Start now |
 | 🟡 | The loop's notch is cut now in the simple version (22 Dec, Claude's proposal). The printed base is made to fit it. If the loop fails its test, the two cut-out pieces go back in: ask the carpenter to keep them | | |
 | ⬜ | 2. Hole 1's statue, the smoothed files (≈ 18 h; `holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | After the loop |
 | ⬜ | Hole 6's pipe stands and funnel wedges (≈ 4.5 h) | | Sat 26 |
 | ⬜ | 3. Hole 4's pole caps and passengers (≈ 17 h) | | Sat 26 |
 | ✅ | ~~Hole 7's towers (≈ 32 h)~~ Not printed: plywood now (team, 23 Dec) | | |
-| ⬜ | 5. Hole 8's eight cylinders (≈ 17 h), unless they're cut from pipe | | Mon 28 |
+| ⬜ | 5. Hole 8's eight cylinders (≈ 17 h): **not needed if the wooden bumpers are made** (25 Dec), or cut them from pipe | | Mon 28 |
 | ⬜ | 4. Hole 4's seat covers (≈ 12 h): the first to drop if hours run short | | Mon 28 |
 | ⬜ | Hole 2's three fillers (≈ 2 h): measure a wheel (across, tyre width, gap to the rail at hub height), tell Claude, then print | | When the wheels come |
 
@@ -294,6 +297,7 @@ How they play. **Hole 6 below is the version being built again since 24 Dec,** 6
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |
 | `docs/all-drawings.pdf` | Every hole's current drawings in one PDF (A3), with a contents page. Rebuild with `tools/make_all_drawings.py` |
+| `docs/wood-version/` | Building manuals for holes 3 and 8 with no 3D printing (25 Dec, a trial). Sizes are set and checked in `tools/wood_parts.py`; `tools/hole03_wood_loop_sim.py` rolls a ball through the loop |
 | `docs/poster/` | The "Countdown Eight" poster (23 Dec): a studio picture of every hole in today's colours, together and one by one. Rebuild with `tools/make_poster.py` when a hole or colour changes |
 | `docs/colours/` | The team's colours (23 Dec): a picture of every hole, the paint codes, what each goes on and how much to buy. Set in `tools/paint.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |

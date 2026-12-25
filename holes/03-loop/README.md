@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **25 Dec, trying it in wood (team):** the loop as a plywood drum, 40.4 across inside, in place of the printed one. Manual: [`Hole-3-Loop-in-wood.pdf`](../../docs/wood-version/Hole-3-Loop-in-wood.pdf). It drops into the same notch. The printed loop stays as the spare until this one gets 15 of 20 balls round. **For either loop: put the tee 6 left of the middle,** straight in front of the way in; from the middle, a straight putt hits the funnel.
+>
 > **24 Dec: the carpenter cuts the taxis** (team, 23 Dec): four boards 30 × 10, straight cuts, glued in pairs. 20 pieces now, still 2 sheets ([in one picture](taxis.png); [plans, page 4](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)).
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-03.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): side and end boards, funnel boards; Puritan Black (NP N 1982 D): the road; White (no chip chosen): road markings; Deep Marigolds (NP AC 2054 A): both taxis; 3D print: the loop, in the nearest red filament. Two white dashes down the middle before the loop, from the team's sketch. **Assumed:** the funnel boards take the border grey, and white is plain white (no chip chosen).

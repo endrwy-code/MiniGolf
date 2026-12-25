@@ -8,6 +8,8 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Plywood (settled 18 Dec): one combined order for holes 1–8, 17 × 12 mm + 2 × 3.6 mm, S$427.08** (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
 
+**Holes 3 and 8 in wood (a trial, 25 Dec):** one sheet of 3 mm plywood that bends easily (S$10.79 on the 15 Dec list), a 9 × 9 timber post of 1.8 m (hole 4's blocks too), 250 screws 4 × 40, and the small items on page 3 of [hole 3's manual](wood-version/Hole-3-Loop-in-wood.pdf) and page 2 of [hole 8's](wood-version/Hole-8-Pinball-in-wood.pdf). If the wood works, hole 8's 1.2 kg of filament isn't needed.
+
 **Grass (checked 23 Dec): buy one 5 m length off a 2 m wide roll.** With the 7 rolls bought, that covers holes 1, 2 and 6 with no seam on a long lane (holes 7 and 8 are painted since 23 Dec; the new length stays 5 m, because hole 2 is that long, and five of the rolls are spare). **Or 2 more S$20 rolls, each at least 120 × 120:** seams only where the boxes join, if the odd-shaped roll holds a 120 × 120 square: [cutting plan](grass-cutting.png). The pool table (hole 9, not decided) needs 2.5 m more.
 
 | Where | Grass | Price | 5 m × 2 m | How sure |

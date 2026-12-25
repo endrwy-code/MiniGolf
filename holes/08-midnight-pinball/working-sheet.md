@@ -83,3 +83,16 @@ Questions:
 - **To slow it down:** mix fine sand into the last coat, as planned for hole 3's road. Paint an offcut and try both.
 
 Everything on the lane now stands on the wood itself, 0.8 lower than before. In the grass plan this leaves holes 1, 2 and 6.
+
+## 25 Dec: everything in wood (answers log)
+
+**The team member:** "the midnight pinball parts all in wood, ramp etc [...] instead of 3d printed parts i want a manual showing how to build it in wood."
+
+**The design (Claude's, a trial; sizes in `tools/wood_parts.py`):**
+- **Bumpers:** a 9 × 9 timber post with its corners sawn off, cut into eight pieces of 15.8. They were round and 11 across. Two 5 × 60 screws each from under the deck; all eight miss the cross pieces.
+- **Ramp:** three ribs with straight slopes under a 3 mm skin, 60 × 24, still 5 high. It lifts off.
+- **Wedges:** two boards at a right angle and a triangular lid, screwed on from outside.
+- **Sign:** 3 mm plywood, straight cuts, screwed behind the far end board.
+- **Colours:** red, yellow, blue and white, two of each. The printed ones' orange, purple and light blue would need three more tins. The team can overrule this.
+
+The positions haven't changed, and they're still a guess: lay everything out loose on the painted lane and putt before fixing.

@@ -449,3 +449,16 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 **The team member:** "Can you add the taxi and pass it to me such that I can see what you want the woodworker to cut."
 
 **What Claude did:** the two taxis are now four pieces on the carpenter's list (letter G), in the shape settled on 18 Dec, glued in pairs. They fit on the leftover of sheet 2. Places unchanged: 245 by the right rail, 295 by the left.
+
+## 25 Dec: the loop in wood (answers log)
+
+**The team member:** "i want to try making the loop without 3d printing but in a wood version [...] i want a manual showing how to build it in wood."
+
+**The design (Claude's, a trial; sizes in `tools/wood_parts.py`):** two identical skins of 3 mm plywood make one drum, 40.4 across inside, held round by two 12 mm side boards with a round hole each. Thin lips on the outsides keep the ball in. The only curved cuts are four circles, done as two pairs.
+
+**What the check turned up:**
+- **A plain drum doesn't work.** A ball rolling round inside a cylinder swings back sideways, so it comes down on the lane it went in on. In the simulation none got through at 2.6 m/s or more. A fence on a slant, 1.2 high, fixes it: 93–98% from 2.8 m/s, for balls already lined up with the way in (`tools/hole03_wood_loop_sim.py`; friction and bounce are guesses).
+- **Bending 3 mm plywood to 20 cm is near its limit.** So: grain across, soak it, wrap it round the discs that fall out of the side boards, two spare skins, and try a spare first.
+- **A fresh reviewer (25 Dec) found three blockers, all fixed:** the tee has to be 6 left of the middle; tying a skin's ends with string makes a bow, not a circle; and hole 8's hollow stand-in bumpers need their screws in the walls.
+
+**Not decided:** wood or print. Test both if there's time; whichever works goes in.
