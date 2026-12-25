@@ -26,7 +26,7 @@ TOOLS = os.path.join(ROOT, "tools")
 # make_colour_sheet (photographs the 3D viewer), make_poster and make_wood_manuals
 # (need Blender; the second one's parts are checked by running wood_parts.py) and
 # make_all_drawings (prints today's date, so it never matches; re-run it by hand before printing the bundle).
-ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole03_sheet", "make_hole04_build", "make_hole04_people",
+ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole02_fit", "make_hole03_sheet", "make_hole04_build", "make_hole04_people",
          "make_hole05_build", "make_hole05_sheets", "make_hole06_sheets", "make_hole06_build", "make_hole07_sheet",
          "make_hole07_build", "make_hole07_look", "make_hole08_build", "make_hole08_look", "make_hole08_pinball_look", "make_hole09_pool",
          "make_hole10_sheet", "make_hole10_template",

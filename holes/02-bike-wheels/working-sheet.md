@@ -466,6 +466,28 @@ The team member's round 2 answers are in the answers log (section 5). This secti
 
 **What Claude did here:** 26 pieces (was 46). Four boxes 120 × 120; each side board is leg and rail in one. No wheel guides, end caps or splice plates. The slots (37 × 6) are cut now, so **buy wheels to fit: 38–42 across, tyre at most 5.5.** Overall 482.4 × 122.4. Sizes: `tools/make_skeleton_model.py`. How the simplification was done is Claude's proposal.
 
+## 25 Dec: how the wheel goes into the wood, and the grass over it (answers log)
+
+**The team member asked:** how does the 16-inch wheel fit inside, do the cuts fit it, is it slotted in or cut, and how does the grass lie over it?
+
+**Claude's answer, drawn in `wheel-fit.png`** (tool: `tools/make_hole02_fit.py`, which reads the slots from the wood model and fails if a wheel stops fitting):
+
+- **The cuts fit, and no wheel is cut.** With the wheel on a 6.5 brick, 10 of it is below the top of the wood, and it's narrower there than at the hub:
+
+  | On the tyre | Across | Wide at the wood | Fits 37 × 6? |
+  |---|---|---|---|
+  | 16 × 1.75 (47-305) | 39.9 | 34.6 | Yes |
+  | 16 × 2.125 (the plan) | 41.3 | 35.4 | Yes, 0.8 spare at each end |
+  | 16 × 2.125 marked 57-305 | 41.9 | 35.7 | Tight: the tyre is 5.7, let some air out |
+  | 16 × 1 3/8 (37-349), folding bike | 42.3 | 35.9 | Yes, touching the side board |
+  | 18 × 2.125 | 46.3 | 38.1 | No |
+
+  - These come from the size on the tyre (rim seat plus two tyres), not from a real wheel. [Cycling UK's table](https://www.cyclinguk.org/cyclists-library/components/wheels-tyres/tyre-sizes) gives 39.9 for 47-305 and the same rule.
+  - Straight on the floor it would be 40.5 wide at the wood, so it would jam. That's why it needs the brick.
+- **A gap in the 22 Dec version:** it dropped the guide strips, so only the deck's 1.2 holds the wheel upright. **Proposed:** eight guides, 28 × 8, cut by the team from sheet 4's leftover.
+- **A gap in the grass step:** "a slit for the wheel" isn't enough. The tyre leaves only 0.6 of room in the slot, so flaps pushed down would jam it. **Proposed:** fold them back, drop the wheel in, pack foam, fold them down.
+- **Not decided:** the guides, the foam and the grass cut wait for the team's OK. **Not known:** whether the wheels are bought, and their real size.
+
 ## 23 Dec: the colours (answers log)
 
 **The team member** (sketches on the team copy, and a list): "brown borders, grass, bicycle wheels". The paints are Nippon Paint chips they picked.

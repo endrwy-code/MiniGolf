@@ -1,5 +1,7 @@
 # Hole 2: Bike wheels
 
+> **25 Dec: how the wheels and the grass go in, on one page to print: [`wheel-fit.png`](wheel-fit.png).** The slots as cut (37 × 6) fit a 16-inch wheel, and no wheel is cut. A 16 × 2.125 wheel is about 41.3 across and 35.4 wide where it goes through the wood, so 0.8 is spare at each end (**worked out, not measured: try a real wheel first**). The grass goes on before the wheels. See "How the wheels and the grass go in" below.
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-02.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side and end boards; Grass: the whole lane.
 >
 > **23 Dec: the deck is 16.5 high (was 10), the cup hole 10.8. Stand each wheel on something 6.5 high** (a brick laid flat), or it jams in its slot. 
@@ -50,6 +52,17 @@ The full reasoning, every round and the answers log are in `working-sheet.md`; s
 | Cup | Centre line, 440 from the back rail; a 10 cm piece of 110 mm uPVC standing on the floor with a 3.6 cm foam pad (6.4 deep) |
 
 Drawing: `plan.png`. Cutting: `for-the-carpenter/hole-02-cutting.png`.
+
+## How the wheels and the grass go in (25 Dec)
+
+The wood doesn't change. The guides, the foam and the grass cut are **Claude's proposal, for the team to OK.** Page to print: [`wheel-fit.png`](wheel-fit.png).
+
+1. **Measure a real wheel:** 38–42 across, tyre 5.5 at most, and 36 at most across at 10 up from the floor. For a yes or no: `python3 tools/make_hole02_fit.py 41.0 5.2` (across, tyre). Then drop it into a real slot.
+2. **At the workshop, screw two guides under each slot** (eight, 28 × 8, all from hole 2's leftover on sheet 4). The 22 Dec version dropped them to save the carpenter work. Without them only the 1.2 of the deck holds the wheel, and it could lean about 17°; with them about 4°, and foam takes up the rest (worked out, not tested).
+3. **At the venue, slide a brick (6.5 high) under each slot** before the boxes are joined.
+4. **Lay the grass over everything, then cut it at each slot:** a slit down the middle, and an opening at each end for the tyre. Fold the two middle flaps **back onto the lane**, not down into the slot: the tyre is 5.4 and the slot 6, so grass in between would jam it.
+5. **Drop the wheel in, push foam down both sides of the spokes, and fold the flaps onto the foam.** That closes the slot, so no ball stops beside the spokes.
+6. **Fit the three fillers,** then shake each wheel and putt 10 balls at it.
 
 ## Materials
 
