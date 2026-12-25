@@ -462,3 +462,5 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 - **A fresh reviewer (25 Dec) found three blockers, all fixed:** the tee has to be 6 left of the middle; tying a skin's ends with string makes a bow, not a circle; and hole 8's hollow stand-in bumpers need their screws in the walls.
 
 **Not decided:** wood or print. Test both if there's time; whichever works goes in.
+
+**Later on 25 Dec, the team member:** "i want a simplified carpenter version [...] i want dimensions and a 3d drawings and woodcutouts. thats all". Done: [`Holes-3-and-8-Carpenter.pdf`](../../for-the-carpenter/wood-version/Holes-3-and-8-Carpenter.pdf), 10 pages in mm for holes 3 and 8 together. The sizes are the manuals', from the same `tools/wood_parts.py`.
