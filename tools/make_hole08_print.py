@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Hole 8's eight pinball cylinders (team, 23 Dec: 3D printed), four on a plate. No supports.
+"""Hole 8's eight pinball cylinders (team, 23 Dec: 3D printed), two on a plate, so each plate is one colour (27 Dec). No supports.
 
     pip install -r tools/requirements-3d.txt
     python3 tools/make_hole08_print.py
 
-Writes for-the-printer/hole-08-cylinders/: one 3MF, preview.png and summary.json. Sizes in mm. The size is the one the drawings
+Writes for-the-printer/hole-08-cylinders/: two 3MFs (two a plate, or four if they're all one colour), preview.png and summary.json. Sizes in mm. The size is the one the drawings
 use: 110 across, 158 tall, standing on the painted deck. 110 mm drainage pipe does the same job, so this is the first print to
 drop if printer time runs out: hole 6's pipe comes in lengths long enough for these too.
 """
@@ -37,14 +37,16 @@ def main():
     c = cylinder()
     objs = [(f"cylinder-{n}", c.translate(((i % 2) * (D + 14), (i // 2) * (D + 14), 0))) for i, (n, _) in enumerate(COLOURS)]
     plates = [pk.plate(folder, "hole-08-cylinders.3mf", objs, "Hole 8: four pinball cylinders (print this plate TWICE)", copies=2, plastic="PLA", nozzle="0.6",
-                       walls=3, infill=8, extra={"fill_pattern": "lightning"})]
+                       walls=3, infill=8, extra={"fill_pattern": "lightning"}),
+              pk.plate(folder, "hole-08-cylinders-2-per-plate.3mf", [(f"cylinder-{i + 1}", c.translate((i * (D + 14), 0, 0))) for i in range(2)],
+                       "Hole 8: two pinball cylinders, one colour (print this plate FOUR times)", copies=4, plastic="PLA", nozzle="0.6", walls=3, infill=8, extra={"fill_pattern": "lightning"})]
     pk.save_summary(folder, plates, size_mm=dict(across=D, tall=H))
-    s = plates[0]["slice"]
+    s = plates[1]["slice"]
     ball = mf.Manifold.sphere(21.35, 48).translate((-60, -70, 21.35))
-    tiles = [(pk.render([(m, dict((f"cylinder-{n}", k) for n, k in COLOURS)[o]) for o, m in objs] + [(ball, (250, 250, 250))], 25, 25, H=420), "The plate: one of each colour. White: the golf ball"),
-             (pk.render([(c.rotate((150, 0, 0)), COLOURS[0][1])], 20, 10, H=420), "Underneath: four screw holes")]
+    tiles = [(pk.render([(c.translate((i * (D + 14), 0, 0)), COLOURS[0][1]) for i in range(2)] + [(ball, (250, 250, 250))], 25, 25, H=420), "One plate: two, in one colour. White: the golf ball"),
+             (pk.render([(c.rotate((-65, 0, 0)), COLOURS[0][1])], 20, 10, H=420), "Underneath: four screw holes")]
     pk.sheet(os.path.join(folder, "preview.png"), "Hole 8, the pinball cylinders: print file",
-             [f"Eight, {D / 10:g} across and {H / 10:g} tall. " + (f"Test slice: {s['hours']} h and {s['grams']} g a plate, two plates." if s else ""),
+             [f"Eight, {D / 10:g} across and {H / 10:g} tall. " + (f"Two a plate, four plates, one colour each: {s['hours']} h and {s['grams']} g a plate (test slice)." if s else ""),
               "Or cut them from the leftover 110 mm pipe: same size, no printing."], tiles, cols=2)
 
 

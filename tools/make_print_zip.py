@@ -45,7 +45,7 @@ PLATES = [                                                              # hole 6
     (H4 + "4-walker-and-doorway.3mf", 1, "PLA", "yellow", YEL, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: walker, one by the door"),
     (H4 + "5-seat-covers.3mf", 3, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: seat covers"),
     (H4 + "6-seat-covers-last.3mf", 1, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: the last seat covers"),
-    (FP + "hole-08-cylinders/hole-08-cylinders.3mf", 2, "PLA", "4 colours", (242, 140, 41), 3, 8, 0, False, LIGHT, "3 walls, 8% lightning", "Pinball: four cylinders"),
+    (FP + "hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf", 4, "PLA", "one colour each", (242, 140, 41), 3, 8, 0, False, LIGHT, "3 walls, 8% lightning", "Pinball: two cylinders"),
 ]
 WAIT = FP + "hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf"
 AIR_OK = {"3-seated": 200, "pipe-stands": 110, "loop-1-base": 30, "3-flame": 10, "1-bottom": 6}      # mm2: roofs of screw and dowel holes (7 across at most), and edges half a mm wide

@@ -72,6 +72,52 @@
      "triangles": 6910
     }
    }
+  },
+  {
+   "file": "for-the-printer/hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf",
+   "title": "Hole 8: two pinball cylinders, one colour (print this plate FOUR times)",
+   "copies": 4,
+   "plate_mm": [
+    234,
+    110,
+    158
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 8,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 4.3,
+    "grams": 295,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "cylinder-1": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    },
+    "cylinder-2": {
+     "size_mm": [
+      110.0,
+      110.0,
+      158.0
+     ],
+     "contact_cm2": 91.8,
+     "overhang_cm2": 0.8,
+     "volume_cm3": 1498.2,
+     "triangles": 6910
+    }
+   }
   }
  ]
 }

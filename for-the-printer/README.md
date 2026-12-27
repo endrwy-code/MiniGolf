@@ -24,7 +24,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 8b | [`hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf`](hole-06-pipes/) | 1× | PLA, any (the wedges brown, or painted) | 4.5 | 250 | Hole 6's crossing pipes can't be fitted without it: before Sun 27 |
 | 9 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
 | 10 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
-| 11 | [`hole-08-cylinders/hole-08-cylinders.3mf`](hole-08-cylinders/) | **2×** | PLA, four colours, or one and painted | 2 × 8.5 | 2 × 590 | Hole 8's eight pinball cylinders (team, 23 Dec). **Or cut them from the leftover of hole 6's 110 mm pipe:** same size, no printing |
+| 11 | [`hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf`](hole-08-cylinders/) | **4×** | PLA, one colour a plate | 4 × 4.3 | 4 × 295 | Hole 8's eight pinball cylinders, two of each colour (two on a plate since 27 Dec: four colours on one plate would swap filament on every layer). All in one colour? Print `hole-08-cylinders.3mf` twice instead. **Not needed if the wooden bumpers are made,** or cut from the leftover 110 mm pipe |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
 **In all: about 76 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 93 h and 5.4 kg with the cylinders. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, stop after line 8b.
