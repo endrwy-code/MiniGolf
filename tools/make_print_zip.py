@@ -30,19 +30,19 @@ RED, GREEN, YEL, GREY, BLUE = (207, 62, 67), (112, 168, 150), (242, 191, 61), (1
 LIGHT = {"fill_pattern": "lightning"}
 # (file, times, plastic, colour in words, picture colour, walls, infill, brim, supports, extra, settings in words, what it is)
 L3, H4 = FP + "hole-03-loop/hole-03-loop-", FP + "hole-04-subway/hole-04-subway-"
-PLATES = [
+PLATES = [                                                              # hole 6 is half built and waits for its stands, so they go first (27 Dec)
+    (FP + "hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf", 1, "PLA", "grey", GREY, 2, 10, 0, False, LIGHT, "2 walls, 10% lightning", "Pipes: stands and wedges"),
     (L3 + "1-base.3mf", 2, "PETG", "red", RED, 2, 8, 0, False, None, "2 walls, 8% gyroid", "Loop: a base half"),
     (L3 + "2-quarters.3mf", 1, "PETG", "red", RED, 2, 8, 4, False, None, "2 walls, 8% gyroid, brim 4 mm", "Loop: all four quarters"),
-    (L3 + "3-pins.3mf", 1, "PETG", "any", RED, 3, 30, 0, False, None, "3 walls, 30%", "Loop: joining pins, one spare"),
+    (L3 + "3-pins.3mf", 1, "PETG", "red", RED, 3, 30, 0, False, None, "3 walls, 30%", "Loop: joining pins, one spare"),
     (ST + "1-bottom.3mf", 1, "PLA", "pale green", GREEN, 2, 10, 0, False, None, "2 walls, 10% gyroid", "Statue: plinth to hips"),
     (ST + "2-top.3mf", 1, "PLA", "pale green", GREEN, 3, 10, 6, True, None, "3 walls, 10% gyroid, brim, TREE SUPPORTS ON", "Statue: hips to torch"),
     (ST + "3-flame.3mf", 1, "PLA", "yellow", YEL, 2, 15, 8, False, None, "2 walls, 15%, brim 8 mm", "Statue: the flame"),
-    (ST + "4-pins.3mf", 1, "PLA", "any", GREY, 3, 30, 5, False, None, "3 walls, 30%, brim 5 mm", "Statue: dowels and pins"),
+    (ST + "4-pins.3mf", 1, "PLA", "yellow", YEL, 3, 30, 5, False, None, "3 walls, 30%, brim 5 mm", "Statue: dowels and pins"),
     (H4 + "1-pole-caps-and-flanges.3mf", 1, "PLA", "grey", GREY, 3, 20, 0, False, None, "3 walls, 20%", "Train: pole caps, flanges"),
-    (H4 + "2-riders.3mf", 1, "PLA", "any", (78, 121, 167), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: three riders"),
-    (H4 + "3-seated.3mf", 1, "PLA", "any", (225, 87, 89), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: two seated people"),
-    (H4 + "4-walker-and-doorway.3mf", 1, "PLA", "any", (89, 161, 79), 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: walker, one by the door"),
-    (FP + "hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf", 1, "PLA", "any", (133, 96, 80), 2, 10, 0, False, LIGHT, "2 walls, 10% lightning", "Pipes: stands and wedges"),
+    (H4 + "2-riders.3mf", 1, "PLA", "blue", BLUE, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: three riders"),
+    (H4 + "3-seated.3mf", 1, "PLA", "yellow", YEL, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: two seated people"),
+    (H4 + "4-walker-and-doorway.3mf", 1, "PLA", "yellow", YEL, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: walker, one by the door"),
     (H4 + "5-seat-covers.3mf", 3, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: seat covers"),
     (H4 + "6-seat-covers-last.3mf", 1, "PLA", "blue", BLUE, 2, 12, 0, False, None, "2 walls, 12% gyroid", "Train: the last seat covers"),
     (FP + "hole-08-cylinders/hole-08-cylinders.3mf", 2, "PLA", "4 colours", (242, 140, 41), 3, 8, 0, False, LIGHT, "3 walls, 8% lightning", "Pinball: four cylinders"),
@@ -111,7 +111,7 @@ def pages(rows, info, cut):
     D = K.Doc(buf, "Mini golf: 3D prints, start here", "")
     c = D.c
     c.setPageSize((PW, PH))
-    foot = lambda n: (D.text(MX, 18, "Mini golf  ·  3D prints  ·  24 Dec  ·  internal to the team", 8, grey=0.45), D.text(PW - MX, 18, str(n), 8, grey=0.45, align="r"), c.showPage(), c.setPageSize((PW, PH)))
+    foot = lambda n: (D.text(MX, 18, "Mini golf  ·  3D prints  ·  27 Dec  ·  internal to the team", 8, grey=0.45), D.text(PW - MX, 18, str(n), 8, grey=0.45, align="r"), c.showPage(), c.setPageSize((PW, PH)))
     hrs = lambda k, i: rows[i][1] * cut[i][k]["hours"]
     tot = lambda k, I: sum(hrs(k, i) for i in I)
     D.text(MX, PH - 46, "Mini golf: 3D prints, in order", 24, True)
@@ -141,10 +141,10 @@ def pages(rows, info, cut):
     w = (PW - 2 * MX - 30) / 2
     left = ("Don't print the bridge towers: they're plywood now. Delete old statue files; these are the smooth ones.",
             "Not in the list: hole 2's wheel fillers (folder WAIT). Measure the real wheels first, then Claude re-makes the file.",
-            "The pinball cylinders can be cut from the leftover 110 mm pipe instead: same size, no printing.")
+            "Skip the pinball cylinders if you make the wooden bumpers. Skip the loop if the wooden loop passes its test (15 of 20 balls round).")
     right = ("Profile: Bambu's standard one for your hotend (0.30 mm layers for the 0.6), then the settings above. With a 0.4, add one wall.",
              "\"Not from Bambu Lab, load geometry only?\" Yes. \"Convert units?\" No. Never scale, mirror, tip over or \"repair\" a part.",
-             "Supports off, except plate 5: tree supports, and not \"on build plate only\".")
+             "Supports off, except plate 6: tree supports, and not \"on build plate only\".")
     for x, ls in ((MX, left), (MX + w + 30, right)):
         yy = y
         for s in ls:
@@ -162,7 +162,7 @@ def pages(rows, info, cut):
         D.text(x + cw / 2, yt - 124, f"{i + 1}  {r[11]}" + (f"  ({r[1]}×)" if r[1] > 1 else ""), 8.8, True, align="c")
     foot(2)
     D.text(MX, PH - 46, "What was checked", 24, True)
-    D.text(MX, PH - 64, "Every file in this zip was opened again and checked on 24 Dec, by computer.", 11, grey=0.25)
+    D.text(MX, PH - 64, "Every file in this zip was opened again and checked on 27 Dec, by computer.", 11, grey=0.25)
     y = PH - 94
     yy = y
     D.text(MX, yy, "Will the printer take them?", 13, True)
@@ -178,8 +178,9 @@ def pages(rows, info, cut):
         yy = D.wrap(MX + 11, yy, s, w - 11, 10.5, 13.8) - 4
     D.text(MX, yy - 8, "Will the time fit?", 13, True)
     yy -= 26
-    for s in (f"With the 0.6 mm hotend, yes: {tot(0, MUST):.0f} hours for plates 1 to 12, and about 120 hours from the morning of 24 Dec to the play test on the morning of the 29th.",
-              f"With only a 0.4, plates 1 to 12 take {tot(1, MUST):.0f} hours, " + ("which is tight: skip 13 to 15, and don't lose a day." if tot(1, MUST) < 114 else "which doesn't fit: skip 13 to 15, and drop plate 11 or 10 if you fall behind.")):
+    for s in (f"Not before the play test. From Sunday evening, 27 Dec, there are about 39 hours to Tuesday morning and 72 to Wednesday evening. Plates 1 to 12 take {tot(0, MUST):.0f} hours with the 0.6 mm hotend.",
+              f"With only a 0.4 they take {tot(1, MUST):.0f} hours, which doesn't fit before the party. The loop is {sum(hrs(0, i) for i in (1, 2, 3)):.0f} hours of it (0.6): if the wooden loop works, leave plates 2 to 4 out.",
+              "One colour at a time: the files carry no colour, so the spool you load is the colour you get. Each file name says which."):
         D.text(MX, yy, "•", 10.5)
         yy = D.wrap(MX + 11, yy, s, w - 11, 10.5, 13.8) - 4
     x, yy = MX + w + 30, y
@@ -195,7 +196,7 @@ def pages(rows, info, cut):
         yy = D.wrap(x + 11, yy, s, w - 11, 10.5, 13.8) - 4
     D.text(x, yy - 8, "Not checked", 13, True)
     yy -= 26
-    for s in ("Nothing has been printed yet. Print the loop first and putt a ball through it: it needs a firm putt, about 3 m/s by simulation.",
+    for s in ("No print has been reported yet. When the loop is done, putt a ball through it before fixing it: it needs a firm putt, about 3 m/s by simulation.",
               "Which hotend is on your printer. Tell Claude if it's not the 0.6.",
               "Bambu Studio itself. Send back its hours, grams and any warnings."):
         D.text(x, yy, "•", 10.5)
@@ -222,7 +223,7 @@ def main():
         z.writestr("START-HERE.pdf", pdf)
         for i, r in enumerate(PLATES):
             name = os.path.basename(r[0])[:-4] + (f"-PRINT-{r[1]}-TIMES" if r[1] > 1 else "") + ".3mf"
-            z.write(os.path.join(pk.ROOT, r[0]), f"{'1-print-these-first' if i in MUST else '2-if-there-is-time'}/{i + 1:02d}-{name}")
+            z.write(os.path.join(pk.ROOT, r[0]), f"{'1-print-these-first' if i in MUST else '2-if-there-is-time'}/{i + 1:02d}-{r[3].upper().replace(' ', '-')}-{r[2]}-{name}")
         z.write(os.path.join(pk.ROOT, WAIT), "3-WAIT-measure-the-wheels-first/" + os.path.basename(WAIT))
         for f, n in ((f"{st}/HANDOFF-printing-kracken-60cm.md", "statue-instructions.md"), (f"{st}/kracken-60cm/drill-template.pdf", "statue-drill-template.pdf"), (f"{st}/kracken-60cm/preview.png", "statue.png"),
                      (f"{pk.OUT}/hole-03-loop/preview.png", "loop.png"), (f"{pk.OUT}/hole-04-subway/preview.png", "train.png"), (f"{pk.OUT}/hole-08-cylinders/preview.png", "cylinders.png"),

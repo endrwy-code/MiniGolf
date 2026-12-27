@@ -8,6 +8,8 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 ## Print in this order
 
+**27 Dec: print line 8b first** (Claude's suggestion): hole 6 is half built and its pipes can't be fixed without the stands. Then carry on from the top. The zip follows this order.
+
 | # | File | Print | Plastic | Hours | Grams | Why here |
 |---|---|---|---|---|---|---|
 | 1 | [`hole-03-loop/hole-03-loop-1-base.3mf`](hole-03-loop/) | **2×** | PETG | 2 × 6.3 | 2 × 350 | **Start tonight.** The loop must be tested with a ball |
@@ -27,7 +29,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 **In all: about 76 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 93 h and 5.4 kg with the cylinders. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, stop after line 8b.
 
-**Checked 24 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. The flame needs an 8 mm brim and the statue's pins 5 mm. Not checked: Bambu Studio itself, and a real print.
+**Checked 24 Dec, and again 27 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. The flame needs an 8 mm brim and the statue's pins 5 mm. Not checked: Bambu Studio itself, and a real print.
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
