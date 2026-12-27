@@ -235,10 +235,11 @@ def cuts_sheet():
             d.rectangle((X(L1), y, X(q), y1), fill=tint(n, 0.25), outline=ink, width=2)
             saw(q, q, y)
             saw(L1, L1, y)
-            for a in range(0, 10):                                          # the final trim, dashed
-                a0, a1 = a / 10, a / 10 + 0.06
-                e0, e1 = L1 + m[1]["left"][1], L1 + m[1]["right"][1]
-                d.line((X(e0 + (e1 - e0) * a0), y + (y1 - y) * a0, X(e0 + (e1 - e0) * a1), y + (y1 - y) * a1), fill=ink, width=4)
+            e = {v: L1 + m[1][v][1] for v in ("left", "right", "bottom")}       # the final trim, dashed: an upright cut, so it bows out at the floor
+            us = np.linspace(-1, 1, 61)                                       # u: -1 left edge, 1 right edge
+            trim = [(X((e["left"] * (1 - u) + e["right"] * (1 + u)) / 2 + (e["bottom"] - (e["left"] + e["right"]) / 2) * math.sqrt(1 - u * u)), y + (y1 - y) * (1 + u) / 2) for u in us]
+            for j in range(0, 60, 6):
+                d.line(trim[j:j + 4], fill=ink, width=4)
             d.text((X(L1 + m[1]["left"][1] / 2), mid), "second" if n == "left" else "second piece", font=f(30 if n == "left" else 34), fill=ink, anchor="mm")
             tick(q, y, True, one(q))
             tick(q, y1, False, one(q))
@@ -246,7 +247,7 @@ def cuts_sheet():
         d.text((X((end + HALF_L) / 2), mid), "spare", font=f(30, False), fill=soft, anchor="mm")
     y = row(2) + HALF_W * k + 84
     d.line((60, y - 14, W - 60, y - 14), fill=(200, 203, 210), width=2)
-    d.text((60, y), "Red: saw here. All marks are measured from the left end. Dashed: the second pieces are left long on purpose; trim them in the box, in line with the exit board.", font=f(25, False), fill=soft)
+    d.text((60, y), "Red: saw here, measured from the left end. Dashed: second pieces are left long. Mark both edges and the floor in the box, in line with the exit board, then saw outside.", font=f(25, False), fill=soft)
 
     # the room at the crossing: a cut straight up through the left pipe's middle line, where it passes over the low pipe
     y += 62
@@ -301,14 +302,14 @@ def cuts_sheet():
             else:
                 line = (line + " " + w).strip()
         ty += gap
-    para("Sawing a slanted end", True, 34, 6)
-    para("Mark both edges with the pipe open side up. Turn it over onto its two edges, join the marks with a straight line over the top, and saw straight down.")
+    para("Saw", True, 34, 6)
+    para("Write on each piece: its mouth, FRONT, and an arrow the way the ball rolls. For a slant, mark both edges open side up, turn the pipe over onto its edges, sight along a ruler from mark to mark, and saw straight down. File every end the ball meets.")
+    para("Always add: a raised edge at the drop", True, 34, 6)
+    para("Glue a spare bit, 6 long, to the outside of the low pipe's RIGHT edge, from its very front corner, standing 3 above it. The ball lands close to that edge, and if it goes over, it gets stuck in the box.")
     para("Check before any glue", True, 34, 6)
-    para("1. Roll a ball down the low pipe with the other two in place. It must not touch them.")
-    para("2. A pencil must slide between the pipes at both crossings.")
-    para("3. Too tight? First check the stands: 7.1 tall at the front, 6.7 at the left pipe's bend, 6.8 at the middle pipe's. Then saw up to 1 off the low pipe's two edges, from 8 to 65 behind its front. The pipes above still keep the ball in.")
-    para("4. File every end the ball meets, and round its inside edge.")
-    para("5. Where the ball drops into the low pipe, glue a spare bit, 6 long and standing 3 higher, along its right edge: a ball can land close to that edge.")
+    para("1. Stands, from the box floor to the bottom of the seat: 7.0 at the front, 6.6 at the left pipe's bend, 6.7 at the middle pipe's.")
+    para("2. A pencil slides between the pipes at both crossings, and a ball rolls down the low pipe without touching the others.")
+    para("3. Still tight? Saw up to 1 off the low pipe's RIGHT edge only, from 24 to 35 and from 49 to 60 behind its front. Nowhere else: only there does a pipe above keep the ball in.")
     im = im.crop((0, 0, W, int(max(ty, cy + 90)) + 20))
     im.save(os.path.join(M.ROOT, "holes", "06-pipes", "pipe-cuts.png"), optimize=True)
     return im, rim_gap, ball_gap
@@ -678,17 +679,17 @@ def page_pipes_fit(D):
               "Stand the four wedges on the tee's grass, flat against the front board, and screw them on from inside the box, 4 × 30 screws: 33.5 up from the floor, at 1.5, 4.5, 18.5, 23.5, 36.5, 41.5, 55.5 and 58.5 from the left side.",
               "Screw the four stands onto T from underneath (page 6), two 4 × 30 screws in each, heads sunk. Drill first.",
               "Put T back, low end first: its top edge on U, its low edge on Q with about 0.8 of packing, so it meets the grass.",
-              "Lay the right pipe on T. Its middle runs from 47.5 across at the top to 8 across at the bottom, measured from the left. Mark it in line with the exit board, saw off the rest, then hot glue it every 20.",
-              "Middle and left pipes: the long first piece from the mouth to its bend, then the second piece. The two ends touch in the seat of the bend stand. Each pipe's floor must be level with the bottom of its mouth. Mark the far ends in line with the exit board, take them out, saw, then hot glue them to the stands.",
+              "Lay the right pipe on T. Its middle runs from 47.5 across at the top to 8 across at the bottom, measured from the left. Its far end comes in line with the exit board. Glue the raised edge on its right side at the drop (page 8). Don't glue it to T yet.",
+              "Middle and left pipes: the first piece from the mouth to its bend, then the second piece. The two ends touch in the seat of the bend stand. Each pipe's floor must be level with the bottom of its mouth. Mark the far ends, edges and floor, in line with the exit board, take them out and saw. Do page 8's checks, then hot glue all three: the low one to T every 20, the others to their stands.",
               "Glue 1 cm of foam on the stop board V. It goes across the right mouth, its foam 5.8 behind the front board, its bottom edge 31 up from the floor, its left end 39 from the left side. Screw it through the box's right side, with a small angle bracket. It must not touch the middle pipe.",
-              "Block the narrow gap at the far right of the exits with an offcut, so no ball wedges there. Leave the other gaps open: the floor slopes out, so a stray ball rolls out by itself.")
+              "Block the narrow gap at the far right of the exits with an offcut, so no ball wedges there. Leave the other gaps open.")
     for i, s in enumerate(steps_, 1):
         D.text(MX, y, str(i), 11, True)
         y = D.wrap(MX + 16, y, s, w - 16, 9.6, 12.0) - 2.6
     D.text(MX, y - 8, "Test, lid off: 20 balls into each mouth, soft and hard", 12.5, True)
     y = D.table(MX, y - 20, [128, w - 128], [
-        ("A ball hops out", "Tape card along the pipe's sides there. A stray ball rolls out, except left of the low pipe: lift the lid for that one."),
-        ("The dropped ball bounces out", "Raise the low pipe's sides under the drop with pieces of spare pipe."),
+        ("A ball hops out", "Tape card along the pipe's sides there. Beside the low pipe a ball can get stuck, on either side: lift the lid for it."),
+        ("The dropped ball bounces out", "Make the raised edge longer or taller, but clear of V and its foam. Add one on the left if needed."),
         ("A ball stops", "Level the box. Sand any edge that faces the ball."),
         ("The crossing won't work", "Take out V and the stands, and lay three pipes straight. No surprise, but it plays.")], 9.8)
     assert y > 26, y

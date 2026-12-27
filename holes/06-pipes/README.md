@@ -1,6 +1,6 @@
 # Hole 6: Pipes
 
-> **27 Dec: the team's half pipes measure 10 × 98. How to cut them: [`pipe-cuts.png`](pipe-cuts.png)** (also page 8 of the plans below). Three halves, one per mouth. On paper the pipes clear each other by 1.5, and the ball has 2.2 above it where it passes under. The routes and the printed stands don't change. Not cut or tested yet.
+> **27 Dec: the team's half pipes measure 10 × 98. How to cut them: [`pipe-cuts.png`](pipe-cuts.png)** (also page 8 of the plans below). Three halves, one per mouth. On paper the pipes clear each other by 1.5, and the ball has 2.2 above it where it passes under. The routes and the printed stands don't change. **The low pipe needs a raised right edge at the drop:** a 10 pipe catches the ball close to its edge. Reviewed 27 Dec. Not cut or tested yet.
 >
 > **24 Dec: this is the hole being built: the full crossing pipes of 17 Dec** (team: "This was the whole gimmick"). [How it plays, inside the box, fit and test: plans, pages 5 to 7](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).
 > - **Middle mouth** → exit 3, on the right: off the bank toward the cup (best). **Left** → exit 2, in the middle: the kicker turns it back against the wall (about 1 extra stroke). **Right** → drops 7.5, runs back under the other two → exit 1, far left, behind the wall (about 2).

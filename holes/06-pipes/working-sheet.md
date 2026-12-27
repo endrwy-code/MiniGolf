@@ -357,3 +357,4 @@ The review checked that the build works; this checks how it plays. Estimates, no
 
 - **Straight pipes can't work:** without the bends the upper pipes would hit the low one, so the left keeps its bend 54 in and the middle 34 in.
 - **The printed stands fit a 10 pipe as they are:** same height, about 0.5 loose at each side.
+- **A fresh reviewer checked it (27 Dec):** every saw mark is right. Two of Claude's tips were wrong and are fixed. (1) The **raised right edge at the drop is a must**, not a "maybe": a ball 0.2 right of the mouth's middle already lands on the low pipe's edge (0.7 with an 11 pipe), and one that goes over gets stuck by the exit, where the gap is 2.8. (2) If the crossings are tight, trim the low pipe's **right edge only, 24–35 and 49–60** behind its front, not both edges from 8 to 65: elsewhere nothing above keeps the ball in.
