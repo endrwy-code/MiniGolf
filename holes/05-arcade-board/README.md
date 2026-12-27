@@ -1,5 +1,7 @@
 # Hole 5: the Arcade Board (the deck's "wooden ramp")
 
+> **27 Dec, built and painted (team photos):** red boards as planned, but the lane and ramp are light grey, not bare wood (to confirm). Holes are 12 across. Cracks, dust and pencil marks show through the paint: sand, fill, spot-prime, one more coat.
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-05.png), [every colour](../../docs/colours/README.md)): Talk Of The Town (NP AC 2070 A): side boards and back board; Bare wood: lane and ramp, with clear varnish. The wood stays on show: better face up, no pencil marks.
 >
 > **23 Dec: the ball holes are 10.8 (were 11.1). The heights stay.** 
