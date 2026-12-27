@@ -13,7 +13,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
 
 - A golf ball is 4.27 cm across.
 - **Cups:** flush with the surface, sleeved, 60–68 mm deep, with a soft bottom, or the ball bounces out (doc 13 §5.3).
-  - Holes are 12 cm across (team, 27 Dec; were 10.8, and the drawings still say so). The cup hangs in the hole by its rim: rim 12.5–13.5 across, body at most 11.8, foam inside to leave 6–6.5 deep.
+  - Holes are 12 cm across (team, 27 Dec; were 10.8, and the drawings still say so). The cup goes under the deck, wider than the hole, with foam inside to leave 6–6.5 deep. Don't hang it by its rim: that leaves a hump the ball has to climb (team, 27 Dec).
   - **A cup needs depth under the surface:** a deck lying flat on the floor (12 mm) can't take one, so raise it (hole 1: a 10 cm island; hole 2: a 7.2 cm deck on ribs).
 - **Climbing:** to climb a height h, a rolling ball needs v ≥ √(10gh/7) before drag (15 cm needs 1.45 m/s). Carpet drag ≈ 0.6 m/s² (doc 14); short grass is assumed to be ≈ 1.0 m/s² (measure it).
 - **Slopes:** in the 3D model a 3° crest held a stopped ball, so slopes need to be at least 5°, or hard-faced.
