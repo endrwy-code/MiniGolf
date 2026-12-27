@@ -31,6 +31,22 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
+## Colours to buy (27 Dec, Claude's suggestion except where it says decided)
+
+**The files carry no colour: whatever spool is loaded is the colour.** Every part is one solid colour, so load one spool, print, and change it for the next plate. No part needs a mid-print colour change.
+
+| Spool (1 kg each) | How many | For | Grams needed |
+|---|---|---|---|
+| **Red PETG** (decided: nearest to Talk Of The Town, `#CF3E43`) | 2 | Hole 3's loop. **None if the wooden loop passes its test** | 1,416 |
+| **Pale copper green PLA**, matt | 1 | Hole 1's statue. About 80 g spare, so no room for a failed print | 920 |
+| **Warm yellow PLA** | 1 | The statue's flame; hole 4's two seated passengers, the walker and the one in the doorway | ≈ 620 |
+| **Blue PLA** | 1 | Hole 4's three riders at the poles | 284 |
+| **Grey PLA** | 1 | Hole 4's pole caps and flanges, hole 6's stands and wedges (paint the wedges brown), hole 2's fillers | ≈ 440 |
+
+- **Not on the list:** hole 4's seat covers (715 g of blue; paint the plywood seats instead, they're the first to drop), and hole 8's cylinders (wood or pipe instead).
+- **Never put PLA and PETG on one plate:** they need different heat.
+- **Filament won't match the paint exactly.** Take a paint chip to the shop.
+
 ## Settings (Bambu Studio)
 
 Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:

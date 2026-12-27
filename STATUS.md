@@ -25,7 +25,7 @@ Countdown party mini golf, Thu 31 Dec 2026, at The Yard (TLR 1). The team builds
 
 **How to keep it current:** when something happens in real life (wood bought, a sheet cut, the statue printed, a hole built, a receipt paid), tell Claude in any session, for example "hole 1 wood bought, S$59". Claude ticks the board, the to-do list and the spend, and pushes to `main`. You can also edit this file on GitHub. **Nothing counts as done until it's ticked here.**
 
-## Countdown: 6 days to go
+## Countdown: 4 days to go
 
 | When | What (Claude's proposed schedule, **not decided**) |
 |---|---|
@@ -144,7 +144,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | | Task | Who | By |
 |---|---|---|---|
 | ✅ | Model every printed part and smooth the statue (22 Dec): `for-the-printer/README.md` | Claude | Tue 22 |
-| ⬜ | Say which hotend the printer has (0.6 mm is what the hours assume; 0.4 mm takes 1.5–1.8 times as long), and which filament is in hand: ≈ 1.4 kg PETG and 4.9 kg PLA are needed | | Tue 22 |
+| ⬜ | Say which hotend the printer has (0.6 mm is what the hours assume; 0.4 mm takes 1.5–1.8 times as long), and which filament is in hand. **To buy, by colour (27 Dec): [6 spools in 5 colours](for-the-printer/README.md#colours-to-buy-27-dec-claudes-suggestion-except-where-it-says-decided)**, or 4 if the wooden loop works | | Tue 22 |
 | ⬜ | 1. Hole 3's loop (≈ 26 h, PETG): print it and test it with a ball. **Still first in the queue on 25 Dec,** as the spare for the wooden one | | Start now |
 | 🟡 | The loop's notch is cut now in the simple version (22 Dec, Claude's proposal). The printed base is made to fit it. If the loop fails its test, the two cut-out pieces go back in: ask the carpenter to keep them | | |
 | ⬜ | 2. Hole 1's statue, the smoothed files (≈ 18 h; `holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md`); send back the sliced hours and grams | | After the loop |
