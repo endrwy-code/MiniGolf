@@ -112,7 +112,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ✅ | Answer hole 7's questions (all 8, 17 Dec) | | Sat 19 |
 | ⬜ | Design the hole that stays from 8, 9 and 10 | | Mon 21 |
 | ⬜ | Course rules: a stroke cap; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
-| 🟡 | Room layout: Claude's proposal (`venue/floor-plan.png`, 17 Dec, redrawn 23 Dec at the simple version's sizes with hole 8 in the main room; follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
+| 🟡 | Room layout: Claude's proposal (`venue/floor-plan.png`, 17 Dec, redrawn 27 Dec from the 3D models: eight holes in today's sizes and colours, hole 8 in the main room; follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
 | ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
 
 ### Buying
