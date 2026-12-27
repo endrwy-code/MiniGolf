@@ -4,6 +4,7 @@
 Usage:  python3 tools/make_bridge_taxi_plans.py
 Writes: for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf   A4 landscape, sizes in cm
         holes/03-loop/taxis.png                                         the taxis in four pictures
+        holes/06-pipes/pipe-cuts.png                                    how to cut hole 6's three half pipes (also page 8)
 
 Every size comes from make_skeleton_model.py, and the pictures are renders of that model. The script fails if hole 6's pipes
 touch each other or anything else in the box. For the team; the carpenter works from the woodcut sheets.
@@ -150,9 +151,31 @@ def taxi_sheet():
 PCOL = {k: paint.rgb(v) for k, v in K.PIPE_COL.items()}
 
 
-def pipe_gap():
+HALF_W, HALF_L, HALF_T = 100, 980, 3.0          # the team's half pipes, measured 27 Dec: 10 across, 98 long. The wall is an estimate.
+#                                                 The printed stands stay cut for 110 pipe (K.PIPE_OD): a 100 pipe sits in them at the same height, 5 loose each side
+ROUGH = {"left": 210, "middle": 420}            # the second pieces, sawn over-long, then trimmed in the box
+
+
+def cut_marks(n, od=HALF_W):
+    """Where to saw the half pipe from mouth n, mm. A list of pieces, each {line: (start, end)} along the pipe from the point where its floor
+    meets the front board (or the bend), for the left edge, the right edge (as the ball rolls, open side up) and the bottom."""
+    r, out = od / 2 - HALF_T, []
+    p = [np.array(K.pipe_at(n, s)) - (0, 0, K.PIPE_ID / 2) for s in [1.2] + ([K.BENDS[n]] if n in K.BENDS else []) + [69.6]]
+    for i, (a, b) in enumerate(zip(p, p[1:])):
+        L = np.linalg.norm(b - a)
+        d = (b - a) / L
+        side = np.cross((0, 0, 1.0), d)
+        side /= np.linalg.norm(side)
+        up = np.cross(d, side)
+        at = lambda off, x: (x - (a + off)[0]) / d[0]
+        lines = {"left": side * od / 2 + up * r, "right": -side * od / 2 + up * r, "bottom": np.zeros(3)}
+        out.append({k: (at(o, a[0]) if i == 0 else 0.0, at(o, b[0]) if i == len(p) - 2 else L) for k, o in lines.items()})
+    return out
+
+
+def pipe_gap(od=K.PIPE_OD, wall=3.2):
     """The smallest gap, mm, straight up and down, wherever two half pipes cross. Fails if a pipe touches a board of the box."""
-    r, wall, rim = K.PIPE_OD / 2, 3.2, 52.0
+    r, rim = od / 2, od / 2 - wall
     s = np.linspace(1.2, 69.6, 1400)
     at = {n: np.array([K.pipe_at(n, v) for v in s]) - (0, 0, K.PIPE_ID / 2) for n in K.PIPES}
     gaps = []
@@ -166,6 +189,129 @@ def pipe_gap():
     assert mid[:, 1].min() - r * math.hypot(1, 22 / 70) > v.o[1] + v.L - 1, "the middle pipe touches the stop board"
     assert all((q[-1, 2] + rim) < M.EXIT_Z for q in at.values()), "a pipe doesn't fit under the exit board"
     return min(gaps)
+
+
+def cuts_sheet():
+    """holes/06-pipes/pipe-cuts.png: the saw marks on three 98 half pipes, and the room at the crossing, to scale."""
+    from PIL import Image, ImageDraw, ImageFont
+    f = lambda z, b=True: ImageFont.truetype(K.FD + ("Bold.ttf" if b else "Regular.ttf"), z)
+    W, k, x0 = 2100, 1.86, 140
+    im = Image.new("RGB", (W, 2400), "white")
+    d = ImageDraw.Draw(im)
+    ink, soft, red = (20, 25, 40), (80, 85, 100), (205, 20, 30)
+    tint = lambda n, t=0.45: tuple(int(255 * (1 - t + t * v)) for v in PCOL[n])
+    X = lambda v: x0 + v * k
+    d.text((60, 36), "Hole 6: cut the three half pipes", font=f(62), fill=ink)
+    d.text((60, 112), "Each half is 10 across and 98 long. Seen from above, open side up. The ball rolls left to right, so its LEFT edge is the top one. Sizes in cm.", font=f(29, False), fill=soft)
+    row = lambda i: 270 + i * 362
+    one = lambda v: f"{v / 10:.1f}".removesuffix(".0")
+
+    def tick(v, y, up, s, col=red):
+        d.line((X(v), y, X(v), y + (-20 if up else 20)), fill=col, width=4)
+        d.text((X(v), y + (-24 if up else 24)), s, font=f(32), fill=col, anchor="mb" if up else "mt")
+
+    def saw(a, b, y):
+        d.line((X(a), y, X(b), y + HALF_W * k), fill=red, width=7)
+    for i, (n, title) in enumerate((("right", "1. RIGHT mouth (the low pipe): one piece"), ("left", "2. LEFT mouth: two pieces"), ("middle", "3. MIDDLE mouth: two pieces"))):
+        m, y = cut_marks(n), row(i)
+        y1 = y + HALF_W * k
+        shift = -min(m[0]["left"][0], m[0]["right"][0])                     # the longer edge starts at the pipe's own end
+        L0, R0 = m[0]["left"][0] + shift, m[0]["right"][0] + shift
+        d.text((60, y - 106), title, font=f(37), fill=ink)
+        d.rectangle((X(0), y, X(HALF_L), y1), fill=(232, 232, 235), outline=(120, 125, 135), width=3)
+        L1, R1 = m[0]["left"][1] + shift, m[0]["right"][1] + shift
+        d.polygon([(X(L0), y), (X(L1), y), (X(R1), y1), (X(R0), y1)], fill=tint(n), outline=ink)
+        saw(L0, R0, y)
+        saw(L1, R1, y)
+        mid = (y + y1) / 2
+        d.text((X((L0 + L1 + R0 + R1) / 4), mid), "the piece" if n == "right" else "first piece", font=f(34), fill=ink, anchor="mm")
+        tick(L0, y, True, one(L0)) if L0 > 1 else None
+        tick(R0, y1, False, one(R0)) if R0 > 1 else None
+        tick(L1, y, True, one(L1))
+        tick(R1, y1, False, one(R1))
+        end = max(L1, R1)
+        if n != "right":
+            q = L1 + ROUGH[n]
+            d.rectangle((X(L1), y, X(q), y1), fill=tint(n, 0.25), outline=ink, width=2)
+            saw(q, q, y)
+            saw(L1, L1, y)
+            for a in range(0, 10):                                          # the final trim, dashed
+                a0, a1 = a / 10, a / 10 + 0.06
+                e0, e1 = L1 + m[1]["left"][1], L1 + m[1]["right"][1]
+                d.line((X(e0 + (e1 - e0) * a0), y + (y1 - y) * a0, X(e0 + (e1 - e0) * a1), y + (y1 - y) * a1), fill=ink, width=4)
+            d.text((X(L1 + m[1]["left"][1] / 2), mid), "second" if n == "left" else "second piece", font=f(30 if n == "left" else 34), fill=ink, anchor="mm")
+            tick(q, y, True, one(q))
+            tick(q, y1, False, one(q))
+            end = q
+        d.text((X((end + HALF_L) / 2), mid), "spare", font=f(30, False), fill=soft, anchor="mm")
+    y = row(2) + HALF_W * k + 84
+    d.line((60, y - 14, W - 60, y - 14), fill=(200, 203, 210), width=2)
+    d.text((60, y), "Red: saw here. All marks are measured from the left end. Dashed: the second pieces are left long on purpose; trim them in the box, in line with the exit board.", font=f(25, False), fill=soft)
+
+    # the room at the crossing: a cut straight up through the left pipe's middle line, where it passes over the low pipe
+    y += 62
+    d.text((60, y), "The room at the tightest crossing (left pipe over the low pipe), to scale", font=f(37), fill=ink)
+    q, cx, cy = 14.0, 560, y + 470
+    lo = np.array([K.pipe_at("right", 0), K.pipe_at("right", 70)]) - (0, 0, K.PIPE_ID / 2)
+    dl = (lo[1] - lo[0])[:2] / np.linalg.norm((lo[1] - lo[0])[:2])
+    ro, ri = HALF_W / 2, HALF_W / 2 - HALF_T
+    s = np.linspace(26, 58, 2000)
+    hi = np.array([K.pipe_at("left", v) for v in s]) - (0, 0, K.PIPE_ID / 2)
+    rel = hi[:, :2] - lo[0][:2]
+    along, off = rel @ dl, rel @ np.array([-dl[1], dl[0]])
+    floor = lo[0][2] + (lo[1] - lo[0])[2] * along / np.linalg.norm((lo[1] - lo[0])[:2])
+    z0, c0 = floor[np.argmin(abs(off))], np.interp(0, off[::1] if off[0] < off[-1] else off[::-1], np.arange(len(s)) if off[0] < off[-1] else np.arange(len(s))[::-1])
+    run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(hi[:, :2], axis=0), axis=1))])
+    run -= np.interp(c0, np.arange(len(s)), run)
+    P = lambda a, z: (cx + a * 4.6, cy - (z - z0) * 4.6)
+    ins = abs(off) <= ro
+    outer = [P(a, fl + ri - math.sqrt(ro * ro - o * o)) for a, o, fl in zip(run[ins], off[ins], floor[ins])]
+    ins2 = abs(off) <= ri
+    inner = [P(a, fl + ri - math.sqrt(ri * ri - o * o)) for a, o, fl in zip(run[ins2], off[ins2], floor[ins2])]
+    d.polygon(outer + inner[::-1], fill=tuple(int(255 * v) for v in PCOL["right"]), outline=ink)
+    keep = abs(run) < 105
+    top = [P(a, z) for a, z in zip(run[keep], hi[keep, 2])]
+    bot = [P(a, z - HALF_T) for a, z in zip(run[keep], hi[keep, 2])]
+    d.polygon(top + bot[::-1], fill=tuple(int(255 * v) for v in PCOL["left"]), outline=ink)
+    bx, by = P(0, z0 + 21.35)
+    R = 21.35 * 4.6
+    d.ellipse((bx - R, by - R, bx + R, by + R), fill=(250, 250, 250), outline=ink, width=3)
+    d.text((bx, by), "ball 4.3", font=f(32), fill=ink, anchor="mm")
+    under = lambda a: np.interp(a, run, hi[:, 2]) - HALF_T
+    rims = [(run[ins][j], (floor[ins] + ri)[j]) for j in (0, -1)]
+    rim_gap, ball_gap = min(under(a) - z for a, z in rims), under(0) - z0 - 42.7
+    for a, z, g in [(a, z, under(a) - z) for a, z in rims] + [(0, z0 + 42.7, ball_gap)]:
+        (px, p0), (_, p1) = P(a, z), P(a, under(a))
+        d.line((px, p0, px, p1), fill=red, width=5)
+        for v in (p0, p1):
+            d.line((px - 12, v, px + 12, v), fill=red, width=5)
+        d.text((px + 18, (p0 + p1) / 2), one(round(g)), font=f(34), fill=red, anchor="lm")
+    d.text(P(-104, hi[keep, 2][0] + 9), "left pipe", font=f(29), fill=ink, anchor="lb")
+    d.text((cx, cy + 40), "low pipe, its floor and two edges", font=f(29), fill=ink, anchor="mt")
+    tx, ty = 1150, y + 66
+
+    def para(s_, b=False, z=28, gap=14):
+        nonlocal ty
+        line = ""
+        for w in s_.split() + [None]:
+            if w is None or d.textlength(line + " " + w, font=f(z, b)) > W - 60 - tx:
+                d.text((tx, ty), line, font=f(z, b), fill=ink)
+                ty += int(z * 1.32)
+                line = w or ""
+            else:
+                line = (line + " " + w).strip()
+        ty += gap
+    para("Sawing a slanted end", True, 34, 6)
+    para("Mark both edges with the pipe open side up. Turn it over onto its two edges, join the marks with a straight line over the top, and saw straight down.")
+    para("Check before any glue", True, 34, 6)
+    para("1. Roll a ball down the low pipe with the other two in place. It must not touch them.")
+    para("2. A pencil must slide between the pipes at both crossings.")
+    para("3. Too tight? First check the stands: 7.1 tall at the front, 6.7 at the left pipe's bend, 6.8 at the middle pipe's. Then saw up to 1 off the low pipe's two edges, from 8 to 65 behind its front. The pipes above still keep the ball in.")
+    para("4. File every end the ball meets, and round its inside edge.")
+    para("5. Where the ball drops into the low pipe, glue a spare bit, 6 long and standing 3 higher, along its right edge: a ball can land close to that edge.")
+    im = im.crop((0, 0, W, int(max(ty, cy + 90)) + 20))
+    im.save(os.path.join(M.ROOT, "holes", "06-pipes", "pipe-cuts.png"), optimize=True)
+    return im, rim_gap, ball_gap
 
 
 def pipes_open():
@@ -501,11 +647,11 @@ def page_pipes_box(D, gap):
     y = LH - 348
     D.text(MX, y, "Cut the pipe", 12.5, True)
     y1 = D.table(MX, y - 12, [70, 300], [
-        ("Buy", "1.7 m of 110 mm drainage pipe. Cut an 85 and an 80, then saw each in half lengthways: four half pipes."),
-        ("Right", "One whole half of the 85."),
-        ("Left", "The other half of the 85: cut a 57 and a 21."),
-        ("Middle", "A half of the 80: cut a 37 and a 42. The last half is a spare.")], 10)
-    y1 = D.wrap(MX, y1 - 16, "Slant the front ends so they sit flat against the front board: 3 shorter on one side for the left, 3.5 for the middle, 6.5 for the right. The short side is the side the pipe leans toward.", 372, 10, 13)
+        ("You have", "Half pipes 10 across and 98 long (27 Dec). You need three, one for each mouth. The saw marks are drawn on page 8."),
+        ("Right", "One piece, 79 along each edge, both ends slanted the same way."),
+        ("Left", "A 57 and a 21."),
+        ("Middle", "A 36.5 and a 42.")], 10)
+    y1 = D.wrap(MX, y1 - 16, "Slant the front ends so they sit flat against the front board: 3 shorter on one edge for the left and the middle, 5.7 for the right. The short edge is on the side the pipe leans toward. The stands are made for 11 pipe: yours sits at the same height, a little loose, so centre it and glue it.", 372, 10, 13)
     x = MX + 404
     D.text(x, y, "Where the printed stands go on the box floor", 12.5, True)
     rows = []
@@ -513,8 +659,13 @@ def page_pipes_box(D, gap):
         px, py, _ = K.pipe_at(*K.STANDS[n])
         rows.append((f"{i + 1} dot{'s' if i else ''}", n[0].upper() + n[1:], f"{(px - 1214) / 10:.1f}", f"{(300 - py) / 10:.1f}"))
     y2 = D.table(x, y - 14, [56, 92, 104, 100], rows, 10, ("", "Holds", "From its upper edge", "From its left edge"))
-    y2 = D.wrap(x, y2 - 16, f"Measured to the middle of each stand. Two screws each, 1 above and 1 below the mark, heads sunk. Turn each stand so the pipe lies in its seat. On paper the pipes clear each other by only about 1 where they cross, so put the stands exactly on their marks.", LW - MX - x, 10, 13)
+    y2 = D.wrap(x, y2 - 16, f"Measured to the middle of each stand. Two screws each, 1 above and 1 below the mark, heads sunk. Turn each stand so the pipe lies in its seat. On paper the pipes clear each other by about 1.5 where they cross, so put the stands exactly on their marks.", LW - MX - x, 10, 13)
     assert min(y1, y2) > 26, (y1, y2)
+    D.done()
+
+
+def page_pipe_cuts(D, im):
+    D.image(im, MX, LH - 24, LW - 2 * MX, LH - 64)
     D.done()
 
 
@@ -570,6 +721,8 @@ def main():
     assert gap > 5, gap
     taxi_sheet()
     K_PIC.update(bridge=bridge_picture(), taxi=taxi_picture(), pipes=pipes_open(), green=pipes_from_green())
+    cuts, rim, ball = cuts_sheet()
+    assert rim > 10 and ball > 15, (rim, ball)
     out = os.path.join(M.OUT, "MiniGolf-Bridge-and-Taxi-Plans.pdf")
     D = Land(out, "Mini golf: plans for the bridge, the taxis and the pipes", f"Mini golf  ·  bridge, taxi and pipe plans  ·  {K.ISSUE}  ·  sizes in cm")
     page_bridge(D)
@@ -577,8 +730,9 @@ def main():
     page_ropes(D)
     page_taxis(D)
     page_pipes(D)
-    page_pipes_box(D, gap)
+    page_pipes_box(D, pipe_gap(HALF_W, HALF_T))
     page_pipes_fit(D)
+    page_pipe_cuts(D, cuts)
     D.save()
     print(out, D.n, "pages; crossing pipes clear by", round(gap, 1), "mm")
 

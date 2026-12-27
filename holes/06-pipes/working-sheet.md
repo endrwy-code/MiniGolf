@@ -342,3 +342,18 @@ The review checked that the build works; this checks how it plays. Estimates, no
 - **The middle pipe bends 34 in,** not 28, so its stand clears the low pipe. Measured as solids: left over right 0.9 apart, middle over right 1.1 (0.6 before).
 - **The stop board is 21,** not 21.5: at 21.5 it grazed the middle pipe.
 - **The far wall with three openings** is now a plain board across the top, with a felt curtain and offcuts between the exits.
+
+## 27 Dec: the pipes measure 10 × 98 (answers log)
+
+**The team member:** "The pipes are 10x98. How would we cut them so that there is no interference and enough clearance for the ball?" Taken as half pipes, 10 across and 98 long; inside or outside wasn't said.
+
+**What Claude did:** kept the routes and drew the saw marks (`pipe-cuts.png`, from `cut_marks` and `cuts_sheet` in `tools/make_bridge_taxi_plans.py`). A 98 half is long enough for each route on its own (the longest needs 84.7), so three halves do it. Rebuilt as solids from the printed marks: they sit flat on the front board and touch nothing.
+
+| On paper, cm | 10 is the outside | 10 is the inside (≈ 11 outside) |
+|---|---|---|
+| Left pipe over the low pipe | 1.5 | 1.0 |
+| Middle pipe over the low pipe | 1.7 | 1.2 |
+| Above the ball in the low pipe | 2.2 | 2.2 |
+
+- **Straight pipes can't work:** without the bends the upper pipes would hit the low one, so the left keeps its bend 54 in and the middle 34 in.
+- **The printed stands fit a 10 pipe as they are:** same height, about 0.5 loose at each side.
