@@ -4,7 +4,7 @@
     pip install -r tools/requirements-3d.txt
     python3 tools/make_hole08_print.py
 
-Writes for-the-printer/hole-08-cylinders/: two 3MFs (two a plate, or four if they're all one colour), preview.png and summary.json. Sizes in mm. The size is the one the drawings
+Writes for-the-printer/hole-08-cylinders/: two 3MFs (two a plate, or four if they're all one colour), the same as STL (27 Dec: one, and two a plate), preview.png and summary.json. Sizes in mm. The size is the one the drawings
 use: 110 across, 158 tall, standing on the painted deck. 110 mm drainage pipe does the same job, so this is the first print to
 drop if printer time runs out: hole 6's pipe comes in lengths long enough for these too.
 """
@@ -12,6 +12,7 @@ import os, sys
 
 import manifold3d as mf
 import numpy as np
+import trimesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import print_kit as pk  # noqa: E402
@@ -32,6 +33,12 @@ def cylinder():
     return m
 
 
+def stl(path, solids):
+    """The same solids as a binary STL, for a slicer that can't take the 3MF. An STL carries no units: it's in mm."""
+    ms = [m.to_mesh() for m in solids]
+    trimesh.util.concatenate([trimesh.Trimesh(np.array(q.vert_properties)[:, :3], np.array(q.tri_verts), process=False) for q in ms]).export(path)
+
+
 def main():
     folder = os.path.join(pk.OUT, "hole-08-cylinders")
     c = cylinder()
@@ -40,6 +47,8 @@ def main():
                        walls=3, infill=8, extra={"fill_pattern": "lightning"}),
               pk.plate(folder, "hole-08-cylinders-2-per-plate.3mf", [(f"cylinder-{i + 1}", c.translate((i * (D + 14), 0, 0))) for i in range(2)],
                        "Hole 8: two pinball cylinders, one colour (print this plate FOUR times)", copies=4, plastic="PLA", nozzle="0.6", walls=3, infill=8, extra={"fill_pattern": "lightning"})]
+    stl(os.path.join(folder, "hole-08-cylinder-single.stl"), [c])
+    stl(os.path.join(folder, "hole-08-cylinders-2-per-plate.stl"), [c.translate((i * (D + 14), 0, 0)) for i in range(2)])
     pk.save_summary(folder, plates, size_mm=dict(across=D, tall=H))
     s = plates[1]["slice"]
     ball = mf.Manifold.sphere(21.35, 48).translate((-60, -70, 21.35))
