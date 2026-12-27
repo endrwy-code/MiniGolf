@@ -151,7 +151,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Hole 6's pipe stands and funnel wedges (≈ 4.5 h) | | Sat 26 |
 | ⬜ | 3. Hole 4's pole caps and passengers (≈ 17 h) | | Sat 26 |
 | ✅ | ~~Hole 7's towers (≈ 32 h)~~ Not printed: plywood now (team, 23 Dec) | | |
-| ⬜ | 5. Hole 8's eight cylinders (≈ 17 h): **not needed if the wooden bumpers are made** (25 Dec), or cut them from pipe | | Mon 28 |
+| ⬜ | 5. Hole 8's eight cylinders (≈ 17 h): **not needed if the wooden bumpers are made** (25 Dec), or cut them from pipe. A printable ramp exists too since 27 Dec (≈ 14 h more). **Wood or print: not decided** | | Mon 28 |
 | ⬜ | 4. Hole 4's seat covers (≈ 12 h): the first to drop if hours run short | | Mon 28 |
 | ⬜ | Hole 2's three fillers (≈ 2 h): measure a wheel (across, tyre width, gap to the rail at hub height), tell Claude, then print | | When the wheels come |
 

@@ -98,3 +98,5 @@ Everything on the lane now stands on the wood itself, 0.8 lower than before. In 
 The positions haven't changed, and they're still a guess: lay everything out loose on the painted lane and putt before fixing.
 
 **Later on 25 Dec, the team member:** "i want a simplified carpenter version [...] i want dimensions and a 3d drawings and woodcutouts. thats all". Done: [`Holes-3-and-8-Carpenter.pdf`](../../for-the-carpenter/wood-version/Holes-3-and-8-Carpenter.pdf), 10 pages in mm for holes 3 and 8 together. The sizes are the manuals', from the same `tools/wood_parts.py`.
+
+**27 Dec, the team member** asked for hole 8's print files, as STL too, and then "How about the ramp?". Made: a two-bumper plate, and the ramp as two printable halves (`for-the-printer/hole-08-cylinders/`, `hole-08-ramp/`; `tools/make_hole08_ramp_print.py`). **Not decided: wood or print.** All printed, hole 8 takes about 31 h (17 the bumpers, 14 the ramp).
