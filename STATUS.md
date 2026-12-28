@@ -1,6 +1,6 @@
 # STATUS: the source of truth (updated Mon 28 Dec 2026)
 
-**Now (28 Dec): the last wood. Give the woodworker [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf)** (10 pages, mm): the 62 pieces of the plan that aren't built yet, off one 12 mm sheet and one piece of 3 mm, plus the holes to cut in the standing boxes and the paint. **Everything still to make, print, buy and do, on three pages: [`MiniGolf-Whats-Left.pdf`](docs/MiniGolf-Whats-Left.pdf).**
+**Now (28 Dec): the last wood. Give the woodworker [`MiniGolf-Cut-List.pdf`](for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf)** (4 pages, mm, measurements only: team, 28 Dec): the 62 pieces of the plan that aren't built yet, off one 12 mm sheet and one piece of 3 mm, and the holes to cut in the standing boxes. **How they go together, and the paint:** [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf) (10 pages, the same pieces and numbers). **Everything still to make, print, buy and do, on three pages: [`MiniGolf-Whats-Left.pdf`](docs/MiniGolf-Whats-Left.pdf).**
 - **Measure hole 3's loop opening first.** In the photo it looks ≈ 23 across and ≈ 54 along; the printed loop needs 27 × 46. The fix is on page 7 of the wood pack.
 - **Reviewed by a fresh reviewer (28 Dec):** every size recomputed and right; its fixes to the order of work, left and right, and one paint colour are in. Sizes come from the plan and photos, not from a tape: measure where the page says so. Nothing here is built or tested.
 - **For the team to decide:** how hole 2's tyred wheels stand up (the 25 Dec guides aren't in the pack; eight fit on its spare strip), who makes hole 8's sign, and whether hole 3's funnel goes dark grey like its side boards (painted dark, the plan said light).
@@ -307,7 +307,7 @@ How they play. **Hole 6 below is the version being built again since 24 Dec,** 6
 | Folder | What's in it |
 |---|---|
 | `STATUS.md` | This file: the source of truth, and the progress tracker |
-| `for-the-carpenter/` | **For the last pieces, hand over `new-wood/MiniGolf-New-Wood.pdf` (28 Dec).** The frames, already built, came from `skeleton/MiniGolf-Woodcut-Sheets.pdf` and `skeleton/MiniGolf-Carpenter-Copy.pdf` (24 Dec, issue 3, decks 16.5 high). Everything outside `skeleton/` is the earlier order: don't cut from it |
+| `for-the-carpenter/` | **For the last pieces, hand over `new-wood/MiniGolf-Cut-List.pdf` (28 Dec).** The frames, already built, came from `skeleton/MiniGolf-Woodcut-Sheets.pdf` and `skeleton/MiniGolf-Carpenter-Copy.pdf` (24 Dec, issue 3, decks 16.5 high). Everything outside `skeleton/` is the earlier order: don't cut from it |
 | `for-the-printer/` | Every 3D print file in printing order, with settings, hardware and assembly (22 Dec). The statue's own files stay in `holes/01-statue-of-liberty/statue/` |
 | `docs/building-manuals/` | A step-by-step building manual for each hole, and a sheet of build checks (PDFs) |
 | `docs/review-2026-12-17.md` | Claude's course check of 17 Dec: progress, verdicts, savings, what's missing, rough budget |

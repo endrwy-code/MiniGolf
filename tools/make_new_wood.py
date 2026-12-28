@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the pack to hand over
+Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 4 pages, measurements only (team, 28 Dec)
+        for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
 The loop and hole 8's cylinders are 3D printed, not wood (team, 28 Dec), so neither is here. Pieces are numbered, because the frames use letters.
@@ -408,8 +409,8 @@ def skirt_section():
     return d.svg()
 
 
-def island_top():
-    d = G.Dr(2130, -700, 3560, 640, 18.0)
+def island_top(k=18.0):
+    d = G.Dr(2130, -700, 3560, 640, k)
     d.poly([(2250, -312), (2150, -312), (2150, 312), (2250, 312)], fill="#eee7de", w=0.25)
     d.text(2200, 0, "ramp", 3.2, turn=-90, col="#8a6d3b")
     d.poly(OCT, fill="#e6f0e0", w=0.25)
@@ -428,8 +429,8 @@ def island_top():
     return d.svg()
 
 
-def tower_front():
-    d = G.Dr(-275, -95, 240, 790, 10.4)
+def tower_front(k=10.4):
+    d = G.Dr(-275, -116, 240, 790, k)
     d.poly([(-185, 0), (205, 0)], line="#1d2126", w=0.5, close=False)
     for s in (1, -1):
         for k in (0, 1):
@@ -452,8 +453,8 @@ def tower_front():
     return d.svg()
 
 
-def bridge_side():
-    d = G.Dr(545, -205, 2655, 765, 15.2)
+def bridge_side(k=15.2):
+    d = G.Dr(545, -240, 2655, 765, k)
     d.poly([(560, 0), (2640, 0)], line="#1d2126", w=0.5, close=False)
     for x0, x1, s in ((560, 700, "tee"), (2500, 2640, "cup")):
         d.rect(x0, 0, x1 - x0, 265, fill="#c3cfe2", w=0.25)
@@ -568,9 +569,9 @@ def opening_section():
     return d.svg()
 
 
-def panel_drawing():
+def panel_drawing(k=9.0):
     """The pipe box from the green: the back panel and the open slot under it."""
-    d = G.Dr(-400, -15, 415, 510, 9.0)
+    d = G.Dr(-400, -15, 415, 510, k)
     d.rect(-312, 0, 12, 435, fill="#c9b5ab"), d.rect(300, 0, 12, 435, fill="#c9b5ab")
     for c, a, b in (("yellow", -312, -100), ("red", -100, 100), ("blue", 100, 312)):
         d.rect(a, 435, b - a, 12, fill=paint.PAINT[c][2], w=0.2)
@@ -588,9 +589,9 @@ def panel_drawing():
     return d.svg()
 
 
-def stop_drawing():
+def stop_drawing(k=11.4):
     """Inside the pipe box from above: where the stop board stands."""
-    d = G.Dr(1130, -430, 1930, 325, 11.4)
+    d = G.Dr(1130, -430, 1930, 325, k)
     d.rect(1200, -312, 700, 624, fill="#efe6d6", w=0.3)
     d.rect(1200, -300, 12, 600, fill="#b99c8d", w=0.25)
     for y, s in ((180, "left"), (0, "middle"), (-180, "right")):
@@ -681,7 +682,7 @@ ol{padding-left:6mm}ol li,ul li{margin:.9mm 0}ul{padding-left:5mm}
 .sw{display:inline-block;width:4.6mm;height:4.6mm;border:.25mm solid #1d2126;border-radius:1mm;vertical-align:-1mm;margin-right:1.5mm}.cap{text-align:center;font-size:10pt;color:#5a6067;margin-top:1mm}
 svg{display:block;margin:0 auto;font-family:Inter}
 .parts td{font-size:10.4pt;line-height:1.22;padding:.75mm 1.2mm;vertical-align:middle}.parts td.l{width:9mm}.parts td small{font-size:9pt}
-.team td{font-size:9.6pt;line-height:1.32}.team{table-layout:fixed}
+.team td{font-size:9.6pt;line-height:1.32}.team{table-layout:fixed}.cut td,.cut th{font-size:9.8pt;line-height:1.15;padding:.62mm 1.3mm;vertical-align:middle}.cut td.l{width:9mm}.cut td.n{text-align:right}.cut .sw{width:3.4mm;height:3.4mm;vertical-align:-.5mm}
 """
 HOLE = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Boardwalk Roll", 6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
 
@@ -805,6 +806,55 @@ def pack(to):
     return P, "for our woodworker"
 
 
+def skirt_drawing():
+    """The three skirt boards from above: the long face is the outside one."""
+    d = G.Dr(-46, -28, 690, 188, 4.05)
+    e = T * TAN22
+    for y, n, L, square in ((140, 1, LONG_OUT, False), (70, 2, CORNER_OUT, False), (0, 3, RAMP_OUT, True)):
+        top_ = L if square else L - e
+        d.poly([(0, y), (L, y), (top_, y + T), (e, y + T)], fill=fillc(n, 0.15))
+        d.dim(0, y, L, y, f"{L:.0f}", off=-3.4)
+        d.dim(e, y + T, top_, y + T, f"{top_ - e:.0f}", off=3.4)
+        d.text(L + 46, y + 5, str(n), 4.8, True, at="start")
+        d.text(-6, y + 5, "22.5°", 2.7, True, at="end", col="#b3261e")
+        d.text(L, y + 5, "90°" if square else "22.5°", 2.7, True, at="start", col="#b3261e", dx=1)
+    return d.svg()
+
+
+def lid_drawing():
+    d = G.Dr(-40, -36, 170, 160, 4.0)
+    d.rect(0, 0, 142, 142, fill=fillc(21, 0.2))
+    d.poly([(0, 0), (142, 142)], line="#b3261e", w=0.5, close=False)
+    d.dim(0, 0, 142, 0, "142", off=-4), d.dim(0, 0, 0, 142, "142", off=4)
+    d.text(45, 100, "21", 4.4, True), d.text(100, 42, "21", 4.4, True)
+    return d.svg()
+
+
+def short(to):
+    """Measurements only: what to cut, its shape, where it goes."""
+    name = {None: "–", **{k: f"{sw(k)}{v[0]}" for k, v in paint.PAINT.items()}}
+    line = ""
+    for n, h, what, a, b, q, th, c, note in PARTS:
+        line += (f'<tr><td class="l" style="background:{fillc(n)}">{n}</td><td>{what}</td><td class="n">{h}</td><td class="n">{a}</td><td class="n">{b}</td><td class="n">{th}</td><td class="n">{q}{" + 1" if n == 18 else ""}</td>'
+                 f'<td>{name[c]}</td><td>{"grain along the 240" if n == 18 else note}</td></tr>')
+    P = [f"""{top("Cut list", "", f"for {to}<br>all in mm")}<table class="cut"><tr><th>No.</th><th>Piece</th><th>Hole</th><th>Length</th><th>Width</th><th>Thick</th><th>Qty</th><th>Paint</th><th>Shape</th></tr>{line}</table>
+<p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70.</p>{sheet_drawing()}
+<p class="cap" style="margin-top:0">12 mm sheet. Blue: rip widths. 4 between pieces.</p>"""]
+    P.append(f"""{top("Shapes", "", "all in mm")}<div class="row"><div><h3>1, 2, 3: skirt, from above. 160 high</h3>{skirt_drawing()}<p class="cap">Long face outside</p></div></div>
+<h3>5, 6: funnel</h3>{funnel_drawing()}
+<div class="row"><div><h3>7: taxi half</h3>{taxi_drawing()}</div><div><h3>21: one cut, two lids</h3>{lid_drawing()}</div></div>
+<h3>15: ramp rib</h3>{G.rib_drawing()}<p class="cap">Straight cuts. Dashed corners planed off: 34 each way</p>
+<p style="margin-top:2mm">All other pieces are plain rectangles.</p>""")
+    P.append(f"""{top("Holes", "to cut in the standing boxes", "all in mm")}<h3>Hole 3: one ⌀ 120</h3>{road_plan()}<p class="cap">To its middle: 180 from the end board, 130 from the right-hand board as you play. 5, 6 and 7 go where drawn</p>
+<h3>Hole 3: loop opening, 270 across × 460 along</h3><div class="row c"><div>{opening_drawing()}</div><div style="flex:1;font-size:11pt">{li("Looks like 230 × 540 now: <b>measure.</b>", "Saw 20 off each side, 12 deep.", "8 under the road, 330 across it.", "9 into each end, 230 open each side of the joint.", "Everything under the opening at least 12 below the road.", tag="ul")}</div></div>
+<h3>Hole 4: six ⌀ 21</h3>{poles_drawing()[0]}<p class="cap">From the inside of the tee end wall, and from the middle, left and right as you play. One solid block under each</p>
+<h3>Hole 7: four ⌀ 10 in the bridge</h3><p style="font-size:11pt">50 from each end, 15 from each edge.</p>""")
+    P.append(f"""{top("Where", "the pieces go", "all in mm")}<h3>Hole 7: towers and supports</h3><div class="row c"><div>{tower_front(11.2)}</div><div>{bridge_side(17.2)}</div></div>
+<h3>Hole 1: skirt</h3><div class="row c"><div>{island_top(20.5)}</div><div>{skirt_section()}<p class="cap">Top level with the wood. Measure all seven sides first</p></div></div>
+<h3>Hole 6: back panel and stop board</h3><div class="row c"><div>{panel_drawing(9.8)}<p class="cap">The end where the balls come out</p></div><div>{stop_drawing(12.4)}<p class="cap">11: top edge 5 below the box's sides</p></div></div>""")
+    return P
+
+
 def left():
     """The team's list, in cm."""
     T_ = [
@@ -870,9 +920,10 @@ def main():
     check()
     out = get("--out", None)
     pages, _ = pack(get("--to", "our woodworker"))
+    bad0 = write(short(get("--to", "our woodworker")), f"cut list · {ISSUE} · mm", "Mini golf: cut list", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Cut-List.pdf"))
     bad = write(pages, f"new wood · {ISSUE} · mm", "Mini golf: new wood", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-New-Wood.pdf"))
     bad |= write(left(), f"what's left · {ISSUE} · cm", "Mini golf: what's left", os.path.join(out or os.path.join(M.ROOT, "docs"), "MiniGolf-Whats-Left.pdf"))
-    sys.exit(bad)
+    sys.exit(bad | bad0)
 
 
 if __name__ == "__main__":
