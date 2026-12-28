@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 5 pages, measurements only (team, 28 Dec)
+Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 6 pages, measurements only (team, 28 Dec)
+        holes/08-midnight-pinball/middle-box.png               its last page as a picture: hole 8's middle box (team, 28 Dec)
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
@@ -25,7 +26,7 @@ import wood_parts as W               # noqa: E402
 G.UNIT, G.PLAIN = "mm", True
 ROOT = os.path.dirname(HERE)
 T, DECK, P8 = M.T, M.DECK, W.P8
-ISSUE = "28 Dec 2026, issue 1"
+ISSUE = "28 Dec 2026, issue 2"
 TAN22 = math.tan(math.radians(22.5))
 
 # ------------------------------------------------------------------ hole 1: the island's skirt
@@ -66,7 +67,13 @@ PARTS = [  # number: hole, what, long, wide, how many, thickness, paint, note
     (20, 8, "Wedge board, short", 117, 68, 4, 12, "yellow", ""),
     (21, 8, "Wedge lid", 142, 142, 2, 12, "yellow", "1 cut makes 2"),
 ]
-BY = {p[0]: p for p in PARTS}
+MID = [                                                    # hole 8's middle box (team, 28 Dec): its own sheet
+    (22, 8, "Deck", 1200, 800, 1, 12, "lightgrey", ""),
+    (23, 8, "Side board", 1200, 265, 2, 12, "blue", ""),
+    (24, 8, "Cross piece", 800, 153, 3, 12, None, ""),
+]
+MID_SHEET = [(22, 0, 0, 1200, 800), (23, 0, 804, 1200, 265), (23, 1204, 0, 1200, 265), (24, 1204, 269, 800, 153), (24, 1204, 426, 800, 153), (24, 1204, 583, 800, 153)]
+BY = {p[0]: p for p in PARTS + MID}
 GAP = 4                                                    # between pieces: a 3 mm saw cut and a little
 
 
@@ -109,6 +116,8 @@ def built7():
 def built(h):
     if h == 7:
         return built7()
+    if h == 8:
+        return W.frame8()
     new = {3: ("Taxi half",), 6: ("Exit board", "Stop board")}.get(h, ())
     return [p for p in M.HOLES[h]() if p.kind not in new]
 
@@ -194,7 +203,7 @@ def new_pieces(h):
         S = [board(p, 12 if "leg" in p.kind else 13) for p in M.HOLES[7]() if p.kind in ("Tower leg half", "Tower bar")]
         return S + [board(M.Piece(7, "Bridge", "Support", 200, M.LEG, (x - T / 2, -100, 0), M.Y, M.Z), 14) for x in SUPPORTS]
     S = ramp()
-    for x, side in P8["wedge"]:
+    for x, side in W.P8L["wedge"]:
         for k, m in W.wedge_parts(x, side).items():
             S.append(flat(m, {"lid": 21, "long board": 19, "short board": 20}[k]))
     return S
@@ -215,12 +224,12 @@ def side_on(poly, y, t, n, move=(0, 0, 0)):
 
 
 def ramp(ex=0.0):
-    x0, ln, w = P8["ramp"]
+    x0, w, on = W.P8L["ramp"], P8["ramp"][2], (W.P8L["ramp"] - P8["ramp"][0], 0, 0)
     S = [side_on(W.rib_outline(), y, T, 15, (x0, ex * k, 0)) for k, y in zip((-1, 0, 1), (-w / 2, -T / 2, w / 2 - T))]
     parts = W.ramp_parts()
-    S += [flat(m, 16) for k, m in parts.items() if "block" in k]
+    S += [flat(m, 16, on) for k, m in parts.items() if "block" in k]
     if not ex:
-        S += [flat(m, 17) for k, m in parts.items() if "cleat" in k]
+        S += [flat(m, 17, on) for k, m in parts.items() if "cleat" in k]
     S.append(side_on(W.ramp_skin()[::-1] if area(W.ramp_skin()) < 0 else W.ramp_skin(), -w / 2, w, 18, (x0, 0, ex * 2.0)))
     return S
 
@@ -267,6 +276,12 @@ def check():
             for j in range(i + 1, len(N)):
                 v = (m ^ N[j]).volume()
                 assert v < 400, (f"hole {h}: pieces {new[i].n} and {new[j].n} overlap", round(v))
+    for i, a in enumerate(MID_SHEET):                      # the middle box: its sheet, and the same boards as the model's
+        assert {a[3], a[4]} == {BY[a[0]][3], BY[a[0]][4]} and a[1] + a[3] <= 2438 and a[2] + a[4] <= 1218, a
+        for b in MID_SHEET[i + 1:]:
+            assert a[1] >= b[1] + b[3] + 3.9 or b[1] >= a[1] + a[3] + 3.9 or a[2] >= b[2] + b[4] + 3.9 or b[2] >= a[2] + a[4] + 3.9, (a, b)
+    size = lambda L: sorted((max(p), min(p)) for p in L)
+    assert size([(p.L, p.W) for p in W.frame8() if p.box == "Middle box"]) == size([(a[3], a[4]) for a in MID_SHEET]) and not M.check(8, W.frame8())
     count = {}
     for h in (1, 3, 6, 7, 8):
         for s in new_pieces(h):
@@ -609,22 +624,25 @@ def stop_drawing(k=11.4):
 
 
 def pinball_plan():
-    d = G.Dr(-60, -570, 2470, 570, 14.2)
-    d.rect(-12, -412, 2424, 824, fill="#c3cfe2", w=0.25)
-    d.rect(0, -400, 2400, 800, fill="#dfe2e4", w=0.25)
-    d.poly([(1200, -400), (1200, 400)], line="#1d2126", w=0.25, dash="1.4 1", close=False)
-    d.rect(900, -120, 600, 240, fill=fillc(18, 0.1), w=0.3)
-    d.text(1200, 0, "ramp", 4.4, True, col="#fff")
-    for x, y in P8["bump"]:
+    n, r = W.P8L["length"], W.P8L["ramp"]
+    d = G.Dr(-60, -640, n + 70, 640, 20.6)
+    d.rect(-12, -412, n + 24, 824, fill="#c3cfe2", w=0.25)
+    d.rect(0, -400, n, 800, fill="#dfe2e4", w=0.25)
+    for x in (1200, 2400):
+        d.poly([(x, -400), (x, 400)], line="#1d2126", w=0.25, dash="1.4 1", close=False)
+    d.text(1800, -340, "new middle box", 3, True, col="#5a6067")
+    d.rect(r, -120, 600, 240, fill=fillc(18, 0.1), w=0.3)
+    d.text(r + 300, 0, "ramp", 4.4, True, col="#fff")
+    for x, y in W.P8L["bump"]:
         d.circle(x, 400 - y, 55, fill="#fff", line="#8a8f95", w=0.25, dash="1 .7")
-    for (x, side) in P8["wedge"]:
+    for (x, side) in W.P8L["wedge"]:
         s = 1 if side == "left" else -1
         d.poly([(x - 100, 400 * s), (x + 100, 400 * s), (x, 300 * s)], fill=fillc(21, 0.0), w=0.3)
-        d.dim(0, 400 * s, x, 400 * s, str(x), off=(3.6 if x in (300, 850) else 8.0) * s, side=0)
-    d.circle(2200, 0, 60, fill="#1d2126")
+        d.dim(0, 400 * s, x, 400 * s, f"{x:.0f}", off=(3.6 if x in (300, 850) else 8.0) * s, side=0)
+    d.circle(n - 200, 0, 60, fill="#1d2126")
     d.circle(200, 0, 21)
-    d.dim(0, 0, 900, 0, "900", off=-0.01) if False else d.dim(0, -30, 900, -30, "900", off=0.01)
-    d.dim(700, 120, 700, 400, "280", off=0.01)
+    d.dim(0, -30, r, -30, f"{r:.0f}", off=0.01)
+    d.dim(r - 160, 120, r - 160, 400, "280", off=0.01)
     d.text(200, 62, "tee", 2.9)
     return d.svg()
 
@@ -728,6 +746,7 @@ def pack(to):
  "<b>Drill and saw the standing boxes</b> (pages 3, 6, 7 and 8) before any more paint goes on.", "<b>Cut</b> (page 2). Pencil the number on every piece.", "<b>Fit everything dry,</b> no glue.", "<b>Glue</b> what is made of two or more pieces: tower legs, taxis, ramp, wedges.", "<b>Sand, prime, paint</b> (page 10), then fix it on.")}</div>
 <div style="flex:1"><div class="box" style="margin-top:0"><h3>Already cut some of these?</h3><p>They were on the 24 Dec sheets too. If you have them, don't cut them again:</p><p>Hole 3: <b>G</b> is 7 here.<br>Hole 6: <b>S</b> is 10, <b>V</b> is 11.<br>Hole 7: <b>L</b> is 12, <b>N</b> is 13, <b>P</b> is 14.</p></div></div></div>
 <p style="margin-top:3.5mm"><b>Fixings, about:</b> screws 4 × 20 (20), 4 × 30 (50), 4 × 40 (30), 4 × 50 (40), small nails for the ramp, one small angle bracket, wood glue, filler, primer.</p>
+<p style="margin-top:2mm"><b>Hole 8's new middle box</b> has its own 12 mm sheet: page 6 of the cut list.</p>
 <p style="margin-top:2mm"><b>Not in here:</b> the loop, hole 8's eight round cylinders, the statue and the train's passengers. Those are 3D printed.</p>""")
 
     half = [p[0] for p in PARTS]
@@ -838,7 +857,7 @@ def short(to):
         line += (f'<tr><td class="l" style="background:{fillc(n)}">{n}</td><td>{what}</td><td class="n">{h}</td><td class="n">{a}</td><td class="n">{b}</td><td class="n">{th}</td><td class="n">{q}{" + 1" if n == 18 else ""}</td>'
                  f'<td>{name[c]}</td><td>{"grain along the 240" if n == 18 else note}</td></tr>')
     P = [f"""{top("Cut list", "", f"for {to}<br>all in mm")}<table class="cut"><tr><th>No.</th><th>Piece</th><th>Hole</th><th>Length</th><th>Width</th><th>Thick</th><th>Qty</th><th>Paint</th><th>Shape</th></tr>{line}</table>
-<p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70.</p>{sheet_drawing()}
+<p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70. <b>Page 6 needs one more 12 mm sheet.</b></p>{sheet_drawing()}
 <p class="cap" style="margin-top:0">12 mm sheet. Blue: rip widths. 4 between pieces.</p>"""]
     P.append(f"""{top("Shapes", "", "all in mm")}<div class="row"><div><h3>1, 2, 3: skirt, from above. 160 high</h3>{skirt_drawing()}<p class="cap">Long face outside</p></div></div>
 <h3>5, 6: funnel</h3>{funnel_drawing()}
@@ -854,8 +873,58 @@ def short(to):
 <h3>Hole 6: back panel and stop board</h3><div class="row c"><div>{panel_drawing(9.8)}<p class="cap">The end where the balls come out</p></div><div>{stop_drawing(12.4)}<p class="cap">11: top edge 5 below the box's sides</p></div></div>""")
     P.append(f"""{top("Hole 8", "triangles and ramp", "all in mm")}<h3>Triangle × 4: 19 + 20 + 21</h3><div class="row c"><div>{wedge_top()}<p class="cap">From above</p></div><div style="width:84mm">{rows((19, 20, 21))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>200 along the rail, 100 out, 80 high.</b> 19 across the end of 20, lid 21 on top. Yellow.</p></div></div>
 <h3>Ramp × 1: 15 + 16 + 18</h3><div class="row c"><div>{img(K.render(ramp(80), only=True, az=-118, el=24, width=850), 88)}</div><div style="width:84mm">{rows((15, 16, 17, 18))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>600 long, 240 wide, 50 high.</b> Blue. 17 holds it to the deck.</p></div></div>
-<h3>Where they go, from above</h3>{pinball_plan()}<p class="cap">To the middle of each triangle, and to the start of the ramp. White circles: printed, not wood. Leave all of it loose</p>""")
+<h3>Where they go, from above</h3>{pinball_plan()}<p class="cap">To the middle of each triangle, and to the start of the ramp. White circles: printed, not wood. Leave all of it loose. The middle box is on the next page</p>""")
+    P.append(middle())
     return P
+
+
+def mid_picture(gap=0.0, lift=0.0, side=0.0, only_new=False, deck=True, **view):
+    """Hole 8 with its middle box: the old boxes pale, the new one in full colour with its numbers."""
+    S, num = [], {"Deck": 22, "Side board": 23, "Cross piece": 24}
+    for p in W.frame8(gap):
+        new = p.box == "Middle box"
+        if (only_new and not new) or (new and p.kind == "Deck" and not deck):
+            continue
+        c = paint.rgb(paint.on_wood(8, p) or "wood")
+        s = K.of_piece(p, rgb=c if new else pale(c, 0.7), shift=(0, 0, lift if p.kind == "Deck" and new else 0) if p.kind != "Side board" or not new else (0, side * (1 if p.o[1] > 0 else -1), 0))
+        s.letter = str(num[p.kind]) if new and not view.get("plain") else None
+        S.append(s)
+    view.pop("plain", None)
+    return K.render(S, only=True, **view)
+
+
+def mid_sheet():
+    d = G.Dr(-20, -125, 2460, 1230, 26.5)
+    d.rect(0, 0, 2440, 1220, fill="#f6f4ef", w=0.4)
+    for n, x, y, w, h in MID_SHEET:
+        d.rect(x, 1220 - y - h, w, h, fill=fillc(n), w=0.3)
+        d.text(x + w / 2, 1220 - y - h / 2, f"{n}", 4.4, True, dx=-11)
+        d.text(x + w / 2, 1220 - y - h / 2, f"{w} × {h}", 3, dx=4)
+    d.dim(0, 0, 2440, 0, "2440", off=-2.6)
+    return d.svg()
+
+
+def mid_section():
+    """The box cut across: the three heights."""
+    d = G.Dr(-120, -75, 930, 285, 12.6)
+    d.rect(-12, 0, 12, 265, fill=fillc(23, 0.2)), d.rect(800, 0, 12, 265, fill=fillc(23, 0.2))
+    d.rect(0, 0, 800, 153, fill=fillc(24, 0.6)), d.rect(0, 153, 800, 12, fill=fillc(22, 0.0))
+    d.text(400, 76, "24", 4.4, True), d.text(400, 195, "22", 4.4, True)
+    d.dim(-12, 0, -12, 265, "265", off=4)
+    d.dim(812, 165, 812, 0, "165", off=4)
+    d.dim(0, 0, 800, 0, "800", off=-3.4)
+    return d.svg()
+
+
+def middle():
+    """Hole 8's middle box, on one page: pieces, how it goes together, how it goes in."""
+    step = lambda n, im, text: f'<div style="width:88mm"><div style="display:flex;gap:2mm;align-items:flex-start"><b style="font:800 22pt/1 Inter Display,Inter">{n}</b><p style="font-size:10.4pt;line-height:1.3">{text}</p></div>{im}</div>'
+    return f"""{top("Hole 8", "a middle box, to make it longer", "all in mm")}<div>{img(mid_picture(az=-118, el=30, width=1500, line=1.6), 132)}</div>
+<p class="cap" style="font-size:11pt;color:#1d2126">2400 long inside now, <b>3600 with the new box</b> (3624 outside). New box: the bright one.</p>
+<div class="row c" style="margin-top:2mm"><div style="width:72mm">{rows((22, 23, 24))}<p style="font-size:10.4pt;margin-top:1.5mm">One more sheet, 12 mm, 2440 × 1220. No end boards.</p></div><div>{mid_sheet()}</div></div>
+<div class="row" style="margin-top:3mm">{step(1, img(mid_picture(only_new=True, deck=False, side=230, az=-125, el=30, width=760), 62), "Stand the three 24 on the floor, near faces <b>0, 594 and 1188</b> from one end. Screw a 23 to each side, 2 screws into every end.")}{step(2, img(mid_picture(only_new=True, lift=300, az=-125, el=30, width=760), 58), "Drop 22 in, on top of the 24s. Screw down every 200, heads sunk, and through the sides every 300.")}</div>
+<div class="row" style="margin-top:2mm">{step(3, img(mid_picture(gap=650, plain=True, az=-118, el=34, width=900), 80), "Cut along the painted joint with a knife. Undo what holds the two old boxes. Pull them apart and slide the new one in.")}{step(4, mid_section(), "Push tight. The floors must be <b>level:</b> card under the low corners. One steel plate outside each joint, 4 in all. Fill, sand, paint.")}</div>
+<p style="font-size:10.4pt;margin-top:2mm"><b>Measure an old box first</b> and match it: 800 inside, 265 high, floor 165 up. Screws 4 × 40, drilled first, with glue. 23 blue, 22 the same grey.</p>"""
 
 
 def left():
@@ -868,7 +937,7 @@ def left():
         (5, "–", "–", "Felt for the ball tray", "Paint the numbers 1 to 6 and the sign"),
         (6, "Back panel, stop board", "<b>4 pipe stands, 4 wedges, ≈ 4.5 h:</b> the pipes can't be fixed without them", "Black felt 60 × 15, foam 1 cm thick", "Cut the 3 half pipes (<i>pipe-cuts.png</i>), fit, then 20 balls down each"),
         (7, "2 towers, 3 supports", "–", "8 mm rope, 8 m. 3–4 mm cord, 20 m. 4 screw eyes. Staples", "Rope and hangers, after the paint"),
-        (8, "Ramp, 4 wedges", "<b>8 cylinders, ≈ 17 h</b>", "–", "Place the cylinders by testing. Sign: not made by anyone yet"),
+        (8, "<b>Middle box, 120 long.</b> Ramp, 4 wedges", "<b>8 cylinders, ≈ 17 h</b>", "–", "Place the cylinders by testing. Sign: not made by anyone yet"),
     ]
     t = "".join(f'<tr><td class="l">{h}</td><td><b>{HOLE[h]}</b></td><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for h, a, b, c, d in T_)
     P = [f"""<h1>What's left</h1><p class="lead">From the team's photos and list of 28 Dec, checked against the final plan. Sizes in cm. Hours are test slices, not real prints.</p>
@@ -881,7 +950,7 @@ def left():
 <h3>Four things for the team to decide</h3>{li("<b>Hole 2's wheels.</b> A tyred wheel won't stand by itself. The proposal of 25 Dec was two small boards under each slot, 28 × 8. Not agreed, so they aren't in the wood pack; eight fit on its spare strip.", "<b>Hole 8's sign.</b> It's in the plan and nobody is making it. Foamboard would do.", "<b>Hole 6's back panel is a strip, not three holes.</b> A post between holes can trap a stray ball. The slot under it stays open and felt hides the pipes.", "<b>Hole 3's side boards were painted dark grey;</b> the plan said light. The wood pack keeps the funnel light grey, as planned. Say so if you want it dark to match.")}""",
          f"""{top("Buy", "One shopping list", "cm")}<table class="team">
 <tr><th style="width:33mm">What</th><th style="width:56mm">How much</th><th>Watch out for</th></tr>
-<tr><td><b>12 mm plywood</b></td><td>1 sheet, S$23.74 *</td><td></td></tr>
+<tr><td><b>12 mm plywood</b></td><td>2 sheets, S$47.48 *</td><td>One for the small pieces, one for hole 8's middle box</td></tr>
 <tr><td><b>3 mm plywood</b></td><td>1 sheet, S$10.79 *, or an offcut 49 × 62</td><td>It must bend easily by hand. Only for hole 8's ramp</td></tr>
 <tr><td><b>Cups</b></td><td>13</td><td>Stiff plastic, one solid colour, <b>wider than the 12 hole: 12.5 to 14 across, 5 to 7 deep.</b> Hang each one under the deck on a strap with a screw each side, not by its rim: a rim on top makes a hump the ball has to climb. Buy one and try it first. Check that hole 5's lowest hole has room</td></tr>
 <tr><td><b>Tyres and tubes</b></td><td>4 of each</td><td><b>Take a wheel to the bike shop.</b> In the photo the rim looks about 30 to 32 across, which fits 16 × 1.75 to 16 × 2.125. No wider: the slots are 6 wide</td></tr>
@@ -924,6 +993,8 @@ def main():
     out = get("--out", None)
     pages, _ = pack(get("--to", "our woodworker"))
     bad0 = write(short(get("--to", "our woodworker")), f"cut list · {ISSUE} · mm", "Mini golf: cut list", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Cut-List.pdf"))
+    if not out:
+        subprocess.run(["pdftoppm", "-r", "170", "-f", "6", "-l", "6", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "08-midnight-pinball", "middle-box")], check=True, stderr=subprocess.DEVNULL)
     bad = write(pages, f"new wood · {ISSUE} · mm", "Mini golf: new wood", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-New-Wood.pdf"))
     bad |= write(left(), f"what's left · {ISSUE} · cm", "Mini golf: what's left", os.path.join(out or os.path.join(M.ROOT, "docs"), "MiniGolf-Whats-Left.pdf"))
     sys.exit(bad | bad0)

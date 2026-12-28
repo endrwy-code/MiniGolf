@@ -41,6 +41,21 @@ P8 = dict(bump=[(440, 250), (530, 600), (720, 155), (790, 520), (1610, 280), (16
           ramp=(900.0, 600.0, 240.0), rise=50.0, rib=560.0, flat=100.0, ease=34.0, sign=(824.0, 400.0), sign_z=205.0)
 
 
+# Hole 8 longer (team, 28 Dec): a third box, the same as the other two, between them. What stood on the last box moves with it; the ramp
+# goes to the middle of the new box. make_skeleton_model.py keeps the two-box frame the 24 Dec sheets were cut from.
+GROW = 1200.0
+P8L = dict(length=3600.0, ramp=P8["ramp"][0] + GROW / 2, bump=[(x + (GROW if x > 1200 else 0), y) for x, y in P8["bump"]],
+           wedge=[(x + (GROW if x > 1200 else 0), s) for x, s in P8["wedge"]])
+
+
+def frame8(gap=0.0):
+    """Hole 8's frame with the middle box. gap: pull the three boxes apart along the lane, for a picture."""
+    P = []
+    for i, box_ in enumerate(("Box 1", "Middle box", "Box 2")):
+        P += M.std(8, box_, i * (1200 + gap), 1200, 800, (0, 594, 1188), [M.hole_(1000, 400)] if i == 2 else ())
+    return P + [M.end(8, "Box 1", 0, 800, True), M.end(8, "Box 2", 3600 + 2 * gap, 800, False)]
+
+
 # ------------------------------------------------------------------ shapes
 def box(x0, x1, y0, y1, z0, z1):
     return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))

@@ -37,7 +37,7 @@ HOLES = {
     5: (-2.65, 11.46),  # along y, sign end against the HeartTots end wall
     6: (1.5, 9.1),      # the L: leg 1 down the left, leg 2 across the top
     7: (10.0, 7.3),     # along x
-    8: (6.2, 10.45),    # along y, tee at the top
+    8: (10.0, 9.45),    # along x since 28 Dec: 3.62 long with its middle box, too long for its old place below the bike wheels
 }
 
 
@@ -54,12 +54,12 @@ def halo(x0, y0, w, h):
 def place(n):
     """Where hole n's own metres (x from the tee end, y to the player's left) land on the plan."""
     x, y = HOLES[n]
-    if n in (1, 7):                                          # played to the right
+    if n in (1, 7, 8):                                          # played to the right
         cy = y + (0.80 if n == 1 else 0.412)
         return lambda u, v: (x + u, cy - v)
     if n == 6:                                               # played up the page, then to the right
         return lambda u, v: (x + 0.312 - v, y + 2.524 - 0.012 - u)
-    w = {2: 0.612, 3: 0.312, 4: 0.312, 5: 0.412, 8: 0.412}[n]
+    w = {2: 0.612, 3: 0.312, 4: 0.312, 5: 0.412}[n]
     return lambda u, v: (x + w + v, y + 0.012 + u)           # played down the page
 
 
@@ -95,12 +95,12 @@ def hole(n, pieces):
     if n == 3:
         poly([(1492, -134), (1948, -134), (1948, 134), (1492, 134)], col["red"])
     if n == 8:
-        a, ln, w = W8.P8["ramp"]
+        a, (_, ln, w) = W8.P8L["ramp"], W8.P8["ramp"]
         poly([(a, -w / 2), (a + ln, -w / 2), (a + ln, w / 2), (a, w / 2)], col["blue"])
-        for u, side in W8.P8["wedge"]:
+        for u, side in W8.P8L["wedge"]:
             k = 1 if side == "left" else -1
             poly([(u - 100, k * 400), (u + 100, k * 400), (u, k * 300)], col["yellow"])
-        for (u, v), c in zip(W8.P8["bump"], W8.P8["bump_col"]):
+        for (u, v), c in zip(W8.P8L["bump"], W8.P8["bump_col"]):
             dot(u, 400 - v, 52, col[c])
     return out
 
@@ -137,21 +137,21 @@ def plan():
     b.append(t(X(10.6), Y(D) + 26, "Main room", 14, INK, "middle", "bold"))
 
     # halos first, so the holes sit on top
-    for n, w, h in ((1, 3.65, 1.60), (2, 1.22, 4.82), (3, 0.62, 3.32), (4, 0.62, 3.62), (5, 0.82, 2.54 - HALO), (6, 2.42, 2.52), (7, 3.62, 0.82), (8, 0.82, 2.42)):
+    for n, w, h in ((1, 3.65, 1.60), (2, 1.22, 4.82), (3, 0.62, 3.32), (4, 0.62, 3.62), (5, 0.82, 2.54 - HALO), (6, 2.42, 2.52), (7, 3.62, 0.82), (8, 3.62, 0.82)):
         b.append(halo(*HOLES[n], w, h))
     x, y = HOLES[1]
     octo = [(-c, -r) for r, c in ((0.8, 0.38),)] + [(0.38, -0.8), (0.8, -0.38), (0.8, 0.38), (0.38, 0.8), (-0.38, 0.8), (-0.8, 0.38), (-0.8, -0.38)]
     b.append(f'<polygon points="{" ".join(f"{X(x + 2.85 + u):.1f},{Y(y + 0.8 + v):.1f}" for u, v in octo)}" fill="{WATER}" stroke="{WATER_D}"/>')
-    model = M.collect()
+    model = {**M.collect(), 8: W8.frame8()}
     for n in HOLES:
         b += hole(n, model[n])
     names = {1: (x + 0.95, y + 0.30, "Statue of Liberty", "middle"), 2: (7.01, 9.15, "Bike Wheels", "middle"), 3: (3.51, 7.65, "Loop", "middle"), 4: (-2.69, 4.95, "Subway Car", "middle"),
-             5: (-1.68, 12.85, "Arcade Board", "start"), 6: (2.28, 10.75, "Pipes", "start"), 7: (11.81, 8.45, "Bridge", "middle"), 8: (7.13, 11.72, "Pinball", "start")}
-    size = {1: "3.45 × 1.2 m", 2: "4.82 × 1.22 m", 3: "3.32 × 0.62 m", 4: "3.62 × 0.62 m", 5: "2.54 × 0.82 m", 6: "2.52 × 2.42 m", 7: "3.62 × 0.82 m", 8: "2.42 × 0.82 m"}
+             5: (-1.68, 12.85, "Arcade Board", "start"), 6: (2.28, 10.75, "Pipes", "start"), 7: (11.81, 8.45, "Bridge", "middle"), 8: (11.81, 10.5, "Pinball", "middle")}
+    size = {1: "3.45 × 1.2 m", 2: "4.82 × 1.22 m", 3: "3.32 × 0.62 m", 4: "3.62 × 0.62 m", 5: "2.54 × 0.82 m", 6: "2.52 × 2.42 m", 7: "3.62 × 0.82 m", 8: "3.62 × 0.82 m"}
     for n, (u, v, s, at) in names.items():
         up = n == 1
         b += [t(X(u), Y(v) - (15 if up else 0), s, 13, INK, at, "bold"), t(X(u), Y(v) + (0 if up else 15), size[n], 11.5, INK2, at)]
-    for n, (u, v) in {1: (x - 0.38, y + 0.8), 2: (7.01, 3.62), 3: (3.51, 3.62), 4: (-2.69, 0.62), 5: (-2.24, 11.08), 6: (1.81, 12.0), 7: (9.62, 7.71), 8: (6.61, 10.07)}.items():
+    for n, (u, v) in {1: (x - 0.38, y + 0.8), 2: (7.01, 3.62), 3: (3.51, 3.62), 4: (-2.69, 0.62), 5: (-2.24, 11.08), 6: (1.81, 12.0), 7: (9.62, 7.71), 8: (9.62, 9.86)}.items():
         b += [f'<circle cx="{X(u):.1f}" cy="{Y(v):.1f}" r="15" fill="{INK}"/>', t(X(u), Y(v) + 5.5, str(n), 15, "#fff", "middle", "bold")]
     # dimensions
     b.append(dim(X(0), Y(0) - 32, X(ROOM["main_w"]), Y(0) - 32, "15 m", -12, INK, size=14))
@@ -161,7 +161,7 @@ def plan():
     notes = ["Claude’s proposal, not decided: it follows the team’s 15 Dec plan, with room to stand round each hole and every door kept clear.",
              "Measured: 15 m and 4.5 m across, and the media area. Estimated: the depth (≈ 14 m), the stage and the doors. Tape the depth before setting up.",
              "1 m grid. Pale green: 80 cm to stand in. Orange dashed: not measured.",
-             "27 Dec: the eight holes at today’s sizes and colours, from the 3D models. The team’s own plan had hole 8 in the External Meeting Room."]
+             "27 Dec: the eight holes at today’s sizes and colours, from the 3D models. 28 Dec: hole 8 is longer (3.62 m), so it moved to below the Bridge."]
     for i, s in enumerate(notes):
         b.append(t(40, ly + i * 22, s, 14, INK2))
     return wrap_svg(W, H, "Course floor plan", b), W, H

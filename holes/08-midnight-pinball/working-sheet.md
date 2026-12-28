@@ -106,3 +106,13 @@ The positions haven't changed, and they're still a guess: lay everything out loo
 **The team member** sent eight photos and a list of what isn't done. Here: "a ramp made with wood. It's curved so do we need a specific type of wood or technique?" Then: the cylinders aren't in wood.
 
 **Claude's answer: no.** Three ribs with straight cuts and a skin of ordinary 3 mm plywood, grain across the ramp. The tightest bend is ≈ 37 radius, easy for 3 mm by hand. Same ramp as the 25 Dec trial (60 × 24 × 5). The wedges are the trial's too. The timber bumpers and the 3 mm skyline are dropped.
+
+## 28 Dec, evening: longer (answers log)
+
+**The team member** sent a photo: "i want to make a middle piece extending the whole course to make it longer, just use the measurements we used for this course [...] it is too short".
+
+**Claude's check:** the photo, measured against the 60 cm floor tiles, gives ≈ 245 × 82, about 26 high: built to plan, so a box from the plan's sizes matches (still measure an old one first). The joint in the lane has been filled and painted, so it must be cut open before the boxes are pulled apart. Both new joints have to be level and filled again.
+
+**What changes:** ramp 150 to 210 from the tee end, clear of both joints; the four cylinders and two triangles on the last box move 120 with it. The sizes are in `P8L` and `frame8` in `tools/wood_parts.py`. The frame in `make_skeleton_model.py` stays at two boxes, because the 24 Dec sheets were cut from it.
+
+**The room:** 362 doesn't fit below the bike wheels (it ended 1.1 m from an estimated wall). Moved below the Bridge on the floor plan, a proposal.
