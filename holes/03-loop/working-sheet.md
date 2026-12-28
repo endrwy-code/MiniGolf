@@ -472,3 +472,15 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 **What Claude found in the photo:** the opening is ≈ 23 across the road and ≈ 25 to 26 along in each half (from the road's known 60 width and the box's 158 length; ± 1). It was drawn 27 across and 23 along each half, so it looks cut turned round. No cross piece shows in the middle of the opening either, only at the joint, so the base would have nothing to screw into. Fix: 27 across, two boards closing it from below, a strip at each end.
 
 **The funnel for the printed loop:** it ends 24 before the joint, 1 to 12 left of the middle. Boards 46.6 and 53 long, the rail ends planed thin.
+
+## 28 Dec, night: stools under the loop (answers log)
+
+**The team member** sent a photo from above, the two boxes pushed almost together: "right now the loop isnt able to attach on in a stable way based on the current 3d print model, i want to add a wood support underneath to support the loop so it can rest on top".
+
+**Claude's check: right.** Nothing is under the opening except the boards at the joint. The flat boards planned earlier today would have hung on 4 × 20 screws with 0.8 of bite in the road; stools take the load to the floor.
+
+**Measured off the photo** (camera fitted to the side boards and the 60 wide lane, ± 0.5): each half of the opening is 22.9 across and 26.4 to 26.9 along, centred. The boards at the joint reach 2.3 back on the tee side and 1.2 on the cup side, their tops 1.2 below the road. The boxes stand ≈ 0.9 apart in the photo.
+
+**The stool:** top 33 × 27 (piece 8, was 33 × 29.2), two legs 33 × 14.1 (25), a middle board 24.6 × 14.1 (26). 25 and 26 come off the leftover of hole 8's new sheet.
+
+**Why not rest the loop on top of the road, with no sawing?** Its base is 1.14 thick: a step that high stops a slow ball and makes a fast one hop into the loop.

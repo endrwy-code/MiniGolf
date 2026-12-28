@@ -3,9 +3,9 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 6 pages, measurements only (team, 28 Dec)
-        holes/08-midnight-pinball/middle-box.png               its last page as a picture: hole 8's middle box (team, 28 Dec)
-        holes/03-loop/how-the-loop-is-held.png                the boards under the loop, and how they get there
+Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 7 pages, measurements only (team, 28 Dec)
+        holes/08-midnight-pinball/middle-box.png               page 6 as a picture: hole 8's middle box (team, 28 Dec)
+        holes/03-loop/how-the-loop-is-held.png                page 7 as a picture: the stools under the loop (team, 28 Dec)
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
@@ -27,7 +27,7 @@ import wood_parts as W               # noqa: E402
 G.UNIT, G.PLAIN = "mm", True
 ROOT = os.path.dirname(HERE)
 T, DECK, P8 = M.T, M.DECK, W.P8
-ISSUE = "28 Dec 2026, issue 2"
+ISSUE = "28 Dec 2026, issue 3"
 TAN22 = math.tan(math.radians(22.5))
 
 # ------------------------------------------------------------------ hole 1: the island's skirt
@@ -41,7 +41,11 @@ MOUTH_X, MOUTH_Y = 1480.0, (120.0, 10.0)                   # the printed loop's 
 FUNNEL_X = 1050.0
 OPEN = (460, 270)                                          # what the printed base needs: along the road, across it
 SEEN = (540, 230)                                          # what the photo shows, about: the two halves were cut the other way round
-TRAY, STRIP = (330, 292), (270, 40)
+STRIP = (270, 40)
+# Two stools stand on the floor and carry the loop (team, 28 Dec: the loop isn't stable). Read off the team's photo from above: each half of the
+# opening is 229 across and 264 to 269 along, the boards at the joint reach 23 back on the tee side and 12 on the cup side, and nothing else is under it.
+TRAY, STOOL_H = (330, 270), M.LEG                          # a stool's top; its height: from the floor to the underside of the road
+JOINT = (23, 12)                                           # where the boards at the joint end, on the tee side and on the cup side
 # ------------------------------------------------------------------ hole 7
 SUPPORTS = (1000, 1600, 2200)                              # middles; the full-width cross pieces already stand at 600 and 1200 along the bridge
 
@@ -53,7 +57,7 @@ PARTS = [  # number: hole, what, long, wide, how many, thickness, paint, note
     (5, 3, "Funnel board, left", 466, 100, 1, 12, "lightgrey", "one end tapered"),
     (6, 3, "Funnel board, right", 530, 100, 1, 12, "lightgrey", "one end tapered"),
     (7, 3, "Taxi half", 300, 100, 4, 12, "yellow", "taxi shape"),
-    (8, 3, "Board under the loop", *TRAY, 2, 12, None, "trim to fit"),
+    (8, 3, "Stool top, under the loop", *TRAY, 2, 12, None, ""),
     (9, 3, "End strip", *STRIP, 2, 12, "darkgrey", "trim to fit"),
     (10, 6, "Back panel", 600, 130, 1, 12, "brown", ""),
     (11, 6, "Stop board", 210, 120, 1, 12, "brown", ""),
@@ -73,8 +77,13 @@ MID = [                                                    # hole 8's middle box
     (23, 8, "Side board", 1200, 265, 2, 12, "blue", ""),
     (24, 8, "Cross piece", 800, 153, 3, 12, None, ""),
 ]
-MID_SHEET = [(22, 0, 0, 1200, 800), (23, 0, 804, 1200, 265), (23, 1204, 0, 1200, 265), (24, 1204, 269, 800, 153), (24, 1204, 426, 800, 153), (24, 1204, 583, 800, 153)]
-BY = {p[0]: p for p in PARTS + MID}
+STOOL = [
+    (25, 3, "Stool leg", TRAY[0], STOOL_H - T, 4, 12, None, "check the height"),
+    (26, 3, "Stool middle", TRAY[1] - 2 * T, STOOL_H - T, 2, 12, None, "check the height"),
+]
+MID_SHEET = [(22, 0, 0, 1200, 800), (23, 0, 804, 1200, 265), (23, 1204, 0, 1200, 265), (24, 1204, 269, 800, 153), (24, 1204, 426, 800, 153), (24, 1204, 583, 800, 153),
+             (25, 1204, 740, 330, 141), (25, 1538, 740, 330, 141), (25, 1872, 740, 330, 141), (25, 1204, 885, 330, 141), (26, 1538, 885, 246, 141), (26, 1788, 885, 246, 141)]
+BY = {p[0]: p for p in PARTS + MID + STOOL}
 GAP = 4                                                    # between pieces: a 3 mm saw cut and a little
 
 
@@ -91,7 +100,7 @@ def layout():
     strip(160, row(0, 0, (1, a, 160), (1, a, 160), (1, a, 160), (2, b, 160)))
     strip(160, row(0, 0, (2, b, 160), (3, c, 160), (3, c, 160), (14, 200, 153), (14, 200, 153), (14, 200, 153), (11, 210, 120), (21, 142, 142)))
     x = 2 * (TRAY[0] + GAP)
-    strip(TRAY[1], row(0, 0, (8, *TRAY), (8, *TRAY)) + row(x, 0, *[(7, 300, 100)] * 4, (6, 530, 100)) + row(x, 104, (5, 466, 100), *[(4, *BRACE)] * 6) +
+    strip(292, row(0, 0, (8, *TRAY), (8, *TRAY)) + row(x, 0, *[(7, 300, 100)] * 4, (6, 530, 100)) + row(x, 104, (5, 466, 100), *[(4, *BRACE)] * 6) +
           row(x, 208, (9, *STRIP), (9, *STRIP), (13, 200, 40), (13, 200, 40)) + row(x, 252, *[(13, 200, 40)] * 4))
     for n in (3, 3, 2):
         strip(M.LEG_W, row(0, 0, *[(12, M.LEG_L, M.LEG_W)] * n))
@@ -196,8 +205,7 @@ def new_pieces(h):
         S = funnel()[0]
         S += [board(p, 7) for p in M.HOLES[3]() if p.kind == "Taxi half"]
         S += [prism([(x, -135), (x + 40, -135), (x + 40, 135), (x, 135)], DECK - T, T, 9, col(9)) for x in (1720 - 270, 1720 + 230)]
-        S += [prism([(x, -165), (x + 290, -165), (x + 290, 165), (x, 165)], DECK - 2 * T, T, 8, col(8)) for x in (1720 - 12 - 290, 1720 + 12)]
-        return S
+        return S + stools()
     if h == 6:
         return [board(p, {"Exit board": 10, "Stop board": 11}[p.kind]) for p in M.HOLES[6]() if p.kind in ("Exit board", "Stop board")]
     if h == 7:
@@ -207,6 +215,17 @@ def new_pieces(h):
     for x, side in W.P8L["wedge"]:
         for k, m in W.wedge_parts(x, side).items():
             S.append(flat(m, {"lid": 21, "long board": 19, "short board": 20}[k]))
+    return S
+
+
+def stools(one=None):
+    """The two stools, standing on the floor against the boards at the joint."""
+    S, (w, ln) = [], TRAY
+    for i, x in enumerate((1720 - JOINT[0] - ln, 1720 + JOINT[1])):
+        if one is None or one == i:
+            S.append(prism([(x, -w / 2), (x + ln, -w / 2), (x + ln, w / 2), (x, w / 2)], STOOL_H - T, T, 8, col(8)))
+            S += [prism([(u, -w / 2), (u + T, -w / 2), (u + T, w / 2), (u, w / 2)], 0, STOOL_H - T, 25, col(25)) for u in (x, x + ln - T)]
+            S.append(prism([(x + T, -T / 2), (x + ln - T, -T / 2), (x + ln - T, T / 2), (x + T, T / 2)], 0, STOOL_H - T, 26, col(26)))
     return S
 
 
@@ -267,13 +286,13 @@ def check():
         if h == 3:                                         # the opening as it will be, and no cross pieces beside it (photo)
             for p, s in zip(built(3), frame):
                 s.cuts = [M.cut_poly({**c, "a": 270, "b": 270, "u": 1585 if p.L > 1600 else 135}) if c["what"] == "loop notch" else M.cut_poly(c) for c in p.cuts]
-            frame = [s for p, s in zip(built(3), frame) if not (p.kind == "Cross piece" and abs(p.o[0] - 1720) < 240)]
+            frame = [s for p, s in zip(built(3), frame) if not (p.kind == "Cross piece" and abs(p.o[0] - 1720) < 240)] + [plain([(a, -300), (b, -300), (b, 300), (a, 300)], 0, M.LEG, (1, 1, 1)) for a, b in ((1697, 1709), (1709, 1732))]
         new = new_pieces(h)
         F, N = [solid(s) for s in frame], [solid(s) for s in new]
         for i, m in enumerate(N):
             for j, f in enumerate(F):
                 v = (m ^ f).volume()
-                assert v < 400, (f"hole {h}: piece {new[i].n} runs into the frame", built(h)[j].kind if h != 3 else j, round(v))
+                assert v < 400, (f"hole {h}: piece {new[i].n} runs into the frame", j, round(v))
             for j in range(i + 1, len(N)):
                 v = (m ^ N[j]).volume()
                 assert v < 400, (f"hole {h}: pieces {new[i].n} and {new[j].n} overlap", round(v))
@@ -282,12 +301,12 @@ def check():
         for b in MID_SHEET[i + 1:]:
             assert a[1] >= b[1] + b[3] + 3.9 or b[1] >= a[1] + a[3] + 3.9 or a[2] >= b[2] + b[4] + 3.9 or b[2] >= a[2] + a[4] + 3.9, (a, b)
     size = lambda L: sorted((max(p), min(p)) for p in L)
-    assert size([(p.L, p.W) for p in W.frame8() if p.box == "Middle box"]) == size([(a[3], a[4]) for a in MID_SHEET]) and not M.check(8, W.frame8())
+    assert size([(p.L, p.W) for p in W.frame8() if p.box == "Middle box"]) == size([(a[3], a[4]) for a in MID_SHEET if a[0] < 25]) and not M.check(8, W.frame8())
     count = {}
     for h in (1, 3, 6, 7, 8):
         for s in new_pieces(h):
             count[s.n] = count.get(s.n, 0) + 1
-    want = {p[0]: p[5] * (2 if p[0] == 21 else 1) for p in PARTS}
+    want = {p[0]: p[5] * (2 if p[0] == 21 else 1) for p in PARTS + STOOL}
     assert count == want, (count, want)
     used = sum((r[3] - r[1]) * (r[4] - r[2]) for r in R) / (2440 * 1220)
     print(f"{sum(p[5] for p in PARTS)} pieces, one 12 mm sheet {used:.0%} used, {spare} mm spare along one side; nothing overlaps")
@@ -548,8 +567,9 @@ def opening_drawing():
     """The loop's opening from above: what to saw off and what to fill."""
     d = G.Dr(-420, -330, 420, 345, 9.2)
     d.rect(-400, -300, 800, 600, fill="#d9dcdf", w=0.25)
-    d.rect(-302, -165, 290, 330, fill="none", line="#8a6d3b", w=0.45, dash="1.6 1")
-    d.rect(12, -165, 290, 330, fill="none", line="#8a6d3b", w=0.45, dash="1.6 1")
+    ln = TRAY[1]
+    d.rect(-JOINT[0] - ln, -165, ln, 330, fill="none", line="#8a6d3b", w=0.45, dash="1.6 1")
+    d.rect(JOINT[1], -165, ln, 330, fill="none", line="#8a6d3b", w=0.45, dash="1.6 1")
     d.rect(-270, -135, 540, 270, fill="#fff", w=0.4)
     for y in (-135, 115):
         d.rect(-270, y, 540, 20, fill="#f2b8b5", line="#b3261e", w=0.3)
@@ -559,10 +579,10 @@ def opening_drawing():
     d.poly([(0, -300), (0, 300)], line="#1d2126", w=0.3, dash="1.4 1", close=False)
     for x in (-110, 125):
         d.text(x, 0, "8", 4.6, True, col="#8a6d3b")
-        d.text(x, -32, "underneath", 2.7, col="#8a6d3b")
+        d.text(x, -32, "stool, under", 2.7, col="#8a6d3b")
     d.text(0, 88, "saw off the red", 3, True, col="#b3261e")
     d.dim(-230, 165, 230, 165, "460", off=4)
-    d.dim(-302, -165, -12, -165, "290", off=-3.5, col="#8a6d3b"), d.dim(302, 165, 302, -165, "330", off=4, col="#8a6d3b")
+    d.dim(-JOINT[0] - ln, -165, -JOINT[0], -165, str(ln), off=-3.5, col="#8a6d3b"), d.dim(JOINT[1] + ln, 165, JOINT[1] + ln, -165, "330", off=4, col="#8a6d3b")
     d.dim(-400, 135, -400, 300, "165", off=-6)
     d.dim(-400, -135, -400, 135, "270", off=-6)
     d.dim(-400, -300, -400, -135, "165", off=-6)
@@ -570,18 +590,27 @@ def opening_drawing():
     return d.svg()
 
 
-def opening_section():
-    d = G.Dr(-350, -34, 350, 44, 4.0)
-    for a, b in ((-350, -270), (270, 350)):
-        d.rect(a, 0, b - a, 12, fill="#c9ccd0", w=0.25)
-    for a in (-270, 230):
-        d.rect(a, 0, 40, 12, fill=fillc(9, 0.1), w=0.25)
-        d.text(a + 20, 22, "9", 3.6, True)
-    d.rect(-228, 0, 456, 11.4, fill="#e9a5a8", w=0.25)
-    d.text(0, 22, "printed base, level with the road", 3, True, col="#7a1c1c")
-    for a in (-302, 12):
-        d.rect(a, -12, 290, 12, fill="#ecd9b0", w=0.25)
-        d.text(a + 145, -21, "8", 3.6, True)
+def opening_section(k=4.0):
+    """The road cut along its middle: the loop's base sits on two stools, and they stand on the floor."""
+    d = G.Dr(-350, -8, 350, 200, k)
+    wood = "#ecd9b0"
+    d.poly([(-350, 0), (350, 0)], line="#1d2126", w=0.6, close=False)
+    for a, b in ((-350, -267), (267, 350)):
+        d.rect(a, 153, b - a, 12, fill="#c9ccd0", w=0.25)
+    for a in (-267, 230):
+        d.rect(a, 153, 37, 12, fill=fillc(9, 0.1), w=0.25)
+        d.text(a + 18, 177, "9", 3.6, True)
+    d.rect(-229, 153, 458, 11.4, fill="#e9a5a8", w=0.25)
+    d.text(0, 178, "the loop's base, level with the road", 3, True, col="#7a1c1c")
+    for a, b in ((-23, -11), (-11, 1), (1, 12)):
+        d.rect(a, 0, b - a, 153, fill="#d8d2c6", w=0.2)
+    for x in (-JOINT[0] - TRAY[1], JOINT[1]):
+        d.rect(x, 141, TRAY[1], 12, fill=wood, w=0.25)
+        d.rect(x, 0, 12, 141, fill=wood, w=0.25), d.rect(x + TRAY[1] - 12, 0, 12, 141, fill=wood, w=0.25)
+        d.rect(x + 12, 0, TRAY[1] - 24, 141, fill="#f6ecd4", w=0.2)
+        d.text(x + TRAY[1] / 2, 127, "8", 3.6, True), d.text(x + TRAY[1] / 2, 66, "26", 3.6, True)
+        d.text(x + 24, 66, "25", 3.4, True), d.text(x + TRAY[1] - 24, 66, "25", 3.4, True)
+    d.dim(320, 153, 320, 0, "153", off=0.01)
     return d.svg()
 
 
@@ -737,7 +766,7 @@ def pack(to):
     n12 = sum(p[5] for p in PARTS if p[6] == 12)
     P = []
     over = [(7, "Two red towers, three supports under the bridge", 3), (1, "A skirt from the island's edge down to the floor", 4), (8, "The ramp, and four yellow wedges", "5, 6"),
-            (3, "Funnel boards, two taxis, the loop's opening", "7, 8"), (6, "The back panel over the pipes, and a stop board", 9)]
+            (3, "Funnel boards, two taxis, stools under the loop", "7, 8"), (6, "The back panel over the pipes, and a stop board", 9)]
     body = "".join(f'<tr><td class="l">{h}</td><td><b>{HOLE[h]}</b><br>{w}</td><td class="n">{sum(p[5] for p in PARTS if p[1] == h)}</td><td>'
                    + "<br>".join(f"{sw(c)}{paint.PAINT[c][0]}" for c in dict.fromkeys(p[7] for p in PARTS if p[1] == h and p[7])) + f'</td><td class="n">{pg}</td></tr>' for h, w, pg in over)
     P.append(f"""<h1>New wood: the last pieces</h1><p class="lead">For {to}, to cut and paint. <b>All sizes are in mm.</b> The standing boxes only get a few holes and cuts, on pages 3, 6, 7 and 8.</p>
@@ -747,13 +776,13 @@ def pack(to):
  "<b>Drill and saw the standing boxes</b> (pages 3, 6, 7 and 8) before any more paint goes on.", "<b>Cut</b> (page 2). Pencil the number on every piece.", "<b>Fit everything dry,</b> no glue.", "<b>Glue</b> what is made of two or more pieces: tower legs, taxis, ramp, wedges.", "<b>Sand, prime, paint</b> (page 10), then fix it on.")}</div>
 <div style="flex:1"><div class="box" style="margin-top:0"><h3>Already cut some of these?</h3><p>They were on the 24 Dec sheets too. If you have them, don't cut them again:</p><p>Hole 3: <b>G</b> is 7 here.<br>Hole 6: <b>S</b> is 10, <b>V</b> is 11.<br>Hole 7: <b>L</b> is 12, <b>N</b> is 13, <b>P</b> is 14.</p></div></div></div>
 <p style="margin-top:3.5mm"><b>Fixings, about:</b> screws 4 × 20 (20), 4 × 30 (50), 4 × 40 (30), 4 × 50 (40), small nails for the ramp, one small angle bracket, wood glue, filler, primer.</p>
-<p style="margin-top:2mm"><b>Hole 8's new middle box</b> has its own 12 mm sheet: page 6 of the cut list.</p>
+<p style="margin-top:2mm"><b>Hole 8's new middle box</b> has its own 12 mm sheet: page 6 of the cut list. Hole 3's stool legs (25, 26) come off it too.</p>
 <p style="margin-top:2mm"><b>Not in here:</b> the loop, hole 8's eight round cylinders, the statue and the train's passengers. Those are 3D printed.</p>""")
 
     half = [p[0] for p in PARTS]
     P.append(f"""{top("Cut", "One sheet of 12 mm", f"{n12} pieces<br>allows 4 between pieces")}{sheet_drawing()}
 <p class="cap">Blue numbers: rip these strips first, from the top. The colour is the paint it gets.</p>
-{li("<b>160 and 60:</b> cut across. Trim 14 to 153, 11 to 120, 21 to 142.", "<b>292:</b> cut the two 8s off first. Rip the rest into 100, 100, 40 and 40, then cut across.", "<b>47:</b> cut the three 15s off. Rip the end to 30 <b>while it is still one long piece,</b> then cut 16 and 17 off it.", "<b>142:</b> cut 10 and 21 off, trim 10 to 130. Rip the rest into 68 and 68, then cut across.", tag="ul")}
+{li("<b>160 and 60:</b> cut across. Trim 14 to 153, 11 to 120, 21 to 142.", "<b>292:</b> cut the two 8s off first, trim to 270. Rip the rest into 100, 100, 40 and 40, then cut across.", "<b>47:</b> cut the three 15s off. Rip the end to 30 <b>while it is still one long piece,</b> then cut 16 and 17 off it.", "<b>142:</b> cut 10 and 21 off, trim 10 to 130. Rip the rest into 68 and 68, then cut across.", tag="ul")}
 <div class="row" style="margin-top:3mm;gap:5mm"><div style="flex:1">{rows(half[:10])}</div><div style="flex:1">{rows(half[10:])}</div></div>""")
 
     P.append(f"""{top(7, "The red towers and supports", "Bridge")}<div class="row c"><div>{img(picture(7, boxes=("Bridge box",), tag=lambda s: s.n == 14 or s.o[2] > 500 or (s.n == 12 and s.o[1] < -110), az=-122, el=22, width=850), 90)}</div><div style="width:66mm">{rows((12, 13, 14))}</div></div>
@@ -787,13 +816,7 @@ def pack(to):
 <div class="row" style="margin-top:1mm"><div style="flex:1"><p><b>Six holes, 21 mm,</b> through the floor. Along: from the inside of the tee end wall. Across: from the middle, as you play. Some may be there already: in the photo the last box has none.</p></div>
 <div style="flex:1"><p><b>Six blocks,</b> solid wood, about 90 × 90 × 70, with a 21 mm hole down through the middle. Glue one under each hole, three 4 × 40 screws down through the floor. It holds the pole upright.</p></div></div>""")
 
-    P.append(f"""{top(3, "The loop's opening: check it now", "Loop")}<div class="box warn" style="margin-top:0"><h3>In the photo the opening looks turned round</h3><p>The printed loop needs <b>270 across the road and 460 along it</b> (230 each side of the joint). In the photo it looks about <b>230 across and 540 along.</b> That's read off a photo, so measure it. If it is already 270 × 460, skip steps 1 and 3.</p></div>
-<div class="row" style="margin-top:4mm"><div>{opening_drawing()}<p class="cap">From above, the joint in the middle</p></div><div style="flex:1;padding-top:3mm">{rows((8, 9))}<div style="height:3mm"></div>
-{li("Saw 20 off each side of the opening, both boxes, until it's 270 across. <b>Saw only 12 deep:</b> boards stand right under it at the joint.", "Screw one board 8 <b>under</b> each box, its <b>330 side across the road,</b> so it closes the opening from below. Glue, and eight 4 × 20 screws down through the road, heads sunk. A cross piece seems to stand just past the opening on the cup side: cut 8 shorter to meet it.",
-    "Glue a strip 9 into each end, on top of 8, so <b>230 stays open each side of the joint.</b> Cut it to the gap you have.", "Nothing inside the opening may stand higher than <b>12 below the road.</b> The boards at the joint too: plane them if they do.")}</div></div>
-<h3>Cut along the road</h3>{opening_section()}
-<p style="margin-top:3mm"><b>The test:</b> lay a scrap of 12 mm in the opening. It must lie flat, level with the road, and not rock. Any step stops the ball.</p>
-<p style="margin-top:2mm"><b>Paint 9 dark grey,</b> like the road. 8 needs no paint.</p>""")
+    P.append(support())
 
     P.append(f"""{top(3, "Funnel, taxis and the ball hole", "Loop")}{road_plan()}<p class="cap">From above. The tee is at the left. The red hole is the one to cut: <b>120 across, 180 from the end board, 130 from the right-hand board as you play</b> (the bottom one here).</p>
 <div class="row" style="margin-top:3mm"><div style="flex:1">{li("Cut the ball hole. Look underneath first: no cross piece may be in the way.", "<b>5 and 6</b> stand on the road. Plane the rail end thin, as drawn, so no ball sits behind the edge. Light grey. Leave them <b>loose:</b> we screw them down once the loop is in.", "<b>7:</b> glue two and two, 24 thick. Yellow. The windows and wheels are ours to paint.")}</div><div style="width:82mm">{rows((5, 6, 7))}</div></div>
@@ -819,7 +842,7 @@ def pack(to):
              (7, "blue", "Outside boards are patchy: one more coat. The bridge's edges turn red."),
              (8, "blue", "Joint between the two boxes: bare wood and a small step. Fill it, sand it level, light grey. Dark marks near the hole: light grey.")]
     P.append(f"""{top("Paint", "New pieces, then touch-ups", "Nippon Paint")}<h3>1. The new pieces</h3><table>{new}</table>
-<p style="margin-top:2mm">Sand, prime, two coats, all faces and edges that show. Red and yellow may need a third. <b>4, 8, 16 and 17 stay bare.</b> Glue before you paint: glue doesn't hold on paint.</p>
+<p style="margin-top:2mm">Sand, prime, two coats, all faces and edges that show. Red and yellow may need a third. <b>4, 8, 16, 17, 25 and 26 stay bare.</b> Glue before you paint: glue doesn't hold on paint.</p>
 <h3>2. Touch-ups on the standing boxes</h3><p>Seen in the photos of 28 Dec, so look at the rest too.</p>
 <table>{"".join(f'<tr><td class="l">{h}</td><td style="width:34mm"><b>{HOLE[h]}</b></td><td>{sw(c)}{s}</td></tr>' for h, c, s in touch)}</table>
 <div class="box"><h3>Before anyone plays on it</h3><p>Let the last coat dry overnight. Run a hand along every edge a player leans on: no splinters, no screw points, no raised heads on the floors.</p></div>""")
@@ -858,7 +881,7 @@ def short(to):
         line += (f'<tr><td class="l" style="background:{fillc(n)}">{n}</td><td>{what}</td><td class="n">{h}</td><td class="n">{a}</td><td class="n">{b}</td><td class="n">{th}</td><td class="n">{q}{" + 1" if n == 18 else ""}</td>'
                  f'<td>{name[c]}</td><td>{"grain along the 240" if n == 18 else note}</td></tr>')
     P = [f"""{top("Cut list", "", f"for {to}<br>all in mm")}<table class="cut"><tr><th>No.</th><th>Piece</th><th>Hole</th><th>Length</th><th>Width</th><th>Thick</th><th>Qty</th><th>Paint</th><th>Shape</th></tr>{line}</table>
-<p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70. <b>Page 6 needs one more 12 mm sheet.</b></p>{sheet_drawing()}
+<p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70. <b>Pages 6 and 7 need one more 12 mm sheet.</b></p>{sheet_drawing()}
 <p class="cap" style="margin-top:0">12 mm sheet. Blue: rip widths. 4 between pieces.</p>"""]
     P.append(f"""{top("Shapes", "", "all in mm")}<div class="row"><div><h3>1, 2, 3: skirt, from above. 160 high</h3>{skirt_drawing()}<p class="cap">Long face outside</p></div></div>
 <h3>5, 6: funnel</h3>{funnel_drawing()}
@@ -866,7 +889,7 @@ def short(to):
 <h3>15: ramp rib</h3>{G.rib_drawing()}<p class="cap">Straight cuts. Dashed corners planed off: 34 each way</p>
 <p style="margin-top:2mm">All other pieces are plain rectangles.</p>""")
     P.append(f"""{top("Holes", "to cut in the standing boxes", "all in mm")}<h3>Hole 3: one ⌀ 120</h3>{road_plan()}<p class="cap">To its middle: 180 from the end board, 130 from the right-hand board as you play. 5, 6 and 7 go where drawn</p>
-<h3>Hole 3: loop opening, 270 across × 460 along</h3><div class="row c"><div>{opening_drawing()}</div><div style="flex:1;font-size:11pt">{li("Looks like 230 × 540 now: <b>measure.</b>", "Saw 20 off each side, 12 deep.", "8 under the road, 330 across it.", "9 into each end, 230 open each side of the joint.", "Everything under the opening at least 12 below the road.", tag="ul")}</div></div>
+<h3>Hole 3: loop opening, 270 across × 460 along</h3><div class="row c"><div>{opening_drawing()}</div><div style="flex:1;font-size:11pt">{li("About 230 × 534 now, read off a photo.", "Saw 20 off each side, 12 deep.", "8 + 25 + 26: two stools under it, page 7.", "9 into each end, 230 open each side of the joint.", "The boards at the joint: 12 below the road, or plane them.", tag="ul")}</div></div>
 <h3>Hole 4: six ⌀ 21</h3>{poles_drawing()[0]}<p class="cap">From the inside of the tee end wall, and from the middle, left and right as you play. One solid block under each</p>
 <h3>Hole 7: four ⌀ 10 in the bridge</h3><p style="font-size:11pt">50 from each end, 15 from each edge.</p>""")
     P.append(f"""{top("Where", "the pieces go", "all in mm")}<h3>Hole 7: towers and supports</h3><div class="row c"><div>{tower_front(11.2)}</div><div>{bridge_side(17.2)}</div></div>
@@ -876,6 +899,7 @@ def short(to):
 <h3>Ramp × 1: 15 + 16 + 18</h3><div class="row c"><div>{img(K.render(ramp(80), only=True, az=-118, el=24, width=850), 88)}</div><div style="width:84mm">{rows((15, 16, 17, 18))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>600 long, 240 wide, 50 high.</b> Blue. 17 holds it to the deck.</p></div></div>
 <h3>Where they go, from above</h3>{pinball_plan()}<p class="cap">To the middle of each triangle, and to the start of the ramp. White circles: printed, not wood. Leave all of it loose. The middle box is on the next page</p>""")
     P.append(middle())
+    P.append(support())
     return P
 
 
@@ -899,8 +923,9 @@ def mid_sheet():
     d.rect(0, 0, 2440, 1220, fill="#f6f4ef", w=0.4)
     for n, x, y, w, h in MID_SHEET:
         d.rect(x, 1220 - y - h, w, h, fill=fillc(n), w=0.3)
-        d.text(x + w / 2, 1220 - y - h / 2, f"{n}", 4.4, True, dx=-11)
-        d.text(x + w / 2, 1220 - y - h / 2, f"{w} × {h}", 3, dx=4)
+        small = w < 400
+        d.text(x + w / 2, 1220 - y - h / 2, f"{n}", 3 if small else 4.4, True, dx=0 if small else -11, dy=-1.1 if small else 0)
+        d.text(x + w / 2, 1220 - y - h / 2, f"{w} × {h}", 1.9 if small else 3, dx=0 if small else 4, dy=1.5 if small else 0)
     d.dim(0, 0, 2440, 0, "2440", off=-2.6)
     return d.svg()
 
@@ -922,48 +947,35 @@ def middle():
     step = lambda n, im, text: f'<div style="width:88mm"><div style="display:flex;gap:2mm;align-items:flex-start"><b style="font:800 22pt/1 Inter Display,Inter">{n}</b><p style="font-size:10.4pt;line-height:1.3">{text}</p></div>{im}</div>'
     return f"""{top("Hole 8", "a middle box, to make it longer", "all in mm")}<div>{img(mid_picture(az=-118, el=30, width=1500, line=1.6), 132)}</div>
 <p class="cap" style="font-size:11pt;color:#1d2126">2400 long inside now, <b>3600 with the new box</b> (3624 outside). New box: the bright one.</p>
-<div class="row c" style="margin-top:2mm"><div style="width:72mm">{rows((22, 23, 24))}<p style="font-size:10.4pt;margin-top:1.5mm">One more sheet, 12 mm, 2440 × 1220. No end boards.</p></div><div>{mid_sheet()}</div></div>
+<div class="row c" style="margin-top:2mm"><div style="width:72mm">{rows((22, 23, 24))}<p style="font-size:10.4pt;margin-top:1.5mm">One more sheet, 12 mm, 2440 × 1220. 25 and 26: hole 3, next page.</p></div><div>{mid_sheet()}</div></div>
 <div class="row" style="margin-top:3mm">{step(1, img(mid_picture(only_new=True, deck=False, side=230, az=-125, el=30, width=760), 62), "Stand the three 24 on the floor, near faces <b>0, 594 and 1188</b> from one end. Screw a 23 to each side, 2 screws into every end.")}{step(2, img(mid_picture(only_new=True, lift=300, az=-125, el=30, width=760), 58), "Drop 22 in, on top of the 24s. Screw down every 200, heads sunk, and through the sides every 300.")}</div>
 <div class="row" style="margin-top:2mm">{step(3, img(mid_picture(gap=650, plain=True, az=-118, el=34, width=900), 80), "Cut along the painted joint with a knife. Undo what holds the two old boxes. Pull them apart and slide the new one in.")}{step(4, mid_section(), "Push tight. The floors must be <b>level:</b> card under the low corners. One steel plate outside each joint, 4 in all. Fill, sand, paint.")}</div>
 <p style="font-size:10.4pt;margin-top:2mm"><b>Measure an old box first</b> and match it: 800 inside, 265 high, floor 165 up. Screws 4 × 40, drilled first, with glue. 23 blue, 22 the same grey.</p>"""
 
 
-def loop_layers():
-    """Hole 3 near its joint, as layers: the road with its opening, the boards that go under it, the boxes' sides."""
-    grey, wood = pale(paint.rgb("darkgrey"), 0.35), pale(paint.rgb("wood"), 0.1)
-    road = [prism([(900, -300), (1720, -300), (1720, -135), (1450, -135), (1450, 135), (1720, 135), (1720, 300), (900, 300)], DECK - T, T, 0, grey),
-            prism([(1720, -300), (2540, -300), (2540, 300), (1720, 300), (1720, 135), (1990, 135), (1990, -135), (1720, -135)], DECK - T, T, 0, grey)]
-    ends = [plain([(1450, -135), (1490, -135), (1490, 135), (1450, 135)], DECK - T, DECK, paint.rgb("darkgrey")), plain([(1950, -135), (1990, -135), (1990, 135), (1950, 135)], DECK - T, DECK, paint.rgb("darkgrey"))]
-    under = [prism([(x, -165), (x + 290, -165), (x + 290, 165), (x, 165)], DECK - 2 * T, T, 8, paint.rgb("yellow")) for x in (1418, 1732)]
-    sides = {i: [plain([(x0, y), (x0 + 820, y), (x0 + 820, y + T), (x0, y + T)], 0, M.RAIL, grey) for y in (-312, 300)] + [plain([(xc, -300), (xc + T, -300), (xc + T, 300), (xc, 300)], 0, M.LEG, wood)]
-             for i, x0, xc in ((0, 900, 1708), (1, 1720, 1720))}
-    for q in road:
-        q.letter = None
-    return road, ends, under, sides
-
-
-def loop_sits():
-    """How the loop is held, in three pictures (the team asked, 28 Dec): the boards go on from underneath, the loop drops in from the top."""
-    def moved(L, dz=0.0):
-        for q in L:
-            q.o = q.o + np.array([0, 0, dz])
-        return L
-    road, ends, under, sides = loop_layers()
-    for q in under[1:]:
-        q.letter = None
-    a = K.render(moved(loop_ghost(), 210) + road + ends + moved(under, -210), only=True, az=-118, el=26, width=1200)
-    road, ends, under, sides = loop_layers()
-    box_ = [road[0]] + sides[0] + moved(under[:1], -230)
-    R = np.diag([1.0, -1.0, -1.0])                         # the box turned upside down
-    for q in box_:
-        q.o, q.U, q.V, q.N = R @ q.o, R @ q.U, R @ q.V, R @ q.N
-    b = K.render(box_, only=True, az=-60, el=34, width=900)
-    road, ends, under, sides = loop_layers()
-    c = K.render(loop_ghost() + road + ends + sides[0] + sides[1], only=True, labels=False, az=-118, el=30, width=1000)
-    step = lambda n, im, text, w: f'<div style="width:{w}mm"><div style="display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:2mm"><b style="font:800 24pt/1 Inter Display,Inter">{n}</b><p style="font-size:12pt;line-height:1.35">{text}</p></div>{im}</div>'
-    tag = lambda y, t: f'<div style="position:absolute;right:0;top:{y}mm;width:62mm;font:650 12pt/1.3 Inter">{t}</div>'
-    return f"""{top("Loop", "how it is held", "hole 3")}<div style="position:relative">{img(a, 118).replace("margin:0 auto", "margin:0")}{tag(12, "<b>The loop</b><br>drops in from the TOP")}{tag(33, "<b>The road,</b> with its opening")}{tag(50, "<b>Two flat boards (8)</b><br>go on from UNDERNEATH<br>(yellow only to show them)")}</div>
-<div class="row" style="margin-top:7mm">{step(1, img(b, 82), "The box is <b>hollow and open underneath.</b> Pull the two boxes apart and turn one over. Lay board 8 over the opening, glue and screw. Do the other box too.", 88)}{step(2, img(c, 84), "Stand the boxes up and join them. The loop's base drops into the opening and <b>screws down into the boards.</b> Then the ring goes on.", 88)}</div>"""
+def support():
+    """Hole 3: the two stools under the loop, on one page: the marked photo, what to cut, how it goes together."""
+    photo = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(M.ROOT, "holes", "03-loop", "opening-photo-marked.jpg"), "rb").read()).decode()
+    grey = pale(paint.rgb("darkgrey"), 0.35)
+    road = [plain([(1050, -300), (1720, -300), (1720, -135), (1490, -135), (1490, 135), (1720, 135), (1720, 300), (1050, 300)], 153, 165, grey),
+            plain([(1720, -300), (2390, -300), (2390, 300), (1720, 300), (1720, 135), (1950, 135), (1950, -135), (1720, -135)], 153, 165, grey)]
+    up, down = loop_ghost(), stools()
+    for q in up:
+        q.o = q.o + np.array([0, 0, 190.0])
+    for q in down:
+        q.o = q.o + np.array([0, 0, -330.0])
+        q.rgb = pale(paint.rgb("yellow"), 0.25)
+    layers = K.render(up + road + down, only=True, az=-118, el=24, width=900)
+    one = stools(0)
+    for q in one:
+        q.o = q.o + np.array([0, 0, 90.0 if q.n == 8 else 0])
+        q.rgb = pale(paint.rgb("yellow"), 0.25)
+    step = lambda n, t: f'<div style="display:flex;gap:2.5mm;margin-bottom:2mm"><b style="font:800 18pt/1 Inter Display,Inter;width:6mm">{n}</b><p style="font-size:10.6pt;line-height:1.32">{t}</p></div>'
+    return f"""{top("Hole 3", "a support under the loop", "all in mm")}<div class="row"><div><img src="{photo}" style="width:92mm;display:block"><p class="cap">The two boxes, from above</p></div>
+<div style="width:84mm">{img(layers, 80)}<p class="cap" style="margin-bottom:2mm">Loop, road, two stools</p>{rows((8, 25, 26, 9))}</div></div>
+<div class="row" style="margin-top:1mm"><div style="width:104mm">{step(1, "<b>Saw the red off,</b> 12 deep, until the opening is 270 across: 165 left on each side.")}{step(2, "<b>Make two stools:</b> 8 on two 25s, a 26 between them. Glue, 4 × 40 screws, drilled first. Height in all: floor to the <b>underside</b> of the road. Plan 153, measure it.")}{step(3, "Stand the stools on the floor and <b>lower the boxes over them,</b> tight to the boards at the joint. Push the boxes shut. Three 4 × 20 screws down through the road into each side of 8.")}{step(4, "Strip 9 into each end, cut to the gap (about 37), so <b>460</b> stays open. Drop the loop's base in and screw it down into the stools.")}</div>
+<div style="width:72mm">{img(K.render(one, only=True, az=-62, el=26, width=700), 64)}<p class="cap">One stool: 330 × 270, 153 high</p></div></div>
+<div style="margin-top:1mm">{opening_section(4.6)}</div><p class="cap">Cut along the road. The weight goes straight to the floor</p>"""
 
 
 def left():
@@ -971,7 +983,7 @@ def left():
     T_ = [
         (1, "Skirt round the island: 7 boards, 6 braces", "Statue, ≈ 17 h. Not in any photo", "Blue mat, ≈ 170 × 170. 10 cm of 16 cm PVC pipe for under her", "–"),
         (2, "–", "3 fillers, ≈ 2 h, after a tyred wheel is measured", "4 tyres and 4 tubes. 4 bricks, 6 to 7 high", "Decide how the wheels are held upright (below). Humps, if you still want them"),
-        (3, "<b>Fix the loop's opening.</b> Cut the ball hole. Funnel boards, 2 taxis", "<b>Loop, ≈ 26 h</b>", "Pool noodle for the end, a strip of felt for the first taxi", "White road markings"),
+        (3, "<b>Widen the loop's opening, two stools under it.</b> Cut the ball hole. Funnel boards, 2 taxis", "<b>Loop, ≈ 26 h</b>", "Pool noodle for the end, a strip of felt for the first taxi", "White road markings"),
         (4, "Drill 6 pole holes, make 6 blocks", "Passengers ≈ 16 h, caps ≈ 1 h: in progress", "Foamboard: A1, 3 black, 3 white. Mounting tape. 20 mm aluminium tube, 2.6 m", "Cut and stick windows and doors; cut 6 poles, 41.5 each"),
         (5, "–", "–", "Felt for the ball tray", "Paint the numbers 1 to 6 and the sign"),
         (6, "Back panel, stop board", "<b>4 pipe stands, 4 wedges, ≈ 4.5 h:</b> the pipes can't be fixed without them", "Black felt 60 × 15, foam 1 cm thick", "Cut the 3 half pipes (<i>pipe-cuts.png</i>), fit, then 20 balls down each"),
@@ -982,10 +994,10 @@ def left():
     P = [f"""<h1>What's left</h1><p class="lead">From the team's photos and list of 28 Dec, checked against the final plan. Sizes in cm. Hours are test slices, not real prints.</p>
 <table class="team" style="margin-top:3mm"><tr><th style="width:9mm"></th><th style="width:21mm">Hole</th><th style="width:36mm">Wood (cut and paint)</th><th style="width:35mm">3D print</th><th style="width:40mm">Buy</th><th>Do ourselves</th></tr>{t}</table>
 """,
-         f"""{top("Next", "Tonight, and until Thursday")}<div class="row"><div style="flex:1"><div class="box warn" style="margin-top:0"><h3>Tonight</h3>{li("<b>Measure hole 3's opening across the road.</b> The photo says about 23. The loop needs 27. The fix is in the wood pack.",
+         f"""{top("Next", "Tonight, and until Thursday")}<div class="row"><div style="flex:1"><div class="box warn" style="margin-top:0"><h3>Tonight</h3>{li("<b>Hole 3's opening is about 23 across, and the loop needs 27.</b> The woodworker widens it and makes two stools to hold the loop: cut list, page 7.",
       "<b>Say which prints are finished.</b> If none are, the list above is ≈ 81 h, and one printer has under 70 h until doors open on Thursday at 5:30 pm. Pipe stands first, then the loop. A second printer would solve it.", tag="ul")}</div></div>
 <div style="flex:1"><div class="box" style="margin-top:0"><h3>Every hole</h3>{li("<b>13 cups:</b> one a hole, six on hole 5.", "Paint touch-ups (page 10 of the wood pack).", "20 test balls on each hole before anything loose gets fixed.", "Putters, balls, scorecards: nobody has reported buying them.", "A lorry, and the time you can get into The Yard: both still open on the status page.", tag="ul")}</div></div></div>
-<h3>An order that works (a proposal, not decided)</h3>{li("<b>Tonight:</b> measure hole 3. Pipe stands on the printer, then the loop.", "<b>Tue 29:</b> buy the wood, cups, tyres and rope. Drill and saw the standing boxes, cut the new wood, fit it dry, prime.", "<b>Wed 30:</b> paint, fix, touch up. Fit the pipes. Test every hole that's ready.", "<b>Thu 31:</b> last coat is dry. Rope, cups, signs, move, set up. Doors at 5:30 pm.")}
+<h3>An order that works (a proposal, not decided)</h3>{li("<b>Tonight:</b> pipe stands on the printer, then the loop.", "<b>Tue 29:</b> buy the wood, cups, tyres and rope. Drill and saw the standing boxes, cut the new wood, fit it dry, prime.", "<b>Wed 30:</b> paint, fix, touch up. Fit the pipes. Test every hole that's ready.", "<b>Thu 31:</b> last coat is dry. Rope, cups, signs, move, set up. Doors at 5:30 pm.")}
 <h3>Four things for the team to decide</h3>{li("<b>Hole 2's wheels.</b> A tyred wheel won't stand by itself. The proposal of 25 Dec was two small boards under each slot, 28 × 8. Not agreed, so they aren't in the wood pack; eight fit on its spare strip.", "<b>Hole 8's sign.</b> It's in the plan and nobody is making it. Foamboard would do.", "<b>Hole 6's back panel is a strip, not three holes.</b> A post between holes can trap a stray ball. The slot under it stays open and felt hides the pipes.", "<b>Hole 3's side boards were painted dark grey;</b> the plan said light. The wood pack keeps the funnel light grey, as planned. Say so if you want it dark to match.")}""",
          f"""{top("Buy", "One shopping list", "cm")}<table class="team">
 <tr><th style="width:33mm">What</th><th style="width:56mm">How much</th><th>Watch out for</th></tr>
@@ -1034,9 +1046,7 @@ def main():
     bad0 = write(short(get("--to", "our woodworker")), f"cut list · {ISSUE} · mm", "Mini golf: cut list", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Cut-List.pdf"))
     if not out:
         subprocess.run(["pdftoppm", "-r", "170", "-f", "6", "-l", "6", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "08-midnight-pinball", "middle-box")], check=True, stderr=subprocess.DEVNULL)
-        with tempfile.TemporaryDirectory() as td:
-            bad0 |= write([loop_sits()], f"hole 3 · {ISSUE}", "How the loop is held", os.path.join(td, "l.pdf"))
-            subprocess.run(["pdftoppm", "-r", "170", "-x", "0", "-y", "0", "-W", "1405", "-H", "1370", "-singlefile", "-png", os.path.join(td, "l.pdf"), os.path.join(M.ROOT, "holes", "03-loop", "how-the-loop-is-held")], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run(["pdftoppm", "-r", "170", "-f", "7", "-l", "7", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "03-loop", "how-the-loop-is-held")], check=True, stderr=subprocess.DEVNULL)
     bad = write(pages, f"new wood · {ISSUE} · mm", "Mini golf: new wood", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-New-Wood.pdf"))
     bad |= write(left(), f"what's left · {ISSUE} · cm", "Mini golf: what's left", os.path.join(out or os.path.join(M.ROOT, "docs"), "MiniGolf-Whats-Left.pdf"))
     sys.exit(bad | bad0)
