@@ -3,7 +3,7 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 4 pages, measurements only (team, 28 Dec)
+Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 5 pages, measurements only (team, 28 Dec)
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
@@ -852,6 +852,9 @@ def short(to):
     P.append(f"""{top("Where", "the pieces go", "all in mm")}<h3>Hole 7: towers and supports</h3><div class="row c"><div>{tower_front(11.2)}</div><div>{bridge_side(17.2)}</div></div>
 <h3>Hole 1: skirt</h3><div class="row c"><div>{island_top(20.5)}</div><div>{skirt_section()}<p class="cap">Top level with the wood. Measure all seven sides first</p></div></div>
 <h3>Hole 6: back panel and stop board</h3><div class="row c"><div>{panel_drawing(9.8)}<p class="cap">The end where the balls come out</p></div><div>{stop_drawing(12.4)}<p class="cap">11: top edge 5 below the box's sides</p></div></div>""")
+    P.append(f"""{top("Hole 8", "triangles and ramp", "all in mm")}<h3>Triangle × 4: 19 + 20 + 21</h3><div class="row c"><div>{wedge_top()}<p class="cap">From above</p></div><div style="width:84mm">{rows((19, 20, 21))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>200 along the rail, 100 out, 80 high.</b> 19 across the end of 20, lid 21 on top. Yellow.</p></div></div>
+<h3>Ramp × 1: 15 + 16 + 18</h3><div class="row c"><div>{img(K.render(ramp(80), only=True, az=-118, el=24, width=850), 88)}</div><div style="width:84mm">{rows((15, 16, 17, 18))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>600 long, 240 wide, 50 high.</b> Blue. 17 holds it to the deck.</p></div></div>
+<h3>Where they go, from above</h3>{pinball_plan()}<p class="cap">To the middle of each triangle, and to the start of the ramp. White circles: printed, not wood. Leave all of it loose</p>""")
     return P
 
 
