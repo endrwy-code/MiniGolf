@@ -625,3 +625,7 @@ A separate reviewer checked the physics, the parts, the cutting sheets, safety a
 **The team member:** "Boardwalk roll number 5, change the grey to the original wood color".
 
 **What changed:** the lane and ramp are bare plywood with clear varnish again, as first designed (9.3). The side boards and back board stay red. It suits the boardwalk name, and it plays the same: the odds were always worked out for varnished wood. Because the wood is on show, the better face goes up, with no pencil marks or filler. Screw heads will show on the ramp.
+
+## 28 Dec: scoring (answers log)
+
+**The team member:** your strokes = the strokes you need to sink the ball + the number of the hole. The higher the hole, the lower the number. This replaces the number alone. Ball off the course: restart, +1.
