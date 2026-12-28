@@ -5,6 +5,7 @@ Usage:  python3 tools/make_new_wood.py                                   needs m
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
 Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 6 pages, measurements only (team, 28 Dec)
         holes/08-midnight-pinball/middle-box.png               its last page as a picture: hole 8's middle box (team, 28 Dec)
+        holes/03-loop/how-the-loop-is-held.png                the boards under the loop, and how they get there
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
@@ -927,6 +928,44 @@ def middle():
 <p style="font-size:10.4pt;margin-top:2mm"><b>Measure an old box first</b> and match it: 800 inside, 265 high, floor 165 up. Screws 4 × 40, drilled first, with glue. 23 blue, 22 the same grey.</p>"""
 
 
+def loop_layers():
+    """Hole 3 near its joint, as layers: the road with its opening, the boards that go under it, the boxes' sides."""
+    grey, wood = pale(paint.rgb("darkgrey"), 0.35), pale(paint.rgb("wood"), 0.1)
+    road = [prism([(900, -300), (1720, -300), (1720, -135), (1450, -135), (1450, 135), (1720, 135), (1720, 300), (900, 300)], DECK - T, T, 0, grey),
+            prism([(1720, -300), (2540, -300), (2540, 300), (1720, 300), (1720, 135), (1990, 135), (1990, -135), (1720, -135)], DECK - T, T, 0, grey)]
+    ends = [plain([(1450, -135), (1490, -135), (1490, 135), (1450, 135)], DECK - T, DECK, paint.rgb("darkgrey")), plain([(1950, -135), (1990, -135), (1990, 135), (1950, 135)], DECK - T, DECK, paint.rgb("darkgrey"))]
+    under = [prism([(x, -165), (x + 290, -165), (x + 290, 165), (x, 165)], DECK - 2 * T, T, 8, paint.rgb("yellow")) for x in (1418, 1732)]
+    sides = {i: [plain([(x0, y), (x0 + 820, y), (x0 + 820, y + T), (x0, y + T)], 0, M.RAIL, grey) for y in (-312, 300)] + [plain([(xc, -300), (xc + T, -300), (xc + T, 300), (xc, 300)], 0, M.LEG, wood)]
+             for i, x0, xc in ((0, 900, 1708), (1, 1720, 1720))}
+    for q in road:
+        q.letter = None
+    return road, ends, under, sides
+
+
+def loop_sits():
+    """How the loop is held, in three pictures (the team asked, 28 Dec): the boards go on from underneath, the loop drops in from the top."""
+    def moved(L, dz=0.0):
+        for q in L:
+            q.o = q.o + np.array([0, 0, dz])
+        return L
+    road, ends, under, sides = loop_layers()
+    for q in under[1:]:
+        q.letter = None
+    a = K.render(moved(loop_ghost(), 210) + road + ends + moved(under, -210), only=True, az=-118, el=26, width=1200)
+    road, ends, under, sides = loop_layers()
+    box_ = [road[0]] + sides[0] + moved(under[:1], -230)
+    R = np.diag([1.0, -1.0, -1.0])                         # the box turned upside down
+    for q in box_:
+        q.o, q.U, q.V, q.N = R @ q.o, R @ q.U, R @ q.V, R @ q.N
+    b = K.render(box_, only=True, az=-60, el=34, width=900)
+    road, ends, under, sides = loop_layers()
+    c = K.render(loop_ghost() + road + ends + sides[0] + sides[1], only=True, labels=False, az=-118, el=30, width=1000)
+    step = lambda n, im, text, w: f'<div style="width:{w}mm"><div style="display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:2mm"><b style="font:800 24pt/1 Inter Display,Inter">{n}</b><p style="font-size:12pt;line-height:1.35">{text}</p></div>{im}</div>'
+    tag = lambda y, t: f'<div style="position:absolute;right:0;top:{y}mm;width:62mm;font:650 12pt/1.3 Inter">{t}</div>'
+    return f"""{top("Loop", "how it is held", "hole 3")}<div style="position:relative">{img(a, 118).replace("margin:0 auto", "margin:0")}{tag(12, "<b>The loop</b><br>drops in from the TOP")}{tag(33, "<b>The road,</b> with its opening")}{tag(50, "<b>Two flat boards (8)</b><br>go on from UNDERNEATH<br>(yellow only to show them)")}</div>
+<div class="row" style="margin-top:7mm">{step(1, img(b, 82), "The box is <b>hollow and open underneath.</b> Pull the two boxes apart and turn one over. Lay board 8 over the opening, glue and screw. Do the other box too.", 88)}{step(2, img(c, 84), "Stand the boxes up and join them. The loop's base drops into the opening and <b>screws down into the boards.</b> Then the ring goes on.", 88)}</div>"""
+
+
 def left():
     """The team's list, in cm."""
     T_ = [
@@ -995,6 +1034,9 @@ def main():
     bad0 = write(short(get("--to", "our woodworker")), f"cut list · {ISSUE} · mm", "Mini golf: cut list", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Cut-List.pdf"))
     if not out:
         subprocess.run(["pdftoppm", "-r", "170", "-f", "6", "-l", "6", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "08-midnight-pinball", "middle-box")], check=True, stderr=subprocess.DEVNULL)
+        with tempfile.TemporaryDirectory() as td:
+            bad0 |= write([loop_sits()], f"hole 3 · {ISSUE}", "How the loop is held", os.path.join(td, "l.pdf"))
+            subprocess.run(["pdftoppm", "-r", "170", "-x", "0", "-y", "0", "-W", "1405", "-H", "1370", "-singlefile", "-png", os.path.join(td, "l.pdf"), os.path.join(M.ROOT, "holes", "03-loop", "how-the-loop-is-held")], check=True, stderr=subprocess.DEVNULL)
     bad = write(pages, f"new wood · {ISSUE} · mm", "Mini golf: new wood", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-New-Wood.pdf"))
     bad |= write(left(), f"what's left · {ISSUE} · cm", "Mini golf: what's left", os.path.join(out or os.path.join(M.ROOT, "docs"), "MiniGolf-Whats-Left.pdf"))
     sys.exit(bad | bad0)
