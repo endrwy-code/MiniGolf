@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **28 Dec photo:** both boxes standing, road painted, notch cut, **but no cup hole shows.** If it's missing, cut it: 12 across, centre 18 from the far end wall and 13 from the player's right wall.
+>
 > **25 Dec, trying it in wood (team):** the loop as a plywood drum, 40.4 across inside, in place of the printed one. Manual: [`Hole-3-Loop-in-wood.pdf`](../../docs/wood-version/Hole-3-Loop-in-wood.pdf). It drops into the same notch. The printed loop stays as the spare until this one gets 15 of 20 balls round. **For either loop: put the tee 6 left of the middle,** straight in front of the way in; from the middle, a straight putt hits the funnel.
 >
 > **24 Dec: the carpenter cuts the taxis** (team, 23 Dec): four boards 30 × 10, straight cuts, glued in pairs. 20 pieces now, still 2 sheets ([in one picture](taxis.png); [plans, page 4](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)).

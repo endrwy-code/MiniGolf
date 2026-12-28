@@ -113,3 +113,13 @@ The subway car fixes both. The check is in `README.md`.
 **The team member:** the train looks flat; "let's go with either painting or printing".
 
 **What Claude did:** paint, because no print shop is needed over Christmas and every colour is already on the list. Windows, doors, stripe and front are drawn in the team copy and the 3D viewer (`train_paint` in `tools/make_skeleton_pack.py`). A taller front (70) is offered, not decided.
+
+## 28 Dec: foamboard windows and doors (answers log)
+
+**The team member:** thinking of A1 foamboard for the windows, doors and other train detail, cut out and stuck on. How many sheets, and is it possible?
+
+**Claude's answer:** yes. 104 pieces fit on 5 sheets (3 black, 2 white), worked out piece by piece in `tools/make_hole04_foam.py`. Better than masking and painting now: no drying time, crisp edges, and 5 mm of relief so the train looks less flat.
+- **The ball never meets it:** inside, every piece sits above the bench, 10 above the car's floor.
+- **Changed from the painted version:** the windows are one size (27.5 wide) so they pack three to a row, black instead of dark grey, and the front door is 13.5 wide, not 18.
+- **Risks:** shoes catching the outside door bottoms (tape all four edges, not just the middle); polystyrene foam burns (ask the venue with the other foam); solvent glue melts it.
+- **Not decided:** the taller front, 59.4 × 70, from a sixth sheet, with two battens behind the 28.5 that stands above the wall.

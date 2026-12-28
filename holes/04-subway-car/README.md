@@ -1,5 +1,9 @@
 # Hole 4: Subway Car (replaces Broadway; round 3)
 
+> **28 Dec, a proposal (team's idea, not final): windows and doors cut from A1 foamboard and stuck on, instead of painted.** 5 sheets, 5 mm: 3 black, 2 white ([where each piece goes and how to cut them](foamboard.png)). Buy 6: the spare white can be a taller front, 59.4 wide × 70 high. The blue stripe stays paint or tape. Stick with mounting tape, not solvent glue or spray (it melts the foam). Sizes follow the plans: measure the built walls first (41.5 outside, 15 above the bench).
+>
+> **28 Dec photo:** painted and standing. No pole holes show in the cup-end box; it needs two, 21 mm, at 250 and 290 from the tee wall, before the foamboard goes on.
+
 > **24 Dec: painted, not printed** (team, 23 Dec: either will do). Dark grey windows, white doors at 30, 120, 240 and 330 from the tee end, a blue stripe, and two yellow headlights on the front, all with masking tape. The wood is unchanged. **Open:** a taller front, 70 high, from hole 5's leftover sheet.
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-04.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): floor, walls and bench fronts; Tremont Blue (NP PB 1519 A): seats. **Assumed, to confirm:** the grey paint replaces the printed vinyl on the floor and walls.
