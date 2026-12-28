@@ -1,6 +1,6 @@
 # Hole 3: Loop
 
-> **28 Dec (team): the loop is 3D printed, not wood.** Funnel boards, taxis and the cup hole: [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 8. **Two stools under the loop (team, 28 Dec: "a wood support underneath"):** 33 × 27 and 15.3 high, standing on the floor, one each side of the joint; the loop's base sits on them, level with the road. The opening is ≈ 23 across and ≈ 53.4 along (measured off the team's photo from above, ± 0.5), so it's sawn to 27 across, and a strip at each end leaves 46 along. [One page, with the photo marked](how-the-loop-is-held.png).
+> **28 Dec (team): the loop is 3D printed, not wood.** Funnel boards, taxis and the cup hole: [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 7. **Two stools under the loop (team, 28 Dec: "a wood support underneath"):** 33 × 27 and 15.3 high, standing on the floor, one each side of the joint; the loop's base sits on them, level with the road. The opening is ≈ 23 across and ≈ 53.4 along (measured off the team's photo from above, ± 0.5), so it's sawn to 27 across, and a strip at each end leaves 46 along. [One page, with the photo marked](how-the-loop-is-held.png).
 >
 > **28 Dec photo:** both boxes standing, road painted, notch cut, **but no cup hole shows.** If it's missing, cut it: 12 across, centre 18 from the far end wall and 13 from the player's right wall.
 >

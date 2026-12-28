@@ -2,7 +2,7 @@
 
 > **28 Dec (team): it's too short, so a third box goes in the middle: 360 long inside, 362.4 outside (was 240 and 242.4).** The same box as the other two: deck 120 × 80, two side boards 120 × 26.5, three cross pieces 80 × 15.3, one 12 mm sheet. [How to make it](middle-box.png). The ramp moves to the middle of the new box (starts 150 from the tee end); the cylinders and triangles keep their places on the old boxes. Loose until a test. Drawings from before today show 242.
 >
-> **28 Dec (team): the ramp is wood, the eight cylinders are 3D printed.** Ramp (page 5) and four wedges (page 6): [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). It looks curved, but only its 3 mm top bends; the ribs are straight cuts. The sign isn't being made by anyone yet.
+> **28 Dec (team): the ramp is wood, the eight cylinders are 3D printed.** Ramp (page 4) and four wedges (page 5): [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). It looks curved, but only its 3 mm top bends; the ribs are straight cuts. The sign isn't being made by anyone yet.
 >
 > **25 Dec, trying it all in wood (team):** eight-sided timber bumpers 9 across, a ramp with two straight slopes, wedges from two boards and a lid, and a 3 mm plywood skyline. Manual: [`Hole-8-Pinball-in-wood.pdf`](../../docs/wood-version/Hole-8-Pinball-in-wood.pdf). No printing. Bumpers in red, yellow, blue and white, from the tins already on the list.
 >

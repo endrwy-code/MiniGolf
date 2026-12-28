@@ -6,7 +6,7 @@ Usage:  python3 tools/make_new_wood.py                                   needs m
 Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 7 pages, measurements only (team, 28 Dec)
         holes/08-midnight-pinball/middle-box.png               page 6 as a picture: hole 8's middle box (team, 28 Dec)
         holes/03-loop/how-the-loop-is-held.png                page 7 as a picture: the stools under the loop (team, 28 Dec)
-        for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 10 pages, for the team
+        for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 9 pages, for the team
         docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
 The loop and hole 8's cylinders are 3D printed, not wood (team, 28 Dec), so neither is here. Pieces are numbered, because the frames use letters.
@@ -27,15 +27,8 @@ import wood_parts as W               # noqa: E402
 G.UNIT, G.PLAIN = "mm", True
 ROOT = os.path.dirname(HERE)
 T, DECK, P8 = M.T, M.DECK, W.P8
-ISSUE = "28 Dec 2026, issue 3"
-TAN22 = math.tan(math.radians(22.5))
+ISSUE = "29 Dec 2026, issue 4"
 
-# ------------------------------------------------------------------ hole 1: the island's skirt
-SKIRT_H = 160                                              # the island's top is 165 up; the 5 left at the floor is for the mat and an uneven floor
-LONG, CORNER = 600.0, 300 * math.sqrt(2)                   # the island's sides
-LONG_OUT, CORNER_OUT = LONG + 2 * T * TAN22, CORNER + 2 * T * TAN22      # their outside faces, both ends sawn at 22.5 deg
-RAMP_OUT = CORNER - T + T * TAN22                          # beside the ramp: square at that end, 12 short, so it clears the ramp's side board
-BRACE = (170, 100)                                         # from the skirt back to the island's frame
 # ------------------------------------------------------------------ hole 3: the funnel, and the loop's opening
 MOUTH_X, MOUTH_Y = 1480.0, (120.0, 10.0)                   # the printed loop's way in: 240 before the joint, clear of its base, 10 to 120 left of the middle
 FUNNEL_X = 1050.0
@@ -49,11 +42,7 @@ JOINT = (23, 12)                                           # where the boards at
 # ------------------------------------------------------------------ hole 7
 SUPPORTS = (1000, 1600, 2200)                              # middles; the full-width cross pieces already stand at 600 and 1200 along the bridge
 
-PARTS = [  # number: hole, what, long, wide, how many, thickness, paint, note
-    (1, 1, "Skirt, long side", round(LONG_OUT), SKIRT_H, 3, 12, "brown", "both ends 22.5°"),
-    (2, 1, "Skirt, corner", round(CORNER_OUT), SKIRT_H, 2, 12, "brown", "both ends 22.5°"),
-    (3, 1, "Skirt, corner by the ramp", round(RAMP_OUT), SKIRT_H, 2, 12, "brown", "one end 22.5°"),
-    (4, 1, "Brace behind the skirt", *BRACE, 6, 12, None, ""),
+PARTS = [  # number: hole, what, long, wide, how many, thickness, paint, note. 1 to 4 were hole 1's skirt, dropped by the team on 29 Dec
     (5, 3, "Funnel board, left", 466, 100, 1, 12, "lightgrey", "one end tapered"),
     (6, 3, "Funnel board, right", 530, 100, 1, 12, "lightgrey", "one end tapered"),
     (7, 3, "Taxi half", 300, 100, 4, 12, "yellow", "taxi shape"),
@@ -90,22 +79,20 @@ GAP = 4                                                    # between pieces: a 3
 def layout():
     """Strips a table or track saw can rip, top to bottom: [(strip height, [(number, x, y, along x, along y)])]."""
     row = lambda x, y, *ps: [(n, x + sum(q[1] + GAP for q in ps[:i]), y, w, h) for i, (n, w, h) in enumerate(ps)]
-    a, b, c = BY[1][3], BY[2][3], BY[3][3]
     out, y = [], 0
 
     def strip(h, items):
         nonlocal y
         out.append((y, h, [(n, x, y + dy, w, q) for n, x, dy, w, q in items]))
         y += h + GAP
-    strip(160, row(0, 0, (1, a, 160), (1, a, 160), (1, a, 160), (2, b, 160)))
-    strip(160, row(0, 0, (2, b, 160), (3, c, 160), (3, c, 160), (14, 200, 153), (14, 200, 153), (14, 200, 153), (11, 210, 120), (21, 142, 142)))
+    x = 3 * 204 + 214 + 604 + 2 * 146
+    strip(153, row(0, 0, *[(14, 200, 153)] * 3, (11, 210, 120), (10, 600, 130), *[(21, 142, 142)] * 2) + row(x, 0, *[(19, 129, 68)] * 4) + row(x, 72, *[(20, 117, 68)] * 4))
     x = 2 * (TRAY[0] + GAP)
-    strip(292, row(0, 0, (8, *TRAY), (8, *TRAY)) + row(x, 0, *[(7, 300, 100)] * 4, (6, 530, 100)) + row(x, 104, (5, 466, 100), *[(4, *BRACE)] * 6) +
-          row(x, 208, (9, *STRIP), (9, *STRIP), (13, 200, 40), (13, 200, 40)) + row(x, 252, *[(13, 200, 40)] * 4))
+    strip(270, row(0, 0, (8, *TRAY), (8, *TRAY)) + row(x, 0, *[(7, 300, 100)] * 4, (6, 530, 100)) + row(x, 104, (5, 466, 100)) +
+          row(x + 470, 104, *[(9, *STRIP)] * 2, *[(13, 200, 40)] * 2) + row(x + 470, 148, *[(13, 200, 40)] * 4))
     for n in (3, 3, 2):
         strip(M.LEG_W, row(0, 0, *[(12, M.LEG_L, M.LEG_W)] * n))
     strip(47, row(0, 0, *[(15, 560, 47)] * 3, *[(16, 102, 30)] * 4, *[(17, 100, 30)] * 2))
-    strip(142, row(0, 0, (10, 600, 130)) + row(604, 0, *[(19, 129, 68)] * 4) + row(604, 72, *[(20, 117, 68)] * 4) + row(604 + 4 * 133, 0, (21, 142, 142)))
     return out, 1220 - y
 
 
@@ -155,30 +142,6 @@ def col(n):
     return paint.rgb(BY[n][7] or "wood")
 
 
-OCT = [(2250, -300), (2550, -600), (3150, -600), (3450, -300), (3450, 300), (3150, 600), (2550, 600), (2250, 300)]
-
-
-def skirt(push=0.0):
-    out = []
-    for i, (a, b) in enumerate(zip(OCT, OCT[1:])):
-        a, b = np.array(a, float), np.array(b, float)
-        L = np.linalg.norm(b - a)
-        d = (b - a) / L
-        o = np.array([d[1], -d[0]])                        # outwards
-        n = 1 if abs(L - LONG) < 1 else 3 if i in (0, 6) else 2
-        s0, s1, u0, u1 = 0.0, L, -T * TAN22, L + T * TAN22 # inside face, outside face
-        if i == 0:
-            s0 = u0 = T
-        if i == 6:
-            s1 = u1 = L - T
-        assert abs((u1 - u0) - BY[n][3]) < 0.6, (n, u1 - u0)
-        out.append(prism([a + d * s0, a + d * s1, a + d * u1 + o * T, a + d * u0 + o * T] + o * push, 5, SKIRT_H, n, col(n)))
-    for x in (2700, 3000):
-        out += [upright(x, -600 - push * 0.5, x, -430 - push * 0.5, T, 50, 100, 4), upright(x, 430 + push * 0.5, x, 600 + push * 0.5, T, 50, 100, 4)]
-    out += [upright(3280 + push * 0.5, y, 3450 + push * 0.5, y, T, 50, 100, 4) for y in (-160, 150)]
-    return out
-
-
 def funnel():
     out, size = [], []
     for n, y0, y1, s in ((5, 300, MOUTH_Y[0], 1), (6, -300, MOUTH_Y[1], -1)):
@@ -199,8 +162,6 @@ def new_pieces(h):
         s = K.of_piece(p, rgb=col(n))
         s.letter, s.n = str(n), n
         return s
-    if h == 1:
-        return skirt()
     if h == 3:
         S = funnel()[0]
         S += [board(p, 7) for p in M.HOLES[3]() if p.kind == "Taxi half"]
@@ -281,7 +242,7 @@ def check():
         for b in R[i + 1:]:
             assert a[1] >= b[3] + 3.9 or b[1] >= a[3] + 3.9 or a[2] >= b[4] + 3.9 or b[2] >= a[4] + 3.9, ("too close on the sheet", a, b)
     assert spare > 150
-    for h in (1, 3, 6, 7, 8):                              # nothing new bumps into the frame, or into another new piece
+    for h in (3, 6, 7, 8):                              # nothing new bumps into the frame, or into another new piece
         frame = [K.of_piece(p) for p in built(h)]
         if h == 3:                                         # the opening as it will be, and no cross pieces beside it (photo)
             for p, s in zip(built(3), frame):
@@ -303,7 +264,7 @@ def check():
     size = lambda L: sorted((max(p), min(p)) for p in L)
     assert size([(p.L, p.W) for p in W.frame8() if p.box == "Middle box"]) == size([(a[3], a[4]) for a in MID_SHEET if a[0] < 25]) and not M.check(8, W.frame8())
     count = {}
-    for h in (1, 3, 6, 7, 8):
+    for h in (3, 6, 7, 8):
         for s in new_pieces(h):
             count[s.n] = count.get(s.n, 0) + 1
     want = {p[0]: p[5] * (2 if p[0] == 21 else 1) for p in PARTS + STOOL}
@@ -405,62 +366,6 @@ def thin_drawing():
     d.dim(0, 612, 240, 612, "240", off=4)
     d.dim(0, 0, 0, 612, "612", off=0.01) if False else None
     d.dim(488, 612, 488, 0, "612", off=2)
-    return d.svg()
-
-
-def bevel_drawing():
-    """Two skirt boards meeting at a corner, from above."""
-    d = G.Dr(-78, -46, 78, 34, 1.9)
-    for s in (1, -1):
-        a = math.radians(22.5)
-        u, o = np.array([s * math.cos(a), -math.sin(a)]), np.array([s * math.sin(a), math.cos(a)])
-        P = [np.zeros(2), u * 66, u * 66 + o * T, u * (-T * TAN22) + o * T]
-        d.poly([tuple(q) for q in P], fill=fillc(1))
-        d.poly([tuple(-o * 1.0), tuple(u * 66 - o * 1.0)], line="#8a6d3b", w=0.8, close=False)
-    d.text(0, 25, "22.5° each", 3.4, True, col="#b3261e")
-    d.text(0, -24, "island", 3.2, col="#8a6d3b")
-    return d.svg()
-
-
-def skirt_section():
-    """The island's edge cut across: deck, skirt, brace, frame."""
-    d = G.Dr(-92, -40, 300, 205, 5.7)
-    d.poly([(-90, 0), (298, 0)], line="#1d2126", w=0.5, close=False)
-    d.rect(0, 153, 290, 12, fill="#e8dcc8")
-    d.rect(0, 165, 290, 14, fill="#a9cf97", w=0.2)
-    d.rect(170, 0, 12, 153, fill="#e8dcc8")
-    d.rect(-12, 5, 12, 160, fill=fillc(1, 0.3))
-    d.rect(0, 50, 170, 100, fill=fillc(4))
-    d.text(85, 100, "4", 6, True)
-    d.text(-34, 70, "1 2 3", 3.8, True, turn=-90)
-    d.text(240, 194, "grass", 3, col="#4F8737")
-    d.text(236, 142, "island top", 3, col="#8a6d3b")
-    d.text(196, 60, "frame", 3, col="#8a6d3b", at="start")
-    d.dim(-12, 5, -12, 165, "160", off=10)
-    d.dim(0, 50, 170, 50, "170", off=-3.2)
-    for x, z in ((-12, 159), (-12, 120), (-12, 80)):
-        d.poly([(x - 4, z), (x + 34, z)], line="#b3261e", w=0.5, close=False)
-    d.text(-14, -22, "gap 5", 2.9, True, col="#1b5fa8")
-    return d.svg()
-
-
-def island_top(k=18.0):
-    d = G.Dr(2130, -700, 3560, 640, k)
-    d.poly([(2250, -312), (2150, -312), (2150, 312), (2250, 312)], fill="#eee7de", w=0.25)
-    d.text(2200, 0, "ramp", 3.2, turn=-90, col="#8a6d3b")
-    d.poly(OCT, fill="#e6f0e0", w=0.25)
-    d.rect(2420, -430, 860, 860, fill="none", line="#8a6d3b", w=0.3, dash="1.4 1")
-    for s in skirt():
-        d.poly([tuple(q) for q in s.outline], fill=fillc(s.n, 0.15), w=0.25)
-    for (a, b), n in zip(zip(OCT, OCT[1:]), (3, 1, 2, 1, 2, 1, 3)):
-        a, b = np.array(a, float), np.array(b, float)
-        v = (b - a) / np.linalg.norm(b - a)
-        m = (a + b) / 2 + np.array([-v[1], v[0]]) * (62 if n == 1 else 52)
-        d.circle(*m, 42, fill="#fff", w=0.3)
-        d.text(*m, str(n), 3.8, True)
-    d.text(2850, -120, "frame under the grass", 2.9, col="#8a6d3b")
-    d.dim(2550, -612, 3150, -612, "600", off=-3.5)
-    d.dim(3452, -300, 3152, -600, "424", off=3.5) if False else d.dim(3150, -612, 3462, -300, "424", off=-3.5)
     return d.svg()
 
 
@@ -765,25 +670,25 @@ def top(n, name, right=""):
 def pack(to):
     n12 = sum(p[5] for p in PARTS if p[6] == 12)
     P = []
-    over = [(7, "Two red towers, three supports under the bridge", 3), (1, "A skirt from the island's edge down to the floor", 4), (8, "The ramp, and four yellow wedges", "5, 6"),
-            (3, "Funnel boards, two taxis, stools under the loop", "7, 8"), (6, "The back panel over the pipes, and a stop board", 9)]
+    over = [(7, "Two red towers, three supports under the bridge", 3), (8, "The ramp, and four yellow wedges", "4, 5"),
+            (3, "Funnel boards, two taxis, stools under the loop", "6, 7"), (6, "The back panel over the pipes, and a stop board", 8)]
     body = "".join(f'<tr><td class="l">{h}</td><td><b>{HOLE[h]}</b><br>{w}</td><td class="n">{sum(p[5] for p in PARTS if p[1] == h)}</td><td>'
                    + "<br>".join(f"{sw(c)}{paint.PAINT[c][0]}" for c in dict.fromkeys(p[7] for p in PARTS if p[1] == h and p[7])) + f'</td><td class="n">{pg}</td></tr>' for h, w, pg in over)
-    P.append(f"""<h1>New wood: the last pieces</h1><p class="lead">For {to}, to cut and paint. <b>All sizes are in mm.</b> The standing boxes only get a few holes and cuts, on pages 3, 6, 7 and 8.</p>
-<div class="wood"><div style="background:#f6ead0">12 mm plywood<b>1 sheet</b>2440 × 1220</div><div style="background:#dbe8f6">3 mm plywood, bends easily<b>1 piece</b>at least 490 × 620</div><div>Solid wood, any offcut<b>6 blocks</b>about 90 × 90 × 70 (page 6)</div></div>
-<table><tr><th></th><th>Hole</th><th>Pieces</th><th>Paint</th><th>Page</th></tr>{body}<tr><td class="l">4</td><td><b>{HOLE[4]}</b><br>Holes to drill for the six poles</td><td></td><td></td><td class="n">6</td></tr></table>
+    P.append(f"""<h1>New wood: the last pieces</h1><p class="lead">For {to}, to cut and paint. <b>All sizes are in mm.</b> The standing boxes only get a few holes and cuts, on pages 3, 5, 6 and 7.</p>
+<div class="wood"><div style="background:#f6ead0">12 mm plywood<b>1 sheet</b>2440 × 1220</div><div style="background:#dbe8f6">3 mm plywood, bends easily<b>1 piece</b>at least 490 × 620</div><div>Solid wood, any offcut<b>6 blocks</b>about 90 × 90 × 70 (page 5)</div></div>
+<table><tr><th></th><th>Hole</th><th>Pieces</th><th>Paint</th><th>Page</th></tr>{body}<tr><td class="l">4</td><td><b>{HOLE[4]}</b><br>Holes to drill for the six poles</td><td></td><td></td><td class="n">5</td></tr></table>
 <div class="row" style="margin-top:4mm"><div style="flex:1.25"><h3>Do it in this order</h3>{li("<b>Measure the real boxes first.</b> These sizes come from the plan. Where a page says <i>measure</i>, trust the box, not the paper.",
- "<b>Drill and saw the standing boxes</b> (pages 3, 6, 7 and 8) before any more paint goes on.", "<b>Cut</b> (page 2). Pencil the number on every piece.", "<b>Fit everything dry,</b> no glue.", "<b>Glue</b> what is made of two or more pieces: tower legs, taxis, ramp, wedges.", "<b>Sand, prime, paint</b> (page 10), then fix it on.")}</div>
+ "<b>Drill and saw the standing boxes</b> (pages 3, 5, 6 and 7) before any more paint goes on.", "<b>Cut</b> (page 2). Pencil the number on every piece: they start at 5.", "<b>Fit everything dry,</b> no glue.", "<b>Glue</b> what is made of two or more pieces: tower legs, taxis, ramp, wedges.", "<b>Sand, prime, paint</b> (page 9), then fix it on.")}</div>
 <div style="flex:1"><div class="box" style="margin-top:0"><h3>Already cut some of these?</h3><p>They were on the 24 Dec sheets too. If you have them, don't cut them again:</p><p>Hole 3: <b>G</b> is 7 here.<br>Hole 6: <b>S</b> is 10, <b>V</b> is 11.<br>Hole 7: <b>L</b> is 12, <b>N</b> is 13, <b>P</b> is 14.</p></div></div></div>
-<p style="margin-top:3.5mm"><b>Fixings, about:</b> screws 4 × 20 (20), 4 × 30 (50), 4 × 40 (30), 4 × 50 (40), small nails for the ramp, one small angle bracket, wood glue, filler, primer.</p>
+<p style="margin-top:3.5mm"><b>Fixings, about:</b> screws 4 × 20 (20), 4 × 30 (20), 4 × 40 (30), 4 × 50 (40), small nails for the ramp, one small angle bracket, wood glue, filler, primer.</p>
 <p style="margin-top:2mm"><b>Hole 8's new middle box</b> has its own 12 mm sheet: page 6 of the cut list. Hole 3's stool legs (25, 26) come off it too.</p>
 <p style="margin-top:2mm"><b>Not in here:</b> the loop, hole 8's eight round cylinders, the statue and the train's passengers. Those are 3D printed.</p>""")
 
     half = [p[0] for p in PARTS]
     P.append(f"""{top("Cut", "One sheet of 12 mm", f"{n12} pieces<br>allows 4 between pieces")}{sheet_drawing()}
 <p class="cap">Blue numbers: rip these strips first, from the top. The colour is the paint it gets.</p>
-{li("<b>160 and 60:</b> cut across. Trim 14 to 153, 11 to 120, 21 to 142.", "<b>292:</b> cut the two 8s off first, trim to 270. Rip the rest into 100, 100, 40 and 40, then cut across.", "<b>47:</b> cut the three 15s off. Rip the end to 30 <b>while it is still one long piece,</b> then cut 16 and 17 off it.", "<b>142:</b> cut 10 and 21 off, trim 10 to 130. Rip the rest into 68 and 68, then cut across.", tag="ul")}
-<div class="row" style="margin-top:3mm;gap:5mm"><div style="flex:1">{rows(half[:10])}</div><div style="flex:1">{rows(half[10:])}</div></div>""")
+{li("<b>153:</b> cut 14, 11, 10 and 21 off. Trim 11 to 120, 10 to 130, 21 to 142. Rip the rest into 68 and 68, then cut 19 and 20.", "<b>270:</b> cut the two 8s off first. Rip the rest into 100 and 100. Cut 5 off the second one, rip what's left into 40 and 40, then cut across.", "<b>60:</b> cut across.", "<b>47:</b> cut the three 15s off. Rip the end to 30 <b>while it is still one long piece,</b> then cut 16 and 17 off it.", tag="ul")}
+<div class="row" style="margin-top:3mm;gap:5mm"><div style="flex:1">{rows(half[:9])}</div><div style="flex:1">{rows(half[9:])}</div></div>""")
 
     P.append(f"""{top(7, "The red towers and supports", "Bridge")}<div class="row c"><div>{img(picture(7, boxes=("Bridge box",), tag=lambda s: s.n == 14 or s.o[2] > 500 or (s.n == 12 and s.o[1] < -110), az=-122, el=22, width=850), 90)}</div><div style="width:66mm">{rows((12, 13, 14))}</div></div>
 <div class="row" style="margin-top:2mm"><div style="flex:0 0 auto">{tower_front()}<p class="cap">One tower, from the front</p></div><div style="flex:1">
@@ -793,14 +698,6 @@ def pack(to):
     "Three bars 13 between each pair of legs: glue, and two 4 × 50 screws through the leg into each end, or it can turn. <b>Drill every screw first:</b> thin edges split.", "For the rope, before painting: four 10 mm holes down through the bridge, 50 from each end and 15 from each edge.")}
 <p style="margin-top:2mm"><b>Paint red:</b> 12, 13, 14 and the bridge's two long edges. The top of the bridge stays grey. The rope goes on after the paint: that's ours.</p></div></div>
 <div style="height:2.5mm"></div>{bridge_side()}<p class="cap">From the side. Blue is there already, red is new.</p>""")
-
-    P.append(f"""{top(1, "A skirt round the island", "Statue of Liberty")}<div class="row c"><div>{img(picture(1, new=skirt(90), boxes=("Island", "Ramp"), az=-58, el=32, width=850), 92)}</div><div style="width:66mm">{rows((1, 2, 3, 4))}</div></div>
-<div class="row" style="margin-top:3mm"><div>{island_top()}<p class="cap">From above. No board on the ramp's side.</p></div><div style="flex:1"><h3>The corners</h3>{bevel_drawing()}<p class="cap">From above. The size in the list is the <b>outside</b> face, the long one.</p></div></div>
-<div class="row" style="margin-top:3mm"><div>{skirt_section()}<p class="cap">The island's edge, cut across</p></div><div style="flex:1">
-{li("<b>Measure the seven sides of the island first</b> (plan: 600 and 424). Outside faces are 10 longer than that; the two by the ramp, 7 shorter.",
-    "<b>Braces first,</b> with the island on its side: once the skirt is on you can't reach them. Two braces 4 for each long side, about 150 in from its ends, glued and screwed to the frame, reaching to the island's edge. Glue a scrap 28 thick on the frame's four corners, for the corner boards to rest on.",
-    "Saw the skirt's ends at 22.5°. On 3, the end by the ramp is square and stops 12 before the corner.", "Skirt on: top edge <b>level with the wood, not the grass.</b> It must not stick up, balls roll off here. 4 × 30 screws, drilled first: every 150 into the island's edge, <b>6 down from the top,</b> and two into each brace.",
-    "Fill the corners and the screw heads, sand, paint brown.")}</div></div>""")
 
     P.append(f"""{top(8, "The ramp", "Midnight Pinball")}<div class="row c"><div>{img(K.render(ramp(80), only=True, az=-118, el=24, width=950), 104)}</div><div style="width:72mm">{rows((15, 16, 17, 18))}</div></div>
 <div class="box" style="background:#eef4fb;border-color:#1b5fa8"><h3>It looks curved, but nothing special is needed</h3><p>Ordinary <b>3 mm plywood</b> bends over this by hand: no steam, no soaking, no saw slots. The one rule is the <b>grain runs across the ramp,</b> the short way. The ribs are all straight cuts.</p></div>
@@ -834,7 +731,7 @@ def pack(to):
             by.setdefault(p[7], []).append(p)
     order = ("red", "brown", "blue", "yellow", "lightgrey", "darkgrey")
     new = "".join(f'<tr><td class="s">{paint_name(c)}</td><td>' + "; ".join(f"hole {h}: <b>{', '.join(str(p[0]) for p in by[c] if p[1] == h)}</b>" for h in dict.fromkeys(p[1] for p in by[c])) + "</td></tr>" for c in order)
-    touch = [(1, "brown", "The black edge of the island goes behind the new skirt. Nothing else seen."), (2, "brown", "Top edges of the side boards: chipped to bare wood all along."),
+    touch = [(1, "brown", "No skirt round the island any more, so its black edge and the frame under it show: brown."), (2, "brown", "Top edges of the side boards: chipped to bare wood all along."),
              (3, "darkgrey", "Top edges of the boards, bare spots at the tee end, the joint, the edges of the opening. The side boards are dark grey too, not the plan's light grey: match what's there."),
              (4, "lightgrey", "Outside walls are streaky; top edges chipped. Blue benches: the line against the grey is wavy, so mask it with tape."),
              (5, "red", "Fill the cracks, sand, touch in the pencil marks, one more coat (red, and light grey on the ramp)."),
@@ -842,26 +739,11 @@ def pack(to):
              (7, "blue", "Outside boards are patchy: one more coat. The bridge's edges turn red."),
              (8, "blue", "Joint between the two boxes: bare wood and a small step. Fill it, sand it level, light grey. Dark marks near the hole: light grey.")]
     P.append(f"""{top("Paint", "New pieces, then touch-ups", "Nippon Paint")}<h3>1. The new pieces</h3><table>{new}</table>
-<p style="margin-top:2mm">Sand, prime, two coats, all faces and edges that show. Red and yellow may need a third. <b>4, 8, 16, 17, 25 and 26 stay bare.</b> Glue before you paint: glue doesn't hold on paint.</p>
+<p style="margin-top:2mm">Sand, prime, two coats, all faces and edges that show. Red and yellow may need a third. <b>8, 16, 17, 25 and 26 stay bare.</b> Glue before you paint: glue doesn't hold on paint.</p>
 <h3>2. Touch-ups on the standing boxes</h3><p>Seen in the photos of 28 Dec, so look at the rest too.</p>
 <table>{"".join(f'<tr><td class="l">{h}</td><td style="width:34mm"><b>{HOLE[h]}</b></td><td>{sw(c)}{s}</td></tr>' for h, c, s in touch)}</table>
 <div class="box"><h3>Before anyone plays on it</h3><p>Let the last coat dry overnight. Run a hand along every edge a player leans on: no splinters, no screw points, no raised heads on the floors.</p></div>""")
     return P, "for our woodworker"
-
-
-def skirt_drawing():
-    """The three skirt boards from above: the long face is the outside one."""
-    d = G.Dr(-46, -28, 690, 188, 4.05)
-    e = T * TAN22
-    for y, n, L, square in ((140, 1, LONG_OUT, False), (70, 2, CORNER_OUT, False), (0, 3, RAMP_OUT, True)):
-        top_ = L if square else L - e
-        d.poly([(0, y), (L, y), (top_, y + T), (e, y + T)], fill=fillc(n, 0.15))
-        d.dim(0, y, L, y, f"{L:.0f}", off=-3.4)
-        d.dim(e, y + T, top_, y + T, f"{top_ - e:.0f}", off=3.4)
-        d.text(L + 46, y + 5, str(n), 4.8, True, at="start")
-        d.text(-6, y + 5, "22.5°", 2.7, True, at="end", col="#b3261e")
-        d.text(L, y + 5, "90°" if square else "22.5°", 2.7, True, at="start", col="#b3261e", dx=1)
-    return d.svg()
 
 
 def lid_drawing():
@@ -882,9 +764,8 @@ def short(to):
                  f'<td>{name[c]}</td><td>{"grain along the 240" if n == 18 else note}</td></tr>')
     P = [f"""{top("Cut list", "", f"for {to}<br>all in mm")}<table class="cut"><tr><th>No.</th><th>Piece</th><th>Hole</th><th>Length</th><th>Width</th><th>Thick</th><th>Qty</th><th>Paint</th><th>Shape</th></tr>{line}</table>
 <p style="margin:2.5mm 0 1mm;font-size:10.5pt"><b>Material:</b> 12 mm plywood, 1 sheet 2440 × 1220. 3 mm plywood, 490 × 620. Solid wood, 6 blocks 90 × 90 × 70 with a 21 hole through the 70. <b>Pages 6 and 7 need one more 12 mm sheet.</b></p>{sheet_drawing()}
-<p class="cap" style="margin-top:0">12 mm sheet. Blue: rip widths. 4 between pieces.</p>"""]
-    P.append(f"""{top("Shapes", "", "all in mm")}<div class="row"><div><h3>1, 2, 3: skirt, from above. 160 high</h3>{skirt_drawing()}<p class="cap">Long face outside</p></div></div>
-<h3>5, 6: funnel</h3>{funnel_drawing()}
+<p class="cap" style="margin-top:0">12 mm sheet. Blue: rip widths. 4 between pieces. Numbers start at 5: 1 to 4 were dropped.</p>"""]
+    P.append(f"""{top("Shapes", "", "all in mm")}<h3>5, 6: funnel</h3>{funnel_drawing()}
 <div class="row"><div><h3>7: taxi half</h3>{taxi_drawing()}</div><div><h3>21: one cut, two lids</h3>{lid_drawing()}</div></div>
 <h3>15: ramp rib</h3>{G.rib_drawing()}<p class="cap">Straight cuts. Dashed corners planed off: 34 each way</p>
 <p style="margin-top:2mm">All other pieces are plain rectangles.</p>""")
@@ -893,7 +774,6 @@ def short(to):
 <h3>Hole 4: six ⌀ 21</h3>{poles_drawing()[0]}<p class="cap">From the inside of the tee end wall, and from the middle, left and right as you play. One solid block under each</p>
 <h3>Hole 7: four ⌀ 10 in the bridge</h3><p style="font-size:11pt">50 from each end, 15 from each edge.</p>""")
     P.append(f"""{top("Where", "the pieces go", "all in mm")}<h3>Hole 7: towers and supports</h3><div class="row c"><div>{tower_front(11.2)}</div><div>{bridge_side(17.2)}</div></div>
-<h3>Hole 1: skirt</h3><div class="row c"><div>{island_top(20.5)}</div><div>{skirt_section()}<p class="cap">Top level with the wood. Measure all seven sides first</p></div></div>
 <h3>Hole 6: back panel and stop board</h3><div class="row c"><div>{panel_drawing(9.8)}<p class="cap">The end where the balls come out</p></div><div>{stop_drawing(12.4)}<p class="cap">11: top edge 5 below the box's sides</p></div></div>""")
     P.append(f"""{top("Hole 8", "triangles and ramp", "all in mm")}<h3>Triangle × 4: 19 + 20 + 21</h3><div class="row c"><div>{wedge_top()}<p class="cap">From above</p></div><div style="width:84mm">{rows((19, 20, 21))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>200 along the rail, 100 out, 80 high.</b> 19 across the end of 20, lid 21 on top. Yellow.</p></div></div>
 <h3>Ramp × 1: 15 + 16 + 18</h3><div class="row c"><div>{img(K.render(ramp(80), only=True, az=-118, el=24, width=850), 88)}</div><div style="width:84mm">{rows((15, 16, 17, 18))}<p style="margin-top:2mm;font-size:11pt">Finished: <b>600 long, 240 wide, 50 high.</b> Blue. 17 holds it to the deck.</p></div></div>
@@ -981,7 +861,7 @@ def support():
 def left():
     """The team's list, in cm."""
     T_ = [
-        (1, "Skirt round the island: 7 boards, 6 braces", "Statue, ≈ 17 h. Not in any photo", "Blue mat, ≈ 170 × 170. 10 cm of 16 cm PVC pipe for under her", "–"),
+        (1, "–", "Statue, ≈ 17 h. Not in any photo", "Blue mat, ≈ 170 × 170. 10 cm of 16 cm PVC pipe for under her", "–"),
         (2, "–", "3 fillers, ≈ 2 h, after a tyred wheel is measured", "4 tyres and 4 tubes. 4 bricks, 6 to 7 high", "Decide how the wheels are held upright (below). Humps, if you still want them"),
         (3, "<b>Widen the loop's opening, two stools under it.</b> Cut the ball hole. Funnel boards, 2 taxis", "<b>Loop, ≈ 26 h</b>", "Pool noodle for the end, a strip of felt for the first taxi", "White road markings"),
         (4, "Drill 6 pole holes, make 6 blocks", "Passengers ≈ 16 h, caps ≈ 1 h: in progress", "Foamboard: A1, 3 black, 3 white. Mounting tape. 20 mm aluminium tube, 2.6 m", "Cut and stick windows and doors; cut 6 poles, 41.5 each"),
@@ -996,7 +876,7 @@ def left():
 """,
          f"""{top("Next", "Tonight, and until Thursday")}<div class="row"><div style="flex:1"><div class="box warn" style="margin-top:0"><h3>Tonight</h3>{li("<b>Hole 3's opening is about 23 across, and the loop needs 27.</b> The woodworker widens it and makes two stools to hold the loop: cut list, page 7.",
       "<b>Say which prints are finished.</b> If none are, the list above is ≈ 81 h, and one printer has under 70 h until doors open on Thursday at 5:30 pm. Pipe stands first, then the loop. A second printer would solve it.", tag="ul")}</div></div>
-<div style="flex:1"><div class="box" style="margin-top:0"><h3>Every hole</h3>{li("<b>13 cups:</b> one a hole, six on hole 5.", "Paint touch-ups (page 10 of the wood pack).", "20 test balls on each hole before anything loose gets fixed.", "Putters, balls, scorecards: nobody has reported buying them.", "A lorry, and the time you can get into The Yard: both still open on the status page.", tag="ul")}</div></div></div>
+<div style="flex:1"><div class="box" style="margin-top:0"><h3>Every hole</h3>{li("<b>13 cups:</b> one a hole, six on hole 5.", "Paint touch-ups (page 9 of the wood pack).", "20 test balls on each hole before anything loose gets fixed.", "Putters, balls, scorecards: nobody has reported buying them.", "A lorry, and the time you can get into The Yard: both still open on the status page.", tag="ul")}</div></div></div>
 <h3>An order that works (a proposal, not decided)</h3>{li("<b>Tonight:</b> pipe stands on the printer, then the loop.", "<b>Tue 29:</b> buy the wood, cups, tyres and rope. Drill and saw the standing boxes, cut the new wood, fit it dry, prime.", "<b>Wed 30:</b> paint, fix, touch up. Fit the pipes. Test every hole that's ready.", "<b>Thu 31:</b> last coat is dry. Rope, cups, signs, move, set up. Doors at 5:30 pm.")}
 <h3>Four things for the team to decide</h3>{li("<b>Hole 2's wheels.</b> A tyred wheel won't stand by itself. The proposal of 25 Dec was two small boards under each slot, 28 × 8. Not agreed, so they aren't in the wood pack; eight fit on its spare strip.", "<b>Hole 8's sign.</b> It's in the plan and nobody is making it. Foamboard would do.", "<b>Hole 6's back panel is a strip, not three holes.</b> A post between holes can trap a stray ball. The slot under it stays open and felt hides the pipes.", "<b>Hole 3's side boards were painted dark grey;</b> the plan said light. The wood pack keeps the funnel light grey, as planned. Say so if you want it dark to match.")}""",
          f"""{top("Buy", "One shopping list", "cm")}<table class="team">
@@ -1010,7 +890,7 @@ def left():
 <tr><td><b>Foamboard, hole 4</b></td><td>A1, 5 mm: 3 black, 3 white</td><td>Measure the real walls before cutting. Mounting tape, not spray glue: it melts the foam</td></tr>
 <tr><td><b>Aluminium tube, hole 4</b></td><td>20 mm across, 2.6 m</td><td>Six poles, 41.5 each</td></tr>
 <tr><td><b>Hole 6</b></td><td>Black felt 60 × 15; foam 1 thick, 21 × 12</td><td></td></tr>
-<tr><td><b>Hole 1</b></td><td>Blue mat ≈ 170 × 170; 10 of 16 cm PVC pipe</td><td>Wait for the skirt before cutting the mat</td></tr>
+<tr><td><b>Hole 1</b></td><td>Blue mat ≈ 170 × 170; 10 of 16 cm PVC pipe</td><td>No skirt any more, so the mat can be cut now</td></tr>
 <tr><td><b>Holes 3 and 5</b></td><td>1 pool noodle; dark felt, 30 × 10 and 80 × 13</td><td>The noodle stops the ball at hole 3's end; the felt goes on the first taxi and in hole 5's ball tray</td></tr>
 <tr><td><b>For the printed parts</b></td><td>9 sets of M4 × 20 bolts, nuts and washers; 8 mm dowel, 30 long; 5-minute epoxy; superglue</td><td>The bolts are the loop's. The rest is for the statue and the seated passengers</td></tr>
 <tr><td><b>Joining the boxes</b></td><td>About 30 flat steel plates, 10 long; 1.2 screws</td><td>Skip if they're joined already</td></tr>

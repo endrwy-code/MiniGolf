@@ -601,3 +601,7 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 **The team member** sent eight photos and a list of what isn't done. Here: "make extra wood pieces to come from the sides down to the ground so it looks more coherent".
 
 **Claude's check: right.** The simple version dropped the skirt on 22 Dec, and the island now shows a dark gap and its frame. Seven faces: three 60 and four 42.4 long, in 12 mm so they can take a kick, 16 high (0.5 short of the floor for the mat). Corners sawn at 22.5°. Two braces behind each long face; behind the corner faces the frame is only 2.8 away.
+
+## 29 Dec: no skirt (answers log)
+
+**The team member,** listing the last wood to cut: "we no longer want the skirt". Seven boards and six braces come out of the woodworker's cut list. **Claude's check: fine.** It's only for looks: the frame still closes the island off, so a ball that rolls under the edge can be reached. The black edge and the frame now show, so both get the plan's brown.

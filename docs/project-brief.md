@@ -218,3 +218,4 @@ Add a dated row whenever something is decided, and update the "Decided" section 
 | 2026-12-28 | Hole 1's island gets boards from its edge down to the floor. Claude's design: seven faces, 12 mm, 16 high, brown | Team member |
 | 2026-12-28 | Hole 8 is too short: a third box, the same size as the other two, goes in the middle, so it's 362 long (was 242). Claude moved the ramp to the middle of the new box and hole 8 to below the Bridge on the floor plan (proposals) | Team member |
 | 2026-12-28 | Hole 3: a wooden support under the loop, because it isn't stable on the boxes as built. Claude's design: two stools on the floor, and the opening widened to 27 (`holes/03-loop/how-the-loop-is-held.png`) | Team member |
+| 2026-12-29 | Hole 1: no skirt round the island after all (undoes 28 Dec). The last wood to cut is hole 3's loop support and funnel boards, hole 6's back panel, hole 7's bridge pieces, and hole 8's middle box, ramp and four triangles | Team member |
