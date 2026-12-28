@@ -1,5 +1,7 @@
 # Hole 2: Bike wheels
 
+> **28 Dec (team): the four wheels are in, without tyres. Tyres and tubes to buy:** take a wheel to the shop. The rim looks ≈ 30–32 across in the photo, so 16 × 1.75 to 16 × 2.125; no wider, the slots are 6. With a tyre a wheel is ≈ 40 across and jams in the 37 slot, so it needs something 6 to 7 high under it (bricks), and something to hold it upright: the 25 Dec guides ([one page](wheel-fit.png)) are still not decided.
+>
 > **25 Dec: humps (team). Two long-grass ridges and one low hump: [`humps.png`](humps.png).** The sizes and places are Claude's proposal, not tested. See "The humps" below.
 >
 > **25 Dec: how the wheels and the grass go in, on one page to print: [`wheel-fit.png`](wheel-fit.png).** The slots as cut (37 × 6) fit a 16-inch wheel, and no wheel is cut. A 16 × 2.125 wheel is about 41.3 across and 35.4 wide where it goes through the wood, so 0.8 is spare at each end (**worked out, not measured: try a real wheel first**). The grass goes on before the wheels. See "How the wheels and the grass go in" below.

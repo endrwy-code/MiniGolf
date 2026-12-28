@@ -1,5 +1,7 @@
 # Hole 3: Loop
 
+> **28 Dec (team): the loop is 3D printed, not wood.** Funnel boards, taxis and the cup hole: [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 8. **The opening for the loop looks turned round in the photo:** ≈ 23 across and ≈ 54 along (measured off the photo, ± 1), where the printed base needs 27 × 46. Page 7 has the fix: saw 2 off each side, close it from below with two boards, fill both ends. Measure it first.
+>
 > **28 Dec photo:** both boxes standing, road painted, notch cut, **but no cup hole shows.** If it's missing, cut it: 12 across, centre 18 from the far end wall and 13 from the player's right wall.
 >
 > **25 Dec, trying it in wood (team):** the loop as a plywood drum, 40.4 across inside, in place of the printed one. Manual: [`Hole-3-Loop-in-wood.pdf`](../../docs/wood-version/Hole-3-Loop-in-wood.pdf). It drops into the same notch. The printed loop stays as the spare until this one gets 15 of 20 balls round. **For either loop: put the tee 6 left of the middle,** straight in front of the way in; from the middle, a straight putt hits the funnel.

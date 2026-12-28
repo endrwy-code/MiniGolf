@@ -1,5 +1,7 @@
 # Hole 1: Statue of Liberty
 
+> **28 Dec (team): boards from the island's edge down to the floor, so it looks like one piece.** Seven 12 mm boards, 16 high, on six braces, brown, none on the ramp's side: [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 4. Their top is level with the wood, so a ball still rolls off. Measure the island before cutting. The blue mat waits until they're on.
+>
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-01.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted.
 >
 > **23 Dec: the island is 16.5 high (was 10) and the cup hole 10.8, agreed with the carpenter.** The ramp is steeper, 11.5° (was 6.7°), if it kept its 75 run: check with the carpenter. 

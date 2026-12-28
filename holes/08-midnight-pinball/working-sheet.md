@@ -100,3 +100,9 @@ The positions haven't changed, and they're still a guess: lay everything out loo
 **Later on 25 Dec, the team member:** "i want a simplified carpenter version [...] i want dimensions and a 3d drawings and woodcutouts. thats all". Done: [`Holes-3-and-8-Carpenter.pdf`](../../for-the-carpenter/wood-version/Holes-3-and-8-Carpenter.pdf), 10 pages in mm for holes 3 and 8 together. The sizes are the manuals', from the same `tools/wood_parts.py`.
 
 **27 Dec, the team member** asked for hole 8's print files, as STL too, and then "How about the ramp?". Made: a two-bumper plate, and the ramp as two printable halves (`for-the-printer/hole-08-cylinders/`, `hole-08-ramp/`; `tools/make_hole08_ramp_print.py`). **Not decided: wood or print.** All printed, hole 8 takes about 31 h (17 the bumpers, 14 the ramp).
+
+## 28 Dec: ramp in wood, cylinders printed (answers log)
+
+**The team member** sent eight photos and a list of what isn't done. Here: "a ramp made with wood. It's curved so do we need a specific type of wood or technique?" Then: the cylinders aren't in wood.
+
+**Claude's answer: no.** Three ribs with straight cuts and a skin of ordinary 3 mm plywood, grain across the ramp. The tightest bend is ≈ 37 radius, easy for 3 mm by hand. Same ramp as the 25 Dec trial (60 × 24 × 5). The wedges are the trial's too. The timber bumpers and the 3 mm skyline are dropped.

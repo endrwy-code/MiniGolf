@@ -1,5 +1,7 @@
 # Hole 8 — Midnight Pinball
 
+> **28 Dec (team): the ramp is wood, the eight cylinders are 3D printed.** Ramp (page 5) and four wedges (page 6): [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). It looks curved, but only its 3 mm top bends; the ribs are straight cuts. The sign isn't being made by anyone yet.
+>
 > **25 Dec, trying it all in wood (team):** eight-sided timber bumpers 9 across, a ramp with two straight slopes, wedges from two boards and a lid, and a 3 mm plywood skyline. Manual: [`Hole-8-Pinball-in-wood.pdf`](../../docs/wood-version/Hole-8-Pinball-in-wood.pdf). No printing. Bumpers in red, yellow, blue and white, from the tins already on the list.
 >
 > **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-08.png), [every colour](../../docs/colours/README.md)): Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Jumbo Elephant (NP N 3107 P): the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. **No grass (team, 23 Dec):** balls run much further on paint, so test the layout on the painted deck. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **The print file is ready since 24 Dec** (`for-the-printer/hole-08-cylinders/`, ≈ 17 h for all eight); the leftover of hole 6's 110 mm pipe does the same job without printing.

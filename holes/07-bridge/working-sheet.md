@@ -263,3 +263,9 @@ No blockers: every length and height checks, the front rails close the platform 
 **What it costs:** nothing catches a ball that falls; it runs onto the room's floor. And without the side boards the bridge is a free-standing piece 25 wide and 75 tall, about 7 kg: a push of roughly 1 kg at the top of a tower would tip it (estimate). So its end supports get screwed to the platforms' boards behind them, 4 screws an end, and the tower feet get double-sided tape.
 
 **The ropes** no longer have ribs to knot into: the hangers go round the bridge's edge and are stapled underneath; the main ropes go down through four 10 mm holes near its corners.
+
+## 28 Dec: towers and supports (answers log)
+
+**The team member** sent eight photos and a list of what isn't done. Here: the bridge's supports, the red wood pieces and the rope.
+
+**What was built** is the 23 Dec frame, not the 24 Dec one: side boards 20 high beside the bridge and full-width cross pieces at 0, 59.4, 119.4 and 178.8. Claude kept it: it's sturdier and catches a ball. The 24 Dec towers fit between the cross pieces without a change; of the seven narrow supports only three are still needed, at 30, 90 and 150.

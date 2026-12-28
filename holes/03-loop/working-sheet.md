@@ -464,3 +464,11 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 **Not decided:** wood or print. Test both if there's time; whichever works goes in.
 
 **Later on 25 Dec, the team member:** "i want a simplified carpenter version [...] i want dimensions and a 3d drawings and woodcutouts. thats all". Done: [`Holes-3-and-8-Carpenter.pdf`](../../for-the-carpenter/wood-version/Holes-3-and-8-Carpenter.pdf), 10 pages in mm for holes 3 and 8 together. The sizes are the manuals', from the same `tools/wood_parts.py`.
+
+## 28 Dec: what's left (answers log)
+
+**The team member** sent eight photos and a list of what isn't done. Here: the boards that lead to the loop, the cup hole, and the printed loop. Then: "the loop is not in wood", so **the 25 Dec wooden loop is dropped.**
+
+**What Claude found in the photo:** the opening is ≈ 23 across the road and ≈ 25 to 26 along in each half (from the road's known 60 width and the box's 158 length; ± 1). It was drawn 27 across and 23 along each half, so it looks cut turned round. No cross piece shows in the middle of the opening either, only at the joint, so the base would have nothing to screw into. Fix: 27 across, two boards closing it from below, a strip at each end.
+
+**The funnel for the printed loop:** it ends 24 before the joint, 1 to 12 left of the middle. Boards 46.6 and 53 long, the rail ends planed thin.

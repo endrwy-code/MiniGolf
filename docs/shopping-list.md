@@ -8,7 +8,9 @@ Sizes in cm. Plywood sheets are 4 × 8 ft (122 × 244 cm). **Found** = a price o
 
 **Plywood (settled 18 Dec): one combined order for holes 1–8, 17 × 12 mm + 2 × 3.6 mm, S$427.08** (`for-the-carpenter/combined-order.md`). Other savings and the items not yet on this list (putters, balls, lights, signs, transport): `docs/review-2026-12-17.md` §3 and §6.
 
-**Holes 3 and 8 in wood (a trial, 25 Dec):** one sheet of 3 mm plywood that bends easily (S$10.79 on the 15 Dec list), a 9 × 9 timber post of 1.8 m (hole 4's blocks too), 250 screws 4 × 40, and the small items on page 3 of [hole 3's manual](wood-version/Hole-3-Loop-in-wood.pdf) and page 2 of [hole 8's](wood-version/Hole-8-Pinball-in-wood.pdf). If the wood works, hole 8's 1.2 kg of filament isn't needed.
+**28 Dec: the current list is page 3 of [`MiniGolf-Whats-Left.pdf`](MiniGolf-Whats-Left.pdf).**
+
+**Holes 3 and 8 in wood (a trial, 25 Dec; dropped 28 Dec):** one sheet of 3 mm plywood that bends easily (S$10.79 on the 15 Dec list), a 9 × 9 timber post of 1.8 m (hole 4's blocks too), 250 screws 4 × 40, and the small items on page 3 of [hole 3's manual](wood-version/Hole-3-Loop-in-wood.pdf) and page 2 of [hole 8's](wood-version/Hole-8-Pinball-in-wood.pdf). If the wood works, hole 8's 1.2 kg of filament isn't needed.
 
 **25 Dec: measure the 7 rolls first.** In the team's photo they look like long garden grass (≈ 2 cm or more by eye, not measured). If they're over about 1.2 cm, don't putt on them: buy 7 m instead of 5 (S$138.60 at Garden Group's price), which covers hole 1 too, and skip the S$20 rolls if they're the same grass. Slit into 120 and 80 strips, it lays out as hole 2 and hole 1's island off the 120 (605 long, now that hole 2's lane needs 485 over its hump, so 6 m is just too short), hole 6 and hole 1's ramp and lane off the 80.
 

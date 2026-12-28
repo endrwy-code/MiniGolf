@@ -595,3 +595,9 @@ Times are on the 0.6 mm hotend; allow about 1.5 times as long on the 0.4. The pi
 **The team member** (sketches on the team copy, and a list): "brown borders, grass, blue mat". The paints are Nippon Paint chips they picked.
 
 **In the model now:** Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted. Picture: `docs/colours/hole-01.png`; codes and amounts: `docs/colours/README.md`.
+
+## 28 Dec: the skirt (answers log)
+
+**The team member** sent eight photos and a list of what isn't done. Here: "make extra wood pieces to come from the sides down to the ground so it looks more coherent".
+
+**Claude's check: right.** The simple version dropped the skirt on 22 Dec, and the island now shows a dark gap and its frame. Seven faces: three 60 and four 42.4 long, in 12 mm so they can take a kick, 16 high (0.5 short of the floor for the mat). Corners sawn at 22.5°. Two braces behind each long face; behind the corner faces the frame is only 2.8 away.

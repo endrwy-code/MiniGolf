@@ -1,5 +1,7 @@
 # Hole 6: Pipes
 
+> **28 Dec: the back panel (60 × 13) and the stop board (21 × 12) aren't built yet:** [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 9. The panel stays one strip across the top with an open slot under it, not three holes: a post between holes could trap a stray ball.
+>
 > **27 Dec: the team's half pipes measure 10 × 98. How to cut them: [`pipe-cuts.png`](pipe-cuts.png)** (also page 8 of the plans below). Three halves, one per mouth. On paper the pipes clear each other by 1.5, and the ball has 2.2 above it where it passes under. The routes and the printed stands don't change. **The low pipe needs a raised right edge at the drop:** a 10 pipe catches the ball close to its edge. Reviewed 27 Dec. Not cut or tested yet.
 >
 > **24 Dec: this is the hole being built: the full crossing pipes of 17 Dec** (team: "This was the whole gimmick"). [How it plays, inside the box, fit and test: plans, pages 5 to 7](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf).
