@@ -5,6 +5,7 @@ Usage:  python3 tools/make_hole04_foam_print.py
 Writes: holes/04-subway-car/foamboard-print/Subway-Foamboard-PRINT-A1.pdf   5 pages, each exactly A1, all vector: what the shop prints
         holes/04-subway-car/foamboard-print/Subway-Foamboard-GUIDE.pdf      4 A4 pages: check, print, cut, and where each piece goes
         holes/04-subway-car/foamboard-print/preview.png                     the finished train and the 5 sheets, one picture
+        holes/04-subway-car/foamboard-print/one-of-each/                    one outside window, one inside window, one outside door: real size, no cut lines
 
 Same sizes and places as the plain black and white version (make_hole04_foam.py, imported). What differs:
 the door windows (H, J, M there) are printed on the doors, so 73 pieces instead of 104; the headlights are 7 cm squares,
@@ -406,7 +407,28 @@ const over=await p.evaluate(()=>[...document.querySelectorAll('.p')].map(e=>e.sc
 await p.pdf({{path:o,preferCSSPageSize:true,printBackground:true}});}}
 await p.goto('file://{td}/pre.html');await p.screenshot({{path:{json.dumps(os.path.join(OUT, 'preview.png'))}}});await b.close()}})()""")
         subprocess.run(["node", js], check=True)
+    singles()
     print("wrote", OUT)
+
+
+ONE_OF_EACH = (("window-outside", "D"), ("window-inside", "E"), ("door-outside", "A"))
+
+
+def singles():
+    """Each on its own page, exactly the size of the piece, as a PDF and as a 300 dpi picture."""
+    folder = os.path.join(OUT, "one-of-each")
+    os.makedirs(folder, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        steps = ""
+        for name, k in ONE_OF_EACH:
+            w, h = size(k)
+            open(os.path.join(td, name + ".html"), "w").write(
+                f'<!doctype html><meta charset="utf-8"><title>Subway car: {P[k][0]}, {w:g} x {h:g} cm</title><style>@page{{size:{w * 10:g}mm {h * 10:g}mm;margin:0}}html,body{{margin:0;height:{h * 10 - .3:g}mm;overflow:hidden}}html{{background:{"#eceff2" if k == "A" else "#15171c"}}}svg{{display:block}}</style>'      # the page rounds up a hair: no white edge
+                + svg(w, h, 10, "".join(art(k, 0))))
+            steps += f"await p.goto('file://{td}/{name}.html');await p.pdf({{path:{json.dumps(os.path.join(folder, name + '.pdf'))},preferCSSPageSize:true,printBackground:true}});"
+        subprocess.run(["node", "-"], input="const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();" + steps + "await b.close()})()", text=True, check=True)
+    for name, _ in ONE_OF_EACH:
+        subprocess.run(["pdftoppm", "-r", "300", "-singlefile", "-png", os.path.join(folder, name + ".pdf"), os.path.join(folder, name)], check=True)
 
 
 if __name__ == "__main__":
