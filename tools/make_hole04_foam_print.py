@@ -423,12 +423,13 @@ def singles():
         for name, k in ONE_OF_EACH:
             w, h = size(k)
             open(os.path.join(td, name + ".html"), "w").write(
-                f'<!doctype html><meta charset="utf-8"><title>Subway car: {P[k][0]}, {w:g} x {h:g} cm</title><style>@page{{size:{w * 10:g}mm {h * 10:g}mm;margin:0}}html,body{{margin:0;height:{h * 10 - .3:g}mm;overflow:hidden}}html{{background:{"#eceff2" if k == "A" else "#15171c"}}}svg{{display:block}}</style>'      # the page rounds up a hair: no white edge
+                f'<!doctype html><meta charset="utf-8"><title>Subway car: {P[k][0]}, {w:g} x {h:g} cm</title><style>@page{{size:{w * 10 - .15:g}mm {h * 10 - .15:g}mm;margin:0}}html,body{{margin:0;height:{h * 10 - .4:g}mm;overflow:hidden}}html{{background:{"#eceff2" if k == "A" else "#15171c"}}}svg{{display:block}}</style>'      # the page is 0.15 mm under, so rounding leaves no white edge
                 + svg(w, h, 10, "".join(art(k, 0))))
             steps += f"await p.goto('file://{td}/{name}.html');await p.pdf({{path:{json.dumps(os.path.join(folder, name + '.pdf'))},preferCSSPageSize:true,printBackground:true}});"
         subprocess.run(["node", "-"], input="const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();" + steps + "await b.close()})()", text=True, check=True)
-    for name, _ in ONE_OF_EACH:
-        subprocess.run(["pdftoppm", "-r", "300", "-singlefile", "-png", os.path.join(folder, name + ".pdf"), os.path.join(folder, name)], check=True)
+    for name, k in ONE_OF_EACH:
+        w, h = (int(v / 2.54 * 300) - 4 for v in size(k))
+        subprocess.run(["pdftoppm", "-r", "300", "-x", "0", "-y", "0", "-W", str(w), "-H", str(h), "-singlefile", "-png", os.path.join(folder, name + ".pdf"), os.path.join(folder, name)], check=True)
 
 
 if __name__ == "__main__":
