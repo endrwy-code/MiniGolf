@@ -904,7 +904,7 @@ def left():
         (1, "–", "Statue, ≈ 17 h. Not in any photo", "Blue mat, ≈ 170 × 170. 10 cm of 16 cm PVC pipe for under her", "–"),
         (2, "–", "3 fillers, ≈ 2 h, after a tyred wheel is measured", "4 tyres and 4 tubes. 4 bricks, 6 to 7 high", "Decide how the wheels are held upright (below). Humps, if you still want them"),
         (3, "<b>Widen the loop's opening, two stools under it.</b> Cut the ball hole. Funnel boards, 2 taxis", "<b>Loop, ≈ 26 h</b>", "Pool noodle for the end, a strip of felt for the first taxi", "White road markings"),
-        (4, "Drill 6 pole holes, make 6 blocks", "Passengers ≈ 16 h, caps ≈ 1 h: in progress", "Foamboard: A1, 3 black, 3 white. Mounting tape. 20 mm aluminium tube, 2.6 m", "Cut and stick windows and doors; cut 6 poles, 41.5 each"),
+        (4, "Drill 6 pole holes, make 6 blocks", "Passengers ≈ 16 h, caps ≈ 1 h: in progress", "Foamboard: 5 A1 sheets, printed by a shop. Mounting tape, 40 m. 20 mm aluminium tube, 2.6 m", "Cut and stick windows and doors; cut 6 poles, 41.5 each"),
         (5, "–", "–", "Felt for the ball tray", "Paint the numbers 1 to 6 and the sign"),
         (6, "Back panel, stop board", "<b>4 pipe stands, 4 wedges, ≈ 4.5 h:</b> the pipes can't be fixed without them", "Black felt 60 × 15, foam 1 cm thick", "Cut the 3 half pipes (<i>pipe-cuts.png</i>), fit, then 20 balls down each"),
         (7, "2 towers, 3 supports", "–", "8 mm rope, 8 m. 3–4 mm cord, 20 m. 4 screw eyes. Staples", "Rope and hangers, after the paint"),
@@ -927,7 +927,7 @@ def left():
 <tr><td><b>Tyres and tubes</b></td><td>4 of each</td><td><b>Take a wheel to the bike shop.</b> In the photo the rim looks about 30 to 32 across, which fits 16 × 1.75 to 16 × 2.125. No wider: the slots are 6 wide</td></tr>
 <tr><td><b>Bricks</b></td><td>4, laid flat, 6 to 7 high</td><td>With tyres the wheels are about 40 across and jam in the 37 slots, unless something lifts them about 6.5 off the floor</td></tr>
 <tr><td><b>Rope, hole 7</b></td><td>8 m of 8 mm; 20 m of 3–4 mm; 4 screw eyes, 1.2 inside; 1 cm staples</td><td>Soft braided, red, or white and painted. Not stiff plastic rope</td></tr>
-<tr><td><b>Foamboard, hole 4</b></td><td>A1, 5 mm: 3 black, 3 white</td><td>Measure the real walls before cutting. Mounting tape, not spray glue: it melts the foam</td></tr>
+<tr><td><b>Foamboard, hole 4</b></td><td>5 white A1, 5 mm, printed by a shop from <i>Subway-Foamboard-PRINT-A1.pdf</i>; 40 m of mounting tape</td><td>Measure the real walls before printing: see its guide. Not spray glue: it melts the foam</td></tr>
 <tr><td><b>Aluminium tube, hole 4</b></td><td>20 mm across, 2.6 m</td><td>Six poles, 41.5 each</td></tr>
 <tr><td><b>Hole 6</b></td><td>Black felt 60 × 15; foam 1 thick, 21 × 12</td><td></td></tr>
 <tr><td><b>Hole 1</b></td><td>Blue mat ≈ 170 × 170; 10 of 16 cm PVC pipe</td><td>No skirt any more, so the mat can be cut now</td></tr>

@@ -128,8 +128,9 @@ The subway car fixes both. The check is in `README.md`.
 
 **The team member:** "Give me what I needed to print for the subway, in full quality on foamboards in a way that's easy to understand" (with the 28 Dec sheet).
 
-**Claude's answer:** `foamboard-print/`, made by `tools/make_hole04_foam_print.py`: a 5-page A1 file for the shop, all vector with no fonts, and a 3-page guide.
+**Claude's answer:** `foamboard-print/`, made by `tools/make_hole04_foam_print.py`: a 5-page A1 file for the shop, all vector with no fonts, and a 4-page guide.
 - **Changed from 28 Dec:** one white board type, since the colour is printed. The door windows are part of the doors (73 pieces, was 104). Outside and inside are on separate sheets. All cuts are straight.
 - **Fixed first:** the 28 Dec layout filled the sheets to within 1 mm of the edge, which a printer can't be trusted with. Now at least 8 mm is left all round.
-- **Limits, before printing:** bench top to wall top at least 14.5, each box 119.8 to 121 long, outside wall at least 37 high. Planned: 15, 120, 41.5. Not measured.
+- **Limits, before printing:** bench top to wall top at least 14.5, each box's side wall at least 119.8 long, outside wall at least 37 high. Planned: 15, 120, 41.5. Not measured.
+- **Reviewed by a fresh reviewer (29 Dec):** the print file's sizes, counts and places are right against the wood plan. Fixed after it: "long cuts first" would have cut through other pieces on sheets 3 and 5, so numbered orange first cuts are printed on every sheet; the cut line and the artwork lines now look different; the length limit wrongly failed an end box (121.2 with its end wall); the joint plates clash with the doors unless they sit in the bottom 6; about 40 m of tape.
 - **Shops (search results of 29 Dec, pages not opened, nobody phoned):** GPG Printing, an A1 on foamboard S$25, same day "may be possible"; VZ Print, from S$37.10, a one-day express with a 5 pm cut-off Monday to Thursday; Lightningprints, S$24, same day +150%, an old page.

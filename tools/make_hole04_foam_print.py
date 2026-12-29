@@ -3,7 +3,7 @@
 
 Usage:  python3 tools/make_hole04_foam_print.py
 Writes: holes/04-subway-car/foamboard-print/Subway-Foamboard-PRINT-A1.pdf   5 pages, each exactly A1, all vector: what the shop prints
-        holes/04-subway-car/foamboard-print/Subway-Foamboard-GUIDE.pdf      3 A4 pages: check, print, cut, and where each piece goes
+        holes/04-subway-car/foamboard-print/Subway-Foamboard-GUIDE.pdf      4 A4 pages: check, print, cut, and where each piece goes
         holes/04-subway-car/foamboard-print/preview.png                     the finished train and the 5 sheets, one picture
 
 Same sizes and places as the plain black and white version (make_hole04_foam.py, imported). What differs:
@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, "holes", "04-subway-car", "foamboard-print")
 A1, L, WALL, BENCH = F.A1, F.L, F.WALL, F.BENCH
 GREY, BLUE = F.GREY, F.BLUE
 FONT = "Inter, Helvetica, Arial, sans-serif"
-CUT = "#8b93a1"
+CUT, FIRST = "#6d7686", "#e8590c"
 LETTERS = json.load(open(os.path.join(ROOT, "tools", "hole04_letters.json"), encoding="utf-8"))   # outlines from the open font Inter
 
 # letter: name, width, height, how many the train needs, height of its bottom edge above the room floor
@@ -55,7 +55,7 @@ def sheets():
     s4 = row("BBBBBBB", SIDE, TOP) + row("BBBBBBB", SIDE, TOP + b) + row("EEGG", SIDE, y4) + row("EEGG", SIDE, y4 + e)
     s4 += row("EE", SIDE, y4 + 2 * e) + [("G", SIDE + 55, y4 + 2 * e, True)]
     s5 = [("E", SIDE + (i % 2) * 27.5, TOP + (i // 2) * e, False) for i in range(8)]
-    xb = SIDE + 55 + GAP
+    xb = SIDE + 55 + 2.4                                  # a gap wide enough to cut down
     s5 += row("BB", xb, TOP) + [("B", xb, TOP + b, True), ("B", xb + P["B"][1], TOP + b, True)]
     y5 = TOP + 4 * e + GAP
     s5 += [("S", SIDE, y5, False), ("E", SIDE + SIGN[1] + GAP, y5, True)]
@@ -64,6 +64,14 @@ def sheets():
 
 def size(k):
     return SIGN[1:] if k == "S" else P[k][1:3]
+
+
+def first_cuts():
+    """Per sheet, the cuts to make first, all in white gaps: (x1, y1, x2, y2). In this order every later cut is straight and safe."""
+    y1, y4, y5 = TOP + P["A"][2] + GAP / 2, TOP + 2 * P["B"][2] + GAP / 2, TOP + 4 * P["E"][2] + GAP / 2
+    x3, x5, xs = (SIDE + 48.6 + A1[0] - SIDE - 27.5) / 2, SIDE + 55 + 1.2, SIDE + SIGN[1] + GAP / 2
+    return [[(0, y1, A1[0], y1)], [(0, y1, A1[0], y1)], [(x3, 0, x3, A1[1]), (0, y1, x3, y1)], [(0, y4, A1[0], y4)],
+            [(0, y5, A1[0], y5), (x5, 0, x5, y5), (xs, y5, xs, A1[1])]]
 
 
 def check():
@@ -76,6 +84,8 @@ def check():
             for kk, a, b, _ in items[:i]:
                 c, d = size(kk)
                 assert x >= a + c - 1e-6 or a >= x + w - 1e-6 or y >= b + d - 1e-6 or b >= y + h - 1e-6, f"sheet {n}: {k} overlaps {kk}"
+            for a, b, c, d in first_cuts()[n - 1]:
+                assert c <= x + 1e-6 or a >= x + w - 1e-6 or d <= y + 1e-6 or b >= y + h - 1e-6, f"sheet {n}: a first cut goes through {k}"
             if k != "S":
                 assert (k in "BEG") == (side == "INSIDE"), f"sheet {n}: {k} is on the wrong side's sheet"
                 got[k] += not spare
@@ -157,14 +167,14 @@ def pane(x, y, w, h, seed, rim=.7):
 
 def door(w, h, gw, gh, top, seed):
     """A white door with its window printed on. The same left and right, so any door goes anywhere."""
-    o = [r(0, 0, w, h, "url(#door)"), f'<rect x=".3" y=".3" width="{w - .6:.2f}" height="{h - .6:.2f}" fill="none" stroke="#b9c0c9" stroke-width=".07" rx=".25"/>']
+    o = [r(0, 0, w, h, "url(#door)"), f'<rect x=".45" y=".45" width="{w - .9:.2f}" height="{h - .9:.2f}" fill="none" stroke="#dde2e7" stroke-width=".22" rx=".5"/>']
     gx, gy = (w - gw) / 2, top
     o += [f'<rect x="{gx - .22:.2f}" y="{gy - .22:.2f}" width="{gw + .44:.2f}" height="{gh + .44:.2f}" rx=".95" fill="#c9cfd7"/>',
           f'<rect x="{gx:.2f}" y="{gy:.2f}" width="{gw:.2f}" height="{gh:.2f}" rx=".8" fill="#15171c"/>'] + glass(gx + .5, gy + .5, gw - 1, gh - 1, seed)
     if h > 20:                                             # a pressed panel and a ribbed kick plate
         py = gy + gh + 2.1
-        o += [f'<rect x="{gx - .3:.2f}" y="{py:.2f}" width="{gw + .6:.2f}" height="{h - py - 7.2:.2f}" rx=".5" fill="none" stroke="#d3d8de" stroke-width=".12"/>', r(.3, h - 5.6, w - .6, 5.3, "#dde2e7")]
-        o += [r(.7, h - 5.1 + i * .62, w - 1.4, .12, "#b7bfc8") for i in range(6)]
+        o += [f'<rect x="{gx - .3:.2f}" y="{py:.2f}" width="{gw + .6:.2f}" height="{h - py - 7.2:.2f}" rx=".5" fill="none" stroke="#d3d8de" stroke-width=".12"/>', r(.56, h - 5.6, w - 1.12, 5.04, "#dde2e7")]
+        o += [r(1, h - 5.1 + i * .62, w - 2, .12, "#b7bfc8") for i in range(6)]
     return o
 
 
@@ -206,12 +216,12 @@ def tag(k, spare):
     if k == "S":
         return []
     _, w, h, *_ = P[k]
-    return [tx(.4 if k in "DEFGKL" else .55, h - (.17 if k in "DEFGKL" else .42), k + (" spare" if spare else ""), .42, "#7f8796")]
+    return [tx(.4 if k in "DEFGKL" else .8, h - (.17 if k in "DEFGKL" else .75), k + (" spare" if spare else ""), .42, "#7f8796")]
 
 
 # ------------------------------------------------------------------ the A1 sheets
 
-def sheet_body(n, tags=True):
+def sheet_body(n, tags=True, big=False):
     side, items = sheets()[n]
     count, o = {}, [r(0, 0, *A1, "#fff")]
     for s, it in sheets()[:n]:
@@ -224,6 +234,12 @@ def sheet_body(n, tags=True):
     for k, x, y, _ in items:                               # the lines to cut along, on top
         w, h = size(k)
         o.append(f'<rect x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" fill="none" stroke="{CUT}" stroke-width=".035"/>')
+    k = 5 if big else 1                                    # bigger in the guide's small pictures
+    for i, (a, b, c, d) in enumerate(first_cuts()[n], 1):  # the first cuts: orange, dashed, numbered, only ever on white
+        o.append(f'<line x1="{a:.3f}" y1="{b:.3f}" x2="{c:.3f}" y2="{d:.3f}" stroke="{FIRST}" stroke-width="{.07 * k}" stroke-dasharray="{.6 * k / 2 if big else .6} {.3 * k / 2 if big else .3}"/>')
+        side_on, at = b == d, {(2, 1): 30, (4, 2): 2.6, (4, 3): 58.7}.get((n, i), 0)
+        cx, cy = ((2, b) if side_on else (a, min(at, 57) + (4 if at < 9 else 0))) if big else ((.45, b - .55) if side_on else (a + .6, at))
+        o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{.36 * k}" fill="{FIRST}"/>' + tx(cx, cy + .19 * k, str(i), .52 * k, "#fff", "middle", 800))
     bar = 40.0                                             # the header: which sheet, and a bar to check the scale
     o += [tx(SIDE, .98, f"SHEET {n + 1} OF 5  ·  {side}", .62, INK, weight=800, gap=.03), tx(SIDE + 14.5, .98, "Print at 100%, A1, no scaling. This bar is 10 cm:", .5, INK2),
           f'<path d="M{bar} .55 V1.05 M{bar + 10} .55 V1.05 M{bar} .8 H{bar + 10}" stroke="{INK}" stroke-width=".05" fill="none"/>']
@@ -281,12 +297,12 @@ def front(letters=True):
 # ------------------------------------------------------------------ the guide, A4 lying down
 
 CSS = f"""@page{{size:297mm 210mm;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font:10.5pt/1.42 {FONT};color:{INK}}}
-.p{{width:297mm;height:209.8mm;padding:11mm 13mm 9mm;overflow:hidden;page-break-after:always;position:relative}}.p:last-child{{page-break-after:auto}}
+svg{{flex:none}}.p{{width:297mm;height:209.8mm;padding:11mm 13mm 9mm;overflow:hidden;page-break-after:always;position:relative}}.p:last-child{{page-break-after:auto}}
 h1{{font-size:21pt;line-height:1.1;margin:0 0 1.5mm;letter-spacing:-.01em}}h2{{font-size:12.5pt;margin:0 0 1.5mm}}p{{margin:0 0 2mm}}.sub{{color:{INK2};margin-bottom:5mm}}
 .steps{{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}}.n{{display:inline-block;width:7mm;height:7mm;border-radius:50%;background:{BLUE};color:#fff;font-weight:800;text-align:center;line-height:7mm;margin-right:2mm}}
 .steps ul{{margin:0;padding-left:4.2mm}}.steps li{{margin-bottom:1.3mm}}.msg{{border-left:1mm solid {BLUE};background:#eef2fa;padding:2.4mm 3.5mm}}
 table{{border-collapse:collapse;font-size:9.6pt}}td,th{{text-align:left;padding:.75mm 3.5mm .75mm 0;border-bottom:.2mm solid #d6dae1;vertical-align:top}}th{{color:{INK2};font-weight:600}}b.k{{display:inline-block;min-width:5.6mm;height:5.6mm;border-radius:50%;background:#f2c230;text-align:center;line-height:5.6mm}}
-.foot{{position:absolute;left:13mm;right:13mm;bottom:6mm;font-size:8pt;color:{INK3}}}.thumbs{{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}}.thumbs svg{{width:100%;height:auto;display:block;border:.25mm solid #aeb5c0}}.thumbs b{{font-size:9.5pt}}.thumbs span{{color:{INK2};font-size:8.8pt;display:block;line-height:1.3}}"""
+.foot{{position:absolute;left:13mm;right:13mm;bottom:6mm;font-size:8pt;color:{INK3}}}.thumbs{{display:grid;grid-template-columns:repeat(3,82mm);gap:3mm 12mm}}.thumbs svg{{width:100%;height:auto;display:block;border:.25mm solid #aeb5c0}}.thumbs b{{font-size:9.5pt}}.thumbs span{{color:{INK2};font-size:8.8pt;display:block;line-height:1.3}}"""
 
 
 def page_svg(w, h, body, mm):
@@ -319,15 +335,30 @@ def joints_map(inside):
     return "".join(o)
 
 
+def closeup():
+    """A corner of sheet 1, blown up, with the lines named."""
+    x0, y0, w, h = 7.7, 33.0, 21.5, 5.2
+    y1 = first_cuts()[0][0][1]
+    def call(x, y, x2, y2, s):
+        return f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width=".06"/><circle cx="{x2}" cy="{y2}" r=".13" fill="{INK}"/>' + tx(x + .15, y + .2, s, .62, INK, weight=800)
+    b = f'<svg x="0" y="0" width="{w}" height="{h}" viewBox="{x0} {y0} {w} {h}">{sheet_body(0)}</svg><rect width="{w}" height="{h}" fill="none" stroke="{INK3}" stroke-width=".06"/>'
+    b += call(w + 1, 1, 12.7 - x0 + 11.7, 1, "2  cut: grey, where pieces meet") + call(w + 1, y1 - y0, w - .4, y1 - y0, "1  cut first: orange") + call(w + 1, h - .7, w - 1.6, 36.24 - y0 + .02, "artwork: don't cut")
+    return page_svg(w + 13, h, b, 168)
+
+
 def guide():
     foot = '<div class="foot">Hole 4, the Subway Car. Planned sizes in cm, not measured on the built car. 29 Dec 2026.</div>'
-    th = "".join(f'<div>{page_svg(*A1, sheet_body(i, False), 50)}<b>Sheet {i + 1}: {sheets()[i][0].lower()}</b><span>{contents(i)}</span></div>' for i in range(5))
+    th = "".join(f'<div>{page_svg(*A1, sheet_body(i, False, True), 82)}<b>Sheet {i + 1}: {sheets()[i][0].lower()}</b><span>{contents(i)}</span></div>' for i in range(5))
     p1 = f"""<div class="p"><h1>Subway car: print, cut, stick</h1><p class="sub">Five A1 foamboards, printed in full colour at real size. {sum(v[3] for v in P.values())} pieces to stick on, with a few spares.</p>
-<div class="steps"><div><h2><span class="n">1</span>Measure first</h2><p>Three numbers on the real train, before paying:</p><ul><li><b>Inside, bench top to wall top:</b> planned 15. Needs 14.5 or more.</li><li><b>Each box's length:</b> planned 120. Needs 119.8 to 121.</li><li><b>Outside wall height:</b> planned 41.5. Needs 37 or more.</li></ul><p>If one is off, don't print: the file needs changing.</p></div>
-<div><h2><span class="n">2</span>Print</h2><p>Send <b>Subway-Foamboard-PRINT-A1.pdf</b> with this message:</p><p class="msg">Please print this 5-page PDF in full colour on 5 pieces of A1 white foamboard, 5 mm, one side, matte. Print at 100%, no scaling and no fit-to-page. No trimming.</p><p>When you collect, check the bar at the top of each sheet: 10 cm exactly.</p></div>
-<div><h2><span class="n">3</span>Cut</h2><ul><li>Cut along the thin grey lines. All cuts are straight.</li><li>Steel ruler, new blade, three light passes, not one hard one.</li><li>Cut the long lines across the sheet first, then the short ones.</li><li>Each piece has its letter in the bottom left corner.</li><li>Do sheets 1 to 3 and stick them, then 4 and 5. Outside and inside windows look alike.</li></ul></div>
-<div><h2><span class="n">4</span>Stick</h2><ul><li>Paint or tape the blue stripe first, straight along the whole wall: 3.2 wide, its top 19.3 below the wall's top. The doors cover it.</li><li>Foam mounting tape round all four edges, so shoes can't catch the doors.</li><li>No spray glue or solvent glue: it melts the foam.</li><li>Pages 2 and 3 show where.</li></ul></div></div>
-<h2 style="margin-top:7mm">The five sheets</h2><div class="thumbs">{th}</div>{foot}</div>"""
+<div class="steps"><div><h2><span class="n">1</span>Measure first</h2><p>On the real train, before paying. Measure all three boxes, both sides, and use the smallest:</p><ul><li><b>Inside, bench top to wall top:</b> planned 15. Needs 14.5 or more.</li><li><b>Side wall of a box, length:</b> planned 120. Needs 119.8 or more.</li><li><b>Outside wall height:</b> planned 41.5. Needs 37 or more.</li></ul><p>If one is off, don't print: the file needs changing.</p><p><b>Then look at the joints.</b> The steel plates that join the boxes must sit in the bottom 6 of the outside wall. Any higher and they're under the doors: move them.</p></div>
+<div><h2><span class="n">2</span>Print</h2><p>Send <b>Subway-Foamboard-PRINT-A1.pdf</b> with this message:</p><p class="msg">Please print this 5-page PDF in full colour on 5 pieces of A1 white foamboard, 5 mm, one side, matte. Print at 100%, no fit-to-page. Finished boards full A1, 84.1 × 59.4 cm. Please don't cut out the pieces.</p><p>When you collect, check the bar at the top of each sheet: 10 cm exactly.</p></div>
+<div><h2><span class="n">3</span>Cut</h2><ul><li><b>First the orange dashed lines,</b> in the order of their numbers. They keep you from slicing into other pieces.</li><li><b>Then the thin grey lines where pieces meet,</b> long ones first. Lines inside a piece are artwork (page 2).</li><li>Steel ruler, new blade, three light passes.</li><li>Each piece has a tiny letter, bottom left.</li><li>Finish sheets 1 to 3 before 4 and 5: outside and inside windows look alike.</li></ul></div>
+<div><h2><span class="n">4</span>Stick</h2><ul><li>Drill the cup-end box's two pole holes first, if they're still missing.</li><li>Blue stripe next, paint (let it dry) or tape: 3.2 wide, its top 19.3 below the wall's top, along both sides and the front. The doors cover it.</li><li>Foam mounting tape, about 40 m in all: all four edges on A and C, so shoes can't catch them; the top and bottom edges on the rest.</li><li>No spray or solvent glue: it melts the foam.</li></ul></div></div>
+<h2 style="margin-top:6mm">When it's done</h2><div style="display:flex;gap:10mm;align-items:flex-start"><div>{page_svg(364, 47, '<g transform="translate(2 3)">' + elevation(False, False) + "</g>", 208)}</div><div>{page_svg(63.4, 42.5, '<g transform="translate(.5 .5)">' + front(False) + "</g>", 48)}</div></div>{foot}</div>"""
+
+    pc = f"""<div class="p"><h1>Cutting</h1><p class="sub">Orange dashed lines first, in number order. They run through the white gaps and split the sheet into blocks, so the next cuts can't slice into other pieces.</p>
+<div class="thumbs">{th}</div>
+<div style="display:flex;gap:6mm;margin-top:3mm;align-items:center">{closeup()}<p style="width:92mm">Then cut the grey lines where pieces meet, long ones first. Everything with rounded corners is artwork: don't cut it.</p></div>{foot}</div>"""
 
     def rows(ks):
         out = ""
@@ -345,7 +376,7 @@ def guide():
 <div style="margin-top:5mm">{page_svg(252, 42, '<g transform="translate(1 0)">' + joints_map(True) + '</g>', 271)}</div>
 <div style="display:flex;gap:14mm;margin-top:5mm;align-items:flex-start"><div>{rows("BEG")}<p style="margin-top:4mm;width:140mm">Measure down from the wall's top edge. The doors end 0.5 above the bench and the windows 3 above it.</p></div>
 <div><h2>Extra: a sign for the hole</h2>{page_svg(SIGN[1], SIGN[2], "".join(sign()), 92)}<p style="margin-top:2mm;width:92mm">{SIGN[1]:g} × {SIGN[2]:g}, on sheet 5's leftover. Use it or bin it.</p></div></div>{foot}</div>"""
-    return f'<!doctype html><html><head><meta charset="utf-8"><title>Subway car foamboard: guide</title><style>{CSS}</style></head><body>{p1}{p2}{p3}</body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><title>Subway car foamboard: guide</title><style>{CSS}</style></head><body>{p1}{pc}{p2}{p3}</body></html>'
 
 
 def preview():
