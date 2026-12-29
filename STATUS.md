@@ -121,7 +121,7 @@ Real-world steps (bought, cut, printed, built) stay ⬜ until someone reports th
 | ⬜ | Design the hole that stays from 8, 9 and 10 | | Mon 21 |
 | 🟡 | **Rules, times and routes set (team, 28 Dec):** fewest strokes wins; ball off the course: restart, +1, on every hole; hole 5 scores strokes + the hole's number; teams of 5, 25 min play + 5 buffer, 5:30–11:30 pm; Route A: 1, 3, 7, 8; Route B: 2, 4, 5, 6 ([slides brief](docs/slides-brief.md)). Still open: a stroke cap; ranking the routes separately (only B has hole 5's extra 1–6); per player or team score; putters (one each or shared); a coloured ball each; a knocked ball goes back | | Mon 21 |
 | 🟡 | Room layout: Claude's proposal (`venue/floor-plan.png`, 17 Dec, redrawn 27 Dec from the 3D models: eight holes in today's sizes and colours, hole 8 in the main room; follows the deck's plan, ≈ 1 m round each hole); the team to OK it and tape the room's depth | | Mon 21 |
-| ⬜ | Glow strips and painted sides: design them for every hole | | Tue 22 |
+| ⬜ | Glow strips and painted sides: design them for every hole. **LED strips planned (team, 29 Dec), not designed.** The inside wall you can see and the ball can touch is **59.7 m** (planned sizes, not taped; 57.3 without hole 8's middle box): [`inside-walls.png`](docs/inside-walls.png). The team to confirm what counts, above all on hole 4: the seat fronts (8.0 m) or the wall above the seats (8.4 m) | | Tue 22 |
 
 ### Buying
 
@@ -319,6 +319,7 @@ How they play. **Hole 6 below is the version being built again since 24 Dec,** 6
 | `docs/wood-version/` | Dropped 28 Dec, kept for reference: building manuals for holes 3 and 8 with no 3D printing. Sizes are set and checked in `tools/wood_parts.py`; `tools/hole03_wood_loop_sim.py` rolls a ball through the loop |
 | `docs/poster/` | The "Countdown Eight" poster (23 Dec): a studio picture of every hole in today's colours, together and one by one. Rebuild with `tools/make_poster.py` when a hole or colour changes |
 | `docs/colours/` | The team's colours (23 Dec): a picture of every hole, the paint codes, what each goes on and how much to buy. Set in `tools/paint.py` |
+| `docs/inside-walls.png` | The inside wall you can see and play off, hole by hole, with what the joins and obstacles hide (29 Dec). Made by `tools/make_inside_walls.py` |
 | `docs/shopping-list.md` | What to buy for every hole: plywood sheets by thickness, and every other material, by hole and combined |
 | Minimal slide deck (17 Dec, latest) | One slide per hole (the idea, why it's fun, a simple top and side view with measurements), a floor plan after the cover; each hole followed by a slide of what else it needs and the general build steps; hole 8 left blank and labelled; then the cutting sheets, plywood by hole and the prices (S$450.82 for holes 1–7, at listed prices). A Claude artifact, private until shared: https://claude.ai/artifact/7qnRESoSjgeuhHYfq2tMwH. The simple drawings: `holes/NN-*/plan-simple.png`, made by `tools/make_simple_plans.py` |
 | Slide deck (17 Dec, earlier) | Every hole: drawing and materials, then its cutting diagram; last, plywood and cost by hole and the combined buy list. A Claude artifact, private to the account that made it until shared: https://claude.ai/artifact/5orCL6VFX368LeAx7gLYVC |
