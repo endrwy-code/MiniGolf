@@ -809,10 +809,10 @@ def measures():
     one = f"""{css}{top("Cut list", "", "all sizes in mm")}<p style="margin-bottom:3mm"><b>All 12 mm plywood,</b> except the ramp top (3 mm). {total} pieces of 12 mm. Write the number on each piece.</p>
 <table class="ms"><tr><th>No.</th><th>Piece</th><th class="z">Length</th><th class="z">Width</th><th class="z">Quantity</th><th class="m"></th></tr>{t}</table>
 <p style="margin-top:3mm"><b>Material:</b> 12 mm plywood, 2 sheets of 2440 × 1220. 3 mm plywood that bends easily, 1 piece of 490 × 620.</p>"""
-    check_ = [("Hole 3", "Floor to the underside of the road", M.LEG, f"the width of 25 and 26: this less {T}"), ("Hole 7", "Floor to the underside of the bridge", M.LEG, "the width of 14"),
-              ("Hole 7", "Width of the bridge", 200, "the length of 13 and 14"), ("Hole 6", "Between the pipe box's two sides", 600, "the length of 10"),
-              ("Hole 8", "Inside width of a box that's there now", 800, "the width of 22, the length of 24"), ("Hole 8", "Height of its sides", 265, "the width of 23"),
-              ("Hole 8", "Floor of the room to the top of its floor", DECK, f"the width of 24: this less {T}")]
+    check_ = [("Hole 3", "Floor to the underside of the road", M.LEG, f"width of 25, 26: {T} less"), ("Hole 7", "Floor to the underside of the bridge", M.LEG, "width of 14"),
+              ("Hole 7", "Width of the bridge", 200, "length of 13, 14"), ("Hole 6", "Between the pipe box's two sides", 600, "length of 10"),
+              ("Hole 8", "Inside width of a box that's there now", 800, "width of 22, length of 24"), ("Hole 8", "Height of its sides", 265, "width of 23"),
+              ("Hole 8", "Floor of the room to the top of its floor", DECK, f"width of 24: {T} less")]
     c = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="z">{v:.0f}</td><td class="m">{w}</td></tr>' for a, b, v, w in check_)
     two = f"""{top("Shapes", "that aren't rectangles", "all sizes in mm")}<h3>5 and 6: directing pieces, seen from above</h3>{funnel_drawing()}
 <h3>15: ramp rib, seen from the side</h3>{G.rib_drawing()}<p class="cap">Straight cuts, then plane off the two top corners (dashed), 34 each way</p>
