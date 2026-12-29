@@ -38,14 +38,21 @@ CSS = f"""<style>
 
 def grey(svg):
     """A drawing from make_new_wood.py with everything that's standing turned grey, so only the new pieces keep a colour."""
-    for a, b in {"#c3cfe2": GR, "#dfe2e4": GR, "#efe6d6": "#eef0f2", "#c9b5ab": "#cfd3d8", "#b99c8d": "#cfd3d8", "#a9cf97": "#dcdfe3", "#3a3530": "#8a9097", "#3a3a40": "#8a9097", "#c9ccd0": "#d5d8dc",
+    for c in ("yellow", "red", "blue"):                    # the lid's stripes
+        svg = re.sub(f'(<polygon[^>]*)fill="{N.paint.PAINT[c][2]}"', rf'\1fill="{GR}"', svg, flags=re.I)
+    svg = re.sub(r'<polygon[^>]*fill="#3a3a40"[^>]*/>', "", svg)      # the team's foam on the stop board: not wood
+    svg = re.sub(r'fill="#fff"([^>]*>(?:10|stays open: the pipes come out here)<)', r'fill="#1d2126"\1', svg)
+    for a, b in {"#c3cfe2": GR, "#dfe2e4": GR, "#efe6d6": "#eef0f2", "#c9b5ab": "#cfd3d8", "#b99c8d": "#cfd3d8", "#a9cf97": "#dcdfe3", "#3a3530": "#ffffff", "#c9ccd0": "#d5d8dc",
                  "#e9a5a8": "#dcdfe3", "#7a1c1c": "#5a6067", "#224b89": "#5a6067", "#8a6d3b": "#5a6067", "#d8d2c6": "#cfd3d8", "#ecd9b0": "#fac58f", "#f6ecd4": "#fde3c8", "#f3e2c3": "#fac58f", "#f2e3c6": "#fac58f"}.items():
         svg = re.sub(a, b, svg, flags=re.I)
     for a, b in {">rail<": ">side<", ">tee<": ">start<", ">tee on the left, green on the right<": ">start on the left<", ">green<": ">already built<", ">there already<": ">already built<", ">stays open: the pipes come out here<": ">stays open<", ">the loop's base, level with the road<": ">the loop's base: 3D printed, not wood<"}.items():
         svg = svg.replace(a, b)
-    for c in ("yellow", "red", "blue"):                    # the lid's stripes
-        svg = re.sub(f'fill="{N.paint.PAINT[c][2]}"', f'fill="{GR}"', svg, flags=re.I)
     return svg
+
+
+def small(svg, k):
+    """The whole drawing k times its size, its numbers with it."""
+    return re.sub(r'<svg width="([\d.]+)mm" height="([\d.]+)mm"', lambda m: f'<svg width="{float(m[1]) * k:.1f}mm" height="{float(m[2]) * k:.1f}mm"', svg, count=1)
 
 
 def seen(h, boxes=None, drop=(), show=None, tag=None, **view):
@@ -117,7 +124,7 @@ def make(body, text="Orange is new. Cut it and build it."):
     return sec("o", "MAKE THIS", text, body)
 
 
-def there(body, text="Everything grey is <b>already standing.</b> Don't cut it, don't build it."):
+def there(body, text="Everything grey is <b>already standing.</b> Don't build it again."):
     return sec("g", "WHERE IT GOES", text, body)
 
 
@@ -127,7 +134,7 @@ def cut(body, text):
 
 def pieces(*ns, note={}):
     t = ""
-    names = {k: v for w in N.WANTED for k, v in w[3].items()}
+    names = {**{k: v for w in N.WANTED for k, v in w[3].items()}, 17: "Holding strip"}
     for n in ns:
         _, _, what, a, b, q, th, c, _ = BY[n]
         extra = [note[n]] if n in note else []
@@ -208,7 +215,7 @@ def pages(to):
     items = [item(stool(numbers=False, az=-62, el=26, width=420), 28, 2, "stool", "hole 3, page 4<br>and 2 end strips"),
              item(alone(funnel, numbers=False, az=-100, el=28, width=420, max_h=230), 40, 2, "guide board", "hole 3, page 5"),
              item(slab(10, az=-70, el=20, width=420), 44, 1, "back panel", "hole 6, page 6<br>and 1 stop board"),
-             item(tower(numbers=False, az=-128, el=16, width=300, max_h=420), 11.5, 2, "tower", "hole 7, page 7"),
+             item(tower(numbers=False, az=-128, el=16, width=300, max_h=420), 10.5, 2, "tower", "hole 7, page 7"),
              item(slab(14, az=-60, el=22, width=420), 27, 3, "bridge support", "hole 7, page 7"),
              item(box(only_new=True, numbers=False, az=-125, el=30, width=420), 38, 1, "box", "hole 8, page 8"),
              item(alone(N.ramp(), numbers=False, az=-118, el=24, width=420), 42, 1, "ramp", "hole 8, page 9"),
@@ -219,38 +226,41 @@ def pages(to):
 <div class="row c"><table style="width:78mm"><tr><td style="border:0;font-size:10.5pt;padding:0 2mm 0 0">Holes</td>{holes}</tr></table><p style="font-size:11.5pt;flex:1">All eight are standing. In the drawings they are <b>grey,</b> only to show where the new pieces go.</p></div></div>
 <div class="sec o"><div class="hd"><span class="tag o">BUILD ONLY THIS</span><span style="font:800 15pt/1.2 Inter">New pieces for holes 3, 6, 7 and 8</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:2.4mm">{"".join(items)}<div class="it" style="border-color:#b4b9bf;background:#f3f4f5;display:flex;flex-direction:column;justify-content:center"><b>Holes 1, 2, 4 and 5</b><p style="font-size:11pt">Nothing to build</p></div></div></div>
-<div class="row" style="margin-top:4mm;gap:5mm"><div style="flex:1"><h3>In this file</h3><table class="pc"><tr><td class="k">&nbsp;</td><td><b>Orange: make it</b></td></tr><tr><td class="k" style="background:{GR}">&nbsp;</td><td><b>Grey: already built,</b> don't make it</td></tr><tr><td class="k" style="background:{RED}">&nbsp;</td><td><b>Red: a cut</b> in a box that's standing</td></tr></table></div>
-<div style="flex:1.12"><h3>Throw away the older papers</h3><p style="font-size:11pt">This replaces them. The piece numbers are the same. <b>Dropped:</b> 1 to 4 (hole 1's skirt). <b>Wait, don't make yet:</b> 7 (taxis) and hole 4's pole holes and blocks. If you've already cut a 7, keep it.</p></div></div>""")
+<div class="row" style="margin-top:4mm;gap:5mm"><div style="flex:1"><h3>In this file</h3><table class="pc"><tr><td class="k">&nbsp;</td><td><b>Orange: make it</b></td></tr><tr><td class="k" style="background:{GR}">&nbsp;</td><td><b>Grey: already built,</b> don't make it</td></tr><tr><td class="k" style="background:{RED}">&nbsp;</td><td><b>Red: a small cut</b> in a standing box, pages 4, 5 and 7</td></tr></table></div>
+<div style="flex:1.12"><h3>Throw away the older papers</h3><p style="font-size:11pt">This replaces them. The numbers are the same as in the 28 Dec list. <b>Dropped:</b> 1 to 4 (hole 1's skirt). <b>Wait, don't make yet:</b> 7 (taxis) and hole 4's pole holes and blocks. If you've already cut a 7, keep it.</p></div></div>""")
 
     t = ""
     finish = {4: ("Hole 3", "2 stools and 2 end strips"), 5: ("Hole 3", "2 guide boards"), 6: ("Hole 6", "1 back panel, 1 stop board"), 7: ("Hole 7", "2 towers, 3 bridge supports"), 8: ("Hole 8", "1 box"), 9: ("Hole 8", "1 ramp"), 10: ("Hole 8", "4 triangles")}
-    names = {k: v for w in N.WANTED for k, v in w[3].items()}
+    names = {**{k: v for w in N.WANTED for k, v in w[3].items()}, 17: "Holding strip"}
     say = {5: "one end tapered, page 5", 6: "one end tapered, page 5", 12: "glue in pairs: 4 legs", 15: "sloped, page 9", 18: "<b>3 mm.</b> Grain along the 240", 21: "cut corner to corner: 4 lids"}
     for (pg, (h, what)), w in zip(finish.items(), N.WANTED):
         t += f'<tr class="h"><td colspan="6">{h}: {what} <span style="font-weight:500;color:#5a6067">(page {pg})</span></td></tr>'
         for n in w[2]:
             _, _, name, a, b, q, _, c, _ = BY[n]
-            t += f'<tr><td class="k">{n}</td><td>{names.get(n, name)}</td><td class="z">{a} × {b}</td><td class="z">{q}{" + 1 spare" if n == 18 else ""}</td><td>{PAINT.get(c, "–")}</td><td><small style="font-size:10pt;color:#1d2126">{say.get(n, "")}</small></td></tr>'
+            t += f'<tr><td class="k">{n}</td><td>{names.get(n, name)}</td><td class="z">{a} × {b}</td><td class="z">{q}{" + 1 spare" if n == 18 else ""}</td><td>{PAINT.get(c, "no paint")}</td><td><small style="font-size:10pt;color:#1d2126">{say.get(n, "")}</small></td></tr>'
     P.append(f"""<div class="top"><b>Cut list</b><span>only the new wood</span><em>all in mm</em></div>
 <style>.cl td{{padding:.78mm 1.6mm;font-size:11.3pt}}.cl tr.h td{{padding:.9mm 2mm}}</style>
-<p style="margin-bottom:2mm"><b>These {n12 + BY[18][5]} pieces and nothing else.</b> All 12 mm plywood, except 18 (3 mm). Write the number on each piece.</p>
+<p style="margin-bottom:2mm"><b>These {n12 + BY[18][5]} pieces, 1 spare, and nothing else.</b> All 12 mm plywood, except 18 (3 mm). Write the number on each piece.</p>
 <table class="pc cl"><tr><th></th><th>Piece</th><th style="text-align:right">Size</th><th style="text-align:right">How many</th><th>Paint</th><th></th></tr>{t}</table>
-<p style="margin-top:3mm"><b>Wood to buy:</b> 12 mm plywood, 2 sheets of 2440 × 1220. 3 mm plywood that bends easily, 1 piece of 490 × 620.</p>""")
+<p style="margin-top:3mm"><b>Wood to buy:</b> 12 mm plywood, 2 sheets of 2440 × 1220. 3 mm plywood that bends easily, 1 piece of 490 × 620, with its <b>grain along the 490.</b></p>
+<p style="margin-top:1.5mm"><b>Also:</b> screws 4 × 20, 4 × 40 and 4 × 50, small nails, 1 small angle bracket, 4 flat steel plates about 100 long with 12 mm screws, wood glue, filler, primer.</p>
+<p style="margin-top:1.5mm"><b>Paint:</b> glue first. Then sand, primer, two coats.</p>
+<p style="margin-top:1.5mm"><b>Cut some already, from the 24 Dec sheets?</b> Don't cut them again: S is 10, V is 11, L is 12, N is 13, P is 14.</p>""")
 
-    chk = [("Hole 3", "Floor to the underside of the road", 153, "25, 26: 12 less than this"), ("Hole 6", "Between the pipe box's two sides", 600, "10: this long"), ("Hole 7", "Width of the bridge", 200, "13, 14: this long"),
-           ("Hole 7", "Floor to the underside of the bridge", 153, "14: this high"), ("Hole 8", "Inside width of a standing box", 800, "22: this wide. 24: this long"), ("Hole 8", "Height of its sides", 265, "23: this high"),
-           ("Hole 8", "Room floor to the top of its floor", 165, "24: 12 less than this")]
+    chk = [("Hole 3", "Ground to the underside of the road", 153, "25, 26: 141 = this less 12"), ("Hole 6", "Between the pipe box's two sides", 600, "10: this long"), ("Hole 7", "Width of the bridge", 200, "13, 14: this long"),
+           ("Hole 7", "Ground to the underside of the bridge", 153, "14: this high"), ("Hole 8", "Inside width of a standing box", 800, "22: this wide. 24: this long"), ("Hole 8", "Height of its sides", 265, "23: this high"),
+           ("Hole 8", "Ground to the top of its floor", 165, "24: 153 = this less 12")]
     c = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="z">{v}</td><td>{w}</td></tr>' for a, b, v, w in chk)
     P.append(f"""<div class="top"><b>Before you cut</b><span></span><em>all in mm</em></div>
 {sec("g", "MEASURE FIRST", "on the boxes that are standing. If one is different, change the new piece to match.", f'<table class="pc"><tr><th></th><th>Measure</th><th style="text-align:right">Should be</th><th>Then cut</th></tr>{c}</table>')}
-<h3 style="margin-top:5mm">Sheet 1, 12 mm: the small pieces</h3><div style="width:158mm;margin:0 auto">{N.sheet_drawing().replace("<svg ", "<svg style='width:158mm;height:auto' ")}</div><h3 style="margin-top:3mm">Sheet 2, 12 mm: hole 8's box, and hole 3's stool legs</h3>{N.mid_sheet()}
-<p class="cap">Blue at the side: rip widths. 4 left between pieces for the saw. White is spare. 18 comes off the 3 mm piece.</p>""")
+<h3 style="margin-top:5mm">Sheet 1, 12 mm: the small pieces</h3>{small(N.sheet_drawing(), 0.86)}<h3 style="margin-top:3mm">Sheet 2, 12 mm: hole 8's box, and hole 3's stool legs</h3>{N.mid_sheet()}
+<p class="cap">Blue at the side: rip widths. 4 left between pieces for the saw. White is spare.<br>The small ones: 9 is 270 × 40, 13 is 200 × 40, 16 is 102 × 30, 17 is 100 × 30. 18 comes off the 3 mm piece.</p>""")
 
     photo = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(M.ROOT, "holes", "03-loop", "opening-photo-marked.jpg"), "rb").read()).decode()
-    P.append(f"""{top("Hole 3", "stools under the loop", "2")}
-{make(f'<div class="row c"><div style="width:56mm">{pic(stool(lift={8: 90.0}, az=-62, el=26, width=700), 48)}<p class="cap">One stool: 330 × 270, 153 high</p></div><div style="flex:1">{pieces(8, 25, 26, 9, note={9: "dark grey. Trim to fit"})}<div style="margin-top:2.5mm">{steps("8 on top of two 25s, a 26 between them. Glue and 4 × 40 screws, drilled first. <b>Make two.</b>")}</div></div></div>')}
-{sec("r", "ONE CUT", "in the road that's standing: make the opening 270 wide. Don't make a new road.", f'<div class="row"><img src="{photo}" style="width:78mm;display:block"><div style="flex:1">{steps("Saw off the <b>red</b> strips, until the opening is <b>270</b> across, 165 of road left on each side.", "Stand the two stools on the floor and lower the boxes over them, where the <b>yellow</b> dashes are. Push the boxes shut.", "Three 4 × 20 screws down through the road into each side of 8.", "Put a 9 into each end (the <b>dark</b> strips), so 460 stays open.", start=2)}<p style="font-size:10pt;color:#5a6067">Photo: your two standing boxes, from above. The loop is 3D printed, not wood.</p></div></div>')}
-{there(grey(N.opening_section(5.6)) + '<p class="cap">The road cut along its middle: the stools stand on the floor, under it</p>')}""")
+    P.append(f"""{top("Hole 3", "stools under the loop", "2 + 2")}
+{make(f'<div class="row c"><div style="width:56mm">{pic(stool(lift={8: 90.0}, az=-62, el=26, width=700), 48)}<p class="cap">One stool: 330 × 270, 153 high</p></div><div style="flex:1">{pieces(8, 25, 26, 9, note={9: "dark grey"})}<div style="margin-top:2.5mm">{steps("8 on top of two 25s, a 26 between them. Glue and 4 × 40 screws, drilled first. <b>Make two.</b>")}</div></div></div>')}
+{sec("r", "ONE CUT", "in the road that's standing: make the opening 270 wide. Don't make a new road.", f'<div class="row"><img src="{photo}" style="width:68mm;display:block"><div style="flex:1">{steps("Saw off the <b>red</b> strips, the whole length of the opening, until it is <b>270</b> across: 165 of road left on each side. <b>Only the road board, 12 deep.</b>", "The boards at the joint must end 12 below the top of the road. If they are higher, plane them down.", "Stand the two stools on the floor and lower the boxes over them, where the <b>yellow</b> dashes are. Push the boxes shut.", "Three 4 × 20 screws down through the road into each side of 8.", "Put a <b>new</b> 9 into each end (dark in the photo), cut to the gap, about 37. 460 stays open.", start=2)}<p style="font-size:10pt;color:#5a6067">Photo: your two standing boxes, from above. The loop is 3D printed, not wood.</p></div></div>')}
+{there(grey(N.opening_section(6.2)) + '<p class="cap">From the side: the stools stand on the floor, under the road</p>')}""")
 
     P.append(f"""{top("Hole 3", "guide boards", "2")}
 {make(f'{grey(N.funnel_drawing())}<div class="row" style="margin-top:2mm"><div style="width:80mm">{pieces(5, 6)}</div><div style="flex:1">{steps("Cut two plain boards, 100 high.", "Plane one end thin, as drawn: 29 back on 5, 17 back on 6.", "Paint light grey.")}</div></div>')}
@@ -259,24 +269,24 @@ def pages(to):
 
     P.append(f"""{top("Hole 6", "back panel and stop board", "1 + 1")}
 {make(f'<div class="row c"><div style="width:84mm">{pieces(10, 11)}</div><div style="flex:1;font-size:11pt"><p>Two plain boards. Paint them brown. <b>Measure between the box\'s two sides first</b> and cut 10 to fit.</p></div></div>')}
-{there(f'<div class="row c"><div>{pic(seen(6, boxes=("Tunnel box", "Green 1"), drop=("Lid", "Side board", "Corner end board", "Angled board"), az=28, el=36, width=800), 84, (55, 86, "already built", ""))}<p class="cap">The pipe box with its lid off</p></div><div>{grey(N.panel_drawing(9.8))}<p class="cap">The end where the balls come out</p></div></div><div class="row c" style="margin-top:3mm"><div>{grey(N.stop_drawing(11.4))}<p class="cap">The pipe box from above, lid off</p></div><div style="flex:1">'
+{there(f'<div class="row c"><div>{pic(seen(6, boxes=("Tunnel box", "Green 1"), drop=("Lid", "Side board", "Corner end board", "Angled board"), az=28, el=36, width=800), 84, (8, 72, "already built", ""))}<p class="cap">The pipe box with its lid off</p></div><div>{grey(N.panel_drawing(9.8))}<p class="cap">The end where the balls come out</p></div></div><div class="row c" style="margin-top:3mm"><div>{grey(N.stop_drawing(11.4))}<p class="cap">The pipe box from above, lid off</p></div><div style="flex:1">'
        + steps("<b>10</b> goes across the top of the open end, level with the tops of the two sides. Two 4 × 40 screws through each side.", "Leave the slot under it <b>open:</b> the balls come out there.",
-               "<b>11</b> stands inside the box, 68 behind the right-hand round hole as you look from the start. Its top edge is 5 below the top of the box's side.", "Two 4 × 40 screws through the box's side into its end, and a small angle bracket behind it.") + "</div></div>")}""")
+               "<b>11</b> hangs near the top, inside the box, 68 behind the right-hand round hole as you look from the start. Its top edge is 5 below the top of the box's side. <b>Leave the gap under it open:</b> a ball drops through there.", "Two 4 × 40 screws through the box's side into its end, and a small angle bracket behind it. Join its other end to the board with the round holes: a scrap of wood 68 long, near the top, clear of the holes.") + "</div></div>")}""")
 
     P.append(f"""{top("Hole 7", "towers and supports", "2 + 3")}
-{make(f'<div class="row c"><div>{grey(N.tower_front(10.8))}<p class="cap">One tower, from the front. Grey: the bridge, already built</p></div><div style="flex:1">{pieces(12, 13, 14, note={12: "half a leg"})}<div style="margin-top:3mm">{steps("Glue 12 in pairs: <b>four legs,</b> 24 thick.", "Three bars 13 between two legs: glue, and two 4 × 50 screws into each end. Drill first. <b>Make two towers.</b>", "14 is a plain board. <b>Make three.</b>", "Paint them all red.")}</div></div></div>')}
+{make(f'<div class="row c"><div>{small(grey(N.tower_front()), 0.82)}<p class="cap">One tower, from the front. Grey: the bridge, already built</p></div><div style="flex:1">{pieces(12, 13, 14, note={12: "half a leg"})}<div style="margin-top:3mm">{steps("Glue 12 in pairs: <b>four legs,</b> 24 thick.", "Three bars 13 between two legs: glue, and two 4 × 50 screws into each end. Drill first. <b>Make two towers.</b>", "14 is a plain board. <b>Make three.</b>", "Paint them all red.")}</div></div></div>')}
 {there(f'<div class="row c"><div>{pic(seen(7, boxes=("Bridge box", "Bridge"), tag=lambda s: s.n == 14 or s.o[2] > 500 or (s.n == 12 and s.o[1] < -110), az=-122, el=22, width=850), 80, (2, 4, "Grey bridge and side boards:<br>already built", ""))}</div><div style="flex:1">'
-       + steps("14 goes <b>under</b> the bridge, middles at 300, 900 and 1500. Two 4 × 40 screws down into each, heads sunk.", "The towers stand on the floor, tight to the bridge, at 300 and 1500. Four 4 × 50 screws through each leg: three into 14, one into the bridge's edge.",
-               "Drill four 10 mm holes down through the bridge for our rope: 50 from each end, 15 from each edge.", start=5) + f'</div></div><div style="margin-top:2mm">{grey(N.bridge_side(18.5))}</div><p class="cap">From the side</p>')}""")
+       + steps("14 goes <b>under</b> the bridge, middles at 300, 900 and 1500 from the start box. Two 4 × 40 screws down into each. Sink the heads, fill, paint grey: the ball rolls there.", "The towers stand on the floor, tight to the bridge, at 300 and 1500. Four 4 × 50 screws through each leg: three into 14, one into the bridge's edge. Paint the bridge's two long edges red.", start=5) + f'</div></div><div style="margin-top:2mm">{small(grey(N.bridge_side()), 0.74)}</div><p class="cap">From the side</p>')}
+{sec("r", "SMALL HOLES", "in the bridge that's standing, for our rope", '<p style="font-size:11.5pt"><b>Four holes, 10 across,</b> down through the bridge: 50 from each end, 15 from each edge.</p>')}""")
 
     P.append(f"""{top("Hole 8", "one more box, to make it longer", "1")}
-{make(f'<div class="row c"><div style="width:76mm">{pieces(22, 23, 24)}<p style="font-size:10.8pt;margin-top:2mm"><b>Make one box,</b> the same as the two that are standing. Measure one of those first. Sides blue, floor light grey.</p></div><div>{grey(N.mid_section())}<p class="cap">The new box, cut across</p></div></div><div class="row" style="margin-top:3mm"><div style="width:84mm">{N.img(box(only_new=True, deck=False, side=230, az=-125, el=30, width=760), 60)}{steps("Stand the three 24s on the floor, near faces at <b>0, 594 and 1188.</b> Glue and screw a 23 to each side, two 4 × 40 screws into every end.")}</div><div style="width:84mm">{N.img(box(only_new=True, lift=300, az=-125, el=30, width=760), 57)}{steps("Drop 22 in on top. Screw down every 200, heads sunk, and through the sides every 300.", start=2)}</div></div>')}
-{there(pic(box(gap=0, az=-118, el=30, width=1500, line=1.6), 124, (8, 47, "already built", ""), (76, 8, "already built", ""), (55, 72, "NEW", "o")) + '<div class="row" style="margin-top:1mm"><div style="flex:1">' + steps("Cut the painted joint with a knife. Pull the two old boxes apart.", start=3) + '</div><div style="flex:1.3">' + steps("Slide the new box in, push tight, floors level. A steel plate outside each joint, 4 in all. Fill, sand, paint.", start=4) + "</div></div>")}""")
+{make(f'<div class="row c"><div style="width:76mm">{pieces(22, 23, 24)}<p style="font-size:10.8pt;margin-top:2mm"><b>Make one box,</b> as wide and as high as the two that are standing, but <b>open at both ends: no end wall, no hole.</b> Measure an old one first. Sides blue, floor light grey.</p></div><div>{grey(N.mid_section())}<p class="cap">The new box, seen from its end</p></div></div><div class="row" style="margin-top:3mm"><div style="width:84mm">{N.img(box(only_new=True, deck=False, side=230, az=-125, el=30, width=760), 60)}{steps("Stand the three 24s on the floor: one at each end, one in the middle. From one end of the box to the front of each: <b>0, 594, 1188.</b> Glue and screw a 23 to each side, two 4 × 40 screws into every end.")}</div><div style="width:84mm">{N.img(box(only_new=True, lift=300, az=-125, el=30, width=760), 57)}{steps("Drop 22 in on top. Screw down every 200, heads sunk, and through the sides every 300.", start=2)}</div></div>')}
+{there(pic(box(gap=0, az=-118, el=30, width=1500, line=1.6), 124, (8, 47, "already built", ""), (76, 8, "already built", ""), (55, 72, "NEW", "o")) + '<div class="row" style="margin-top:1mm"><div style="flex:1">' + steps("Cut the painted joint with a knife. Take out the screws or plates that hold the two old boxes together. Pull them apart.", start=3) + '</div><div style="flex:1.3">' + steps("Slide the new box in, push tight. The floors must be level: put card under the low corners. A steel plate outside each joint, 4 in all. Fill, sand, paint.", start=4) + "</div></div>")}""")
 
     P.append(f"""{top("Hole 8", "the ramp", "1")}
 {make(f'<div class="row c"><div style="width:90mm">{N.img(K.render(N.ramp(80), only=True, az=-118, el=24, width=900), 88)}</div><div style="flex:1">{pieces(15, 16, 17, 18, note={18: "3 mm plywood. Cut 1 spare"})}</div></div><h3 style="margin-top:4mm">15: cut three the same</h3>{grey(G.rib_drawing())}<p class="cap">Two straight slopes, then plane off the two top corners (dashed), 34 each way</p><div style="margin-top:3mm">'
-      + steps("Join the three 15s with the four 16s, under the flat top. 240 wide in all.", "Bend 18 over the top by hand and glue it, with small nails into all three 15s. Its <b>grain runs across the ramp,</b> along the 240, or it cracks.",
-              "18 sticks out 20 at each end. Sand those ends thin, so a ball rolls on without a bump.", "Fill, sand, paint blue. Finished: 600 long, 240 wide, 50 high.") + "</div>")}
+      + steps("Join the three 15s with the four 16s, under the flat top: glue and small nails. 240 wide in all.", "Bend 18 over the top by hand and glue it, with small nails into all three 15s. Its <b>grain runs across the ramp,</b> along the 240, or it cracks.",
+              "18 sticks out 20 at each end. Sand those ends thin <b>from the top,</b> so a ball rolls on without a bump.", "Fill, sand, paint blue. Finished: 600 long, 240 wide, 50 high.") + "</div>")}
 {sec("g", "WHERE IT GOES", "In the middle of the new box: see the next page.", '<p style="font-size:11.5pt"><b>Leave the ramp loose.</b> The two 17s hold it to the floor later: we fix them after a test. Keep them with the ramp.</p>')}""")
 
     P.append(f"""{top("Hole 8", "the triangles", "4")}
