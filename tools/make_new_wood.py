@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      the one to hand over: 7 pages, measurements only (team, 28 Dec)
+Writes: for-the-carpenter/new-wood/MiniGolf-Wood-Measurements.pdf   the one to hand over: 2 pages, only the pieces on the team's list of 29 Dec, by hole
+        for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      7 pages: sheet layouts, where each piece goes, the holes to cut, and the pieces not on that list
         holes/08-midnight-pinball/middle-box.png               page 6 as a picture: hole 8's middle box (team, 28 Dec)
         holes/03-loop/how-the-loop-is-held.png                page 7 as a picture: the stools under the loop (team, 28 Dec)
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 9 pages, for the team
@@ -783,6 +784,45 @@ def short(to):
     return P
 
 
+WANTED = [  # the team's list of 29 Dec, hole by hole: heading, pieces, a word on each. Hole 3's taxis (7) weren't on it
+    ("Hole 3", "Loop support: 2 stools", (8, 25, 26, 9), {8: "Stool top", 9: "End strip"}, {}),
+    ("Hole 3", "Directing pieces", (5, 6), {5: "Left board", 6: "Right board"}, {5: "one end tapered, page 2", 6: "one end tapered, page 2"}),
+    ("Hole 6", "Back panel for the pipes", (10, 11), {}, {}),
+    ("Hole 7", "Bridge", (12, 13, 14), {12: "Tower leg"}, {12: "glue in pairs: 4 legs, 24 thick"}),
+    ("Hole 8", "Extension: one box", (22, 23, 24), {22: "Floor"}, {}),
+    ("Hole 8", "Ramp", (15, 16, 17, 18), {}, {15: "sloped both ways, page 2", 18: "<b>3 mm plywood.</b> Grain along the 240"}),
+    ("Hole 8", "Triangles: makes 4", (19, 20, 21), {19: "Long side", 20: "Short side", 21: "Lid"}, {21: "cut corner to corner: 4 lids"}),
+]
+
+
+def measures():
+    """Two pages to hand over: every size on the team's list, then the two shapes that aren't rectangles and what to measure first."""
+    t = ""
+    for h, what, ns, names, notes in WANTED:
+        t += f'<tr class="h"><td colspan="6"><b>{h}</b> &nbsp;{what}</td></tr>'
+        for n in ns:
+            _, _, name, a, b, q, th, _, _ = BY[n]
+            t += f'<tr><td class="k">{n}</td><td>{names.get(n, name)}</td><td class="z">{a}</td><td class="z">{b}</td><td class="z">{q}{" + 1 spare" if n == 18 else ""}</td><td class="m">{notes.get(n, "")}</td></tr>'
+    css = """<style>.ms{border-collapse:collapse;width:100%}.ms td,.ms th{padding:1.02mm 2mm;border-bottom:.2mm solid #c9cdd2;font-size:12pt;line-height:1.2;text-align:left;vertical-align:middle}
+.ms th{font-size:10pt;color:#5a6067}.ms .h td{background:#e9ecef;font-size:12pt;padding:1.3mm 2mm;border-bottom:.3mm solid #1d2126}.ms .z{font-weight:750;text-align:right;white-space:nowrap}.ms th.z{font-weight:650}.ms .k{color:#5a6067;width:10mm}.ms .m{font-size:10.4pt;padding-left:5mm}</style>"""
+    total = sum(BY[n][5] for w in WANTED for n in w[2] if n != 18)
+    one = f"""{css}{top("Cut list", "", "all sizes in mm")}<p style="margin-bottom:3mm"><b>All 12 mm plywood,</b> except the ramp top (3 mm). {total} pieces of 12 mm. Write the number on each piece.</p>
+<table class="ms"><tr><th>No.</th><th>Piece</th><th class="z">Length</th><th class="z">Width</th><th class="z">Quantity</th><th class="m"></th></tr>{t}</table>
+<p style="margin-top:3mm"><b>Material:</b> 12 mm plywood, 2 sheets of 2440 × 1220. 3 mm plywood that bends easily, 1 piece of 490 × 620.</p>"""
+    check_ = [("Hole 3", "Floor to the underside of the road", M.LEG, f"the width of 25 and 26: this less {T}"), ("Hole 7", "Floor to the underside of the bridge", M.LEG, "the width of 14"),
+              ("Hole 7", "Width of the bridge", 200, "the length of 13 and 14"), ("Hole 6", "Between the pipe box's two sides", 600, "the length of 10"),
+              ("Hole 8", "Inside width of a box that's there now", 800, "the width of 22, the length of 24"), ("Hole 8", "Height of its sides", 265, "the width of 23"),
+              ("Hole 8", "Floor of the room to the top of its floor", DECK, f"the width of 24: this less {T}")]
+    c = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="z">{v:.0f}</td><td class="m">{w}</td></tr>' for a, b, v, w in check_)
+    two = f"""{top("Shapes", "that aren't rectangles", "all sizes in mm")}<h3>5 and 6: directing pieces, seen from above</h3>{funnel_drawing()}
+<h3>15: ramp rib, seen from the side</h3>{G.rib_drawing()}<p class="cap">Straight cuts, then plane off the two top corners (dashed), 34 each way</p>
+<h3 style="margin-top:5mm">Measure these before cutting</h3><p style="font-size:11pt;margin-bottom:1.5mm">The sizes come from a plan. If the real one is different, change the piece to match.</p>
+<table class="ms"><tr><th></th><th>Measure</th><th class="z">Should be</th><th class="m">It sets</th></tr>{c}</table>
+<h3 style="margin-top:5mm">Also cut in hole 3, in the box that's standing</h3><table class="ms"><tr><td><b>End hole</b></td><td>120 across. Its middle is 180 from the end board and 130 from the right-hand board, looking from the start</td></tr>
+<tr><td><b>Loop opening</b></td><td>Widen it to 270, the same on both sides (about 230 now, so about 20 off each side)</td></tr></table>"""
+    return [one, two]
+
+
 def mid_picture(gap=0.0, lift=0.0, side=0.0, only_new=False, deck=True, **view):
     """Hole 8 with its middle box: the old boxes pale, the new one in full colour with its numbers."""
     S, num = [], {"Deck": 22, "Side board": 23, "Cross piece": 24}
@@ -924,6 +964,7 @@ def main():
     out = get("--out", None)
     pages, _ = pack(get("--to", "our woodworker"))
     bad0 = write(short(get("--to", "our woodworker")), f"cut list · {ISSUE} · mm", "Mini golf: cut list", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Cut-List.pdf"))
+    bad0 |= write(measures(), f"wood measurements · {ISSUE} · mm", "Mini golf: wood measurements", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-Wood-Measurements.pdf"))
     if not out:
         subprocess.run(["pdftoppm", "-r", "170", "-f", "6", "-l", "6", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "08-midnight-pinball", "middle-box")], check=True, stderr=subprocess.DEVNULL)
         subprocess.run(["pdftoppm", "-r", "170", "-f", "7", "-l", "7", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "03-loop", "how-the-loop-is-held")], check=True, stderr=subprocess.DEVNULL)
