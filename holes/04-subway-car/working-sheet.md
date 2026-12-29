@@ -123,3 +123,13 @@ The subway car fixes both. The check is in `README.md`.
 - **Changed from the painted version:** the windows are one size (27.5 wide) so they pack three to a row, black instead of dark grey, and the front door is 13.5 wide, not 18.
 - **Risks:** shoes catching the outside door bottoms (tape all four edges, not just the middle); polystyrene foam burns (ask the venue with the other foam); solvent glue melts it.
 - **Not decided:** the taller front, 59.4 × 70, from a sixth sheet, with two battens behind the 28.5 that stands above the wall.
+
+## 29 Dec: print files for the foamboard (answers log)
+
+**The team member:** "Give me what I needed to print for the subway, in full quality on foamboards in a way that's easy to understand" (with the 28 Dec sheet).
+
+**Claude's answer:** `foamboard-print/`, made by `tools/make_hole04_foam_print.py`: a 5-page A1 file for the shop, all vector with no fonts, and a 3-page guide.
+- **Changed from 28 Dec:** one white board type, since the colour is printed. The door windows are part of the doors (73 pieces, was 104). Outside and inside are on separate sheets. All cuts are straight.
+- **Fixed first:** the 28 Dec layout filled the sheets to within 1 mm of the edge, which a printer can't be trusted with. Now at least 8 mm is left all round.
+- **Limits, before printing:** bench top to wall top at least 14.5, each box 119.8 to 121 long, outside wall at least 37 high. Planned: 15, 120, 41.5. Not measured.
+- **Shops (search results of 29 Dec, pages not opened, nobody phoned):** GPG Printing, an A1 on foamboard S$25, same day "may be possible"; VZ Print, from S$37.10, a one-day express with a 5 pm cut-off Monday to Thursday; Lightningprints, S$24, same day +150%, an old page.
