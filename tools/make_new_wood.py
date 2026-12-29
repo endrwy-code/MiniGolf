@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_new_wood.py                                   needs manifold3d (tools/requirements-3d.txt), node and Playwright's Chromium
         python3 tools/make_new_wood.py --to "NAME" --out FOLDER          a copy with a name on the front, for handing over. Keep it out of the repo
-Writes: for-the-carpenter/new-wood/MiniGolf-Wood-Measurements.pdf   the one to hand over: 2 pages, only the pieces on the team's list of 29 Dec, by hole
+The file to send the woodworker is make_wood_to_build.py's, which takes its sizes from here.
+Writes: for-the-carpenter/new-wood/MiniGolf-Wood-Measurements.pdf   2 pages, only the pieces on the team's list of 29 Dec, by hole
         for-the-carpenter/new-wood/MiniGolf-Cut-List.pdf      7 pages: sheet layouts, where each piece goes, the holes to cut, and the pieces not on that list
         holes/08-midnight-pinball/middle-box.png               page 6 as a picture: hole 8's middle box (team, 28 Dec)
         holes/03-loop/how-the-loop-is-held.png                page 7 as a picture: the stools under the loop (team, 28 Dec)
