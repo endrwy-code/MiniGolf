@@ -2,11 +2,20 @@
 
 A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. This is the course's one "hit it hard" hole. No hole-in-one; a 2 needs a lucky bounce off the left side between the taxis. [Colours](../../docs/colours/hole-03.png).
 
+## Two versions: check first (30 Dec evening)
+
+The funnel boards were nailed on mirrored: their gap is on the player's right. **Has any piece of the original loop been printed, or the cup hole cut?** Not reported.
+
+- **Neither: the MIRRORED version** (team asked for it, 30 Dec). The boards stay. Print [`hole-03-loop-MIRRORED/`](../../for-the-printer/hole-03-loop-MIRRORED/); [saw the opening](mirrored-1-opening.png) to line up with the gap; [everything else changes sides](mirrored-2-whole-hole.png). Swap left and right in the rest of this page and in the build sheet.
+- **Either one: the original.** [Swap the two boards](funnel-1-swap.png) ([every measurement](funnel-2-measure.png)); the rest of this page holds.
+
+Turning the loop round doesn't help: half a turn gives the same shape. Pieces of the two versions don't fit together. When the team says which, delete the other.
+
 ## Where it is (30 Dec)
 
 **Done:** both boxes built and painted, second coat on.
 
-**Funnel boards: here, but put on mirrored** (team's photo, 30 Dec evening). The gap is about the right size (≈ 10) on the player's right; the loop's way in is on the **left**. Swap them, each turned upside down: [on the photo](funnel-1-swap.png), [every measurement](funnel-2-measure.png). **Stools:** due 30 Dec, not reported.
+**Funnel boards: nailed on, mirrored** (team's photo, 30 Dec); gap ≈ 10, read off the photo. **Stools:** due 30 Dec, not reported.
 
 **Left:**
 1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.

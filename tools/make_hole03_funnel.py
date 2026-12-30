@@ -3,7 +3,8 @@
 
 Usage:  python3 tools/make_hole03_funnel.py       needs what make_hole03_build.py needs, and scipy
 Reads:  holes/03-loop/funnel-photo-30dec.jpg      (the photo from 480 down, so y here = the photo's y - 480)
-Writes: holes/03-loop/funnel-1-swap.png, holes/03-loop/funnel-2-measure.png
+Writes: holes/03-loop/funnel-1-swap.png, holes/03-loop/funnel-2-measure.png           if the loop is the original one: the boards swap sides
+        holes/03-loop/mirrored-1-opening.png, holes/03-loop/mirrored-2-whole-hole.png    if the loop is printed mirrored: the boards stay
 
 The box stands on its joint edge with the tee end up, so the player's LEFT is on the RIGHT of the picture. Sizes come from make_hole03_build.py.
 """
@@ -178,6 +179,65 @@ def drawing():
     return d.svg()
 
 
+def saw(im, cam, mid):
+    """The photo with the mirrored loop's opening on it: its way in lines up with the middle of the gap the boards leave."""
+    s, a, b = 3, mid - 7, mid + 20                                             # the way in is 6.5 from the base's middle, and the opening is 27 wide
+    big = im.resize((im.width * s, im.height * s), Image.LANCZOS).convert("RGBA")
+    o = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    P = lambda X, Y: tuple(v * s for v in px(cam, X, Y))
+    q = lambda x0, x1, y0, y1: [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)]
+    d.polygon(q(a, b, 0, 23), fill=(233, 150, 155, 235))
+    d.polygon(q(mid - 5.5, mid + 5.5, 0, 23), fill=(252, 236, 237, 255))
+    d.polygon(q(-11.25, 11.25, 23, 26.4), fill=(98, 102, 112, 255))
+    for v in (q(a, b, 0, 23), q(-11.25, 11.25, 23, 26.4)):
+        d.line(v + v[:1], fill=(196, 22, 28, 255), width=5 * s)
+    big = Image.alpha_composite(big, o)
+    boards = Image.new("L", im.size, 0)                                        # the boards stand in front of what's drawn on the road
+    m = ImageDraw.Draw(boards)
+    m.polygon([(43, 218), (404, 749), (427, 842), (413, 850), (14, 262), (14, 243)], fill=255), m.polygon([(882, 117), (955, 120), (962, 130), (580, 784), (566, 781), (530, 720)], fill=255)
+    out = big.convert("RGB").resize(im.size, Image.LANCZOS)
+    out.paste(im, (0, 0), boards)
+    return out
+
+
+def whole_hole():
+    """The mirrored hole from above, the way the player sees it: tee at the bottom."""
+    d = G.Dr(-1130, -150, 1130, 3440, 21.0)
+    for x in (-312, 300):
+        d.rect(x, -12, 12, 3324, fill="#8f959c", w=0.25)
+    d.rect(-300, 0, 600, 3300, fill="#d3d6da", w=0.25)
+    for y in (-12, 3300):
+        d.rect(-312, y, 624, 12, fill="#8f959c", w=0.25)
+    d.rect(-134, 1491, 268, 458, fill=B.PDF_RED, line="#b3261e", w=0.35)
+    d.rect(10, 1491, 110, 229, fill="#fbe9ea", line="#b3261e", w=0.25), d.rect(-120, 1720, 110, 229, fill="#fbe9ea", line="#b3261e", w=0.25)
+    d.poly([(-312, 1720), (312, 1720)], line="#1d2126", w=0.35, dash="1.6 1.2", close=False)
+    for q in B.boards():
+        d.poly([(v[1], v[0]) for v in q], fill="#f6b23c", w=0.4)
+    for x, y in B.M.TAXIS:
+        d.rect(y, x, 300, 24, fill="#f6c510", w=0.4)
+    d.circle(-170, 3120, 60, fill="#22262b", w=0.4)
+    line = lambda pts: d.poly(pts, line="#1b5fa8", w=0.9, close=False)
+    line([(65, 330), (65, 1700)]), line([(-65, 1740), (-65, 2150)])
+    for x, y in ((65, 1700), (-65, 2150)):
+        d.poly([(x - 26, y - 50), (x + 26, y - 50), (x, y + 10)], fill="#1b5fa8", line="#1b5fa8", w=0.2)
+    d.circle(60, 300, 30, w=0.45)
+
+    def tag(right, y, head, *more):
+        x, at = (350, "start") if right else (-350, "end")
+        d.text(x, y, head, 4.6, True, at=at)
+        for i, t in enumerate(more):
+            d.text(x, y - 18 - 84 * (i + 1), t, 3.6, at=at)
+    tag(True, 360, "Tee", "6 RIGHT of middle", "30 from this end")
+    tag(True, 1330, "Your funnel", "stays as it is")
+    tag(True, 1660, "Loop", "in on the RIGHT"), tag(False, 1950, "Loop", "out on the LEFT")
+    tag(False, 2560, "Taxi 1", "touches LEFT side", "245 from tee end", "felt on this face")
+    tag(True, 3060, "Taxi 2", "touches RIGHT side", "295 from tee end")
+    tag(False, 3240, "Cup hole", "12 across, middle is", "18 from far end,", "13 from LEFT side")
+    d.text(0, -90, "you stand here", 4.2, True, col="#1b5fa8"), d.text(0, 3385, "far end", 4.2, True, col="#1b5fa8")
+    return d.svg()
+
+
 CSS = """*{box-sizing:border-box;margin:0}body{width:1080px;font:30px/1.32 Inter;color:#1d2126;background:#fff;padding:34px}
 h1{font:800 54px/1.08 "Inter Display",Inter;margin-bottom:12px}h2{font:800 34px/1.15 Inter;margin:0 0 8px}.two{display:flex;gap:20px}.two>div{flex:1}
 .bad{color:#c4161c}.good{color:#17803d}.st{display:flex;gap:16px;margin-top:13px}.st b.n{font:800 40px/1 Inter;width:36px;flex:none}svg text{font-family:Inter}.draw svg{width:100%;height:auto;display:block}
@@ -221,7 +281,21 @@ def main():
        "<b>Top ends 67 up</b> from the bottom edge. <b>Bottom ends 24 up,</b> standing on strip 9.",
        "<b>Gap 10.6:</b> cut a card that wide and set it between the ends. From your photo's left side board: 31.2, then the gap, then 18.2.",
        "<b>Tape only.</b> Fix them after the loop is in and 20 balls have gone through.")}"""
-    shoot([(one, os.path.join(HOLE, "funnel-1-swap.png")), (two, os.path.join(HOLE, "funnel-2-measure.png"))])
+    mid = (now["L"][1][0] + now["R"][1][0]) / 2
+    left = 30 + mid                                                            # the gap's middle, from the photo's left side board
+    cut = saw(photo, cam, mid)
+    lab = lambda X, Y, s, size, col: (*px(cam, X, Y), s, size, col)
+    three = f"""<h1>Mirrored loop: your boards stay</h1><p style="margin-bottom:14px">On this box, only the opening changes. The loop's way in (pale) must line up with the gap between your boards.</p>
+<div>{marked(cut, [(470, 60, "tee end", 40, blue), lab((mid - 37) / 2, 7, f"{left - 7:.0f}", 40, red), lab((mid + 50) / 2, 7, f"{40 - left:.0f}", 40, red), lab(mid + 13, 3.2, "27 wide", 36, red), lab(mid + 13, 11, "23 deep", 36, red), lab(4.6, 24.6, "strip 9", 26, "#3a3f47")], [px(cam, mid, y) for y in (52, 14)], True)}</div>
+{steps(f"<b>Measure from the left side board to the middle of the gap.</b> From the photo it's about {left:.0f}. Call it M.",
+       f"<b>Draw the new opening along the bottom edge:</b> it starts at <b>M − 7</b> (about {left - 7:.0f}) and ends at <b>M + 20</b> (about {left + 20:.0f}). That's 27 wide.",
+       "<b>Saw it 23 deep,</b> measured up from the bottom edge. Only the road board, 1.2 thick. Leave the part above 23 as it is.",
+       "<b>Fill what's left at the top</b> with strip 9, cut to fit (about 22.5 × 3.5), level with the road. The ball rolls over it.",
+       "<b>Other box:</b> push the boxes together, carry both lines across the joint, and saw 23 deep there too. Fill the rest the same way.",
+       "<b>Check with the real loop in:</b> a ruler along each wall of its way in must not touch a board's end. Each board stays a little inside.")}
+<p class="note">Sizes read off your photo can be half a cm out: trust your tape measure.</p>"""
+    four = f"""<h1>Mirrored: where everything goes</h1><p style="margin-bottom:6px">Seen from the tee, looking down the hole. All in cm.</p><div class="draw">{whole_hole()}</div>"""
+    shoot([(three, os.path.join(HOLE, "mirrored-1-opening.png")), (four, os.path.join(HOLE, "mirrored-2-whole-hole.png")), (one, os.path.join(HOLE, "funnel-1-swap.png")), (two, os.path.join(HOLE, "funnel-2-measure.png"))])
 
 
 if __name__ == "__main__":

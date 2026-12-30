@@ -4,6 +4,8 @@ holds it to wood; it hardly holds PETG) and four quarters in PETG (tougher, and 
 
     pip install -r tools/requirements-3d.txt
     python3 tools/make_hole03_print.py
+    python3 tools/make_hole03_print.py --mirror     the same loop, in on the RIGHT and out on the left (the funnel boards were nailed on that way round, 30 Dec):
+                                                    for-the-printer/hole-03-loop-MIRRORED/. All six pieces must come from one version. The test plates serve both.
 
 Writes for-the-printer/hole-03-loop/: one 3MF per plate, preview.png and summary.json. The loop's size, track width and
 sideways shift come from H3 in make_hole03_sheet.py, so the print and the wood can't drift apart. mm here, cm there.
@@ -387,7 +389,8 @@ def test_pla(b):
 
 
 def main():
-    folder = os.path.join(pk.OUT, "hole-03-loop")
+    mirror = "--mirror" in sys.argv
+    folder = os.path.join(pk.OUT, "hole-03-loop-MIRRORED" if mirror else "hole-03-loop")
     e, mid = P["phi"], (P["phi"] + 180) / 2                                # 30, 105, 180
     B = base_half()
     Q1, Q2, Q3 = arc(e, mid, ("plug", "socket")), arc(mid, 180, ("plug", "plug")), arc(mid, 180, ("plug", "socket"))
@@ -408,6 +411,15 @@ def main():
     pair = lambda b, n1, n2: beside(q1, b, n1, n2)
     a, b = pair(q2, "quarter-1", "quarter-2"), pair(q3, "quarter-4", "quarter-3")
     opts, L = dict(plastic="PETG", nozzle="0.6"), {"fill_pattern": "lightning"}
+    if mirror:                                                             # checked above as one loop; now every piece is flipped where it lies on its plate
+        flip = lambda objs: [("MIRRORED-" + n, m.mirror((1, 0, 0))) for n, m in objs]
+        name = "hole-03-loop-MIRRORED-%s.3mf"
+        a, b = flip(a), flip(b)
+        plates = [pk.plate(folder, name % "1-base", flip([("base-half", pk.on_bed(B))]), "Hole 3 loop, MIRRORED: base half (print this plate TWICE)", copies=2, walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
+                  pk.plate(folder, name % "2-quarters-1-and-2", a, "Hole 3 loop, MIRRORED: quarters 1 and 2", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts),
+                  pk.plate(folder, name % "3-quarters-3-and-4", b, "Hole 3 loop, MIRRORED: quarters 3 and 4", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts)]
+        pk.finish(plates)
+        return
     plates = [pk.plate(folder, "hole-03-loop-0-TEST-PETG.3mf", test_petg(Q1, Q2, mid), "Hole 3 loop: TEST, print these first (PETG)", walls=2, infill=10, extra=L, air_ok=250, **opts),
               pk.plate(folder, "hole-03-loop-0-TEST-PLA.3mf", test_pla(B), "Hole 3 loop: TEST, print these first (PLA)", walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
               pk.plate(folder, "hole-03-loop-1-base.3mf", [("base-half", pk.on_bed(B))], "Hole 3 loop: base half (print this plate TWICE)", copies=2, walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),

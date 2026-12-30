@@ -8,6 +8,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 ## Update, 30 Dec (team): read first
 
+- **STOP, two versions of the loop (30 Dec evening).** The funnel boards were nailed on mirrored. **No loop piece printed yet, and no cup hole cut in hole 3? Print the three files in [`hole-03-loop-MIRRORED/`](hole-03-loop-MIRRORED/)** instead of rows 1 to 3 below: plate 1 twice, the same plastics, settings and hours. Something already printed? Carry on with the original. **Never mix the two.** Test plates 0a and 0b serve both. Mirrored, the ball goes in on the right and out on the left. A test slice warns of a sagging overhang on mirrored plate 3; the original, the same shape, gave none: watch that plate.
 - **The loop and the statue are new (30 Dec).** Delete every older loop or statue file, except the flame and its pins.
 - **No screws.** The loop now clicks together and the statue twists together. The other parts are superglued down, so ignore the screw holes still in the passengers and cylinders.
 - **Print the three test plates first** (0a, 0b, 0c), about 2.5 hours in all, or start them on different printers. If one doesn't fit, say how (too tight, too loose, by how much) and Claude re-makes the files.
