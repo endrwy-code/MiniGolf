@@ -8,7 +8,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 ## Update, 30 Dec (team): read first
 
-- **STOP, two versions of the loop (30 Dec evening).** The funnel boards were nailed on mirrored. **No loop piece printed yet, and no cup hole cut in hole 3? Print the three files in [`hole-03-loop-MIRRORED/`](hole-03-loop-MIRRORED/)** instead of rows 1 to 3 below: plate 1 twice, the same plastics, settings and hours. Something already printed? Carry on with the original. **Never mix the two.** Test plates 0a and 0b serve both. Mirrored, the ball goes in on the right and out on the left. A test slice warns of a sagging overhang on mirrored plate 3; the original, the same shape, gave none: watch that plate.
+- **STOP, two versions of the loop (30 Dec evening).** The funnel boards were nailed on mirrored. **No loop piece printed yet, and no cup hole cut in hole 3? Print the three files in [`hole-03-loop-MIRRORED/`](hole-03-loop-MIRRORED/)** instead of rows 1 to 3 below: plate 1 twice, the same plastics, settings and hours. Something already printed? Carry on with the original. **Never mix the two.** Test plates 0a and 0b serve both. Mirrored, the ball goes in on the right and out on the left. A test slice warns of a sagging overhang on mirrored plate 3; the original, the same shape, gave none: watch that plate. **As STL too** (team asked, 30 Dec; in mm, one file a piece): `base-half` **twice** in PLA, quarters 1 to 4 once each in PETG. The 3MF plates are the same pieces, already laid out: print one or the other, not both.
 - **The loop and the statue are new (30 Dec).** Delete every older loop or statue file, except the flame and its pins.
 - **No screws.** The loop now clicks together and the statue twists together. The other parts are superglued down, so ignore the screw holes still in the passengers and cylinders.
 - **Print the three test plates first** (0a, 0b, 0c), about 2.5 hours in all, or start them on different printers. If one doesn't fit, say how (too tight, too loose, by how much) and Claude re-makes the files.
@@ -130,6 +130,7 @@ Sizes come from the same numbers as the drawings, so a changed hole means re-run
 
 ```
 pip install -r tools/requirements-3d.txt
+python3 tools/make_hole03_print.py --mirror        # the mirrored loop, 3MF and STL
 python3 tools/make_hole03_print.py                 # also make_hole04_print.py, make_hole08_print.py
 python3 tools/make_hole02_print.py 40.5 5.1 0.8    # the real wheel: across, tyre width, gap to the rail at hub height (cm)
 python3 tools/make_statue.py kracken 60            # how smooth she is: SMOOTH at its top

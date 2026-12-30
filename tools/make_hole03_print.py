@@ -5,7 +5,7 @@ holds it to wood; it hardly holds PETG) and four quarters in PETG (tougher, and 
     pip install -r tools/requirements-3d.txt
     python3 tools/make_hole03_print.py
     python3 tools/make_hole03_print.py --mirror     the same loop, in on the RIGHT and out on the left (the funnel boards were nailed on that way round, 30 Dec):
-                                                    for-the-printer/hole-03-loop-MIRRORED/. All six pieces must come from one version. The test plates serve both.
+                                                    for-the-printer/hole-03-loop-MIRRORED/, 3MF plates and one STL a piece. All six pieces must come from one version. The test plates serve both.
 
 Writes for-the-printer/hole-03-loop/: one 3MF per plate, preview.png and summary.json. The loop's size, track width and
 sideways shift come from H3 in make_hole03_sheet.py, so the print and the wood can't drift apart. mm here, cm there.
@@ -418,6 +418,8 @@ def main():
         plates = [pk.plate(folder, name % "1-base", flip([("base-half", pk.on_bed(B))]), "Hole 3 loop, MIRRORED: base half (print this plate TWICE)", copies=2, walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
                   pk.plate(folder, name % "2-quarters-1-and-2", a, "Hole 3 loop, MIRRORED: quarters 1 and 2", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts),
                   pk.plate(folder, name % "3-quarters-3-and-4", b, "Hole 3 loop, MIRRORED: quarters 3 and 4", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts)]
+        for n, m in flip([("base-half", pk.on_bed(B))]) + a + b:           # the same pieces as STL (team, 30 Dec), each where it lies on its plate
+            pk.stl(os.path.join(folder, f"hole-03-loop-{n}.stl"), [m])
         pk.finish(plates)
         return
     plates = [pk.plate(folder, "hole-03-loop-0-TEST-PETG.3mf", test_petg(Q1, Q2, mid), "Hole 3 loop: TEST, print these first (PETG)", walls=2, infill=10, extra=L, air_ok=250, **opts),

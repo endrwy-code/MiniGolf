@@ -107,6 +107,12 @@ def write_3mf(path, objects, title, designer="Countdown mini golf team", licence
 
 
 # ------------------------------------------------------------------ checks
+def stl(path, solids):
+    """The same solids as a binary STL, for a slicer that can't take the 3MF. An STL carries no units: it's in mm."""
+    import trimesh
+    trimesh.util.concatenate([trimesh.Trimesh(*arrays(m), process=False) for m in solids]).export(path)
+
+
 def overhang(man, limit_deg=50.0, floor=0.4):
     """cm2 of surface that leans out more than limit_deg from vertical and isn't on the bed: what may need support."""
     v, f = arrays(man)
