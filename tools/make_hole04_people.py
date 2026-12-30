@@ -6,7 +6,7 @@ holding a pole, walking, standing. Claude's proposal: seven figures at about 1:5
 closed or 11 cm or more (2.5 balls), never a ball-trapping 3-9 cm slot.
 
 Usage:  python3 tools/make_hole04_people.py
-Writes: holes/04-subway-car/people-proposal.svg and .png
+Writes nothing since 30 Dec (its drawings showed the old 10 cm deck): the print and foamboard tools read their numbers from here.
 
 Coordinates as in make_hole04_build.py: x along the car from the tee-end wall, y across, 0 on the centre line,
 + to the LEFT looking from the tee. Footprints are what a ball meets (the bottom 4.3 cm): feet, legs, bags.
@@ -149,7 +149,3 @@ if __name__ == "__main__":
     for x, g in gate_report():
         print(f"x={x}: gaps {g}")
     print("ball-trap slots (2.5-10.5 cm):", b or "none")
-    svg, w, h = sheet()
-    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "holes", "04-subway-car", "people-proposal")
-    render(svg, w, h, base)
-    print("wrote", base + ".png")

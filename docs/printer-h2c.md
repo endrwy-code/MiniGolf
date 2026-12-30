@@ -64,7 +64,6 @@
 **The rule of thumb:**
 - **Download** anything shaped like a person, animal or food. Sculpting a figure is an artist's skill, and Claude building one from code would look like a toy.
 - **Make here** (Claude writes the model as code, then exports STL or 3MF) anything made of plain shapes, or that has to fit our own plywood, pipes or cups. These fit better than downloads, because the sizes come from our own drawings.
-  - Claude has done this before: the 19 pilot parts in `archive/pilot/print/` (jigs, badges, a clock, a squeeze bottle).
 - **The tool:** a free modelling tool installed in the cloud session (OpenSCAD, or a Python library), following the package rules in `CLAUDE.md`. No skill or connector is needed.
   - No 3D-generation connector turned up in the connector registry search (15 Dec).
   - AI text-to-3D services exist outside Claude, but for a famous statue a good download beats them.

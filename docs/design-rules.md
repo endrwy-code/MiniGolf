@@ -1,6 +1,6 @@
 # Design rules every hole follows
 
-Read this before designing or changing a hole. These were checked in earlier work; the sources are in `archive/README.md` §2 and `archive/docs/13-kulnari-benchmark.md` ("doc 13").
+Read this before designing or changing a hole. These were checked in earlier work; "doc 13" and "doc 14" were removed on 30 Dec and are in commit `e01d16a` under `archive/docs/`.
 
 ## Play
 
@@ -32,7 +32,8 @@ Read this before designing or changing a hole. These were checked in earlier wor
   - Decks are 16.5 cm above the floor (team, 23 Dec; were 10). Hole 5 keeps its own heights.
 - **Modules:** 122 × 244 cm sheets don't fit in a car. Build in pieces of about 122 cm or less, joined at the venue, and measure the car boot first.
 - **Robustness:** no loose props; props fixed down; nothing to trip on; holes and queues mustn't block doors.
-- **Print, don't paint, anything with detail** (team, 17 Dec): windows, ads, signs and patterns go on large-format adhesive vinyl with a matte laminate, stuck on in one piece over sanded and sealed plywood, with the edges painted or wrapped. Paint big flat colours. Not A4 sheets pasted together (seams, wrinkles, peeling). Wall posters can be paper.
+- **Detail is printed, not painted** (team, 17 Dec): windows, signs and patterns. Hole 4's are full-colour prints on foamboard (29 Dec). Big flat colours are painted. Not A4 sheets pasted together (seams, wrinkles, peeling).
+- **3D printed parts use no screws** (team, 30 Dec).
 - **No real logos or trademarks** (the subway "bullet", I ♥ NY, ride or brand names such as "Skee-Ball").
 
 ## Buying
@@ -46,7 +47,4 @@ Read this before designing or changing a hole. These were checked in earlier wor
   Cutting: the team has its own contact to cut the wood (17 Dec).
 - **Give every size in cm** (the team member asked, 15 Dec).
 - **Phone plywood merchants first** (Sungei Kadut, Defu): they mostly serve the trade, and many close Saturday afternoon and Sunday. They cut straight lines on a panel saw.
-- **Walk-in sources found so far:**
-  - grass and lawn edging at Garden Group, Kallang Pudding (`holes/01-statue-of-liberty/working-sheet.md` §4);
-  - bike wheels (`holes/02-bike-wheels/working-sheet.md` §6.5);
-  - hole 5's list (`holes/05-arcade-board/working-sheet.md` §9.7).
+- **Shops found so far:** `docs/shopping-list.md`.

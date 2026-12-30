@@ -147,8 +147,8 @@ def readme():
 |---|---|---|---|---|---|
 """ + "\n".join(rows) + f"""
 
-- **Grass, not paint:** holes {', '.join(map(str, paint.TURF[:-1]))} and {paint.TURF[-1]} (cutting plan: [`grass-cutting.png`](../grass-cutting.png)). The models show a typical turf green: with a photo of the team's rolls Claude can match it.
-- **Bare wood, not paint:** hole 5's lane and ramp, about 2 m², with 2 or 3 coats of clear varnish (≈ 1 L). It stays on show, so keep the better face up, and no pencil marks or filler on it. The model shows a typical plywood; the real colour depends on the sheets.
+- **Grass, not paint:** holes {', '.join(map(str, paint.TURF[:-1]))} and {paint.TURF[-1]}. The models show a typical turf green: with a photo of the team's rolls Claude can match it.
+- **Changed since these pictures were made:** hole 5's lane and ramp are painted light grey (they show bare wood). Hole 1's blue mat and hole 8's sign are dropped (30 Dec). Hole 4's windows and doors are foamboard prints, not paint.
 - **Not paint, but the same colours:** {other}.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about {sum(A.values()) / 10:.0f} litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.

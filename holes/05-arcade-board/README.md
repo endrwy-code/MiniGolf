@@ -1,67 +1,55 @@
-# Hole 5: the Arcade Board (the deck's "wooden ramp")
+# Hole 5: Boardwalk Roll (the Arcade Board)
 
-> **28 Dec, scoring (team):** your score = the strokes you took + the number of the hole you sank (top 1, bottom 6). Before, it was the number alone, +1 a miss. Ball off the course: restart, +1.
->
-> **27 Dec, built and painted (team photos):** red boards as planned, but the lane and ramp are light grey, not bare wood (to confirm). Holes are 12 across. Cracks, dust and pencil marks show through the paint: sand, fill, spot-prime, one more coat.
->
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-05.png), [every colour](../../docs/colours/README.md)): Talk Of The Town (NP AC 2070 A): side boards and back board; Bare wood: lane and ramp, with clear varnish. The wood stays on show: better face up, no pencil marks.
->
-> **23 Dec: the ball holes are 10.8 (were 11.1). The heights stay.** 
->
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 11 pieces (was 52). One 12 mm ramp with six round holes: no skin, formers or cup boxes. A plastic tub under each hole catches the ball. The same 12° slope and hole positions. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+Putt up a wooden ramp into one of six numbered holes, like a seaside arcade game. Too hard: it drops into a tray at the top. Too soft: it rolls back.
 
-- **18 Dec, no curves:** the flat-to-ramp curve is now a straight ≈ 6° section (straight formers, two gentle 6° bends under the 3.6 mm skin); the sign has a gable top; the deck holes are squares. The cutter cuts everything.
+**Score = the strokes you took + the number of the hole you sank** (team, 28 Dec). Two strokes into the 3 scores 5. Lowest wins. Ball off the course: +1, restart.
 
-**Status: settled (17 Dec, the team member: "I think hole 5 is ok").** The wood can be cut now. Only who builds it is open.
+## Which hole is which number
 
-**History: designed and reviewed; round 2 answered (16–17 Dec).** The team member chose idea B, the Arcade Board, then decided: **hole 5 counts strokes like the rest of the course; its six holes copy the team's reference photo, the top one scores 1, and the harder a hole, the lower its number, up to 6** (this replaces the morning's "points, not strokes"); the name **BOARDWALK ROLL** stays; transport isn't a worry; there's room for both sides open; hole 4's overlap and the join with hole 6 wait. The size is Claude's proposal, and so are the scaling of the photo onto the ramp and the miss rule. An adversarial review found no blockers, and its nine fixes are in. **Two questions are left** (below); the miss rule and the bulbs were decided on 17 Dec.
+Facing the ramp; planned positions to the hole's centre. "Up" is along the slope from its foot.
 
-The full reasoning (four ideas, the physics, the review) is in `working-sheet.md`; section 9 is the current design. This page is the short version.
+| Number | Where | Up | From the left side | Average player's odds, one putt (model, not measured) |
+|---|---|---|---|---|
+| **1** | top, middle | 116 | 38 | 27% |
+| **2** | upper right | 101 | 55 | 27% |
+| **3** | upper left | 89 | 24 | 34% |
+| **4** | lower right | 72 | 62 | 43% |
+| **5** | lower left | 65 | 10.5 | 57% |
+| **6** | bottom, near the middle | 46 | 35 | 62% |
 
-## The design
+## Where it is (30 Dec)
 
-- **The shot:** putt up a 12° varnished-plywood ramp into one of six equal cups laid out **as in the team's reference photo** (decided, 16 Dec). An overhit goes into a gutter at the top.
-- **Six holes, six scores, 1 to 6, counted as strokes (decided):** lowest wins, and it adds straight onto the scorecard. **The top hole is 1, and the harder a hole is to sink, the lower its number** (decided). The layout copies the team's photo (decided).
-- **Where each hole goes** (Claude's layout, from the ball model; up the slope from the foot, across with + to the left facing the sign):
+- **Done:** lane, ramp and back board together, six holes cut (27 Dec photos). Two coats of paint and touch-ups (team, 30 Dec): red sides and back board, light grey lane and ramp ([colours](../../docs/colours/hole-05.png)).
+- **Left:** the numbers; six cups under the holes; dark felt in the ball tray (80 × 13); the 20-ball test. None is reported done.
+- **3D prints:** none needed.
 
-| Scores | Where | Up | Across | ⌀ | Average player sinks it (aiming at it, one putt) |
-|---|---|---|---|---|---|
-| 1 | top, near the middle | 116 | +2 | 11.1 | 27% |
-| 2 | below the 1, toward the right (moved 16 Dec) | 101 | −15 | 11.1 | 27% |
-| 3 | left | 89 | +16 | 11.1 | 33% |
-| 4 | right | 72 | −22 | 11.1 | 43% |
-| 5 | far left | 65 | +29.5 | 11.1 | 57% |
-| 6 | low, near the middle | 46 | +5 | 11.1 | 63% |
+## Sizes (cm)
 
-  Measured off the photo: across 1:1 to the 80 cm width, along squeezed to fit between the floor and the gutter. All six use the 111 mm hole saw. Two ribs under the ramp moved (to 55.5 and 80.5) so every cup box fits between them.
-- **A miss** (rolls back, or the gutter, proposal): putt once more, +1. Two misses: write 7.
-- **The model, best case:** going for the 1 is the best plan at every level. Going for it, an average player scores about 4.1 (ace 25%, a 7 38%) and a beginner about 4.8, so hole 5 plays like a par 4. For beginners the 5 is a little easier than the 6, so check those two in the putting test.
-- **Pace:** a group of four takes about 2 minutes.
-- **The look:** a Coney Island boardwalk arcade, with the score painted beside each hole. Red rails, painted planks and a striped sign with a gable (pointed) top (18 Dec, no curves): **"BOARDWALK ROLL"** (the team's OK, 16 Dec).
+- **Reported by the team:** ball holes 12 across.
+- **Planned, not taped:** 254 long × 82.4 wide outside, 80 inside; back board 98 tall. Lane 118 long, flat on the floor. Ramp 125 long at 12°, its top about 27 off the floor. Sides 10 above the lane. Ball tray 12.5 wide, about 8 deep. Tee 78 before the ramp, 40 from the back for the backswing.
+- **Room:** back board against a wall; about 1 m free on both sides and behind the tee, so nobody climbs on to reach a ball.
 
-| Part | Size (cm) |
-|---|---|
-| Overall | 253.5 × 82.4, in two modules |
-| Module 1, run-up | 106.2 × 82.4 × 11.6 (its last 4 cm is a tongue under module 2's skin, 80 wide: both corners notched 4 × 1.2). The tee is 78 from the foot of the ramp |
-| Module 2, ramp box | 151.2 × 82.4 × 37.5, plus the sign (98 tall). The side boards are 11.6 tall at the joint, rise straight to 37.5 at 138 along, then run level |
-| Holes | Six, at the places in the table above |
-| Inside width | 80 |
-| Gutter | 12 wide × 8 deep at the top |
-| Space | Sign end against a wall of the HeartTots Room; about 1 m open on both sides and behind the tee |
+## Why it's like this
 
-Drawings: `look.png` (how it looks and plays), `plan.png` (every size), `ideas.png` (round 1's four ideas). Cutting: `for-the-carpenter/hole-05-cutting.png`.
+- **Arcade Board** (team, 16 Dec). Rejected: full-width gaps, dodging the holes, and pegs that make it luck.
+- **Plywood, not a bought skate ramp:** a ball falls inside a hollow ramp, and the curved lip launches it.
+- **Layout copied from the team's photo; top is 1; harder hole, lower number** (team, 16 Dec). The 2 was moved right, away from the 1 and 3. Further right, missed 2s roll into the 4. Rejected: a 3-2-1 pyramid.
+- **Strokes, not points** (team, 16 Dec): 100/50/10 can't be added to a stroke card.
+- **One plain ramp board, no curves** (team, 18 and 22 Dec): simple enough to cut last-minute.
+- **Light grey:** the team chose bare wood on 23 Dec, but it was painted grey. Stripping it takes too long.
+- **No bulbs on the back board** (team, 17 Dec). LED strips for the course (29 Dec) aren't designed; [the walls the team marked](../../docs/MiniGolf-Red-Lines.pdf).
 
-## Materials
+**The "BOARDWALK ROLL" sign** was the hole's name painted on the pointed back board. It isn't being made unless the team asks.
 
-- **Plywood:** 2 × 12 mm + 1 × 3.6 mm, S$59.23. The cup boxes are plywood offcuts, not pipe.
-- **All in:** ≈ S$160–240 (estimate; only the plywood is a found price), with screws, bolts, felt, foam, paint and varnish (`working-sheet.md` §9.6–9.7).
-- **Build time:** about two days (estimate, §9.8).
+## Test and play night
 
-## Open questions (`working-sheet.md` §9.10, answers in §8)
+1. **Cups:** under the wood, never hung by the rim, which leaves a hump (team, 27 Dec). Wider than 12, with felt or foam inside, 6 to 6.5 deep. **At most 7 deep outside, or the 6's cup hits the floor.** Try that one first. Tape or staple them; screws no more than 1 into the wood.
+2. **Ball run:** 20 putts up the middle: no hop at the foot of the ramp, nothing sticks.
+3. **Number order:** 20 putts at each hole, ideally before the numbers go on. If the order is off, swap the numbers. Check the 5 against the 6 most.
+4. **Too many balls in the tray:** lay a felt-covered strip in it, level with the ramp, so balls bounce off the back board and return.
+5. **Pace:** aim for about 2 minutes for four players (estimate). Hitting too hard is the likely miss. Beginners sink the 1 about 12% of the time (model), so tell them to aim low.
 
-1. ~~The photo layout~~ **OK'd 17 Dec** as in the table and `plan.png`. It's checked in the model only: once built, putt 20 balls at each hole and swap painted numbers if the order is off.
-2. ~~A miss~~ **Decided 17 Dec:** putt once more, +1; two misses score the course-wide stroke cap (the cap is still open).
-3. ~~Bulbs~~ **Decided 17 Dec: no bulbs.**
-4. **Who builds,** where and when, and with whose tools? (The team's own contact cuts the wood, 17 Dec.)
+## Open questions
 
-Parked by the team: hole 4's overlap (ignore for now) and the join with hole 6 (hole 5 first).
+1. **How do we put the numbers on? Keep this in mind (team, 30 Dec).** Claude's suggestions: paint through a card stencil, or flat stickers. Put each beside its hole, readable from the tee, and flat: a raised edge turns the ball.
+2. **After a miss, how many tries?** On 17 Dec the team agreed one more putt, then the course's stroke cap. The 28 Dec scoring just counts strokes, and no cap is set.

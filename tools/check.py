@@ -6,7 +6,7 @@ Usage:
   python3 tools/check.py                 fast checks: links in the live docs, tools compile, no secrets (CI runs this)
   python3 tools/check.py --redraw        also re-run every tool changed since origin/main (and the tools that import
                                          it); fails if a committed drawing no longer matches its numbers
-  python3 tools/check.py --redraw --all  re-run every drawing tool (about 8 minutes)
+  python3 tools/check.py --redraw --all  re-run every drawing tool
   python3 tools/check.py --file PATH     one file: a .py compiles, a .md's links work (- = read the hook's JSON)
   python3 tools/check.py --hook start|prompt|stop   what the hooks call
 
@@ -19,26 +19,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "tools")
 
 # Drawing tools in the order they must run (hole tools first, then what combines them). A new tool not listed here
-# runs before make_floorplan. Not re-run by the check: make_statue and the make_holeNN_print tools (they need
-# tools/requirements-3d.txt, and are slow: re-run them by hand when their hole's sizes change),
-# make_3d_viewer (needs tools/requirements-3d.txt too), make_print_manuals (needs Windows fonts),
-# video_sheets (needs the Kulnari videos), hole05_board_sim (a 3-minute simulation, no drawing) and
-# make_colour_sheet (photographs the 3D viewer), make_poster and make_wood_manuals
-# (need Blender; the second one's parts are checked by running wood_parts.py), make_new_wood and make_wood_to_build (need manifold3d) and
-# make_all_drawings (prints today's date, so it never matches; re-run it by hand before printing the bundle).
-ORDER = ["make_yard_sheets", "make_hole02_sheets", "make_hole02_fit", "make_hole03_sheet", "make_hole04_build", "make_hole04_people", "make_hole04_foam", "make_hole04_foam_print",
-         "make_hole05_build", "make_hole05_sheets", "make_hole06_sheets", "make_hole06_build", "make_hole07_sheet",
-         "make_hole07_build", "make_hole07_look", "make_hole08_build", "make_hole08_look", "make_hole08_pinball_look", "make_hole09_pool",
-         "make_hole10_sheet", "make_hole10_template",
-         "make_floorplan", "make_combined_cut_list", "make_skeleton_model", "make_skeleton_pack", "make_bridge_taxi_plans", "make_colour_order", "make_cutter_sheets", "make_cutter_shapes",
-         "make_cut_list_by_hole", "make_rev10_pdf", "make_cut_list", "make_simple_plans", "make_all_drawings"]
-NOT_RERUN = {"make_statue", "make_hole02_print", "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole07_print", "make_hole08_print", "make_hole08_ramp_print", "make_print_zip", "make_3d_viewer", "make_print_manuals", "video_sheets", "hole05_board_sim", "hole09_pool_sim", "make_all_drawings", "check", "paint", "make_colour_sheet", "make_poster", "make_wood_manuals", "make_wood_carpenter", "make_new_wood", "make_wood_to_build", "wood_carpenter_pages", "wood_pages", "wood_parts", "wood_pictures", "hole03_wood_loop_sim"}
+# runs before make_floorplan. NOT_RERUN are never re-run by the check: number sources and helpers that draw nothing by
+# themselves, and tools that need tools/requirements-3d.txt (make_floorplan needs its scipy), Blender or minutes to run (the print tools, the 3D viewer,
+# the woodworker's PDFs, the poster, make_skeleton_pack's manual). Re-run those by hand when their hole's sizes change.
+ORDER = ["make_yard_sheets", "make_hole02_fit", "make_hole02_humps", "make_hole04_foam_print",
+         "make_floorplan", "make_skeleton_model", "make_bridge_taxi_plans", "make_inside_walls", "make_red_lines"]
+NOT_RERUN = {"check", "paint", "nesting", "print_kit", "wood_parts", "wood_pages", "make_hole02_sheets", "make_hole03_sheet",
+             "make_hole04_build", "make_hole04_people", "make_hole04_foam", "make_statue", "make_hole02_print",
+             "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole08_print", "make_print_zip",
+             "make_3d_viewer", "make_colour_sheet", "make_poster", "make_new_wood", "make_wood_to_build", "make_skeleton_pack",
+             "video_sheets", "make_floorplan"}
 # Tools that read other tools' output files rather than importing them: re-run them after those.
-READS_OUTPUT_OF = {"make_rev10_pdf": {"make_combined_cut_list", "make_cutter_sheets", "make_cutter_shapes"},
-                   "make_cut_list_by_hole": {"make_combined_cut_list", "make_colour_order", "make_cutter_shapes"}}
+READS_OUTPUT_OF = {}
 
-# Markdown files whose links must work: everything live. archive/ is history and reference/ is raw input.
-LINK_SKIP = ("archive/", "reference/")
+# Markdown files whose links must work: everything but reference/, which is raw input.
+LINK_SKIP = ("reference/",)
 SECRET_PATTERNS = [
     (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "a private key"),
     (r"\bgh[pousr]_[A-Za-z0-9]{30,}", "a GitHub token"),
@@ -104,7 +99,7 @@ def check_secrets(files=None):
         if base == ".env" or base.startswith(".env.") or base.endswith((".pem", ".key")):
             problems.append(f"{rel}: a secrets file is committed (HOGC rule): remove it and rotate what it held")
             continue
-        if not rel.endswith(TEXT_EXT) or rel.startswith("archive/") or rel == "tools/check.py":
+        if not rel.endswith(TEXT_EXT) or rel == "tools/check.py":
             continue
         path = os.path.join(ROOT, rel)
         if not os.path.isfile(path) or os.path.getsize(path) > 2_000_000:
@@ -128,7 +123,7 @@ def import_graph():
     for f in os.listdir(TOOLS):
         if f.endswith(".py"):
             src = open(os.path.join(TOOLS, f), encoding="utf-8", errors="replace").read()
-            deps[f[:-3]] = set(re.findall(r"^\s*(?:from|import)\s+((?:make|hole)\w+|paint)", src, re.M))
+            deps[f[:-3]] = set(re.findall(r"^\s*(?:from|import)\s+((?:make|wood)_\w+|paint|nesting|print_kit)", src, re.M))
     return deps
 
 

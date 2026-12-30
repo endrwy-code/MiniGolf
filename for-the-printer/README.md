@@ -6,13 +6,19 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 **Internal:** keep these files within the team.
 
-## Print in this order
+## Update, 30 Dec (team): read first
 
-**27 Dec: print line 8b first** (Claude's suggestion): hole 6 is half built and its pipes can't be fixed without the stands. Then carry on from the top. The zip follows this order.
+- **No screws in the printed parts from now on.** The models are to be reworked; what replaces the screws isn't decided. These files still have the old screw holes, so **check with the team before starting a new plate.**
+- **What uses screws or bolts today:** the loop (18 screws, 9 M4 bolts), the passengers (14), the cylinders (up to 4 each), hole 6's stands and wedges (2 each), hole 2's fillers (6), the statue's base (3).
+- **Finished:** hole 4's standing passengers. The other passengers are printing. The statue isn't printed.
+- **Hole 6's pipes are already fixed,** so its stands and wedges may not be needed: [the test](../holes/06-pipes/README.md).
+- Never printed, and removed: hole 7's towers and hole 8's ramp (both are wood).
+
+## Print in this order
 
 | # | File | Print | Plastic | Hours | Grams | Why here |
 |---|---|---|---|---|---|---|
-| 1 | [`hole-03-loop/hole-03-loop-1-base.3mf`](hole-03-loop/) | **2×** | PETG | 2 × 6.3 | 2 × 350 | **Start tonight.** The loop must be tested with a ball |
+| 1 | [`hole-03-loop/hole-03-loop-1-base.3mf`](hole-03-loop/) | **2×** | PETG | 2 × 6.3 | 2 × 350 | The loop must be tested with a ball |
 | 2 | `hole-03-loop/hole-03-loop-2-quarters.3mf` | 1× | PETG | 12.9 | 710 | |
 | 3 | `hole-03-loop/hole-03-loop-3-pins.3mf` | 1× | PETG | 0.1 | 3 | |
 | 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 8.0 + 8.1 + 0.4 | 920 | Smoothed 22 Dec: **delete the old files.** Its top piece needs supports: follow its own page |
@@ -20,15 +26,13 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 6 | `hole-04-subway/hole-04-subway-2-riders.3mf` | 1× | PLA, any | 4.9 | 280 | They make hole 4 hard enough to be fun |
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |
 | 8 | `hole-04-subway/hole-04-subway-4-walker-and-doorway.3mf` | 1× | PLA, any | 4.5 | 260 | |
-| ✗ | ~~[`hole-07-towers/`](hole-07-towers/), both files~~ | **don't print** | | ~~32~~ | | Hole 7's towers are plywood now (team, 23 Dec) |
-| 8b | [`hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf`](hole-06-pipes/) | 1× | PLA, any (the wedges brown, or painted) | 4.5 | 250 | Hole 6's crossing pipes can't be fitted without it: before Sun 27 |
+| 8b | [`hole-06-pipes/hole-06-pipe-stands-and-wedges.3mf`](hole-06-pipes/) | 1× | PLA, any (the wedges brown, or painted) | 4.5 | 250 | Maybe not needed: the pipes are fixed (30 Dec) |
 | 9 | `hole-04-subway/hole-04-subway-5-seat-covers.3mf` | **3×** | PLA, blue (team, 23 Dec) | 3 × 3.1 | 3 × 180 | **First to drop** if time runs out: paint the plywood seats |
 | 10 | `hole-04-subway/hole-04-subway-6-seat-covers-last.3mf` | 1× | PLA, the same | 3.1 | 180 | |
 | 11 | [`hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf`](hole-08-cylinders/) | **4×** | PLA, one colour a plate | 4 × 4.3 | 4 × 295 | Hole 8's eight pinball cylinders, two of each colour (two on a plate since 27 Dec: four colours on one plate would swap filament on every layer). All in one colour? Print `hole-08-cylinders.3mf` twice instead. The same parts are there as STL too, in mm. **These are the ones that go in** (team, 28 Dec), not wood |
-| 12 | [`hole-08-ramp/hole-08-ramp-half.3mf`](hole-08-ramp/) (or the STL, in mm) | **2×** | PLA, blue, or any and painted | 2 × 6.8 | 2 × 352 | **Don't print: the ramp is wood** (team, 28 Dec). Made 27 Dec. Two identical halves, tall ends together where the two boxes meet, three 4 × 30 screws up through the deck into each. 2 walls, 10% lightning, no supports, no brim. Needs its own spool: 704 g |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**In all: about 76 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 93 h and 5.4 kg with the cylinders. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, stop after line 8b.
+**In all: about 76 h and 4.2 kg** (1.4 kg PETG, 2.8 kg PLA), or about 93 h and 5.4 kg with the cylinders. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
 
 **Checked 24 Dec, and again 27 Dec** (`tools/make_print_zip.py`, which also packs everything into one zip with a start-here page): every file was read back from disk. Each part is one closed solid, stands on the bed, clears its neighbours and fits what either nozzle reaches, and every plate slices for a 0.6 and a 0.4 mm hotend. The parts still fit the wood after the 23 and 24 Dec changes: pole positions, bench height, the loop's notch and the cross pieces under its screws. Rebuilding the files gave the same files. The flame needs an 8 mm brim and the statue's pins 5 mm. Not checked: Bambu Studio itself, and a real print.
 
@@ -46,7 +50,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | **Blue PLA** | 1 | Hole 4's three riders at the poles | 284 |
 | **Grey PLA** | 1 | Hole 4's pole caps and flanges, hole 6's stands and wedges (paint the wedges brown), hole 2's fillers | ≈ 440 |
 
-- **Not on the list:** hole 4's seat covers (715 g of blue; paint the plywood seats instead, they're the first to drop), and hole 8's cylinders (wood or pipe instead).
+- **Not on the list:** hole 4's seat covers (715 g of blue; paint the plywood seats instead, they're the first to drop). Hole 8's cylinders are printed (28 Dec) and need their own filament, about 1.2 kg, in the four colours chosen.
 - **Never put PLA and PETG on one plate:** they need different heat.
 - **Filament won't match the paint exactly.** Take a paint chip to the shop.
 
@@ -108,12 +112,6 @@ All pilot holes are 3.4 mm, for 4 mm screws. Drill 4.5 mm clearance holes throug
 **Hole 6, the pipe stands and wedges:** the bridge, taxi and pipe plans, pages 6 and 7. One to four dots on a stand say which is which.
 
 **Hole 8, the cylinders** (picture: `hole-08-cylinders/preview.png`): find their places with loose posts first, on the painted deck. Then the middle screw up through the deck, and one or two more so they can't turn.
-
-**Hole 7, the towers: not printed any more, kept for reference** (picture: `hole-07-towers/preview.png`)
-1. Dowel and epoxy the two top halves together, then the middle pier up into the joint, then the two outer piers. Build it upside down on a flat table.
-2. The outer piers' plain side faces the bridge.
-3. Four screws up through the platform into each outer pier, before the platform's top goes onto its ribs.
-4. The small holes near the top take the main cables' cord. The ones 8 cm above the bridge take the thin rod or cord for the strings.
 
 ## Send back
 

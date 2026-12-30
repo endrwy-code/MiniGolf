@@ -1,56 +1,87 @@
-# Hole 8 — Midnight Pinball
+# Hole 8: Midnight Pinball
 
-> **28 Dec (team): it's too short, so a third box goes in the middle: 360 long inside, 362.4 outside (was 240 and 242.4).** The same box as the other two: deck 120 × 80, two side boards 120 × 26.5, three cross pieces 80 × 15.3, one 12 mm sheet. [How to make it](middle-box.png). The ramp moves to the middle of the new box (starts 150 from the tee end); the cylinders and triangles keep their places on the old boxes. Loose until a test. Drawings from before today show 242.
->
-> **28 Dec (team): the ramp is wood, the eight cylinders are 3D printed.** Ramp (page 4) and four wedges (page 5): [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). It looks curved, but only its 3 mm top bends; the ribs are straight cuts. The sign isn't being made by anyone yet.
->
-> **25 Dec, trying it all in wood (team):** eight-sided timber bumpers 9 across, a ramp with two straight slopes, wedges from two boards and a lid, and a 3 mm plywood skyline. Manual: [`Hole-8-Pinball-in-wood.pdf`](../../docs/wood-version/Hole-8-Pinball-in-wood.pdf). No printing. Bumpers in red, yellow, blue and white, from the tins already on the list.
->
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-08.png), [every colour](../../docs/colours/README.md)): Tremont Blue (NP PB 1519 A): side and end boards, centre ramp; Jumbo Elephant (NP N 3107 P): the whole lane; Deep Marigolds (NP AC 2054 A): four wedges. **No grass (team, 23 Dec):** balls run much further on paint, so test the layout on the painted deck. The centre ramp is blue too. The eight obstacles are now 3D-printed cylinders (11 across, 15.8 tall) in the four colours drawn so far. **The print file is ready since 24 Dec** (`for-the-printer/hole-08-cylinders/`, ≈ 17 h for all eight); the leftover of hole 6's 110 mm pipe does the same job without printing.
->
-> **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 
->
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 14 pieces (was 27). Only the frame and the cup hole. The bumpers, ramp, wedges and sign are the team's, so the frame no longer waits for the mock-up. Deck top 10 (was 9.2). The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+A giant pinball lane. Putt between four round bumpers, go over the ramp or down either flat side (28 wide), then past four more bumpers to the cup. Four yellow triangles on the side boards knock the ball back into play. Every stroke counts and all bumpers are alike: no bonus points. [Picture](../../docs/colours/hole-08.png): right colours, old length.
 
-**Chosen 18 Dec 2026.** The concept is approved. Rev 08 provides proposed positions and cuts. Physical testing and release to the shop remain open.
+## Where it is (30 Dec)
 
-Putt between four colourful fixed PVC bumpers, choose the centre ramp or a flat lane on either side, then negotiate four more bumpers to reach the cup. Four triangular wedges on the rails redirect shots into play. Count every stroke. All eight bumpers score alike.
+**Done:** the two end boxes are together (28 Dec photos), blue and light grey, with a second coat.
 
-Use navy rails, yellow edging, lightning graphics and a New York skyline backboard carrying the Midnight Pinball name.
+**Left:**
+- [ ] Middle box: [how to make it](middle-box.png)
+- [ ] Ramp and 4 triangles: [`MiniGolf-Build-Only-These.pdf`](../../for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf), pages 10 and 11 (box: page 9)
+- [ ] 8 printed cylinders
+- [ ] Fit the box, fill and paint both joints; cup under the deck; test loose, then fix
 
-## Prototype dimensions in cm
+**There is no sign any more (team, 30 Dec).**
 
-- Level turf lane 240 × 80, built in two 120 sections. Start with 12 mm plywood, 8 mm turf and rails 10 above the turf.
-- Eight 11 diameter bumpers standing 15 above the turf. Colours are decorative.
-- Removable centre ramp 60 × 24, rise 5. Keep both transitions flush and the crest smooth. This leaves 28 on each side before obstacles.
-- Four wedges, two per side, approximately 20 along the rail × 10 inward × 8 high. Round the tips.
+## Sizes (cm)
 
-## Before cutting
+**Planned:**
 
-Mock up both groups of four. The earlier flat Pinball Run positions conflict with the new ramp. Check putter access, slow rolls and firm shots over the ramp and down both sides. Confirm the ramp can be secured across the module joint and removed for transport. Check for trapped or airborne balls.
+| Part | Size |
+|---|---|
+| Lane inside | 360 × 80, three boxes of 120 |
+| Outside | 362.4 × 82.4 |
+| Deck | 16.5 high, sides 10 above that |
+| Cup | 12 across |
+| Cylinders | 11 across, 15.8 tall |
+| Ramp | 60 long × 24 wide × 5 high, loose |
+| Triangles | 20 along the side, 10 out, 8 high |
 
-## Drawings (18 Dec, in cm, as for holes 1–7)
+**Read from a photo:** the two boxes together are about 245 × 82 and 26 high, close to plan. **Tape an old box before cutting the new one:** 80 inside, 26.5 high, floor 16.5 up.
 
-- `look.png`: how it looks, from behind the tee, and the four home-made parts.
-- `plan.png`: how it plays: the routes, the bumper table, a cut along the centre line, and Claude's reading with its open questions.
-- `build.png`: how it's built: the frame without grass, a cut across the ramp, the formers' heights, the steps.
-- `plan-simple.png`: measurements only.
-- Cutting: `for-the-carpenter/hole-08-cutting.png`: B7 and B8 exactly as Rev 08 lays them out.
+## Where things go (cm, a starting guess, not tested)
 
-All are made by `tools/make_hole08_build.py` and `tools/make_hole08_pinball_look.py` from the numbers at the top of the first. Change a size there and re-run both, then `tools/make_cut_list.py`. Rev 08's own mm drawings below stay the shop's copy. If a size changes, redraw them too: the tool doesn't make the PDFs.
+Along = from the inside of the tee end. Across = from the player's left side board. To the middle of each piece.
 
-## Rev 08 workshop package
+| | Along | Across |
+|---|---|---|
+| Tee | 20 | 40 |
+| Cylinder 1 | 44 | 25 |
+| Cylinder 2 | 53 | 60 |
+| Cylinder 3 | 72 | 15.5 |
+| Cylinder 4 | 79 | 52 |
+| Ramp | 150 to 210 | 28 to 52 |
+| Cylinder 5 | 281 | 28 |
+| Cylinder 6 | 288 | 64.5 |
+| Cylinder 7 | 307 | 20 |
+| Cylinder 8 | 316 | 55 |
+| Cup | 340 | 40 |
+| Triangles, left side | 30 and 275 | 0 |
+| Triangles, right side | 85 and 330 | 80 |
 
-[Four workshop drawings](Midnight-Pinball-Rev08.pdf) · [Top view](layout.png) · [Full cutter order](../../for-the-carpenter/cutter-sheets/MiniGolf-1-8-Cutter-Rev08.pdf)
+[`layout.png`](layout.png) shows the numbering, but at the old length and in mm: use this table's numbers.
 
-All drawing measurements are in mm. B7 and B8 are two independent 2440 × 1220 × 12 sheets. Add them once. Allow S$47.48 for plywood at the reference prices. The frame measures 2424 × 824 outside before the removable sign. Each half measures 1212 × 824 outside.
+## Printing
 
-1. Verify actual sheet thickness, squareness, usable size, 4 mm kerf and 8 mm finished turf. Use the formulas on B8 if thickness differs.
-2. Cut six rectangles from B7 and 21 pieces from B8, including the workshop blanks. Retain the E1 trim. Leave cup and mounting holes undrilled.
-3. Build the two frames and clamp their joint level. Dry-fit turf and removable obstacles. Check screw and rib clearances from underneath. Keep people off the deck.
-4. Test both bypasses and the central ramp with slow and firm putts. Check putter access, trapped balls, flush transitions and cap retention before drilling or trimming turf.
-5. Fit the removable graphics panel. Label each half. Remove the posts, ramp, sign and turf before splitting the frame.
+- **File:** [`hole-08-cylinders-2-per-plate.3mf`](../../for-the-printer/hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf), printed 4 times, one colour each: red, orange, light blue, purple. PLA, 0.6 nozzle, 3 walls, 8% lightning infill, no supports. About 17 h and 1.2 kg in all (test slice).
+- **The cylinders rely on screws, so they need another fixing (team, 30 Dec: no screws in printed parts; rework later).** Each has 4 pilot holes underneath, one in the middle and three around it, for 4 × 30 screws up through the deck. Claude's idea, untested: strong double-sided tape under the flat foot; the holes can stay.
+- **Not printed:** the ramp. It's wood; ignore any old `hole-08-ramp` file.
+- **Fallback:** 15.8 lengths of 110 mm drainage pipe, about 1.3 m in all.
 
-Allow for continuous turf with trimming margin, 1500 of 110 OD PVC, soft cup liner, 630 × 240 × 1.5 flexible polycarbonate, compatible adhesives, removable tape, fixings, edge sealer and graphics. Confirm bore, bend rating and actual stock before shaping.
+## Why it's like this
 
-Detail, the checks made on Rev 08 and the answers log: [`working-sheet.md`](working-sheet.md).
+- **Midnight Pinball (team, 18 Dec)** beat the Sand, Ball Drop and pool table ideas. Loose sand spreads and stops balls.
+- **Painted, not grass (team, 23 Dec).** Bumpers want a lively ball.
+- **Longer (team, 28 Dec):** at 240 it was too short. Moving the ramp to the new box, clear of both joints, was Claude's choice.
+- **Cylinders printed, ramp and triangles wood (team, 28 Dec).** Timber bumpers were dropped.
+- **The ramp needs no special wood:** straight ribs with 3 mm plywood bent over by hand, grain **across** the ramp or it cracks.
+
+## Fit and test
+
+1. Cut the painted joint with a knife and undo the fixings before pulling the boxes apart.
+2. Get the floors level with each other (card under low corners), a steel plate outside each joint, 4 in all, then fill.
+3. **Stand it level.** On paint a ball may roll by itself at about 1.2°, 2 in 100 (estimate).
+4. Lay everything out loose. Try slow and firm putts over the ramp and down both sides. Look for stuck or flying balls, a click at the ramp's ends, and room for the putter. Fix things only after that.
+5. The ramp's two holding strips go on the deck just inside its sides, a screw through the rib into each.
+
+**Expect (estimates):** balls hardly slow down on paint, so most reach the end and bounce back; angle matters more than pace. Firm putts hop off the ramp.
+
+- **Too fast:** fine sand in one last coat; try an offcut first.
+- **Cylinders late:** loose cans or pipe. Without obstacles it's just a straight putt.
+
+## Open
+
+- **A straight putt over the ramp misses every cylinder.** Fine, or move one onto the centre line, say just after the ramp?
+- Where it stands: 362 didn't fit its old place, so Claude moved it below the Bridge ([floor plan](../../venue/floor-plan.png)). Not confirmed.
+- How to fix the cylinders without screws.

@@ -1,73 +1,68 @@
 # Hole 3: Loop
 
-> **30 Dec (team): the woodworker makes the two taxis too:** page 6 of [`MiniGolf-Build-Only-These.pdf`](../../for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf). Shape and places unchanged. They stay loose until the test.
->
-> **28 Dec (team): the loop is 3D printed, not wood.** Funnel boards, taxis and the cup hole: [`MiniGolf-New-Wood.pdf`](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf), page 7. **Two stools under the loop (team, 28 Dec: "a wood support underneath"):** 33 × 27 and 15.3 high, standing on the floor, one each side of the joint; the loop's base sits on them, level with the road. The opening is ≈ 23 across and ≈ 53.4 along (measured off the team's photo from above, ± 0.5), so it's sawn to 27 across, and a strip at each end leaves 46 along. [One page, with the photo marked](how-the-loop-is-held.png).
->
-> **28 Dec photo:** both boxes standing, road painted, notch cut, **but no cup hole shows.** If it's missing, cut it: 12 across, centre 18 from the far end wall and 13 from the player's right wall.
->
-> **25 Dec, trying it in wood (team):** the loop as a plywood drum, 40.4 across inside, in place of the printed one. Manual: [`Hole-3-Loop-in-wood.pdf`](../../docs/wood-version/Hole-3-Loop-in-wood.pdf). It drops into the same notch. The printed loop stays as the spare until this one gets 15 of 20 balls round. **For either loop: put the tee 6 left of the middle,** straight in front of the way in; from the middle, a straight putt hits the funnel.
->
-> **24 Dec: the carpenter cuts the taxis** (team, 23 Dec): four boards 30 × 10, straight cuts, glued in pairs. 20 pieces now, still 2 sheets ([in one picture](taxis.png); [plans, page 4](../../for-the-carpenter/skeleton/MiniGolf-Bridge-and-Taxi-Plans.pdf)).
->
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-03.png), [every colour](../../docs/colours/README.md)): Jumbo Elephant (NP N 3107 P): side and end boards, funnel boards; Puritan Black (NP N 1982 D): the road; White (no chip chosen): road markings; Deep Marigolds (NP AC 2054 A): both taxis; 3D print: the loop, in the nearest red filament. Two white dashes down the middle before the loop, from the team's sketch. **Assumed:** the funnel boards take the border grey, and white is plain white (no chip chosen).
->
-> **23 Dec: the deck is 16.5 high (was 10) and the ball holes 10.8.** 
->
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 16 pieces (was 30). Side boards are leg and rail in one. The notch is cut now, and the loop's screws land in two cross pieces, so no cleats. The taxis and funnel boards are the team's. Inside width 60 (was 58.45). The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. [Colours](../../docs/colours/hole-03.png).
 
-- **18 Dec, no curves:** the taxis are straight-line shapes (body 30 × 5, cabin 12 long on top with straight slopes). The cutter cuts the notch, the cup and the taxis.
+## Where it is (30 Dec)
 
-**Status: settled (17 Dec): "this hole is OK".** **The wood is released to the cutter (22 Dec, team).** Only the 23 × 27 notch in the two module tops waits, until the loop is printed and tested. Before painting, test the paint on an offcut.
+**Done:** both boxes built and painted, second coat on.
 
-The full reasoning is in `working-sheet.md`; section 6 is the current design. Drawing: `plan.png`.
+**Arriving today:** two stools, two funnel boards.
 
-**The loop's print files are ready (22 Dec):** [`for-the-printer/hole-03-loop/`](../../for-the-printer/hole-03-loop/preview.png), ≈ 26 h and 1.4 kg of PETG (test slice). How to print, test and assemble it: [`for-the-printer/README.md`](../../for-the-printer/README.md).
+**Left:**
+1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.
+2. Widen the opening (below); fit stools, end strips, loop and funnel ([one page](how-the-loop-is-held.png)).
+3. Cup hole: none showed in the 28 Dec photo.
+4. White road markings, felt, half a pool noodle on the end wall, cup.
+5. Taxis: with the woodworker, not reported finished ([shape](taxis.png)).
 
-## Decided by the team member (17 Dec)
+**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end.
 
-- **A New York street:** the road is painted wood, not carpet.
-- **A 3D-printed loop** in one solid colour.
-- **Taxis as the New York touch, cut from plywood and standing across the road.**
-- **Medium difficulty.**
-- **Sizes come from what prints, the room and players standing outside,** not from the slide's numbers.
+## Sizes (cm)
 
-## The design (settled 17 Dec)
+**Planned.** "Along" is from inside the tee end; left and right as you play.
 
-- **The shot:**
-  1. Putt firmly and straight through a funnel and round the loop.
-  2. The ball hits taxi T1's felt face and stops.
-  3. Putt past T1's open end into the gap between the taxis.
-  4. Putt past T2's open end to the cup at the very end.
-- **Par 3.** A 2 needs a lucky bank off the left rail; no hole-in-one.
-- **Too soft at the loop:** the ball rolls back to you. Play it again.
-
-| Part | Size (cm) |
+| Part | Size or place |
 |---|---|
-| Overall | ≈ 61 × 332 outside (60.85 wide: a sheet ripped down the middle); 58.45 × 330 inside. With standing room ≈ 4.3 × 2.2 m |
-| Deck | 10 high (as holes 1 and 2); rails 10. Two modules, 173 and 159 long, joined under the loop |
-| Road | Painted plywood: textured grey, a yellow dashed centre line, a white crosswalk at the tee, clear matt varnish |
-| Tee | Centre line, 30 from the back rail |
-| Funnel | 105–150, narrowing to the loop's 11 cm mouth. Both walls are cut 60 long with square ends (22 Dec); mark the angled ends against the real loop and trim them at the build (≈ 48 left, ≈ 54 right) |
-| Loop | ≈ 42 across, 11-wide track with 2 cm lips, from 150 to 194. It comes out 13 to the right. Printed in PETG (two base halves and four quarters, 22 Dec), its floor flush with the road. The lips slope out at 40° instead of standing upright, so the quarters print on their sides with no supports and the ball drifts back to the middle |
-| Taxis | Two side profiles, 30 × 10, 2 × 12 mm plywood, painted, standing across the road, each touching one rail. T1 at 245 (right rail) has felt on its tee side and stops every ball out of the loop; T2 at 295 (left rail). 50 apart |
-| Cup | At the very end, behind both taxis: 312 from the back rail, 17 right of centre |
-| End | Foam (half a pool noodle). If balls bounce back too far, add a hanging felt flap |
+| Whole hole | 332.4 × 62.4 outside, 330 × 60 inside; deck 16.5 high, sides 10 above it |
+| Tee | 30 along, **6 left of the middle,** in line with the loop's way in (Claude's fix: a straight putt from the middle hits the funnel) |
+| Funnel boards | 46.6 (left) and 53 (right), 10 high; from 105 along to 24 before the joint; mouth 1 to 12 left of the middle |
+| Loop | ≈ 42 across inside, track 11 wide; 150–194 along; comes out 13 to the right of its way in |
+| Loop base | two halves, 22.9 × 26.8 × 1.14 each |
+| Opening | 27 across × 46 along |
+| Stools | 33 × 27, 15.3 high: measure floor to road underside |
+| Taxis | 30 × 10 × 2.4. First at 245, touching the right side; second at 295, touching the left |
+| Cup hole | 12 across; centre 18 from the end wall, 13 from the right wall |
 
-## Materials (estimates)
+**Read from a photo (± 0.5):** opening 22.9 across, ≈ 53.4 along.
+**Measured with a tape:** nothing reported.
 
-- **Plywood:** 2 × 12 mm, S$47.48. Cutting diagram: `for-the-carpenter/hole-03-cutting.png`; parts list in `for-the-carpenter/README.md`.
-- **Paint:** textured grey, yellow, white, clear matt varnish: ≈ S$40–70.
-- **Printing:** the loop only, ≈ 26 printer-hours in PETG (test slice). The taxis are plywood.
-- **For the loop:** 9 sets of M4 × 20 bolts, nuts and washers; 6 wood screws 4 × 30 and 12 of 4 × 20.
-- **Small items:** pool noodle, cup sleeve, cleats, washers, screws.
+## Printing
 
-## Still to check
+[Files](../../for-the-printer/hole-03-loop/preview.png), [settings and assembly](../../for-the-printer/README.md). Red PETG, ≈ 1.4 kg (two spools): base file twice, quarters once, pins once.
 
-1. Print the loop and test it with a real ball: does it get round, how fast does it come out, does it hop at the entry? Then tell the cutter to cut the notch.
-2. Test the paint on an offcut against carpet.
-3. Transport for the 173 cm module: the van must take hole 7's 180 cm bridge anyway.
+**Screws in the printed parts now (for the later no-screws rework):** base to wood, 12 screws 4 × 20; quarters to base, 6 screws 4 × 30; the three upper joints, 9 M4 × 20 bolts.
+
+## Why it's like this
+
+- **Painted road, no carpet** (team, 17 Dec): a loop needs a hard, smooth, flush start; carpet stalls the ball.
+- **≈ 42 loop** (team, 17 Dec): 30 is too easy, 60 too hard for kids and too big to print in quarters.
+- **Taxis across the road, cup behind both** (team, 17 Dec). 50 apart so each putt has a window; solid to the road so no ball jams.
+- **Printed, not wood** (team, 28 Dec); the wooden trial is dropped.
+- **Stools** (support: team, 28 Dec; design: Claude): the loop wasn't stable; now its weight goes to the floor.
+
+**Rejected:** loop on top of the road (a 1.14 step stops or bounces the ball); boards hung under the road (screws barely bite); printed or foam taxis; taxis at the kerbs (no obstacle).
+
+## Build and play night
+
+- **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s; no real ball tried.
+- Stools first, boxes lowered over them. Boards at the joint must sit 1.2 below the road's top; plane them if higher.
+- Fit the base before the quarters: afterwards you can't reach it. Base, its middle joint and the road must be dead level; shim if low.
+- Sand anything sticking up in the track. Trim the funnel so no edge catches the ball.
+- Leave taxis and funnel loose until 20 balls run well. Felt goes on the first taxi's tee side: it's the brake. If balls still bounce far off the end, hang a felt flap.
+- **If the loop fails (Claude's idea):** a 12 mm board, 27 × 46, on the stools closes the road; play it as a straight putt past the taxis.
 
 ## Open questions
 
-None on the design: all were answered on 17 Dec (`working-sheet.md` §5). Left to do: the three checks above.
+1. **Taxis to hole 7?** The team is thinking about it; not decided. Claude's check: this hole then loses its brake and the cup's guard. A taxi is 30 long and the bridge 20 wide, so it can't stand across it.
+2. Is the loop printed, and is the opening widened?
+3. Funnel boards: light grey (plan), or dark grey like the sides as painted?

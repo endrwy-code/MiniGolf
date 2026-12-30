@@ -2,7 +2,7 @@
 """Hole 4, the Subway Car: windows and doors cut from A1 foamboard and stuck on (a proposal, 28 Dec).
 
 Usage:  python3 tools/make_hole04_foam.py
-Writes: holes/04-subway-car/foamboard.svg and .png    how it looks, where each piece goes, and how to cut the A1 sheets
+Writes nothing since 30 Dec: make_hole04_foam_print.py, whose files went to the printer, reads its sizes and layout.
 
 Sizes in cm, from the simple version's planned walls (make_skeleton_model.hole4), not measured on the built car.
 Every row on a sheet is packed by hand below; check() fails if a piece overlaps, runs off, or is miscounted.
@@ -155,4 +155,3 @@ def sheet():
 if __name__ == "__main__":
     check()
     print(sum(v[3] for v in P.values()), "pieces,", len(SHEETS), "sheets")
-    render(*sheet(), os.path.join(ROOT, "holes", "04-subway-car", "foamboard"))

@@ -9,7 +9,6 @@ Writes: for-the-carpenter/new-wood/MiniGolf-Wood-Measurements.pdf   3 pages, onl
         holes/08-midnight-pinball/middle-box.png               page 6 as a picture: hole 8's middle box (team, 28 Dec)
         holes/03-loop/how-the-loop-is-held.png                page 7 as a picture: the stools under the loop (team, 28 Dec)
         for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf      the same pieces with how they go together: 9 pages, for the team
-        docs/MiniGolf-Whats-Left.pdf                          the team's list, in cm: wood, prints, shopping, jobs
 
 The loop and hole 8's cylinders are 3D printed, not wood (team, 28 Dec), so neither is here. Pieces are numbered, because the frames use letters.
 Every size is in PARTS; the script fails if a piece doesn't fit its sheet, or bumps into the frames as they stand in the 28 Dec photos.
@@ -902,48 +901,6 @@ def support():
 <div style="margin-top:1mm">{opening_section(4.6)}</div><p class="cap">Cut along the road. The weight goes straight to the floor</p>"""
 
 
-def left():
-    """The team's list, in cm."""
-    T_ = [
-        (1, "–", "Statue, ≈ 17 h. Not in any photo", "Blue mat, ≈ 170 × 170. 10 cm of 16 cm PVC pipe for under her", "–"),
-        (2, "–", "3 fillers, ≈ 2 h, after a tyred wheel is measured", "4 tyres and 4 tubes. 4 bricks, 6 to 7 high", "Decide how the wheels are held upright (below). Humps, if you still want them"),
-        (3, "<b>Widen the loop's opening, two stools under it.</b> Cut the ball hole. Funnel boards, 2 taxis", "<b>Loop, ≈ 26 h</b>", "Pool noodle for the end, a strip of felt for the first taxi", "White road markings"),
-        (4, "Drill 6 pole holes, make 6 blocks", "Passengers ≈ 16 h, caps ≈ 1 h: in progress", "Foamboard: 5 A1 sheets, printed by a shop. Mounting tape, 40 m. 20 mm aluminium tube, 2.6 m", "Cut and stick windows and doors; cut 6 poles, 41.5 each"),
-        (5, "–", "–", "Felt for the ball tray", "Paint the numbers 1 to 6 and the sign"),
-        (6, "Back panel, stop board", "<b>4 pipe stands, 4 wedges, ≈ 4.5 h:</b> the pipes can't be fixed without them", "Black felt 60 × 15, foam 1 cm thick", "Cut the 3 half pipes (<i>pipe-cuts.png</i>), fit, then 20 balls down each"),
-        (7, "2 towers, 3 supports", "–", "8 mm rope, 8 m. 3–4 mm cord, 20 m. 4 screw eyes. Staples", "Rope and hangers, after the paint"),
-        (8, "<b>Middle box, 120 long.</b> Ramp, 4 wedges", "<b>8 cylinders, ≈ 17 h</b>", "–", "Place the cylinders by testing. Sign: not made by anyone yet"),
-    ]
-    t = "".join(f'<tr><td class="l">{h}</td><td><b>{HOLE[h]}</b></td><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for h, a, b, c, d in T_)
-    P = [f"""<h1>What's left</h1><p class="lead">From the team's photos and list of 28 Dec, checked against the final plan. Sizes in cm. Hours are test slices, not real prints.</p>
-<table class="team" style="margin-top:3mm"><tr><th style="width:9mm"></th><th style="width:21mm">Hole</th><th style="width:36mm">Wood (cut and paint)</th><th style="width:35mm">3D print</th><th style="width:40mm">Buy</th><th>Do ourselves</th></tr>{t}</table>
-""",
-         f"""{top("Next", "Tonight, and until Thursday")}<div class="row"><div style="flex:1"><div class="box warn" style="margin-top:0"><h3>Tonight</h3>{li("<b>Hole 3's opening is about 23 across, and the loop needs 27.</b> The woodworker widens it and makes two stools to hold the loop: cut list, page 7.",
-      "<b>Say which prints are finished.</b> If none are, the list above is ≈ 81 h, and one printer has under 70 h until doors open on Thursday at 5:30 pm. Pipe stands first, then the loop. A second printer would solve it.", tag="ul")}</div></div>
-<div style="flex:1"><div class="box" style="margin-top:0"><h3>Every hole</h3>{li("<b>13 cups:</b> one a hole, six on hole 5.", "Paint touch-ups (page 9 of the wood pack).", "20 test balls on each hole before anything loose gets fixed.", "Putters, balls, scorecards: nobody has reported buying them.", "A lorry, and the time you can get into The Yard: both still open on the status page.", tag="ul")}</div></div></div>
-<h3>An order that works (a proposal, not decided)</h3>{li("<b>Tonight:</b> pipe stands on the printer, then the loop.", "<b>Tue 29:</b> buy the wood, cups, tyres and rope. Drill and saw the standing boxes, cut the new wood, fit it dry, prime.", "<b>Wed 30:</b> paint, fix, touch up. Fit the pipes. Test every hole that's ready.", "<b>Thu 31:</b> last coat is dry. Rope, cups, signs, move, set up. Doors at 5:30 pm.")}
-<h3>Four things for the team to decide</h3>{li("<b>Hole 2's wheels.</b> A tyred wheel won't stand by itself. The proposal of 25 Dec was two small boards under each slot, 28 × 8. Not agreed, so they aren't in the wood pack; eight fit on its spare strip.", "<b>Hole 8's sign.</b> It's in the plan and nobody is making it. Foamboard would do.", "<b>Hole 6's back panel is a strip, not three holes.</b> A post between holes can trap a stray ball. The slot under it stays open and felt hides the pipes.", "<b>Hole 3's side boards were painted dark grey;</b> the plan said light. The wood pack keeps the funnel light grey, as planned. Say so if you want it dark to match.")}""",
-         f"""{top("Buy", "One shopping list", "cm")}<table class="team">
-<tr><th style="width:33mm">What</th><th style="width:56mm">How much</th><th>Watch out for</th></tr>
-<tr><td><b>12 mm plywood</b></td><td>2 sheets, S$47.48 *</td><td>One for the small pieces, one for hole 8's middle box</td></tr>
-<tr><td><b>3 mm plywood</b></td><td>1 sheet, S$10.79 *, or an offcut 49 × 62</td><td>It must bend easily by hand. Only for hole 8's ramp</td></tr>
-<tr><td><b>Cups</b></td><td>13</td><td>Stiff plastic, one solid colour, <b>wider than the 12 hole: 12.5 to 14 across, 5 to 7 deep.</b> Hang each one under the deck on a strap with a screw each side, not by its rim: a rim on top makes a hump the ball has to climb. Buy one and try it first. Check that hole 5's lowest hole has room</td></tr>
-<tr><td><b>Tyres and tubes</b></td><td>4 of each</td><td><b>Take a wheel to the bike shop.</b> In the photo the rim looks about 30 to 32 across, which fits 16 × 1.75 to 16 × 2.125. No wider: the slots are 6 wide</td></tr>
-<tr><td><b>Bricks</b></td><td>4, laid flat, 6 to 7 high</td><td>With tyres the wheels are about 40 across and jam in the 37 slots, unless something lifts them about 6.5 off the floor</td></tr>
-<tr><td><b>Rope, hole 7</b></td><td>8 m of 8 mm; 20 m of 3–4 mm; 4 screw eyes, 1.2 inside; 1 cm staples</td><td>Soft braided, red, or white and painted. Not stiff plastic rope</td></tr>
-<tr><td><b>Foamboard, hole 4</b></td><td>5 white A1, 5 mm, printed by a shop from <i>Subway-Foamboard-PRINT-A1.pdf</i>; 40 m of mounting tape</td><td>Measure the real walls before printing: see its guide. Not spray glue: it melts the foam</td></tr>
-<tr><td><b>Aluminium tube, hole 4</b></td><td>20 mm across, 2.6 m</td><td>Six poles, 41.5 each</td></tr>
-<tr><td><b>Hole 6</b></td><td>Black felt 60 × 15; foam 1 thick, 21 × 12</td><td></td></tr>
-<tr><td><b>Hole 1</b></td><td>Blue mat ≈ 170 × 170; 10 of 16 cm PVC pipe</td><td>No skirt any more, so the mat can be cut now</td></tr>
-<tr><td><b>Holes 3 and 5</b></td><td>1 pool noodle; dark felt, 30 × 10 and 80 × 13</td><td>The noodle stops the ball at hole 3's end; the felt goes on the first taxi and in hole 5's ball tray</td></tr>
-<tr><td><b>For the printed parts</b></td><td>9 sets of M4 × 20 bolts, nuts and washers; 8 mm dowel, 30 long; 5-minute epoxy; superglue</td><td>The bolts are the loop's. The rest is for the statue and the seated passengers</td></tr>
-<tr><td><b>Joining the boxes</b></td><td>About 30 flat steel plates, 10 long; 1.2 screws</td><td>Skip if they're joined already</td></tr>
-<tr><td><b>To play with</b></td><td>Putters, balls, scorecards, pencils</td><td>Not reported as bought. 10 people play at once</td></tr>
-<tr><td><b>Fixing</b></td><td>Screws 4 × 20, 4 × 30, 4 × 40, 4 × 50; small nails; 1 small angle bracket; wood glue; filler; primer; sandpaper; masking tape</td><td>Check what paint is left before buying more</td></tr></table>
-<p class="cap" style="text-align:left">* Sing Mah Hup Kee's price list of 15 Dec. Nothing else here is priced, and no shop's stock is confirmed.</p>"""]
-    return P
-
-
 def write(pages, foot, title, pdf):
     body = "".join(f'<section class="page">{q}<div class="foot"><span>Mini golf · {foot}</span><span>{i + 1} / {len(pages)}</span></div></section>' for i, q in enumerate(pages))
     os.makedirs(os.path.dirname(pdf), exist_ok=True)
@@ -973,7 +930,6 @@ def main():
         subprocess.run(["pdftoppm", "-r", "170", "-f", "6", "-l", "6", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "08-midnight-pinball", "middle-box")], check=True, stderr=subprocess.DEVNULL)
         subprocess.run(["pdftoppm", "-r", "170", "-f", "7", "-l", "7", "-singlefile", "-png", os.path.join(M.ROOT, "for-the-carpenter", "new-wood", "MiniGolf-Cut-List.pdf"), os.path.join(M.ROOT, "holes", "03-loop", "how-the-loop-is-held")], check=True, stderr=subprocess.DEVNULL)
     bad = write(pages, f"new wood · {ISSUE} · mm", "Mini golf: new wood", os.path.join(out or os.path.join(M.ROOT, "for-the-carpenter", "new-wood"), "MiniGolf-New-Wood.pdf"))
-    bad |= write(left(), f"what's left · {ISSUE} · cm", "Mini golf: what's left", os.path.join(out or os.path.join(M.ROOT, "docs"), "MiniGolf-Whats-Left.pdf"))
     sys.exit(bad | bad0)
 
 

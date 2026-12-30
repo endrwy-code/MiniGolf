@@ -3,10 +3,8 @@
 
 Usage:  python3 tools/make_skeleton_pack.py
 Writes, in for-the-carpenter/skeleton/:
-  MiniGolf-Carpenter-Copy.pdf   wood only, mm: how every box goes together, then two pages a hole (cut, build)
-  MiniGolf-Team-Copy.pdf        the same, plus a page a hole of what the team adds, in cm: the team's building manual
-  MiniGolf-Extra-Boards.pdf     one page for a carpenter who already has earlier 24 Dec sheets
-  MiniGolf-Woodcut-Sheets.pdf   only the cutting: what changed, then each hole's cut list, shapes and sheet layouts, in mm
+  MiniGolf-Team-Copy.pdf        how every box goes together, the cut lists, and what the team adds: the building manual.
+                                (The carpenter's own copies were dropped on 30 Dec: the frames are built.)
   pictures/hole-NN-build.png, hole-NN-finished.png     the line drawings
 Every picture is a render of the real 3D sizes, so a drawing can't disagree with the cut list. Needs numpy, Pillow, reportlab.
 """
@@ -22,7 +20,7 @@ from reportlab.pdfgen import canvas
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M          # noqa: E402
-import make_combined_cut_list as C       # noqa: E402  (its nesting: strips a panel saw can cut)
+import nesting as C                      # noqa: E402  (strips a panel saw can cut)
 import paint                             # noqa: E402  (the team's colours, and what each goes on)
 
 OUT = M.OUT
@@ -277,7 +275,7 @@ def taxi_paint(P):
 # ------------------------------------------------------------------ hole 6: the three crossing half pipes (round 4, the team, 17 Dec; back since 24 Dec)
 # Round 4's routes, cm: s along the box from the mouths, u across from the left rail, h the pipe's floor above the green's plywood.
 # Left and middle run on top, 5 degrees to a bend, then steeper; the right mouth's ball drops onto the third, which crosses under both.
-PIPE_OD, PIPE_ID = 110, 103.6                        # "4-inch" uPVC drainage pipe, about 3.2 wall (docs/shopping-list.md), sawn in half lengthways
+PIPE_OD, PIPE_ID = 110, 103.6                        # "4-inch" uPVC drainage pipe, about 3.2 wall, sawn in half lengthways
 BENDS = {"left": 54, "middle": 34}                   # middle was 28: at 34 its stand clears the low pipe, and it clears the low pipe by more
 _MOUTH, _EXIT = {"left": 12, "middle": 30, "right": 48}, {"left": 32, "middle": 52, "right": 8}
 _run = lambda n: math.hypot(70, _EXIT[n] - _MOUTH[n]) / 70
@@ -1123,7 +1121,7 @@ def page_team_front(D, H, S):
             f"Wood: {sh} sheets, S${sh * SHEET_PRICE:.2f} at Sing Mah Hup Kee's 15 Dec price. Mixing all the holes together would need about 16, but then one person has to do the lot.",
             "Tell the carpenter which holes are theirs if you split the work. If time runs out, hole 6 has the most different sizes and hole 8 the fewest.",
             "Buy hole 2's wheels to fit the slots: 38–42 across, tyre at most 5.5 wide.",
-            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2 and 6 (docs/grass-cutting.png). Holes 7 and 8 are painted.")),
+            "Grass: one 5 m length off a 2 m wide roll, plus the seven rolls bought, covers holes 1, 2 and 6. Holes 7 and 8 are painted.")),
                    ("On the night before", (
             "Join boxes with flat steel plates, about 10 long, 4 short screws each, on the outside of the side boards. At most 12 mm long screws: longer ones come through.",
             "Every cup is the same: a plastic tub about 12 across and 6 deep, taped or stapled under the hole, felt in the bottom.",
@@ -1307,13 +1305,6 @@ def main():
     pics = pictures(H)
     print({h: len(s) for h, s in S.items()}, sum(len(s) for s in S.values()))
     overview(H, S, pics)
-    A = Doc(os.path.join(OUT, "MiniGolf-Carpenter-Copy.pdf"), "Mini golf: 8 wooden frames (carpenter's copy)", f"Mini golf  ·  carpenter's copy  ·  {ISSUE}, decks 165 high  ·  all sizes in mm")
-    page_cover(A, H, S, pics)
-    page_method(A, pics["method"])
-    for h, P in H.items():
-        page_cut(A, h, P, S[h])
-        page_build(A, h, P, pics[h])
-    A.save()
     B = Doc(os.path.join(OUT, "MiniGolf-Team-Copy.pdf"), "Mini golf: the team's copy", f"Mini golf  ·  team's copy, not for the carpenter  ·  {ISSUE}, decks 16.5 high")
     page_team_front(B, H, S)
     page_method(B, pics["method"])
@@ -1322,15 +1313,7 @@ def main():
         page_cut(B, h, P, S[h])
         page_build(B, h, P, pics[h])
     B.save()
-    W = Doc(os.path.join(OUT, "MiniGolf-Woodcut-Sheets.pdf"), "Mini golf: woodcut sheets", f"Mini golf  ·  woodcut sheets  ·  {ISSUE}, decks 165 high  ·  all sizes in mm")
-    page_sheets_front(W, H, S)
-    for h, P in H.items():
-        page_cut(W, h, P, S[h])
-    W.save()
-    X = Doc(os.path.join(OUT, "MiniGolf-Extra-Boards.pdf"), "Mini golf: extra boards, holes 7 and 6", f"Mini golf  ·  extra boards  ·  {ISSUE}, decks 165 high  ·  all sizes in mm")
-    page_extra(X, H)
-    X.save()
-    print("pages", A.n, B.n, W.n, X.n)
+    print("pages", B.n)
 
 
 if __name__ == "__main__":

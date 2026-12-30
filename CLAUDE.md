@@ -1,6 +1,6 @@
 # Countdown party mini golf
 
-A team is building a DIY indoor mini golf course for a one-night New York countdown party on Thu 31 Dec 2026 at The Yard (TLR 1), on a budget of about S$3–4k. `STATUS.md` is the source of truth for what each hole is and what's done; start there. Before designing a hole, read `docs/design-rules.md`. `archive/` is from before the 15 Dec pivot and isn't current. The Kulnari videos are only on a team member's computer; `reference/` has stills.
+A team is building a DIY indoor mini golf course for a one-night New York countdown party on Thu 31 Dec 2026 at The Yard (TLR 1), on a budget of about S$3–4k. `STATUS.md` is the source of truth for what each hole is and what's done; start there. Each hole has one page, `holes/NN-name/README.md`. Before designing or changing a hole, read `docs/design-rules.md`; for why something is the way it is, `docs/decisions.md`. The repo was cut down on 30 Dec: anything older is in commit `e01d16a` (`git show e01d16a:PATH`), and isn't current. The Kulnari videos are only on a team member's computer; `reference/` has stills.
 
 ## Git: everything goes to `main` (team rule, 16 Dec)
 
@@ -10,11 +10,11 @@ The hooks in `.claude/settings.json` do the routine part: they bring in the othe
 
 ## When a hole changes
 
-Update the hole's `README.md` (the current design, short) and its `working-sheet.md` (add the answer to its answers log). If sizes changed, change the numbers in its tool and re-run it. If wood changed, update `for-the-carpenter/README.md`. Update `STATUS.md`: the progress board, the to-do list and the hole's one-line summary. A team decision also gets a dated row in the decision log in `docs/project-brief.md`.
+Update the hole's `README.md`: the current design, plus one line on why, with the date, and what was rejected. Replace what's out of date rather than adding below it. If sizes changed, change the numbers in its tool and re-run it. If wood changed, update `for-the-carpenter/README.md`. Update `STATUS.md`: the board and the to-do list. A decision for the whole course also gets a dated row in `docs/decisions.md`.
 
-When someone reports real-world progress (bought, cut, printed, built, tested, money spent), tick it on `STATUS.md`'s progress board and to-do list, add any spend to its Money table and update the countdown. Real-world steps stay unticked until someone reports them.
+When someone reports real-world progress (bought, cut, printed, built, tested, money spent), update `STATUS.md`'s board, to-do list and Money, and strike bought things off `docs/shopping-list.md`. Real-world steps count as not done until someone reports them.
 
-A new hole gets `holes/NN-name/` with a `README.md` and a `working-sheet.md`, and a tool `tools/make_holeNN_*.py` that draws into that folder, with its cutting diagram going to `for-the-carpenter/hole-NN-cutting.png`. Add it to `tools/make_cut_list.py`, and to `ORDER` in `tools/check.py` if it should run in a particular place.
+Delete superseded files instead of keeping them beside the new ones: Git history has them. A new drawing tool goes in `ORDER` or `NOT_RERUN` in `tools/check.py`.
 
 ## How the team wants Claude to work
 
@@ -25,7 +25,7 @@ A new hole gets `holes/NN-name/` with a `README.md` and a `working-sheet.md`, an
 - Sizes in cm.
 - Agents are welcome when they improve quality, but the team's usage limit matters: about 4, not 15. Give image agents overview sheets and cap them at about 30 image reads, and have each agent write notes to a file as it goes. Have an adversarial reviewer with a fresh context check a design before presenting it.
 - Read images cheaply: overview sheets and small deck slides, not single stills.
-- Keep files lean: this file holds rules, `STATUS.md` holds state, and hole folders hold detail.
+- Keep files lean: this file holds rules, `STATUS.md` holds state (about 1,000 words at most), and hole pages hold detail (about 800 words each).
 - Keep measured and estimated values clearly separate; an estimate is never presented as measured.
 - Recommendations aren't decisions until the team confirms them.
 - No real logos or trademarks.

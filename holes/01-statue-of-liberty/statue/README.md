@@ -97,7 +97,7 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
    1. Print the template at 100%, and check its 100 mm bar measures 100 mm.
    2. Centre it on the top disc with the arrow toward the tee. Prick through the three crosses and drill 4.5 mm through the disc.
    3. Stand her on the disc. Drive three 4 mm × 20 mm wood screws up through the disc into her base.
-   4. Fit the disc into the top of the pipe, and screw it through the pipe wall (`holes/01-statue-of-liberty/working-sheet.md` §8.1).
+   4. Fit the disc into the top of the pipe, and screw it through the pipe wall.
    - **The order matters:** the screws go in from below, so screw her to the disc before the disc goes into the pipe.
 
 ## Credit at the hole (CC BY requires it)

@@ -2,10 +2,9 @@
 """Draw hole 3 (Loop), round 3: plywood taxis standing across the road (team member, 17 Dec).
 
 Usage:  python3 tools/make_hole03_sheet.py
-Writes: holes/03-loop/plan.svg and .png (from above, and the loop from the side),
-        for-the-carpenter/hole-03-cutting.svg and .png (plywood cutting diagram, cm)
+Writes nothing since 30 Dec (its drawings showed the old 10 cm deck): the print and foamboard tools read their numbers from here.
 
-Every size lives in the H3 table below, in cm, and must match holes/03-loop/working-sheet.md section 2.
+Every size lives in the H3 table below, in cm, and must match holes/03-loop/README.md.
 Decided by the team member: a street, painted wood, a solid-colour PETG loop ≈ 42, the lane 61 x 332, medium; taxis cut from
 plywood, standing across the road ("maybe": round 3).
 Settled by the team member on 17 Dec: the whole design as drawn, with two long modules (the seam under the loop).
@@ -188,7 +187,7 @@ def sheet():
     body += [
         t(50, 1225, "How it plays: one firm, straight putt through the funnel and the loop; the ball runs into T1's felt and stops; then putt 2 past T1's end into the gap, "
                     "and putt 3 past T2's end to the cup at the far end. Par 3, medium. A 2 needs a lucky ≈ 41° bank off the left rail; no hole-in-one.", 13, INK2),
-        t(50, 1255, "Details: holes/03-loop/working-sheet.md. Change a number in tools/make_hole03_sheet.py and re-run.", 13, INK3),
+        t(50, 1255, "Details: holes/03-loop/README.md. Change a number in tools/make_hole03_sheet.py and re-run.", 13, INK3),
     ]
     return wrap_svg(w, H, "Hole 3 Loop: round 3", body), w, H
 
@@ -295,9 +294,5 @@ def cut_sheets():
 
 
 if __name__ == "__main__":
-    svg, w, H = sheet()
-    render(svg, w, H, os.path.join(ROOT, "holes", "03-loop", "plan"))
-    svg, w, H = cut_sheets()
-    render(svg, w, H, os.path.join(ROOT, "for-the-carpenter", "hole-03-cutting"))
     print(f"lane {h['lane_w']:.1f} x {h['lane_l']:.0f} inside; loop {h['loop_d']:.1f}: "
           f"{loop_speed(h['loop_d']):.2f} m/s least, ≈ {loop_speed(h['loop_d'])*1.2:.2f} planned")

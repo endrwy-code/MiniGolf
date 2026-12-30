@@ -1,47 +1,74 @@
 # Hole 1: Statue of Liberty
 
-> **29 Dec (team): no skirt.** The boards asked for on 28 Dec, from the island's edge down to the floor, are dropped, so hole 1 needs no new wood. The island's edge and the frame under it stay in sight: paint both brown, as in the 23 Dec colours. The blue mat can be cut now.
->
-> **23 Dec, the colours are chosen** ([picture](../../docs/colours/hole-01.png), [every colour](../../docs/colours/README.md)): Wooden Door (NP N 3136 A): side boards, ramp sides, island edge and frame; Grass: lane, ramp and island; Bought mat: on the floor round the island. The mat round the island is bought, not painted.
->
-> **23 Dec: the island is 16.5 high (was 10) and the cup hole 10.8, agreed with the carpenter.** The ramp is steeper, 11.5° (was 6.7°), if it kept its 75 run: check with the carpenter. 
->
-> **22 Dec, the simple version is what the carpenter builds now** ([all sizes and pictures](../../for-the-carpenter/skeleton/README.md)). 15 pieces (was 23). The island sits on a plain frame, 86 square, with no skirt; the ramp rests on two rectangular supports. The statue, felt, grass and cup are the team's. The wood sizes, ribs and cut lists further down are the earlier version, kept for reference.
+Updated 30 Dec. Sizes in cm. Colours: [picture](../../docs/colours/hole-01.png).
 
-- **18 Dec, no curves:** the island is an octagon and its skirt is flat faces; the bumper discs are octagons too. The cutter cuts everything (`for-the-carpenter/cutter-sheets/`).
+## What it is and how it plays
 
-**Status: settled (16 Dec, the team member: "okay great hole 1 settled").** The wood can be cut now.
+Putt along a grass lane, up a ramp and onto a raised eight-sided island. The statue stands in the middle with the cup straight behind her, so you play round her: no hole-in-one.
 
-The full reasoning, every round and the answers log are in `working-sheet.md`; sections 7–8 are the final design. This page is the short version.
+- **Too soft:** the ball rolls back down the ramp. **Too hard and straight:** it hits her bumper and comes back. **Off line:** it drops off the island.
+- **Off the course: +1 stroke, restart** (team, 28 Dec; same on every hole).
+- Players stand outside. Par about 3 (estimate).
 
-## The design
+## Where it is (30 Dec)
 
-- **The shot:** putt along a lane and up a plywood ramp onto a round island. The statue stands in the middle of the island, and the cup is 35 cm straight behind her, so there's no hole-in-one: you play round her.
-- **Water:** blue felt at floor level all round the island. A ball in the water costs **+1 stroke, and you replay from where you just played.**
-- **Players stand outside the hole.**
+**Done:** wood built and standing, grass on, painted with a second coat.
 
-## Measurements (cm)
+**Left (team, 30 Dec): only the statue.**
+- Print, glue and fix her down, and put up the credit sign (the licence requires it).
+- Check the bumper and cup are in: neither was reported separately.
+
+## Sizes
+
+**Planned, not taped on the real hole:**
 
 | Part | Size |
 |---|---|
-| Overall | 367 long × 164 wide (8 longer since the island became an octagon, 18 Dec) |
-| Lane | 60 wide inside the rails, on a 12 mm base flat on the floor. The tee is 30 from the back rail, then 120 flat to the ramp. Rails 10 high |
-| Ramp | 75 long, standing on the floor; it rises 8.8 to the island (≈ 6.7°). Its walls are 11.2 tall at the foot and 20 at the island |
-| Island | **An octagon (18 Dec, no curves):** 120 × 120 with each corner cut off at 45° (30 along each edge), so the sides are 60 and 42.4; the ramp meets a 60 side. Top 10 above the floor (a 12 mm top on 8.8 cm ribs, centred), hollow. Seven flat 3.6 mm skirt faces (three 60 × 10, four 42.4 × 10) round it instead of the bent band. |
-| Statue | The Kracken's model (CC BY 4.0, credit at the hole), printed 60 cm tall in three pieces on the H2C. It stands on a bumper made from 10 cm of 160 mm PVC pipe; the torch is ≈ 80 above the floor |
-| Cup | ⌀ 10.8, centre 35 behind the statue's centre; a 110 mm uPVC sleeve 6.4 deep |
-| Water | A ring 20 wide at floor level (blue felt), with 10 cm lawn edging round it |
+| Overall | 345 long × 120 wide |
+| Lane | 60 wide between the side boards, 150 long, flat on the floor; tee 30 from the back board; side boards 10 high |
+| Ramp | 75 long, about 11.5° |
+| Island | 120 × 120 with the corners cut off (30 along each edge); no rail |
+| Bumper | 10 high, from 160 mm PVC pipe |
+| Statue | 60 tall; torch about 86 above the floor (worked out) |
+| Cup | centre 35 straight behind her centre; 6 to 6.5 deep, soft bottom |
 
-Drawings: `plan.png` (top and side views, with notes) and `plan-simple.png` (measurements only). Cutting: `for-the-carpenter/hole-01-cutting.png`.
+**Agreed with the carpenter:** island 16.5 high. **Cut (team, 27 Dec):** ball hole 12 across; older drawings say 10.8. **Not known:** the real ramp length.
 
-## Materials
+## The statue print
 
-- **Plywood:** 2 × 12 mm + 1 × 3.6 mm, S$59.23 (cut list in `for-the-carpenter/README.md`).
-- **Also:** grass, lawn edging and blue felt or carpet (`working-sheet.md` §7.4; Garden Group, Kallang Pudding, §4), the PVC bumper, a cup sleeve, two steel mending plates, and screws and glue.
-- **The statue:** the print files and a handoff for whoever prints it are in `statue/` (`statue/HANDOFF-printing-kracken-60cm.md`). The files were smoothed on 22 Dec, because the first ones were too detailed and bumpy: use only the new ones. That's about 18 printer-hours and ≈ 1 kg of filament (test slice).
+- **Settings and assembly:** [printing handoff](statue/HANDOFF-printing-kracken-60cm.md). **Files:** [`statue/kracken-60cm/`](statue/kracken-60cm/). More: [`statue/README.md`](statue/README.md).
+- **Use only the 22 Dec smoothed files.** Don't mix in old pieces or rescale: the joints stop fitting.
+- About 18 hours and 1 kg on a 0.6 mm hotend (test slice); about 1.5 times as long on 0.4. Supports on the top piece only.
+- Epoxy the main joint, superglue the flame and tablet corner, and leave her overnight.
+- **Screws:** the handoff screws her base to a plywood disc, but the team now wants no screws in prints. Claude's suggestion, not decided or tested: epoxy her to the disc and ignore the holes.
+- Fix her to the disc **before** the disc goes into the pipe. Her base's corners stick out past the pipe a little; that's fine.
+- **Credit sign:** "Statue model: 'The Statue of Liberty' by The Kracken (Printables), CC BY 4.0, adapted for printing."
 
-## Left to do
+## Why it's like this
 
-1. **Buy the plywood and hand it to the team's cutting contact** with `for-the-carpenter/`.
-2. **Print the statue.** Send back the sliced time and grams, and say which hotend (0.6 or 0.4 mm) was used.
-3. **Buy** the grass, edging, felt and PVC, then **build** (the build steps are in `working-sheet.md` §7.5).
+- **Statue in the middle, cup behind, no hole-in-one** (team, 15 Dec). Rejected: statue at the back or side; cup offset for an ace.
+- **60 tall, The Kracken's model, "the cleaner one"** (team, 15 Dec). Person-sized takes too long to print. Rejected: the bronze scan, 45 tall, models with non-commercial or unknown licences.
+- **PVC bumper, no tall pedestal** (team, 15 Dec): balls would crack a printed hem.
+- **Smoothed files** (team, 22 Dec): the first were too detailed and bumpy.
+- **Plywood ramp standing on the floor** (team, 15 Dec): no step at the lane. A 1.2 step stops a ball. Rejected: skateboard ramp (launches the ball).
+- **Octagon** (team, 18 Dec): no curves anywhere.
+- **Island 16.5, was 10** (team with the carpenter, 23 Dec): more exciting. Harder to putt.
+- **No skirt** (team, 29 Dec, undoing 28 Dec): looks only. The frame closes the island off.
+- **No blue mat or water** (team, 30 Dec). The old rule, replay from where you played, went with it.
+- **Also dropped:** curtains, blue foam, bicycle wheel, LED in the flame (too small).
+
+## Tips, tests and fallbacks
+
+- One piece of grass should cover each join, stuck down on the ramp.
+- Long grass is slow and the ramp is steep: putt 10 to 20 balls first. If most can't get up, move the tee closer (Claude's suggestion).
+- A ball off the island drops 16.5 onto the floor with nothing to stop it. Watch for rolling balls.
+- Children will step on it: check nothing wobbles.
+- **If her raised arm snaps:** superglue it.
+- **If she isn't ready:** put the bare bumper, or something solid as wide, in her place, or the putt is straight at the cup (Claude's suggestion).
+
+## Open questions
+
+1. When will the print finish, and on which hotend?
+2. Glue her down, or allow screws this once?
+3. Does "restart" always mean from the tee? Claude reads it that way.
+4. Whole course: a stroke cap; LED strips (the team marked this island's edge, about 3.5 m, planned size).

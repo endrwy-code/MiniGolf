@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw hole 2 (Bike wheels), version 3: whole wheels standing in slots through the deck (team member, 16 Dec round 3).
 Usage:  python3 tools/make_hole02_sheets.py
-Writes: holes/02-bike-wheels/plan.svg and .png, for-the-carpenter/hole-02-cutting.svg and .png (plywood cutting diagram, cm)
-The numbers live in H2 below and must match holes/02-bike-wheels/working-sheet.md section 8. Settled by the team member
+Writes nothing since 30 Dec: its drawings showed the old 10 cm deck. The print tools still read the wheel sizes in H2.
+The numbers live in H2 below and must match holes/02-bike-wheels/README.md. Settled by the team member
 (16 Dec): four 16-inch wheels facing the player, the ball always goes round them, medium difficulty, bought on Shopee,
 whole wheels dropped through slots in the deck with about a quarter below the surface. The team member OK'd the
 whole design (size, 10 cm deck, layout) on 16 Dec.
@@ -253,7 +253,7 @@ def plan_sheet():
                     "W2 and W3 and stop in the middle, then a short putt (a 2).", 13, INK2),
         t(50, 1312, "B: thread left of W2; W4 then guards the cup (often a 3). Par 3, good players 2; no realistic hole-in-one. "
                     "A ball moved by another ball goes back where it was.", 13, INK2),
-        t(50, 1344, "Details: holes/02-bike-wheels/working-sheet.md §8. Change a number in tools/make_hole02_sheets.py and re-run.",
+        t(50, 1344, "Details: holes/02-bike-wheels/README.md. Change a number in tools/make_hole02_sheets.py and re-run.",
           13, INK3),
     ]
     return wrap_svg(w, h, "Hole 2 Bike wheels: version 3", body), w, h
@@ -383,10 +383,6 @@ def cut_sheets():
 
 
 if __name__ == "__main__":
-    svg, w, h = plan_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "02-bike-wheels", "plan"))
-    svg, w, h = cut_sheets()
-    render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "hole-02-cutting"))
     spans = ", ".join(f"{n} {wheel_span(p)[0]:.1f}-{wheel_span(p)[1]:.1f}" for n, a, p in H2["wheels"])
     print(f"lane {H2['lane_w']:.1f} x {H2['lane_l']:.1f} inside; deck {H2['deck_h']:.1f}, sunk {H2['sunk_frac']:.2f}; "
           f"wheel at grass {H2['chord']:.1f}, at ball {H2['chord_ball']:.1f}, under top {H2['chord_under']:.1f}, showing {H2['height']:.1f}; "

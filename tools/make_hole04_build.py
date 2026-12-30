@@ -4,8 +4,7 @@
 Round 3, after the adversarial review (17 Dec): door boards, 20 mm poles, the bank line, cup, joints fixed.
 
 Usage:  python3 tools/make_hole04_build.py
-Writes: holes/04-subway-car/plan.svg and .png             from above and from the side, every size
-        for-the-carpenter/hole-04-cutting.svg and .png    the parts packed onto 122 x 244 sheets of 12 mm plywood
+Writes nothing since 30 Dec (its drawings showed the old 10 cm deck): the print and foamboard tools read their numbers from here.
 
 Every size is in B4 below (cm). x runs along the car from the inside face of the tee-end wall; y across, 0 on the
 centre line, + to the left looking from the tee; heights above the room floor. PNGs need node and Playwright.
@@ -384,7 +383,3 @@ if __name__ == "__main__":
     print("seat runs:", seat_runs())
     for c in checks():
         print(" ", c)
-    svg, w, h = plan_sheet()
-    render(svg, w, h, os.path.join(ROOT, "holes", "04-subway-car", "plan"))
-    svg, w, h = cutting_sheet()
-    render(svg, w, h, os.path.join(ROOT, "for-the-carpenter", "hole-04-cutting"))
