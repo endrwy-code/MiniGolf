@@ -21,8 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import print_kit as pk  # noqa: E402
 
 ST = os.path.join(pk.ROOT, "holes", "01-statue-of-liberty", "statue", "kracken-60cm", "liberty-kracken-60cm-{}.3mf")
-BASE_R, BASE_H = 80.0, 100.0            # the base: as wide and high as the pipe it replaces
-SHELL, FOOT_R = 6.0, 45.0               # its wall where balls hit; the ring glued to the island reaches in to this radius
+BASE_R, BASE_H = 80.0, 70.0             # the base. 100 high until the team asked for a quicker print (30 Dec); a ball on the grass reaches about 45 to 65
+LOOPS = 7                               # wall loops: the solid wall where balls hit
+SHELL = LOOPS * 0.62                    # how thick that is with a 0.6 mm hotend
 TURN, WIDE, GAP = 50.0, 42.0, 46.0      # degrees: the twist, a lug, a gap
 LIP, LUG = 9.0, 9.0                     # how thick the lip is that the lugs hook over, and how tall a lug is
 SLOPE = (-0.30, 0.10)                   # the lip under a lug: this much loose where it starts, this much tight where it stops
@@ -86,11 +87,9 @@ def socket(neck, lug):
 
 
 def base():
-    b = pk.cyl(0, 0, 0, 0.8, 2 * BASE_R - 1.6, 2 * BASE_R) + pk.cyl(0, 0, 0.79, BASE_H - 1.5, 2 * BASE_R) + pk.cyl(0, 0, BASE_H - 1.51, BASE_H, 2 * BASE_R, 2 * BASE_R - 3)
-    r = BASE_R - SHELL
-    b -= pk.cyl(0, 0, -1, 7, 2 * FOOT_R) + pk.cyl(0, 0, 6, 30, 2 * r) + pk.cyl(0, 0, 29.99, 92, 2 * r, 2 * (r - 62))
+    """A plain solid: its strength is its wall loops, and lightning infill holds up the top. A tube runs from the wood right up through the plug."""
     n = FOOT["neck"]
-    b += pk.cyl(0, 0, 0, BASE_H, 2 * n).translate((*FOOT_AT, 0))               # a tube from the wood right up through the plug
+    b = pk.cyl(0, 0, 0, 0.8, 2 * BASE_R - 1.6, 2 * BASE_R) + pk.cyl(0, 0, 0.79, BASE_H - 1.5, 2 * BASE_R) + pk.cyl(0, 0, BASE_H - 1.51, BASE_H, 2 * BASE_R, 2 * BASE_R - 3)
     b += plug(**FOOT).translate((*FOOT_AT, BASE_H))
     return b - pk.cyl(0, 0, -1, BASE_H + 60, 2 * (n - BORE)).translate((*FOOT_AT, 0))
 
@@ -192,16 +191,16 @@ def main():
     light = {"fill_pattern": "lightning"}
     T = dict(plastic="PLA", nozzle="0.6")
     plates = [pk.plate(folder, "hole-01-0-TEST-TWIST.3mf", test, "Hole 1 statue: TEST JOINT, print and twist this first", walls=3, infill=10, extra=light, air_ok=60, **T),
-              pk.plate(folder, "hole-01-1-base.3mf", [("base", b)], "Hole 1 statue: the base", walls=5, infill=12, extra=light, air_ok=700, **T),
+              pk.plate(folder, "hole-01-1-base.3mf", [("base", b)], "Hole 1 statue: the base", walls=LOOPS, infill=10, extra=light, air_ok=700, **T),
               pk.plate(folder, "hole-01-2-lower.3mf", [("lower", low)], "Hole 1 statue: foot to hips", walls=3, infill=10, extra=light, air_ok=120, meta=dict(designer="The Kracken", licence=LICENCE), **T),
               pk.plate(folder, "hole-01-3-upper.3mf", [("upper", up), ("tablet-corner", tip)], "Hole 1 statue: hips to torch (tree supports ON)", walls=3, infill=10, supports=True, brim=6, meta=dict(designer="The Kracken", licence=LICENCE), **T)]
-    pk.save_summary(folder, plates, ball_at_4_m_s=dict(push_N=F, wall_stress_MPa=stress), torch_30N_MPa=bend, base_mm=dict(across=2 * BASE_R, high=BASE_H, wall=SHELL))
+    pk.save_summary(folder, plates, ball_at_4_m_s=dict(push_N=F, wall_stress_MPa=stress), torch_30N_MPa=bend, base_mm=dict(across=2 * BASE_R, high=BASE_H, wall=round(SHELL, 1)))
     green, pale, dark = (112, 168, 150), (150, 200, 184), (84, 136, 120)
     ball = mf.Manifold.sphere(21.35, 48).translate((-20, -118, 21.35))
     cut = lambda m: m.trim_by_plane((1, 0, 0), FOOT_AT[0])
     s = [p["slice"] for p in plates]
     pk.sheet(os.path.join(folder, "preview.png"), "Hole 1, the statue: print files",
-             [f"The base is {BASE_R / 5:g} cm across, {BASE_H / 10:g} high, with a {SHELL:g} mm wall. Everything twists together and locks: no pipe, no screws.",
+             [f"The base is {BASE_R / 5:g} cm across, {BASE_H / 10:g} high, with a {SHELL:.1f} mm wall ({LOOPS} wall loops). Everything twists together and locks: no pipe, no screws.",
               f"Test slice: {sum(q['hours'] for q in s):.0f} h and {sum(q['grams'] for q in s) / 1000:.1f} kg of PLA in all, plus the flame. Bambu Studio's own slice is the real number." if all(s) else ""],
              [(pk.render([(whole[0][0], dark), (whole[1][0], green), (whole[2][0], green), (ball, (250, 250, 250))], 25, 12, H=620), "Together. White:\nthe golf ball"),
               (pk.render([(whole[0][0], dark), (whole[1][0].rotate((0, 0, 0)).translate((0, 0, 60)), green), (whole[2][0].translate((0, 0, 120)), green)], 25, 12, H=620), "The three pieces"),

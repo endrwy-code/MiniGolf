@@ -1,8 +1,8 @@
 {
  "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
  "ball_at_4_m_s": {
-  "push_N": 683,
-  "wall_stress_MPa": 23
+  "push_N": 620,
+  "wall_stress_MPa": 39
  },
  "torch_30N_MPa": {
   "foot": 4.1,
@@ -10,8 +10,8 @@
  },
  "base_mm": {
   "across": 160.0,
-  "high": 100.0,
-  "wall": 6.0
+  "high": 70.0,
+  "wall": 4.3
  },
  "plates": [
   {
@@ -67,17 +67,17 @@
    "plate_mm": [
     160,
     160,
-    120
+    90
    ],
    "plastic": "PLA",
    "nozzle": "0.6",
-   "walls": 5,
-   "infill": 12,
+   "walls": 7,
+   "infill": 10,
    "supports": false,
    "brim": 0,
    "slice": {
-    "hours": 6.5,
-    "grams": 486,
+    "hours": 4.2,
+    "grams": 306,
     "support_moves": 0,
     "warnings": []
    },
@@ -86,12 +86,12 @@
      "size_mm": [
       160.0,
       160.0,
-      119.5
+      89.5
      ],
-     "contact_cm2": 144.6,
+     "contact_cm2": 183.6,
      "overhang_cm2": 0.1,
-     "volume_cm3": 1226.3,
-     "triangles": 4276
+     "volume_cm3": 1334.1,
+     "triangles": 2740
     }
    }
   },

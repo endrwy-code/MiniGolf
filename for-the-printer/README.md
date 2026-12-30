@@ -25,7 +25,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 1 | `hole-03-loop/hole-03-loop-1-base.3mf` | **2×** | **PLA**, red | 2 × 5.3 | 2 × 293 | The loop is the longest job |
 | 2 | `hole-03-loop/hole-03-loop-2-quarters-1-and-2.3mf` | 1× | PETG, red | 7.1 | 357 | Can go on a second printer |
 | 3 | `hole-03-loop/hole-03-loop-3-quarters-3-and-4.3mf` | 1× | PETG, red | 7.1 | 363 | Not the same as plate 2: print both |
-| 4a | `hole-01-statue/hole-01-1-base.3mf` | 1× | PLA, pale green | 6.5 | 486 | The part balls hit: **5 wall loops,** or its wall is hollow |
+| 4a | `hole-01-statue/hole-01-1-base.3mf` | 1× | PLA, pale green | 4.2 | 305 | **New, 30 Dec: lower and quicker** (was 6.5 h). The part balls hit: **7 wall loops** (10 with a 0.4 hotend) |
 | 4b | `hole-01-statue/hole-01-2-lower.3mf` | 1× | PLA, pale green | 4.7 | 308 | |
 | 4c | `hole-01-statue/hole-01-3-upper.3mf` | 1× | PLA, pale green | 8.1 | 425 | **Tree supports ON,** brim 6 |
 | 4d | [`liberty-kracken-60cm-3-flame.3mf`](../holes/01-statue-of-liberty/statue/kracken-60cm/) and `-4-pins.3mf` | 1× each | PLA, yellow | 0.4 | 10 | Brim 8 and 5. Glued on with superglue |
@@ -39,7 +39,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 11 | [`hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf`](hole-08-cylinders/) | **4×** | PLA, one colour a plate | 4 × 4.3 | 4 × 295 | Hole 8's eight pinball cylinders, two of each colour (two on a plate since 27 Dec: four colours on one plate would swap filament on every layer). All in one colour? Print `hole-08-cylinders.3mf` twice instead. The same parts are there as STL too, in mm. **These are the ones that go in** (team, 28 Dec), not wood |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**The loop is about 25 h, the statue about 20.** With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
+**The loop is about 25 h, the statue about 18.** With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
 
 **Checked by computer, 30 Dec:** every part is one closed solid, fits the bed and slices for the 0.6 mm hotend. The loop's joints fit, hold when pulled 1 mm, and slide together freely; the statue's go in, turn and lock. A fresh reviewer tried to break both; its four blockers are fixed. **Not checked: a real print, or Bambu Studio itself.**
 
@@ -53,7 +53,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 |---|---|---|---|
 | **Red PETG** (decided: nearest to Talk Of The Town, `#CF3E43`) | 1 | Hole 3's ring | ≈ 745 |
 | **Red PLA** | 1 | Hole 3's base | ≈ 590 |
-| **Pale copper green PLA**, matt | 2 | Hole 1's statue and base | ≈ 1,220 |
+| **Pale copper green PLA**, matt | 2 | Hole 1's statue and base | ≈ 1,040 |
 | **Warm yellow PLA** | 1 | The statue's flame; hole 4's two seated passengers, the walker and the one in the doorway | ≈ 620 |
 | **Blue PLA** | 1 | Hole 4's three riders at the poles | 284 |
 | **Grey PLA** | 1 | Hole 4's pole caps and flanges, hole 6's stands and wedges (paint the wedges brown), hole 2's fillers | ≈ 440 |
@@ -69,8 +69,8 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 | | Loop | Statue | Passengers | Cylinders | Seat covers | Caps and flanges |
 |---|---|---|---|---|---|---|
 | Plastic | base PLA, ring PETG | PLA | PLA | PLA | PLA | PLA |
-| Wall loops | 2 | base **5**, the rest 3 | 2 | 3 | 2 | 3 |
-| Sparse infill | 10%, **lightning** | 10–12% **lightning**; upper piece gyroid | 10%, **lightning** | 8%, **lightning** | 12%, gyroid | 20% |
+| Wall loops | 2 | base **7**, the rest 3 | 2 | 3 | 2 | 3 |
+| Sparse infill | 10%, **lightning** | 10% **lightning**; upper piece gyroid | 10%, **lightning** | 8%, **lightning** | 12%, gyroid | 20% |
 | Brim | 4 mm on the quarters | 6 mm on the upper piece | 4 mm | none | none | none |
 | Supports | **off** | **tree, on the upper piece only,** not "on build plate only" | **off** | **off** | **off** | **off** |
 
@@ -104,7 +104,7 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 1. Take the supports off the upper piece and clean out its socket.
 2. Put a few drops of superglue on the base's plug, drop her lower half over it, and turn her **anticlockwise** (seen from above) until it stops. Same for the upper half. You have a few seconds, so try it dry first.
 3. Superglue on the tablet's corner and the flame.
-4. Cut a circle of grass, 16.2 cm across, out of the middle of the island and sand the wood. Glue the base down with gel superglue all round its ring. She faces the tee.
+4. Cut a circle of grass, 16.2 cm across, out of the middle of the island and sand the wood. Glue the base down with gel superglue all over its underside. She faces the tee.
 - Put the credit sign at the hole (the licence needs it): [hole 1](../holes/01-statue-of-liberty/README.md).
 
 **Hole 4, the passengers** (picture: `hole-04-subway/preview.png`)
