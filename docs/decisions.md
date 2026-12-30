@@ -6,7 +6,7 @@ Dated and short. Only the team decides; Claude's ideas are marked as proposals. 
 
 | Date | Decided by the team | Why, or what it replaced |
 |---|---|---|
-| 16–17 Nov | A one-off for one night, 31 Dec 2026: movable, no permanent install, no reuse planned | "The most value for our buck, but not low quality": looks custom and plays properly, without paying for years of use |
+| 16–17 Nov | A one-off for one night, 31 Dec 2026: movable, no permanent install, no reuse planned | "The most value for our buck, but not low quality": looks custom and plays properly, without paying for years of use. The first look was a backyard course with a windmill and barn (`reference/inspiration-backyard-minigolf.jpg`) |
 | 18 Nov | New York on countdown night, Times Square feel. Holes that read as one city; oversized and found objects; glow, but light enough to see; every hole interesting and robust | Style photos: `reference/user-refs/` 06, 07 and 08 |
 | 26 Nov | After playing Kulnari Mystery Golf: keep New York, borrow its gimmicks (curves, trick tubes, changes of direction) | Kulnari's top complaint was congestion, so keep holes short |
 | 15 Dec | **Build it ourselves,** for about S$3–4k at most: plywood and found objects, 3D prints for detail, a contractor for big or precise cuts; buy in person | A factory seller quoted about S$12k, about S$3k of it shipping. Practical over perfect, but it mustn't look low quality |
@@ -37,11 +37,20 @@ Dated and short. Only the team decides; Claude's ideas are marked as proposals. 
 - **Broadway (hole 4):** replaced by the subway car. **Sand and Ball Drop (hole 8):** replaced by Midnight Pinball.
 - **The auditorium's power (raise it if the room is used again):** the cable plan showed two circuits over their limit, ND18 (LX4.2) at 101% and ND21 (LX6) at 106%.
 
+## Asked, and never settled
+
+- **"I think we need 1 per person"** (team, 15 Dec, about pace): one putter and ball each, or a minute each? Never cleared up. The deck said "10 min/team (4pax)"; 28 Dec replaced it with teams of 5 and 25 minutes.
+- **The New York touch on hole 2,** and names for hole 6's tunnels ("later", 17 Dec).
+- **The deck joined holes 5 and 6 across the HeartTots wall.** What that meant was parked.
+- **Glow:** the team agreed in principle (16 Dec) to an LED strip under each deck's edge and painted or printed sides, as the "wow" when the decks were 10 high. Decks went to 16.5 instead, and strips are planned again (29 Dec) but not designed.
+- **Who builds, where and with whose tools** was never recorded.
+
 ## Lessons worth keeping
 
 - **Test before fixing.** Every tricky part gets 20 balls while it's still loose. Physics worked out on paper has been wrong before.
 - **Drawings are planned sizes.** What stands in the hall differs in places (hole 3's opening, hole 7's cross pieces). Measure the real thing before making a part that has to fit.
 - **Give the woodworker one file,** new pieces only, in mm. Old versions cause wrong cuts.
 - **Glued prints and wood need drying time:** plan backwards from doors at 5:30 pm.
-- **Water, lights and power:** no cables across walkways; battery or power-bank LEDs (Claude's suggestion).
-- **For the night (Claude's suggestion):** a repair kit with a drill, tape, glue, spare balls, a spirit level and shims.
+- **Found objects are built for other jobs.** A skateboard kicker launches a wheel; it doesn't roll a golf ball up.
+- **Free models often forbid this use.** The event charges entry, so check the licence and credit the maker at the hole.
+- **Running the evening:** [`running-the-night.md`](running-the-night.md).

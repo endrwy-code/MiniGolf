@@ -56,7 +56,7 @@ Budget about S$3,000–4,000. **Reported spent: S$140** (7 rolls of grass). The 
 | `holes/NN-name/README.md` | One page per hole: the design, sizes, what's left, why it's like this |
 | `for-the-carpenter/` | The last wood (`new-wood/`); the building manual and 3D viewer (`skeleton/`) |
 | `for-the-printer/` | Every print file, settings and assembly |
-| `docs/` | [Decisions and lessons](docs/decisions.md), [design rules](docs/design-rules.md), [shopping list](docs/shopping-list.md), colours, poster, slides brief, the team's deck |
+| `docs/` | [Decisions and lessons](docs/decisions.md), [design rules](docs/design-rules.md), [running the night](docs/running-the-night.md), [shopping list](docs/shopping-list.md), colours, poster, slides brief, the team's deck |
 | `venue/` | The room to scale, and the floor plan (Claude's proposal) |
 | `tools/` | Scripts that draw the drawings from the numbers in them |
 | `reference/` | The team's photos and slides, the statue's source models |
