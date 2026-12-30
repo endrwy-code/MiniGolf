@@ -6,7 +6,9 @@ Updated 30 Dec. Sizes in cm. Colours: [picture](../../docs/colours/hole-02.png).
 
 A long, straight grass lane on a raised deck. Four whole bike wheels stand in slots, facing the player: left side, centre, right side, left side. The ball goes round them, never through.
 
-- The centre wheel blocks the straight putt. **Best way:** bounce off the right side board and stop before wheel 4. **Other way:** the narrow gap left of the centre wheel, but then wheel 4 guards the cup.
+- The centre wheel blocks the straight putt. **Best way:** bounce off the right side board, between wheels 1 and 2, and stop before wheel 4. **Other way:** the narrow gap (about 10) left of the centre wheel, but then wheel 4 guards the cup.
+- Pace is the skill: too hard runs into wheel 4, too soft stops before the centre wheel. Worked out, not tried: the bounce has about 7° of aim, the gap 3.5°. A real ball comes off a board more steeply than a mirror.
+- A tyre bounces the ball like a dull rail; spokes send it anywhere. That's the fun, and the luck.
 - Medium, par 3, no realistic hole-in-one (not play-tested).
 - **Off the course: +1 stroke, restart** (team, 28 Dec). Players stand outside.
 - The group plays at once, shot by shot (team, 16 Dec).
@@ -18,7 +20,7 @@ A long, straight grass lane on a raised deck. Four whole bike wheels stand in sl
 **Left:**
 - **Tyres:** a little too small, so cut them open and stick them on (team, 30 Dec).
 - Make each wheel stand firm and close its slot: the nearest looks open at both ends in the photo.
-- Close the gaps between wheels 1, 3 and 4 and the side boards.
+- Close the gaps between wheels 1, 3 and 4 and the side boards: a wheel is widest at the hub, so at the grass about 3.5 stays open (planned wheel) and balls wedge there.
 - Not reported: the cup, the humps.
 
 ## Sizes
@@ -43,7 +45,8 @@ One page: [`wheel-fit.png`](wheel-fit.png). It assumes a wheel about 41 across; 
 2. Turn the cut in the tyre to the bottom, hidden in the slot. Clean both faces and strap the tyre until the glue sets. A cut tyre goes floppy: pack it with foam.
 3. A 41 wheel standing on the floor jams in its slot. It needs a support 6 to 7 high (a brick laid flat, **long side along the slot**, or it hits a cross piece). Other sizes: try heights.
 4. **Hold it upright:** the 1.2 deck alone lets it lean about 17°. Two wood guides, 28 × 8, under each slot cut that to about 5°; foam beside the spokes does the rest.
-5. **Grass:** fold the flaps back, drop the wheel in, push in foam, then fold the flaps onto it. Flaps pushed into the slot jam the tyre.
+5. **Grass:** fold the flaps back onto the lane, drop the wheel in, push in foam, then fold the flaps onto it. Flaps pushed into the slot jam the tyre; without flaps, a ball stops beside the spokes.
+6. Wheels lift straight out for transport.
 
 ## Printed fillers: don't print yet
 
@@ -51,19 +54,21 @@ Three wedges for the side-board gaps. The file in [`for-the-printer/hole-02-whee
 
 ## Humps
 
-The team asked for them (25 Dec): two long-grass ridges along the sides, one low hump before the cup. Sizes are Claude's proposal, never tested: [`humps.png`](humps.png).
+The team asked for them (25 Dec), after photos of a backyard putting course: they want grooves like that, which are the low parts between humps. Nailing the grass doesn't make them; the foam does. Two long-grass ridges along the sides, one low hump before the cup. Sizes are Claude's proposal, never tested: [`humps.png`](humps.png).
 
-- Mostly for looks: a rough simulation showed no change in scores.
+- Mostly for looks: a rough simulation showed no change in scores (average player 2.31 strokes either way). A low hump 3.6 high instead of 2.4 made it a little harder.
+- **Long grass over the whole lane does matter:** 3.14 in the same simulation. The team's rolls look long (photo, not measured), so putt it.
 - Firm EVA floor mat, not sponge or polystyrene. All foam burns: check the venue's fire rules.
-- The low hump goes **under** the grass, which is already down; the ridges sit on top, so they're easier to add now.
+- The low hump goes **under** the grass, which is already down; the ridges sit on top, so they're easier to add now: turn the back edge up 2 and staple it to the board, hold the foot with 4 × 20 screws and washers every 15 (staples barely reach through two grasses).
 - Try them loose first, 20 putts. Keep the right side clear from the tee to wheel 3, and about 14 free beside a wheel for a putter.
 
 ## Why it's like this
 
-- **Whole wheels through slots** (team, 16 Dec). Rejected: half wheels; printed feet.
+- **Whole wheels through slots,** about a quarter hidden, on a deck that's "not too tall" (team, 16 Dec). They look like wheels rolling out of the ground. Rejected: half wheels (cutting; tight spokes spring), printed feet.
+- **Few wheels, wide gaps:** an earlier wheel slalom was dropped as "luck-heavy and slow to read". Every gap is shut or much wider than a ball: keep it so.
 - **Ball never goes through** (team, 16 Dec): the spokes are too close.
 - **16-inch wheels** (team, 16 Dec): 12 looks small, 20 leaves too little room.
-- **120 wide:** the most players can reach from both sides. Rejected: a shorter lane (cramped).
+- **120 wide:** the most players can reach from both sides. The team wanted it "big enough to play but not so small it's miniature", like Kulnari's first hole, played from off the platform. Rejected: 366 long (wheels only 60 apart, cramped).
 - **Deck 16.5, was 10** (team, 23 Dec): more exciting; so the wheels need supports.
 - **No wheel guides built** (22 Dec): left out to simplify the carpenter's work.
 
@@ -77,6 +82,6 @@ The team asked for them (25 Dec): two long-grass ridges along the sides, one low
 
 1. How do the wheels stand up: guides, foam or something else?
 2. Are the humps still happening?
-3. Ball stuck against a wheel: a free move of one putter head? (Claude's suggestion)
-4. New York touch: never chosen.
-5. Whole course: a coloured ball each; a knocked ball goes back; a stroke cap.
+3. Ball stuck against a wheel: a free move of one putter head? (Claude's suggestion; with the low hump only 8.5 is left behind wheel 4)
+4. New York touch: "we can figure that out later" (team, 16 Dec), never chosen. Claude's idea: a painted bike-lane symbol and arrow at the tee.
+5. Whole course: a coloured ball each; a knocked ball goes back; the ball farthest from the cup plays first; a stroke cap.

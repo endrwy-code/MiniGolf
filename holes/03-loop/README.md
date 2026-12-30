@@ -1,6 +1,6 @@
 # Hole 3: Loop
 
-A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. [Colours](../../docs/colours/hole-03.png).
+A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. This is the course's one "hit it hard" hole. No hole-in-one; a 2 needs a lucky bounce off the left side between the taxis. [Colours](../../docs/colours/hole-03.png).
 
 ## Where it is (30 Dec)
 
@@ -12,10 +12,10 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.
 2. Widen the opening (below); fit stools, end strips, loop and funnel ([one page](how-the-loop-is-held.png)).
 3. Cup hole: none showed in the 28 Dec photo.
-4. White road markings, felt, half a pool noodle on the end wall, cup.
+4. White road markings (the team's sketch has two dashes down the middle before the loop; a crosswalk at the tee is Claude's idea), felt, half a pool noodle on the end wall, cup.
 5. Taxis: with the woodworker, not reported finished ([shape](taxis.png)).
 
-**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end.
+**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end. It looks as if it was cut turned round (Claude's reading). In that photo the boxes also stood ≈ 0.9 apart: push them tight.
 
 ## Sizes (cm)
 
@@ -42,23 +42,29 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 
 **Screws in the printed parts now (for the later no-screws rework):** base to wood, 12 screws 4 × 20; quarters to base, 6 screws 4 × 30; the three upper joints, 9 M4 × 20 bolts.
 
+**Keep in the rework:** the base thinner than the road (shim it up; it must never stick up); track sides sloping out 40° (no supports, and the ball drifts back to the middle); pegs that line up each joint; joints that dip a hair, never step up.
+
 ## Why it's like this
 
-- **Painted road, no carpet** (team, 17 Dec): a loop needs a hard, smooth, flush start; carpet stalls the ball.
-- **≈ 42 loop** (team, 17 Dec): 30 is too easy, 60 too hard for kids and too big to print in quarters.
-- **Taxis across the road, cup behind both** (team, 17 Dec). 50 apart so each putt has a window; solid to the road so no ball jams.
-- **Printed, not wood** (team, 28 Dec); the wooden trial is dropped.
+- **Painted road, no carpet** (team, 17 Dec): a loop needs a hard, smooth, flush start; carpet stalls the ball. The price: it runs much further on paint. The team planned to test paint against carpet; no result reported. Claude's suggestions: fine sand in the paint if it's too fast, clear matt varnish against scuffs.
+- **Sizes** come from what prints, the room and reach; the slide's numbers were "purely for visual reference" (team, 17 Dec).
+- **One joint, under the loop:** no ball rolls over it.
+- **≈ 42 loop** (Claude's size, team agreed 17 Dec): 30 is too easy, 60 too hard for kids and too big to print in quarters.
+- **Taxis across the road, cup behind both** (team, 17 Dec). 50 apart so each putt has a window (35 would need an extra shot; the ball clears each taxi's end by only 1.6 to 3.4, worked out). Solid to the road so no ball jams: paint the wheels on.
+- **Printed, not wood** (team, 28 Dec); the wooden trial is dropped (a plain drum lands the ball back on its way in, and 3 mm plywood barely bends that tight).
+- **One solid colour, PETG** (team, 17 Dec): tougher than PLA for hard hits. A clear, glowing loop was offered.
+- **Taxis are the New York touch** (team): yellow, chequer stripe, windows, roof light, no real logos.
 - **Stools** (support: team, 28 Dec; design: Claude): the loop wasn't stable; now its weight goes to the floor.
 
-**Rejected:** loop on top of the road (a 1.14 step stops or bounces the ball); boards hung under the road (screws barely bite); printed or foam taxis; taxis at the kerbs (no obstacle).
+**Rejected:** loop on top of the road (a 1.14 step stops or bounces the ball); boards hung under the road (screws barely bite); printed taxis (print time); foam or block taxis ("too low effort", team); taxis at the kerbs (no obstacle).
 
 ## Build and play night
 
-- **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s; no real ball tried.
+- **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s: straight putts got round from ≈ 2.8, and at ≈ 3.2 also when 6° or 3 off line. No real ball tried.
 - Stools first, boxes lowered over them. Boards at the joint must sit 1.2 below the road's top; plane them if higher.
 - Fit the base before the quarters: afterwards you can't reach it. Base, its middle joint and the road must be dead level; shim if low.
 - Sand anything sticking up in the track. Trim the funnel so no edge catches the ball.
-- Leave taxis and funnel loose until 20 balls run well. Felt goes on the first taxi's tee side: it's the brake. If balls still bounce far off the end, hang a felt flap.
+- Leave taxis and funnel loose until 20 balls run well. Felt goes on the first taxi's tee side: it's the brake, and the ball should stop ≈ 30 short (estimate). Without felt it bounces back towards the loop: a nuisance, but too slow to go round again. Then screw the taxis from below, with a small bracket behind. If balls still bounce far off the end, hang a felt flap.
 - **If the loop fails (Claude's idea):** a 12 mm board, 27 × 46, on the stools closes the road; play it as a straight putt past the taxis.
 
 ## Open questions
