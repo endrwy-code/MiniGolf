@@ -1,4 +1,4 @@
-# STATUS: where the project is (Wed 30 Dec 2026)
+# STATUS: where the project is (Thu 31 Dec 2026)
 
 Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1). Eight holes, built by the team. This file is the source of truth for what is done and what isn't; both team members' Claude sessions read it from `main`. Tell Claude what happened in real life and it updates this page. Nothing counts as done until someone reports it.
 
@@ -11,7 +11,7 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 | Hole | Done | Left |
 |---|---|---|
 | [1 Statue of Liberty](holes/01-statue-of-liberty/README.md) | Lane, ramp, island, grass, paint. No skirt, no blue mat | **Statue: not printed.** Without her the putt is straight. **Her base: now 3D printed too, not a PVC pipe** and built to be hit |
-| [2 Bike Wheels](holes/02-bike-wheels/README.md) | Boxes, grass, 4 wheels in, paint | Tyres are a little too small: cut them open and stick them on. Check the wheels are held firmly. Humps: only a proposal |
+| [2 Bike Wheels](holes/02-bike-wheels/README.md) | Boxes, grass, 4 wheels in, paint | **Balls drop into the slots beside the rims (team, 31 Dec): [six fixes in pictures](holes/02-bike-wheels/stop-the-ball-dropping.jpg)**, none chosen; Claude suggests foam plugs with a grass lid. Tyres are a little too small: cut them open and stick them on. Check the wheels are held firmly. Humps: only a proposal |
 | [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. Funnel boards nailed on, mirrored (photo, 30 Dec). Stools were due 30 Dec | **[The mirrored loop](for-the-printer/hole-03-loop-MIRRORED/)** (settled 30 Dec; not printed yet), its opening cut wider ([build sheet](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf): swap left and right), cup hole (not cut), road markings. Taxis: here or on hole 7? |
 | [4 Subway Car](holes/04-subway-car/README.md) | Train, seats, paint. Standing passengers printed | 6 poles to buy (no 20 mm aluminium found: [alternatives](docs/shopping-list.md)), their holes and blocks. Foamboard windows and doors: at the printer. Other passengers and caps: printing |
 | [5 Boardwalk Roll](holes/05-arcade-board/README.md) | Lane, ramp, six holes, paint touched up | **How to number the holes: open.** No sign planned |

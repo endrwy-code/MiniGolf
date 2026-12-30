@@ -1,6 +1,6 @@
 # Hole 2: Bike wheels
 
-Updated 30 Dec. Sizes in cm. Colours: [picture](../../docs/colours/hole-02.png).
+Updated 31 Dec. Sizes in cm. Colours: [picture](../../docs/colours/hole-02.png).
 
 ## What it is and how it plays
 
@@ -18,10 +18,19 @@ A long, straight grass lane on a raised deck. Four whole bike wheels stand in sl
 **Done:** wood built, grass on, four wheels in place without tyres (28 Dec photo), second coat of paint, tyres bought.
 
 **Left:**
+- **Balls drop into the slots beside the rims (team, 31 Dec): not fixed yet.** See the next section.
 - **Tyres:** a little too small, so cut them open and stick them on (team, 30 Dec).
 - Make each wheel stand firm and close its slot: the nearest looks open at both ends in the photo.
 - Close the gaps between wheels 1, 3 and 4 and the side boards: a wheel is widest at the hub, so at the grass about 3.5 stays open (planned wheel) and balls wedge there.
 - Not reported: the cup, the humps.
+
+## Stopping balls dropping in beside the wheels
+
+**[Six ideas in pictures](stop-the-ball-dropping.jpg)** (31 Dec; computer pictures, not tested; one-off, no tool). Claude's advice, the team hasn't chosen.
+
+- **Why:** the slot is 37 long for a tyred wheel of 41. A bare rim of about 31 leaves about 4 × 6 open at each end, or about 8 × 6 at one end if it slides (worked out from the photo sizes, not measured).
+- **Pick:** centre and wedge the wheel, then push foam 4 deep into both ends and beside the spokes, level with the wood, with a grass offcut taped on top. If the tyres are going on, do them first: they change the gaps.
+- **Others:** thin plastic collar under the grass; pool noodle as the tyre; yellow kerb round the slot; clock discs over the spokes (doesn't close the ends); a "+1 pothole" (last resort).
 
 ## Sizes
 
