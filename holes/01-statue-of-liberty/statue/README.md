@@ -1,5 +1,7 @@
 # Hole 1: the statue's print files (15 Dec; smoothed 22 Dec)
 
+> **30 Dec: no pipe, plywood disc or screws any more.** She is glued to a printed base: see [hole 1](../README.md). Skip the drilling and screw steps below.
+
 **22 Dec: The Kracken's files are now smooth.** The team member printing it said the model was too detailed, with too many bumps. They were right:
 - **Part of it was the download:** a faceted surface and deep, narrow robe folds.
 - **Part of it was Claude's tool:** it left tiny stair-steps, and small knobs where it had thickened thin spots (the crown's spikes, the elbow, the tablet's corners).

@@ -19,6 +19,7 @@ import trimesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M     # noqa: E402
 import make_skeleton_pack as K      # noqa: E402
+import make_hole01_base_print as P1  # noqa: E402
 import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
@@ -165,7 +166,7 @@ CUP = 120                                                  # the team cut every 
 STAGE = {3: {"Box 1": -200, "Box 2": 200}, 8: {"Box 1": -420, "Box 2": 420}}       # how far the boxes slide apart, where the pack's GAPS don't fit
 # hole: (made and standing, still to come). Kept in step with STATUS.md.
 NOW = {
-    1: ("Grass on, painted twice.", "the statue (not printed)."),
+    1: ("Grass on, painted twice.", "the statue and her base (3D prints, not printed yet)."),
     2: ("Grass and four wheels in, painted twice.", "the tyres, cut open and stuck on. The humps are only a proposal, so they aren't shown."),
     3: ("Road painted.", "the loop, a wider opening, the cup hole, two stools and the funnel (arriving 30 Dec), taxis, markings. The taxis may move to hole 7: not decided."),
     4: ("Painted twice. Standing passengers printed.", "poles and their holes (none seen in the cup-end box), foamboard windows and doors, the other passengers, stripe."),
@@ -175,7 +176,7 @@ NOW = {
     8: ("Two boxes, 242.4 cm long, painted. No sign.", "the middle box, eight printed cylinders, ramp, four triangles."),
 }
 # names of add-ons that aren't in place yet, and what to say about them
-TODO = {"Statue": "not printed yet", "Flame": "not printed yet", "Tyre": "to be cut open and stuck on", "Loop": "not reported printed", "Road marking": "not painted yet", "Taxi window": "comes with the taxi",
+TODO = {"Base under": "not printed yet", "Statue": "not printed yet", "Flame": "not printed yet", "Tyre": "to be cut open and stuck on", "Loop": "not reported printed", "Road marking": "not painted yet", "Taxi window": "comes with the taxi",
         "Checks": "comes with the taxi", "Wheel": "comes with the taxi", "Passenger, seated": "being printed", "Passenger, standing": "printed, not placed yet", "Pole, metal": "still to buy",
         "Pole cap": "being printed", "Pole flange": "being printed", "Foamboard": "at the print shop", "Blue stripe": "not reported painted", "Felt": "not reported done", "Foam on": "not reported done",
         "Main rope": "still to buy", "Hanger": "still to buy", "Red paint": "not painted yet", "Cylinder": "not printed yet"}
@@ -303,7 +304,7 @@ def wheels():
 
 def add_ons(h, P, W, R):
     """The team's parts: simple shapes from the team copy, with every printed part swapped for its real model."""
-    gone = ("Blue mat", "Skyline sign", "Cylinder", "Centre ramp", "Wedge", "Funnel board", "Bike wheel", "Window", "Door", "Cab ", "Headlight")      # dropped, or drawn from newer sizes here
+    gone = ("Blue mat", "Pipe under", "Skyline sign", "Cylinder", "Centre ramp", "Wedge", "Funnel board", "Bike wheel", "Window", "Door", "Cab ", "Headlight")      # dropped, or drawn from newer sizes here
     dress = [s for s in K.dressed(h, P)[len(P):] if not s.stand_in and not s.name.startswith(gone)]
     if h == 2:
         dress += wheels()
@@ -317,6 +318,7 @@ def add_ons(h, P, W, R):
     on = [s.skin or getattr(s, "on", None) for s in dress]    # the board that a sheet of grass or a coat of paint lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
+        man("Base under the statue, printed", P1.base().rotate((180, 0, 0)).translate((2850, 0, M.DECK + P1.H)), TEAL, 0.05)
         man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
         man("Flame, printed", R["statue"][1].translate((2850, 0, 200 + K.DZ)), GOLD, 0, True)
     if h == 3:

@@ -1,5 +1,7 @@
 # Handoff: printing the Statue of Liberty for mini golf hole 1
 
+> **30 Dec: no pipe, plywood disc or screws any more.** She is glued to a printed base: see [hole 1](../README.md). Skip the drilling and screw steps below.
+
 **For:** the team member printing the statue on the team's Bambu Lab H2C, and their Claude. Load this file into your Claude chat along with the 3MF files.
 
 **From:** Claude (Claude Code) for the team, 15 Dec 2026, updated 22 Dec with the smoothed files. A team member checks it before anyone relies on it.

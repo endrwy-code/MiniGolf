@@ -74,7 +74,7 @@
 
 | Hole (deck) | Printed parts, as Claude reads the deck | Where from |
 |---|---|---|
-| 1 Statue of Liberty | The statue (two pieces), the flame, pins | Downloaded and made print-ready (`holes/01-statue-of-liberty/statue/`); she screws onto a plywood disc in the pipe, so no printed adapter is needed |
+| 1 Statue of Liberty | The statue (two pieces), the flame, pins | Downloaded and made print-ready (`holes/01-statue-of-liberty/statue/`); she is glued to a printed base (30 Dec) |
 | 2 Bike wheels | Clamps to stand the half wheels upright | Make here |
 | 3 Loop | Loop track pieces and joiners ("3D print parts of the loop") | Make here, to our sizes |
 | 4 Broadway | Tower details, marquee letters, target-hole surrounds | Make here (the tower is boxes, setbacks and a spire); the tower itself is too big to print |

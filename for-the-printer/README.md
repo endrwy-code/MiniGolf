@@ -9,7 +9,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 ## Update, 30 Dec (team): read first
 
 - **No screws in the printed parts from now on.** The models are to be reworked; what replaces the screws isn't decided. These files still have the old screw holes, so **check with the team before starting a new plate.**
-- **What uses screws or bolts today:** the loop (18 screws, 9 M4 bolts), the passengers (14), the cylinders (up to 4 each), hole 6's stands and wedges (2 each), hole 2's fillers (6), the statue's base (3).
+- **What uses screws or bolts today:** the loop (18 screws, 9 M4 bolts), the passengers (14), the cylinders (up to 4 each), hole 6's stands and wedges (2 each), hole 2's fillers (6), the statue's foot (3; she's glued now, so leave them empty).
 - **Finished:** hole 4's standing passengers. The other passengers are printing. The statue isn't printed.
 - **Hole 6's pipes are already fixed,** so its stands and wedges may not be needed: [the test](../holes/06-pipes/README.md).
 - Never printed, and removed: hole 7's towers and hole 8's ramp (both are wood).
@@ -22,6 +22,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 2 | `hole-03-loop/hole-03-loop-2-quarters.3mf` | 1× | PETG | 12.9 | 710 | |
 | 3 | `hole-03-loop/hole-03-loop-3-pins.3mf` | 1× | PETG | 0.1 | 3 | |
 | 4 | [`../holes/01-statue-of-liberty/statue/kracken-60cm/`](../holes/01-statue-of-liberty/statue/HANDOFF-printing-kracken-60cm.md): bottom, top, flame, pins | 1× each | PLA, pale green; flame yellow | 8.0 + 8.1 + 0.4 | 920 | Smoothed 22 Dec: **delete the old files.** Its top piece needs supports: follow its own page |
+| 4b | [`hole-01-base/hole-01-statue-base.3mf`](hole-01-base/) | 1× | PLA, pale green | 3.1 | 236 | **New, 30 Dec:** the base under her, instead of the PVC pipe. No screws, no supports, prints upside down as it lies. The green spool won't stretch to both: load a second, or print this in another colour and paint it |
 | 5 | [`hole-04-subway/hole-04-subway-1-pole-caps-and-flanges.3mf`](hole-04-subway/) | 1× | PLA, grey | 1.1 | 70 | |
 | 6 | `hole-04-subway/hole-04-subway-2-riders.3mf` | 1× | PLA, any | 4.9 | 280 | They make hole 4 hard enough to be fun |
 | 7 | `hole-04-subway/hole-04-subway-3-seated.3mf` | 1× | PLA, any | 6.8 | 350 | |

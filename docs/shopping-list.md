@@ -6,10 +6,9 @@ Sizes in cm. Built from the 28 Dec list and the team's update of 30 Dec. Strike 
 |---|---|---|---|
 | **Every hole** | Cups | 13: one a hole, six on hole 5 | Stiff plastic, one solid colour, no glass, wider than the 12 hole: 12.5–14 across, 5–7 deep. Goes **under** the deck, not hung by its rim. Foam or felt inside to leave 6–6.5. Buy one and try it first; hole 5's lowest hole is tight. Ideas (not decided): Daiso black round bowl ≈ 13 × 6.5, S$2.18; Daiso 13 or 14 stainless bowl, S$2.18 (depth not listed) |
 | **To play** | Putters, balls, scorecards, pencils | Depends on how many play at once | Not reported as bought. Try Decathlon in person, or borrow |
-| 1 | 16 cm PVC pipe, an offcut | 10 long | Goes under the statue as the bumper |
 | 2 | Glue that holds rubber to a metal rim (contact adhesive), tape or zip ties | 4 wheels | The team's plan: cut the tyres open and stick them on. Try one first. The joint must not stick out into the ball's way |
 | 3 | Pool noodle (the end stop); strip of felt 30 × 10 (front of the first taxi); white paint or tape for the road | 1 each | |
-| 4 | Aluminium tube, 2 across | 2.6 m, for six poles 41.5 long | Fits a 2.1 hole |
+| 4 | Tube for the six poles. **20 mm aluminium couldn't be found (team, 30 Dec).** Instead: rigid 20 mm PVC electrical conduit, sprayed silver, or a 19 mm chrome wardrobe rail | 2.6 m, for six poles 41.5 long | 19 to 20 mm across outside. The riders' hands are 22 inside, the caps 20.4. Not flexible conduit, and not 1/2 inch water pipe (about 21.4) |
 | 4 | Foam mounting tape | 40 m | For the foamboard. Not spray glue: it melts the foam |
 | 5 | Dark felt for the ball tray | 80 × 13 | Plus whatever solves the numbers |
 | 6 | Black felt curtain 60 × 15; foam 1 thick, 21 × 12 | 1 each | The curtain hides where the pipes come out |

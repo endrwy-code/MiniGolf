@@ -9,7 +9,7 @@ An open-top New York subway car seen from above: blue benches along both sides, 
 **In progress:** foamboard windows and doors, at the printer; the other passengers, printing.
 
 **Left:**
-1. Buy 20 mm aluminium tube, ≈ 2.6 m; cut six poles.
+1. Buy tube for six poles, ≈ 2.6 m: **20 mm aluminium couldn't be found** (team, 30 Dec). Claude suggests rigid 20 mm PVC conduit sprayed silver, or a 19 mm chrome wardrobe rail with tape round it where it's loose. Outside size 19 to 20 (riders' hands are 22 inside, caps 20.4). Measure it, then drill the floor holes 1 mm bigger.
 2. Drill the pole holes: none showed in the cup-end box (28 Dec photo); check the others.
 3. Six pole blocks, about 9 × 9 × 7 solid wood with a 2.1 hole, one under each pole hole. **Not in the woodworker's pack.** [Drawing, page 5](../../for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf).
 4. Blue stripe, then foamboard (≈ 40 m of foam mounting tape, new blades).

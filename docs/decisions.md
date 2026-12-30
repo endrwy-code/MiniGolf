@@ -26,6 +26,7 @@ Dated and short. Only the team decides; Claude's ideas are marked as proposals. 
 | 30 Dec | **Holes 9 (Hoops, or a pool table) and 10 (Quarter pipe) dropped** | Eight holes. Hoops repeated hole 5's idea; a grass-covered curve is hard to make look good |
 | 30 Dec | **The two routes (A: 1, 3, 7, 8; B: 2, 4, 5, 6) dropped** | |
 | 30 Dec | Hole 1: no blue mat. Hole 8: no sign | |
+| 30 Dec | Hole 1: a 3D printed base under the statue | Replaces the PVC pipe |
 | 30 Dec | **No screws in the 3D printed parts:** rework the models | To do after the clean-up. What replaces them isn't decided |
 | 30 Dec | This repo cut down to what's needed | Last full copy: commit `e01d16a` |
 

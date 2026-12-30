@@ -39,6 +39,7 @@ PLATES = [                                                              # hole 6
     (ST + "2-top.3mf", 1, "PLA", "pale green", GREEN, 3, 10, 6, True, None, "3 walls, 10% gyroid, brim, TREE SUPPORTS ON", "Statue: hips to torch"),
     (ST + "3-flame.3mf", 1, "PLA", "yellow", YEL, 2, 15, 8, False, None, "2 walls, 15%, brim 8 mm", "Statue: the flame"),
     (ST + "4-pins.3mf", 1, "PLA", "yellow", YEL, 3, 30, 5, False, None, "3 walls, 30%, brim 5 mm", "Statue: dowels and pins"),
+    (FP + "hole-01-base/hole-01-statue-base.3mf", 1, "PLA", "pale green", GREEN, 3, 15, 0, False, None, "3 walls, 15%", "Statue: the base under her"),
     (H4 + "1-pole-caps-and-flanges.3mf", 1, "PLA", "grey", GREY, 3, 20, 0, False, None, "3 walls, 20%", "Train: pole caps, flanges"),
     (H4 + "2-riders.3mf", 1, "PLA", "blue", BLUE, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: three riders"),
     (H4 + "3-seated.3mf", 1, "PLA", "yellow", YEL, 2, 10, 4, False, LIGHT, "2 walls, 10% lightning, brim 4 mm", "Train: two seated people"),
@@ -49,7 +50,7 @@ PLATES = [                                                              # hole 6
 ]
 WAIT = FP + "hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf"
 AIR_OK = {"3-seated": 200, "pipe-stands": 110, "loop-1-base": 30, "3-flame": 10, "1-bottom": 6}      # mm2: roofs of screw and dowel holes (7 across at most), and edges half a mm wide
-MUST, LAST = range(0, 12), range(12, 15)              # the plates that matter, and the ones to drop first
+MUST, LAST = range(0, 13), range(13, 16)              # the plates that matter, and the ones to drop first
 
 
 # ------------------------------------------------------------------ read a file back and check it
