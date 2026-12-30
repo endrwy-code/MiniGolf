@@ -275,7 +275,7 @@ def pages(parts, aim):
         "<b>Leave it loose for now. Glue comes last,</b> after the test in step 14, and only where the hole will be played: glued, it ties the two boxes together. Then: lift it out, sand the stool tops, gel superglue under the four outer corners (and on both sides of any card), press for a minute. Keep glue 4 away from the middle joint, where the clips are.")}
 <div style="margin-top:1mm">{section()}</div><p class="cap">Cut along the road: the weight goes straight to the floor</p>""")
     P.append(f"""{top("Funnel", "two boards, set to the real loop", "all in cm")}
-{plan()}<p class="cap">From above. The tee is to the left. Measure from the joint, not from the tee end</p>
+{plan()}<p class="cap">Tee to the left. <b>Box stood up on its joint edge? Then the gap is on the right as you face it</b></p>
 <div class="row" style="margin-top:2mm"><div style="flex:1">{steps(11,
         f"<b>Mark the side boards</b> {c(JX - N.FUNNEL_X)} before the joint, both sides (about {c(N.FUNNEL_X)} from the inside of the tee end). Mark the road {c(JX - N.MOUTH_X)} before the joint: {c(300 - MOUTH[0])} from the left side board, {c(300 + MOUTH[1])} from the right.",
         "<b>Stand 5 on the left, 6 on the right.</b> Thin end against the side board, square end at the road mark, longer face to the ball.",

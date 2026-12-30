@@ -6,7 +6,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 
 **Done:** both boxes built and painted, second coat on.
 
-**Arriving today:** two stools, two funnel boards.
+**Funnel boards: here, but put on mirrored** (team's photo, 30 Dec evening). The gap is about the right size (≈ 10) on the player's right; the loop's way in is on the **left**. Swap them, each turned upside down: [on the photo](funnel-1-swap.png), [every measurement](funnel-2-measure.png). **Stools:** due 30 Dec, not reported.
 
 **Left:**
 1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.
@@ -33,7 +33,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 | Taxis | 30 × 10 × 2.4. First at 245, touching the right side; second at 295, touching the left |
 | Cup hole | 12 across; centre 18 from the end wall, 13 from the right wall |
 
-**Read from a photo (± 0.5):** opening 22.9 across, ≈ 53.4 along.
+**Read from photos (± 0.5):** opening 22.9 across, ≈ 53.4 along; still ≈ 22.5 across on 30 Dec, so not widened yet.
 **Measured with a tape:** nothing reported.
 
 ## Printing

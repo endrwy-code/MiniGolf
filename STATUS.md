@@ -12,7 +12,7 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 |---|---|---|
 | [1 Statue of Liberty](holes/01-statue-of-liberty/README.md) | Lane, ramp, island, grass, paint. No skirt, no blue mat | **Statue: not printed.** Without her the putt is straight. **Her base: now 3D printed too, not a PVC pipe** and built to be hit |
 | [2 Bike Wheels](holes/02-bike-wheels/README.md) | Boxes, grass, 4 wheels in, paint | Tyres are a little too small: cut them open and stick them on. Check the wheels are held firmly. Humps: only a proposal |
-| [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. **Two stools and the funnel arrive today** | Loop print, its opening cut wider, funnel ([build sheet for both](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf)), cup hole, road markings. Taxis: here or on hole 7? |
+| [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. Funnel boards here but on mirrored: [swap them](holes/03-loop/funnel-1-swap.png) (photo, 30 Dec). Stools were due 30 Dec | Loop print, its opening cut wider, funnel ([build sheet for both](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf)), cup hole, road markings. Taxis: here or on hole 7? |
 | [4 Subway Car](holes/04-subway-car/README.md) | Train, seats, paint. Standing passengers printed | 6 poles to buy (no 20 mm aluminium found: [alternatives](docs/shopping-list.md)), their holes and blocks. Foamboard windows and doors: at the printer. Other passengers and caps: printing |
 | [5 Boardwalk Roll](holes/05-arcade-board/README.md) | Lane, ramp, six holes, paint touched up | **How to number the holes: open.** No sign planned |
 | [6 Pipes](holes/06-pipes/README.md) | The L, grass, striped lid. **Pipes cut and fixed** | Back panel, stop board. Then 20 balls down each mouth |
