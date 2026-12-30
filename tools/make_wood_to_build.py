@@ -8,7 +8,7 @@ Usage:  python3 tools/make_wood_to_build.py                         needs the sa
         python3 tools/make_wood_to_build.py --to "NAME" --out FOLDER  a copy with a name on the front. Keep it out of the repo
 Writes: for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf
 
-Every size and piece number comes from make_new_wood.py. Which pieces are in: its WANTED, the team's list of 29 Dec.
+Every size and piece number comes from make_new_wood.py. Which pieces are in: its WANTED, the team's list of 29 Dec, and hole 3's taxis (30 Dec).
 """
 import base64, os, re, sys
 
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_new_wood as N            # noqa: E402
 
 G, K, M, W, T, BY = N.G, N.K, N.M, N.W, N.T, N.BY
-ISSUE = "29 Dec 2026, issue 5"
+ISSUE = N.ISSUE
 ORANGE, GREY, RED = (0.965, 0.545, 0.12), (0.90, 0.905, 0.915), "#c4161c"
 OR, GR = "#f68b1f", "#e3e5e8"
 IN = [n for w in N.WANTED for n in w[2]]
@@ -107,6 +107,12 @@ def triangle(numbers=True, lift=0, **view):
     return alone([N.flat(m, {"lid": 21, "long board": 19, "short board": 20}[k]) for k, m in W.wedge_parts(x, side).items()], {21: lift}, numbers, **view)
 
 
+def taxi(apart=0, **view):
+    S = [s for s in N.new_pieces(3) if s.n == 7][:2]
+    S[0].o = S[0].o + np.array([-apart, 0, 0.0])
+    return alone(S, **view)
+
+
 def slab(n, **view):
     return alone([N.prism([(0, 0), (BY[n][3], 0), (BY[n][3], T), (0, T)], 0, BY[n][4], n, ORANGE)], numbers=False, **view)
 
@@ -152,20 +158,29 @@ def pic(im, mm, *labels):
 
 
 # ------------------------------------------------------------------ drawings
-def road():
-    """Hole 3 from above: only 5 and 6 are new."""
-    d = G.Dr(-70, -350, 3370, 470, 19.4)
+def road(taxis=False):
+    """Hole 3 from above: only 5 and 6 are new, or the taxis."""
+    d = G.Dr(-70, -350, 3370, 580 if taxis else 470, 19.4)
     d.rect(-12, -312, 3324, 624, fill="#cfd3d8", w=0.25)
     d.rect(0, -300, 3300, 600, fill=GR, w=0.25)
     d.poly([(1720, -312), (1720, 312)], line="#1d2126", w=0.25, dash="1.4 1", close=False)
     d.rect(1491, -134, 458, 268, fill="#f4f5f6", w=0.25, dash="1.4 1")
     d.text(1720, 25, "loop goes here", 2.8, True, col="#5a6067"), d.text(1720, -45, "printed, not wood", 2.5, col="#5a6067")
     for s in N.funnel()[0]:
-        d.poly([tuple(q) for q in s.outline], fill=OR, w=0.35)
+        d.poly([tuple(q) for q in s.outline], fill="#fbd3a8" if taxis else OR, w=0.35)
     d.text(1190, 160, "5", 5, True), d.text(1190, -120, "6", 5, True)
-    d.text(560, -210, "already built", 3.2, True, col="#5a6067"), d.text(2450, 0, "already built", 3.2, True, col="#5a6067")
-    d.circle(3120, -170, 60, w=0.6, line=RED)
+    d.text(560, -210, "already built", 3.2, True, col="#5a6067")
+    if taxis:
+        for x, y in M.TAXIS:
+            d.rect(x, y, 2 * T, 300, fill=OR, w=0.35)
+            d.text(x + 85, y + 150, "7", 5, True)
+        d.dim(0, 300, M.TAXIS[0][0], 300, str(M.TAXIS[0][0]), off=4), d.dim(0, 300, M.TAXIS[1][0], 300, str(M.TAXIS[1][0]), off=9)
+    else:
+        d.text(2450, 0, "already built", 3.2, True, col="#5a6067")
+    d.circle(3120, -170, 60, w=0.6, line="#5a6067" if taxis else RED)
     d.circle(300, 0, 21), d.text(300, 62, "start", 2.9)
+    if taxis:
+        return d.svg()
     d.dim(0, 300, N.FUNNEL_X, 300, f"{N.FUNNEL_X:.0f}", off=4), d.dim(N.MOUTH_X, 300, 1720, 300, f"{1720 - N.MOUTH_X:.0f}", off=4)
     return d.svg()
 
@@ -187,7 +202,7 @@ def pinball():
     for a, b, new in ((-12, 1200, 0), (1200, 2400, 1), (2400, n + 12, 0)):
         d.rect(a, -412, b - a, 824, fill="#fbd3a8" if new else "#cfd3d8", w=0.25)
         d.rect(max(a, 0), -400, min(b, n) - max(a, 0), 800, fill="#fde9d3" if new else GR, w=0.25)
-        d.text((max(a, 0) + min(b, n)) / 2 - (0 if new else 170), -340, "the new box, page 8" if new else "already built", 3, True, col="#1d2126" if new else "#5a6067")
+        d.text((max(a, 0) + min(b, n)) / 2 - (0 if new else 170), -340, "the new box, page 9" if new else "already built", 3, True, col="#1d2126" if new else "#5a6067")
     d.rect(r, -120, 600, 240, fill=OR, w=0.35)
     d.text(r + 300, 0, "ramp", 4.4, True)
     for x, y in W.P8L["bump"]:
@@ -214,38 +229,39 @@ def pages(to):
     funnel = [s for s in N.funnel()[0]]
     items = [item(stool(numbers=False, az=-62, el=26, width=420), 28, 2, "stool", "hole 3, page 4<br>and 2 end strips"),
              item(alone(funnel, numbers=False, az=-100, el=28, width=420, max_h=230), 40, 2, "guide board", "hole 3, page 5"),
-             item(slab(10, az=-70, el=20, width=420), 44, 1, "back panel", "hole 6, page 6<br>and 1 stop board"),
-             item(tower(numbers=False, az=-128, el=16, width=300, max_h=420), 10.5, 2, "tower", "hole 7, page 7"),
-             item(slab(14, az=-60, el=22, width=420), 27, 3, "bridge support", "hole 7, page 7"),
-             item(box(only_new=True, numbers=False, az=-125, el=30, width=420), 38, 1, "box", "hole 8, page 8"),
-             item(alone(N.ramp(), numbers=False, az=-118, el=24, width=420), 42, 1, "ramp", "hole 8, page 9"),
-             item(triangle(numbers=False, az=-110, el=38, width=420), 32, 4, "triangle", "hole 8, page 10")]
+             item(taxi(numbers=False, az=-155, el=20, width=420), 40, 2, "taxi", "hole 3, page 6"),
+             item(slab(10, az=-70, el=20, width=420), 44, 1, "back panel", "hole 6, page 7<br>and 1 stop board"),
+             item(tower(numbers=False, az=-128, el=16, width=300, max_h=420), 10.5, 2, "tower", "hole 7, page 8"),
+             item(slab(14, az=-60, el=22, width=420), 27, 3, "bridge support", "hole 7, page 8"),
+             item(box(only_new=True, numbers=False, az=-125, el=30, width=420), 38, 1, "box", "hole 8, page 9"),
+             item(alone(N.ramp(), numbers=False, az=-118, el=24, width=420), 42, 1, "ramp", "hole 8, page 10"),
+             item(triangle(numbers=False, az=-110, el=38, width=420), 32, 4, "triangle", "hole 8, page 11")]
     holes = "".join(f'<td style="text-align:center;font-weight:750;font-size:11pt;padding:1.5mm;border:.3mm solid #b4b9bf;background:#fff">{h}</td>' for h in range(1, 9))
     P.append(f"""{CSS}<h1 style="font-size:32pt">Only build the orange pieces</h1><p class="lead">New wood for the mini golf. For {to}. All sizes in mm.</p>
 <div class="sec g" style="background:#eceef0;margin-top:4mm"><div class="hd" style="margin-bottom:1.5mm"><span class="tag g" style="background:#1d2126;color:#fff">DON'T BUILD</span><span style="font:800 15pt/1.2 Inter">The course is already built. Don't build it again.</span></div>
-<div class="row c"><table style="width:78mm"><tr><td style="border:0;font-size:10.5pt;padding:0 2mm 0 0">Holes</td>{holes}</tr></table><p style="font-size:11.5pt;flex:1">All eight are standing. In the drawings they are <b>grey,</b> only to show where the new pieces go.</p></div></div>
+<div class="row c"><table style="width:78mm"><tr><td style="border:0;font-size:10.5pt;padding:0 2mm 0 0">Holes</td>{holes}</tr></table><p style="font-size:11.5pt;flex:1">All eight are standing. Holes 1, 2, 4 and 5 need no new wood. In the drawings, what's standing is <b>grey.</b></p></div></div>
 <div class="sec o"><div class="hd"><span class="tag o">BUILD ONLY THIS</span><span style="font:800 15pt/1.2 Inter">New pieces for holes 3, 6, 7 and 8</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:2.4mm">{"".join(items)}<div class="it" style="border-color:#b4b9bf;background:#f3f4f5;display:flex;flex-direction:column;justify-content:center"><b>Holes 1, 2, 4 and 5</b><p style="font-size:11pt">Nothing to build</p></div></div></div>
-<div class="row" style="margin-top:4mm;gap:5mm"><div style="flex:1"><h3>In this file</h3><table class="pc"><tr><td class="k">&nbsp;</td><td><b>Orange: make it</b></td></tr><tr><td class="k" style="background:{GR}">&nbsp;</td><td><b>Grey: already built,</b> don't make it</td></tr><tr><td class="k" style="background:{RED}">&nbsp;</td><td><b>Red: a small cut</b> in a standing box, pages 4, 5 and 7</td></tr></table></div>
-<div style="flex:1.12"><h3>Throw away the older papers</h3><p style="font-size:11pt">This replaces them. The numbers are the same as in the 28 Dec list. <b>Dropped:</b> 1 to 4 (hole 1's skirt). <b>Wait, don't make yet:</b> 7 (taxis) and hole 4's pole holes and blocks. If you've already cut a 7, keep it.</p></div></div>""")
+<div style="display:flex;flex-wrap:wrap;gap:2.4mm">{"".join(items)}</div></div>
+<div class="row" style="margin-top:4mm;gap:5mm"><div style="flex:1"><h3>In this file</h3><table class="pc"><tr><td class="k">&nbsp;</td><td><b>Orange: make it</b></td></tr><tr><td class="k" style="background:{GR}">&nbsp;</td><td><b>Grey: already built,</b> don't make it</td></tr><tr><td class="k" style="background:{RED}">&nbsp;</td><td><b>Red: a small cut</b> in a standing box, pages 4, 5 and 8</td></tr></table></div>
+<div style="flex:1.12"><h3>Throw away the older papers</h3><p style="font-size:11pt">This replaces them. The numbers are the same as in the 28 Dec list. <b>New since issue 5: 7,</b> two taxis for hole 3. <b>Dropped:</b> 1 to 4 (hole 1's skirt). <b>Wait, don't make yet:</b> hole 4's pole holes and blocks.</p></div></div>""")
 
     t = ""
-    finish = {4: ("Hole 3", "2 stools and 2 end strips"), 5: ("Hole 3", "2 guide boards"), 6: ("Hole 6", "1 back panel, 1 stop board"), 7: ("Hole 7", "2 towers, 3 bridge supports"), 8: ("Hole 8", "1 box"), 9: ("Hole 8", "1 ramp"), 10: ("Hole 8", "4 triangles")}
+    finish = {4: ("Hole 3", "2 stools and 2 end strips"), 5: ("Hole 3", "2 guide boards"), 6: ("Hole 3", "2 taxis"), 7: ("Hole 6", "1 back panel, 1 stop board"), 8: ("Hole 7", "2 towers, 3 bridge supports"), 9: ("Hole 8", "1 box"), 10: ("Hole 8", "1 ramp"), 11: ("Hole 8", "4 triangles")}
     names = {**{k: v for w in N.WANTED for k, v in w[3].items()}, 17: "Holding strip"}
-    say = {5: "one end tapered, page 5", 6: "one end tapered, page 5", 12: "glue in pairs: 4 legs", 15: "sloped, page 9", 18: "<b>3 mm.</b> Grain along the 240", 21: "cut corner to corner: 4 lids"}
+    say = {5: "one end tapered, page 5", 6: "one end tapered, page 5", 7: "glue in pairs. Shape on page 6", 12: "glue in pairs: 4 legs", 15: "sloped, page 10", 18: "<b>3 mm.</b> Grain along the 240", 21: "cut corner to corner: 4 lids"}
     for (pg, (h, what)), w in zip(finish.items(), N.WANTED):
         t += f'<tr class="h"><td colspan="6">{h}: {what} <span style="font-weight:500;color:#5a6067">(page {pg})</span></td></tr>'
         for n in w[2]:
             _, _, name, a, b, q, _, c, _ = BY[n]
             t += f'<tr><td class="k">{n}</td><td>{names.get(n, name)}</td><td class="z">{a} × {b}</td><td class="z">{q}{" + 1 spare" if n == 18 else ""}</td><td>{PAINT.get(c, "no paint")}</td><td><small style="font-size:10pt;color:#1d2126">{say.get(n, "")}</small></td></tr>'
     P.append(f"""<div class="top"><b>Cut list</b><span>only the new wood</span><em>all in mm</em></div>
-<style>.cl td{{padding:.78mm 1.6mm;font-size:11.3pt}}.cl tr.h td{{padding:.9mm 2mm}}</style>
+<style>.cl td{{padding:.5mm 1.6mm;font-size:11.2pt;line-height:1.15}}.cl tr.h td{{padding:.6mm 2mm}}</style>
 <p style="margin-bottom:2mm"><b>These {n12 + BY[18][5]} pieces, 1 spare, and nothing else.</b> All 12 mm plywood, except 18 (3 mm). Write the number on each piece.</p>
 <table class="pc cl"><tr><th></th><th>Piece</th><th style="text-align:right">Size</th><th style="text-align:right">How many</th><th>Paint</th><th></th></tr>{t}</table>
 <p style="margin-top:3mm"><b>Wood to buy:</b> 12 mm plywood, 2 sheets of 2440 × 1220. 3 mm plywood that bends easily, 1 piece of 490 × 620, with its <b>grain along the 490.</b></p>
 <p style="margin-top:1.5mm"><b>Also:</b> screws 4 × 20, 4 × 40 and 4 × 50, small nails, 1 small angle bracket, 4 flat steel plates about 100 long with 12 mm screws, wood glue, filler, primer.</p>
 <p style="margin-top:1.5mm"><b>Paint:</b> glue first. Then sand, primer, two coats.</p>
-<p style="margin-top:1.5mm"><b>Cut some already, from the 24 Dec sheets?</b> Don't cut them again: S is 10, V is 11, L is 12, N is 13, P is 14.</p>""")
+<p style="margin-top:1.5mm"><b>Cut some already, from the 24 Dec sheets?</b> Don't cut them again: G is 7, S is 10, V is 11, L is 12, N is 13, P is 14.</p>""")
 
     chk = [("Hole 3", "Ground to the underside of the road", 153, "25, 26: 141 = this less 12"), ("Hole 6", "Between the pipe box's two sides", 600, "10: this long"), ("Hole 7", "Width of the bridge", 200, "13, 14: this long"),
            ("Hole 7", "Ground to the underside of the bridge", 153, "14: this high"), ("Hole 8", "Inside width of a standing box", 800, "22: this wide. 24: this long"), ("Hole 8", "Height of its sides", 265, "23: this high"),
@@ -266,6 +282,12 @@ def pages(to):
 {make(f'{grey(N.funnel_drawing())}<div class="row" style="margin-top:2mm"><div style="width:80mm">{pieces(5, 6)}</div><div style="flex:1">{steps("Cut two plain boards, 100 high.", "Plane one end thin, as drawn: 29 back on 5, 17 back on 6.", "Paint light grey.")}</div></div>')}
 {there(road() + '<div style="margin-top:2mm">' + steps("Stand 5 and 6 on the road, thin ends against the side boards. They steer the ball into the loop.", "<b>Leave them loose.</b> We screw them down when the loop is in.", start=4) + '</div>')}
 {cut(f'<div class="row c"><div>{end_hole()}</div><div style="flex:1;font-size:11.5pt"><p><b>One round hole, 120 across,</b> through the floor at the far end.</p><p style="margin-top:2mm">Its middle is <b>180</b> from the end board and <b>130</b> from the right-hand board, looking from the start.</p><p style="margin-top:2mm">Look underneath first: no cross piece in the way.</p></div></div>', "in the box that's standing. Skip it if the hole is there already.")}""")
+
+    P.append(f"""{top("Hole 3", "taxis", "2")}
+{make(f'<div class="row c"><div>{N.taxi_drawing()}<p class="cap">7: cut four the same</p></div><div style="width:70mm">{N.img(taxi(apart=70, az=-155, el=20, width=600), 66)}<p class="cap">Two boards make one taxi</p></div></div><div class="row" style="margin-top:3mm"><div style="width:76mm">{pieces(7)}</div><div style="flex:1">'
+      + steps("Cut four boards, 300 × 100. Cut the two top corners out of each, as drawn. All straight cuts.", "Glue them in pairs, 24 thick. <b>That makes two taxis.</b>", "Sand and paint yellow. We paint the windows and wheels.") + "</div></div>")}
+{there(road(taxis=True) + '<p class="cap" style="margin-bottom:2.5mm">Hole 3 from above. Sizes from the inside of the start end to the front of each taxi</p><div class="row c"><div>' + pic(seen(3, boxes=("Box 2",), show=(7,), az=-160, el=44, width=900), 54, (26, 64, "already built", "")) + '</div><div style="flex:1">'
+       + steps("The taxis stand on the road, across it, after the loop.", "The first is <b>2450</b> from the start end and touches the <b>right-hand</b> side board.", "The second is <b>2950</b> from the start end and touches the <b>left-hand</b> side board.", "<b>Leave them loose.</b> We fix them after a test.", start=4) + "</div></div>")}""")
 
     P.append(f"""{top("Hole 6", "back panel and stop board", "1 + 1")}
 {make(f'<div class="row c"><div style="width:84mm">{pieces(10, 11)}</div><div style="flex:1;font-size:11pt"><p>Two plain boards. Paint them brown. <b>Measure between the box\'s two sides first</b> and cut 10 to fit.</p></div></div>')}

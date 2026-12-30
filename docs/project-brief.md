@@ -221,3 +221,4 @@ Add a dated row whenever something is decided, and update the "Decided" section 
 | 2026-12-29 | Hole 1: no skirt round the island after all (undoes 28 Dec). The last wood to cut is hole 3's loop support and funnel boards, hole 6's back panel, hole 7's bridge pieces, and hole 8's middle box, ramp and four triangles | Team member |
 | 2026-12-29 | Hole 4's windows and doors are printed in full colour on A1 foamboard, not painted: the team asked for the print files. Claude's art and layout: five sheets, 73 pieces (`holes/04-subway-car/foamboard-print/`) | Team member |
 | 2026-12-29 | The woodworker's papers show only the new wood as work to do, and mark everything that's standing as already built: they had read the older cut list as building the whole course again (`for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf`) | Team member |
+| 2026-12-30 | Hole 3's two taxis are made by the woodworker, with the last wood (piece 7, four boards) | Team member |

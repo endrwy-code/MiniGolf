@@ -484,3 +484,9 @@ Drawing: `holes/03-loop/plan.png`. Every size and position is Claude's proposal.
 **The stool:** top 33 × 27 (piece 8, was 33 × 29.2), two legs 33 × 14.1 (25), a middle board 24.6 × 14.1 (26). 25 and 26 come off the leftover of hole 8's new sheet.
 
 **Why not rest the loop on top of the road, with no sawing?** Its base is 1.14 thick: a step that high stops a slow ball and makes a fast one hop into the loop.
+
+## 30 Dec: the taxis go to the woodworker (answers log)
+
+**The team member:** "Add taxis", when asked whether the woodworker should make them.
+
+**What Claude did:** piece 7, four boards 30 × 10 glued into two taxis, is in the woodworker's file (page 6). Shape and places as settled: 245 by the right side board, 295 by the left. They stay loose until the test.
