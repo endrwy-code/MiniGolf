@@ -15,7 +15,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 4. White road markings (the team's sketch has two dashes down the middle before the loop; a crosswalk at the tee is Claude's idea), felt, half a pool noodle on the end wall, cup.
 5. Taxis: with the woodworker, not reported finished ([shape](taxis.png)).
 
-**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end. It looks as if it was cut turned round (Claude's reading). In that photo the boxes also stood ≈ 0.9 apart: push them tight.
+**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end. No strips? Fill both gaps with anything stiff, level with the road: a gap in front costs the ball the speed it needs for the loop. It looks as if it was cut turned round (Claude's reading). In that photo the boxes also stood ≈ 0.9 apart: push them tight.
 
 ## Sizes (cm)
 
