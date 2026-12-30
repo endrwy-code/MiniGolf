@@ -19,12 +19,13 @@ Read this before designing or changing a hole. These were checked in earlier wor
   - **Fast balls lip out whatever the depth:** on a 10.8 hole a dead-centre ball drops only below about 1.3 m/s. The cure is a deep, soft-bottomed cup with a board or a slight uphill behind it, not a rim. Keep about 30 flat round the cup.
 - **Climbing:** to climb a height h, a rolling ball needs v ≥ √(10gh/7) before drag (15 cm needs 1.45 m/s). Carpet drag ≈ 0.6 m/s² (doc 14); short grass is assumed to be ≈ 1.0 m/s² (measure it).
 - **Slopes:** in the 3D model a 3° crest held a stopped ball, so slopes need to be at least 5°, or hard-faced.
+- **Reaching over a wall:** the ball must be at least the wall's height ÷ 2.75 from it to be putted (worked out).
 - **Rails:** a rolling ball rebounds off a rail at a steeper angle than a mirror would.
 - **Gaps:** a gap of about 24 mm between parts traps balls. Make gaps either closed or comfortably wider than a ball.
   Also no slots between 3 and 9 where a ball can jam.
 - **Tubes:** smooth, never ribbed (a ribbed duct sags and holds a ball); gentle bends only; a fall of at least 5°, or fully supported if less; a lid that lifts off, and straight runs short enough to push a ball through with a putter.
 - **Joints and steps:** a lip over 0.2–0.3 stops a slow ball; a step of 12 mm stops a ball like a kerb. Joints the ball rolls over must be flush, or covered by one piece of grass or skin.
-- **Painted floors must stand level:** a ball barely slows on paint, and may roll by itself at about 1.2° (estimate).
+- **Painted floors must stand level:** a ball barely slows on paint (drag about 0.15 m/s² against 0.6 on carpet, modelled), and may roll by itself at about 1.2° (estimate).
 - **Loops** only run on a hard, smooth surface.
 
 ## What makes a hole good (from Kulnari, 24 Nov)
@@ -48,7 +49,7 @@ Read this before designing or changing a hole. These were checked in earlier wor
 - **Shared boxes and rails, not eight building methods:** each new method brings its own problems.
 - **Robustness:** no loose props; props fixed down; nothing to trip on; holes and queues mustn't block doors.
 - **Detail is printed, not painted** (team, 17 Dec): windows, signs and patterns. Hole 4's are full-colour prints on foamboard (29 Dec). Big flat colours are painted. The first idea was vinyl; the team dropped it on 23 Dec for hole 4 (shops closing for Christmas). Stick a print on in one piece over sealed wood. Not A4 sheets pasted together (seams, wrinkles, peeling). Wall posters can be paper.
-- **3D printed parts use no screws** (team, 30 Dec).
+- **3D printed parts use no screws** (team, 30 Dec). No thin upright rods: they snap. Detail under about 0.5 is lost from standing height.
 - **No real logos or trademarks** (the subway "bullet", I ♥ NY, ride or brand names such as "Skee-Ball").
 
 ## Buying

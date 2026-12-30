@@ -25,7 +25,7 @@ Delete superseded files instead of keeping them beside the new ones: Git history
 - Sizes in cm.
 - Agents are welcome when they improve quality, but the team's usage limit matters: about 4, not 15. Give image agents overview sheets and cap them at about 30 image reads, and have each agent write notes to a file as it goes. Have an adversarial reviewer with a fresh context check a design before presenting it.
 - Read images cheaply: overview sheets and small deck slides, not single stills.
-- Keep files lean: this file holds rules, `STATUS.md` holds state (about 1,000 words at most), and hole pages hold detail (about 800 words each).
+- Keep files lean: this file holds rules, `STATUS.md` holds state (about 1,000 words at most), and hole pages hold detail (about 1,200 words at most). When condensing, check the new text against the old line by line: the team wants it lean but with all nuance kept.
 - Keep measured and estimated values clearly separate; an estimate is never presented as measured.
 - Recommendations aren't decisions until the team confirms them.
 - No real logos or trademarks.

@@ -12,7 +12,7 @@ Dated and short. Only the team decides; Claude's ideas are marked as proposals. 
 | 15 Dec | **Build it ourselves,** for about S$3–4k at most: plywood and found objects, 3D prints for detail, a contractor for big or precise cuts; buy in person | A factory seller quoted about S$12k, about S$3k of it shipping. Practical over perfect, but it mustn't look low quality |
 | 15 Dec | The Yard (TLR 1): the main room and the HeartTots Room | Replaced the auditorium. Measurements: `venue/README.md` |
 | 15 Dec | Players stand outside the holes, never on them. "Life-sized" means in proportion to the hole | Sets the widest lane: about 120 |
-| 16 Dec | Strokes on every hole; everyone plays at once, shot by shot | Points on some holes couldn't be added to strokes |
+| 16 Dec | Strokes on every hole; everyone plays at once, shot by shot ("I like the multiple players at once"). Farthest ball first is Claude's suggestion | Points on some holes couldn't be added to strokes |
 | 17 Dec | No "move the ball one putter-head off a wall" rule: play it as it lies | |
 | 18 Dec | No curves in the wood: straight lines and drilled holes | The cutter works by hand, no CNC |
 | 22 Dec | Carpenters get only a simple wooden shape; the team adds the rest. Prints are plain and smooth | Last-minute carpenters couldn't take on 360 pieces; the first statue file was too detailed and bumpy |
