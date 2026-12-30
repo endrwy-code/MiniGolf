@@ -37,9 +37,9 @@ Putt along a grass lane, up a ramp and onto a raised eight-sided island. The sta
 
 ## The statue print
 
-- **Files:** [`hole-01-statue/`](../../for-the-printer/hole-01-statue/preview.png): a test joint, the base, the lower and upper halves; the flame and its pin are in [`statue/kracken-60cm/`](statue/kracken-60cm/). [Settings and assembly](../../for-the-printer/README.md). About 18 hours in all (test slice, 0.6 hotend).
+- **Files:** [`hole-01-statue/`](../../for-the-printer/hole-01-statue/preview.png): a test joint, the base, the lower and upper halves; the flame and its pin are in [`statue/kracken-60cm/`](statue/kracken-60cm/). [Settings and assembly](../../for-the-printer/README.md). About 20 hours in all (test slice, 0.6 hotend).
 - **Don't print `1-bottom` or `2-top` from `kracken-60cm/`:** they have the old screw and dowel joints. The new files are made from them.
-- **Made to be hit (team, 30 Dec):** the base is 16 across and 10 high with a 0.6 wall, and the ball meets it low down, well under her robe. Worked out, not tested: a ball at 4 m/s pushes about 680 N and leaves about half the stress that breaks PLA.
+- **Made to be hit (team, 30 Dec):** the base is 16 across and 10 high with a 0.6 wall, and the ball meets it low down, well under her robe. Worked out, not tested: a ball at 4 m/s pushes about 680 N and leaves about half the stress that breaks PLA, if the base is printed with 5 wall loops. Someone pulling the torch with 3 kg is well within what the joints take.
 - **Joints:** three thick lugs, twist 50° anticlockwise. A drop of superglue makes them permanent.
 - **Fix her to wood, not grass:** cut out a 16.2 circle of grass and use gel superglue all round the base's ring.
 - **Credit sign:** "Statue model: 'The Statue of Liberty' by The Kracken (Printables), CC BY 4.0, adapted for printing."

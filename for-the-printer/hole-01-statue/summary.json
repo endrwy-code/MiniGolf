@@ -4,6 +4,10 @@
   "push_N": 683,
   "wall_stress_MPa": 23
  },
+ "torch_30N_MPa": {
+  "foot": 4.1,
+  "waist": 3.3
+ },
  "base_mm": {
   "across": 160.0,
   "high": 100.0,
@@ -38,10 +42,10 @@
       74.0,
       23.5
      ],
-     "contact_cm2": 43.0,
+     "contact_cm2": 29.1,
      "overhang_cm2": 0.0,
-     "volume_cm3": 69.5,
-     "triangles": 1594
+     "volume_cm3": 37.0,
+     "triangles": 1982
     },
     "socket": {
      "size_mm": [
@@ -67,17 +71,15 @@
    ],
    "plastic": "PLA",
    "nozzle": "0.6",
-   "walls": 4,
+   "walls": 5,
    "infill": 12,
    "supports": false,
    "brim": 0,
    "slice": {
-    "hours": 4.8,
-    "grams": 337,
+    "hours": 6.5,
+    "grams": 486,
     "support_moves": 0,
-    "warnings": [
-     "print warning: Detected print stability issues:"
-    ]
+    "warnings": []
    },
    "parts": {
     "base": {
@@ -86,10 +88,10 @@
       160.0,
       119.5
      ],
-     "contact_cm2": 133.8,
-     "overhang_cm2": 4.6,
-     "volume_cm3": 1187.9,
-     "triangles": 3504
+     "contact_cm2": 144.6,
+     "overhang_cm2": 0.1,
+     "volume_cm3": 1226.3,
+     "triangles": 4276
     }
    }
   },
@@ -109,8 +111,8 @@
    "supports": false,
    "brim": 0,
    "slice": {
-    "hours": 4.5,
-    "grams": 290,
+    "hours": 4.7,
+    "grams": 308,
     "support_moves": 0,
     "warnings": [
      "print warning: Detected print stability issues:",
@@ -126,8 +128,8 @@
      ],
      "contact_cm2": 165.4,
      "overhang_cm2": 5.4,
-     "volume_cm3": 2270.8,
-     "triangles": 79064
+     "volume_cm3": 2198.6,
+     "triangles": 79448
     }
    }
   },

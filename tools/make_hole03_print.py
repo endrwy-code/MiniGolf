@@ -124,7 +124,7 @@ def base_half():
         c = channel(hf)
         rings.append(np.stack([np.full(len(c), x), c[:, 0] - Y0, c[:, 1]], axis=-1))
     body -= sweep(rings, channel(P["floor"]))
-    body -= socket(Joint(e, -1), extra=0.1, windows=False)               # the quarter's tongue and leaf plug in here, down the slope
+    body -= socket(Joint(e, -1), extra=0.25, windows=False)               # the quarter's tongue and leaf plug in here, down the slope
     return body - base_socket() + base_plug()
 
 
@@ -173,8 +173,8 @@ def socket(j, extra=0.0, windows=True, flip=False):
     h, e = J["half"] + 0.6, extra
     a, b = J["slot_t"]
     c, d = J["slot_l"]
-    m = j.solid([(-1, a + e), (J["deep"] + e, a + e), (J["deep"] + e, b - e), (-1, b - e)], -h, h)
-    m += j.solid([(-1, c + e), (J["deep"] + e, c + e), (J["deep"] + e, d - e), (-1, d - e)], -h, h)
+    m = j.solid([(-1, a + e), (J["deep"] + e, a + e), (J["deep"] + e, b - e / 5), (-1, b - e / 5)], -h, h)       # the extra is for the roofs: they sag
+    m += j.solid([(-1, c + e), (J["deep"] + e, c + e), (J["deep"] + e, d - e / 5), (-1, d - e / 5)], -h, h)
     m += j.solid([(-1, a + 1), (0, a + 1), (1.2, a), (1.2, b), (0, b - 1), (-1, b - 1)], -h, h)       # a lead-in for the tongue
     f = J["face"] - J["gap"]
     for y0, y1 in ([(-q, -p) if flip else (p, q) for p, q in J["barbs"]] if windows else ((-h, h),)):
@@ -186,7 +186,7 @@ def socket(j, extra=0.0, windows=True, flip=False):
 def leaf(j, barbs=True):
     a, b = J["leaf"]
     f, L, k = J["face"], J["leaf_l"], J["barb"]
-    m = j.solid([(-J["root"] - 0.5, a), (L, a), (L, b + 0.6), (L - 0.6, b), (-J["root"] - 0.5, b)], -J["half"], J["half"])
+    m = j.solid([(-J["root"] - 0.5, a), (14, a), (L, a - 0.7), (L, b + 0.6), (L - 0.6, b), (-J["root"] - 0.5, b)], -J["half"], J["half"])
     if barbs:
         for y0, y1 in J["barbs"]:
             m += j.solid([(f, b + 0.3), (f - 0.2, b - k), (f + 0.9, b - k), (L - 0.8, b), (L - 0.8, b + 0.3)], y0, y1)
@@ -201,7 +201,7 @@ def tongue(j):
 
 
 # ------------------------------------------------------------------ the click joint between the two base halves: flat clips, under the ball's lanes
-BJ = dict(y=100.0, wide=16.0, long=22.0, arm=2.5, gap=2.8, barb=1.6, reach=25.0, face=17.0, root=5.0, top=-3.9, roof=-3.4, clear=0.25)
+BJ = dict(y=100.0, wide=16.0, long=22.0, arm=2.5, gap=2.8, barb=1.6, reach=25.0, face=17.0, root=5.0, top=-4.6, roof=-3.4, clear=0.25)
 
 
 def flat(poly, z0, z1):
@@ -217,7 +217,8 @@ def base_plug():
         a, b = w + q["gap"], w + q["gap"] + q["arm"]
         m += flat([(q["root"] + 1, y + s * a), (q["root"] + 1, y + s * b), (-q["face"], y + s * b), (-q["face"] + 0.2, y + s * (b + q["barb"])), (-q["face"] - 1, y + s * (b + q["barb"])),
                    (-q["reach"], y + s * (b - 0.3)), (-q["reach"], y + s * a)], -T, q["top"])
-    return m
+    edge = m ^ pk.box(-60, 1, 0, 200, -T - 1, -T + 0.5)                       # shave its bed edges, so a squashed first layer can't jam it
+    return m - edge + pk.prism(edge.slice(-T + 0.25).offset(-0.45, mf.JoinType.Miter), -T, -T + 0.51) + flat([(-0.01, y - w), (-0.01, y + w), (2, y + w), (2, y - w)], -T, q["top"])
 
 
 def base_socket():
@@ -276,7 +277,7 @@ def arc(a0, a1, ends):
             j = Joint(end, sgn)
             collars += j.solid([(0, N), (-J["back"], N)] + under_track(-J["back"] - 14, 0), -90, up)
             c, d = J["slot_l"]
-            holes += j.solid(rect(-J["root"], 1, c, d), -J["half"] - 0.6, J["half"] + 0.6)
+            holes += j.solid(rect(-J["root"], 1, c, d - 0.5), -J["half"] - 0.6, J["half"] + 0.6)
             clips += tongue(j) + leaf(j)
     body = body + collars - holes + clips
     n = np.array([-kx, 1.0, -kz])
@@ -351,17 +352,38 @@ def check_joint(name, plugged, holder, way, leafless):
     return round(held)
 
 
-def test_clip(q1, q2, mid):
-    """A slice of the joint at the side of the loop, to print and click before anything else: 2.4 cm of its width, both halves."""
-    j = Joint(mid, -1)
-    keep = lambda s0, s1: j.solid(rect(s0, s1, -40, 60), 29, 70)
-    out = []
-    for n, m in (("socket", q1 ^ keep(0, 30)), ("plug", q2 ^ keep(-16, 30))):
-        m = m.transform(np.c_[np.stack([j.s, -j.n, [0, 1.0, 0]]) if np.linalg.det(np.stack([j.s, -j.n, [0, 1.0, 0]])) > 0 else np.stack([j.s, j.n, [0, 1.0, 0]]), np.zeros(3)])
-        out.append((n, pk.on_bed(max(m.decompose(), key=lambda q: q.volume()))))
-    b = out[0][1].bounding_box()
-    c = out[1][1].bounding_box()
-    return [out[0], (out[1][0], out[1][1].translate((b[3] + 12 - c[0], 0, 0)))]
+def upright_slice(j, m, s0, s1, y0, y1):
+    """A slice of a joint, stood on its cut side as in the real print, its bed edge shaved so a squashed first layer can't jam it."""
+    m = m ^ j.solid(rect(s0, s1, -40, 60), y0, y1)
+    M = np.stack([j.s, j.n, [0, 1.0, 0]])
+    if np.linalg.det(M) < 0:
+        M[1] *= -1
+    m = pk.on_bed(max(m.transform(np.c_[M, np.zeros(3)]).decompose(), key=lambda q: q.volume()))
+    foot = m.slice(0.3)
+    return m.trim_by_plane((0, 0, 1), 0.5) + foot.offset(-0.4, mf.JoinType.Miter).extrude(0.51)
+
+
+def spread(parts, gap=12):
+    out, x = [], 0.0
+    for n, m in parts:
+        m = pk.on_bed(m)
+        b = m.bounding_box()
+        out.append((n, m.translate((x - b[0], -(b[1] + b[4]) / 2, 0))))
+        x += b[3] - b[0] + gap
+    return out
+
+
+def test_petg(q1, q2, mid):
+    """Slices 24 wide: a ring joint, both halves, and the foot that plugs into the base."""
+    side_, foot = Joint(mid, -1), Joint(P["phi"], -1)
+    return spread([("ring-socket", upright_slice(side_, q1, 0, 30, 29, 70)), ("ring-plug", upright_slice(side_, q2, -16, 30, 29, 70)), ("foot-plug", upright_slice(foot, q1, -16, 30, 29, 70))])
+
+
+def test_pla(b):
+    """Cut from a base half, lying as it prints: the foot's socket, and the flat clip with its pocket."""
+    x = lambda *a: b ^ pk.box(*a)
+    foot = max(x(62, 135, 89, 124, -20, 60).decompose(), key=lambda q: q.volume())
+    return spread([("foot-socket", foot), ("base-clip", x(-30, 14, 78, 122, -20, -0.5)), ("base-pocket", x(-5, 34, -122, -78, -20, -0.5))])
 
 
 def main():
@@ -386,7 +408,8 @@ def main():
     pair = lambda b, n1, n2: beside(q1, b, n1, n2)
     a, b = pair(q2, "quarter-1", "quarter-2"), pair(q3, "quarter-4", "quarter-3")
     opts, L = dict(plastic="PETG", nozzle="0.6"), {"fill_pattern": "lightning"}
-    plates = [pk.plate(folder, "hole-03-loop-0-TEST-CLIP.3mf", test_clip(Q1, Q2, mid), "Hole 3 loop: TEST CLIP, print and click this first", walls=2, infill=10, extra=L, air_ok=250, **opts),
+    plates = [pk.plate(folder, "hole-03-loop-0-TEST-PETG.3mf", test_petg(Q1, Q2, mid), "Hole 3 loop: TEST, print these first (PETG)", walls=2, infill=10, extra=L, air_ok=250, **opts),
+              pk.plate(folder, "hole-03-loop-0-TEST-PLA.3mf", test_pla(B), "Hole 3 loop: TEST, print these first (PLA)", walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
               pk.plate(folder, "hole-03-loop-1-base.3mf", [("base-half", pk.on_bed(B))], "Hole 3 loop: base half (print this plate TWICE)", copies=2, walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
               pk.plate(folder, "hole-03-loop-2-quarters-1-and-2.3mf", a, "Hole 3 loop: quarters 1 and 2", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts),
               pk.plate(folder, "hole-03-loop-3-quarters-3-and-4.3mf", b, "Hole 3 loop: quarters 3 and 4", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts)]
@@ -437,7 +460,8 @@ def preview(folder, whole, B, laid, laid2, plates):
              (pk.render([(pk.on_bed(B), red)], 30, 35, H=360), "Plate 1: a base half, flat. Print it twice"),
              (pk.render([(m, dark if n in ("quarter-1", "quarter-4") else red) for n, m in laid], 20, 45, H=420), "Plate 2: quarters 1 and 2, on their sides. No supports"),
              (pk.render([(m, dark if n in ("quarter-1", "quarter-4") else red) for n, m in laid2], 20, 45, H=420), "Plate 3: quarters 3 and 4"),
-             (pk.render([(m, c) for (_, m), c in zip(test_clip(*[dict(whole)[k] for k in ("quarter 1", "quarter 2")], (P["phi"] + 180) / 2), (dark, red))], 25, 40, H=420), "Plate 0: the test clip. Print this first")]
+             (pk.render([(m, dark) for _, m in test_petg(whole[1][1], whole[2][1], (P["phi"] + 180) / 2)], 25, 40, H=360), "Test, PETG: a ring joint (two bits) and a foot.\nPrint the tests first"),
+             (pk.render([(m, red) for _, m in test_pla(B)], 25, 40, H=360), "Test, PLA: the foot's socket, the base clip\nand its pocket")]
     s = [p["slice"] for p in plates]
     tot = "" if not all(s) else (f"Test slice: {sum(p['slice']['hours'] * p['copies'] for p in plates):.0f} h and "
                                  f"{sum(p['slice']['grams'] * p['copies'] for p in plates)/1000:.1f} kg in all: the base in PLA, the ring in PETG (0.6 mm hotend). ")

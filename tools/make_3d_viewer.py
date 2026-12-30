@@ -132,6 +132,7 @@ def statue():
     zt = body.bounding_box()[5]
     a, b = body.slice(zt - 0.3), top.slice(0.3)
     top = top.translate((*match(a, b, mid(a) - mid(b)), zt))
+    low = low ^ (P1.pk.cyl(0, 0, -1, 19, 2 * P1.BASE_R) + P1.pk.cyl(0, 0, 18.99, 400, 600))      # her foot, rounded to the printed base
     return (low + body).rotate((0, 0, -90)), top.rotate((0, 0, -90))
 
 
@@ -394,7 +395,7 @@ def main():
         scenes.append(dict(t=f"{h}  {'Boardwalk Roll' if h == 5 else M.NAMES[h]}", g="hole", d=f"{size} cm, planned.", done=done, left=left, paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
-    show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
+    show("Statue", "Hole 1. 60 cm tall, the three pieces and the base twist together. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
     show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters that click together, no screws.", [one("Loop", R["loop"], RED)])
     row, x = [], 0
     for fid, (_, m) in R["people"].items():

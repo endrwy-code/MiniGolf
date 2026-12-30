@@ -8,9 +8,9 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 ## Update, 30 Dec (team): read first
 
-- **WAIT: don't print the new loop or statue until this line is gone.** They're being checked by a second reviewer. Don't print the older loop or statue files either.
+- **The loop and the statue are new (30 Dec).** Delete every older loop or statue file, except the flame and its pins.
 - **No screws.** The loop now clicks together and the statue twists together. The other parts are superglued down, so ignore the screw holes still in the passengers and cylinders.
-- **Print the two test pieces first** (0a and 0b). If one doesn't fit, say how (too tight, too loose, by how much) and Claude re-makes the files.
+- **Print the three test plates first** (0a, 0b, 0c), about 2.5 hours in all, or start them on different printers. If one doesn't fit, say how (too tight, too loose, by how much) and Claude re-makes the files.
 - **Superglue holds PLA well, PETG hardly.** So the loop's base is PLA; its ring is PETG and clicks on. It doesn't hold on grass: cut the grass away and glue to the wood. Gel superglue, on sanded wood, not on loose paint.
 - **Finished:** hole 4's standing passengers. The other passengers are printing.
 - **Hole 6's pipes are already fixed,** so its stands and wedges may not be needed: [the test](../holes/06-pipes/README.md).
@@ -19,13 +19,14 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 | # | File | Print | Plastic | Hours | Grams | Why here |
 |---|---|---|---|---|---|---|
-| 0a | [`hole-03-loop/hole-03-loop-0-TEST-CLIP.3mf`](hole-03-loop/) | 1× | PETG | 0.5 | 23 | **First.** Push the two bits together: they must click and not pull apart |
-| 0b | [`hole-01-statue/hole-01-0-TEST-TWIST.3mf`](hole-01-statue/) | 1× | PLA | 0.8 | 49 | **First.** Drop the ring over the plug, turn it anticlockwise: it must stop firm |
+| 0a | [`hole-03-loop/hole-03-loop-0-TEST-PETG.3mf`](hole-03-loop/) | 1× | PETG | 0.8 | 33 | **First.** Two bits of a ring joint, and a foot. The ring bits must click and not pull apart |
+| 0b | `hole-03-loop/hole-03-loop-0-TEST-PLA.3mf` | 1× | PLA | 0.8 | 36 | **First.** The PETG foot must click into this socket; the flat clip into its pocket |
+| 0c | [`hole-01-statue/hole-01-0-TEST-TWIST.3mf`](hole-01-statue/) | 1× | PLA | 0.8 | 49 | **First.** Drop the ring over the plug, turn it anticlockwise: it must stop firm |
 | 1 | `hole-03-loop/hole-03-loop-1-base.3mf` | **2×** | **PLA**, red | 2 × 5.3 | 2 × 293 | The loop is the longest job |
 | 2 | `hole-03-loop/hole-03-loop-2-quarters-1-and-2.3mf` | 1× | PETG, red | 7.1 | 357 | Can go on a second printer |
 | 3 | `hole-03-loop/hole-03-loop-3-quarters-3-and-4.3mf` | 1× | PETG, red | 7.1 | 363 | Not the same as plate 2: print both |
-| 4a | `hole-01-statue/hole-01-1-base.3mf` | 1× | PLA, pale green | 4.8 | 337 | The part balls hit |
-| 4b | `hole-01-statue/hole-01-2-lower.3mf` | 1× | PLA, pale green | 4.5 | 290 | |
+| 4a | `hole-01-statue/hole-01-1-base.3mf` | 1× | PLA, pale green | 6.5 | 486 | The part balls hit: **5 wall loops,** or its wall is hollow |
+| 4b | `hole-01-statue/hole-01-2-lower.3mf` | 1× | PLA, pale green | 4.7 | 308 | |
 | 4c | `hole-01-statue/hole-01-3-upper.3mf` | 1× | PLA, pale green | 8.1 | 425 | **Tree supports ON,** brim 6 |
 | 4d | [`liberty-kracken-60cm-3-flame.3mf`](../holes/01-statue-of-liberty/statue/kracken-60cm/) and `-4-pins.3mf` | 1× each | PLA, yellow | 0.4 | 10 | Brim 8 and 5. Glued on with superglue |
 | 5 | [`hole-04-subway/hole-04-subway-1-pole-caps-and-flanges.3mf`](hole-04-subway/) | 1× | PLA, grey | 1.1 | 70 | |
@@ -38,9 +39,9 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 11 | [`hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf`](hole-08-cylinders/) | **4×** | PLA, one colour a plate | 4 × 4.3 | 4 × 295 | Hole 8's eight pinball cylinders, two of each colour (two on a plate since 27 Dec: four colours on one plate would swap filament on every layer). All in one colour? Print `hole-08-cylinders.3mf` twice instead. The same parts are there as STL too, in mm. **These are the ones that go in** (team, 28 Dec), not wood |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**The loop is about 25 h, the statue about 18.** With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
+**The loop is about 25 h, the statue about 20.** With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
 
-**Checked by computer, 30 Dec:** every part is one closed solid, fits the bed and slices for the 0.6 mm hotend. The loop's joints fit, hold when pulled 1 mm, and slide together freely; the statue's go in, turn and lock. **Not checked: a real print, or Bambu Studio itself.**
+**Checked by computer, 30 Dec:** every part is one closed solid, fits the bed and slices for the 0.6 mm hotend. The loop's joints fit, hold when pulled 1 mm, and slide together freely; the statue's go in, turn and lock. A fresh reviewer tried to break both; its four blockers are fixed. **Not checked: a real print, or Bambu Studio itself.**
 
 **Where the hours come from:** a test slice in PrusaSlicer with H2C-like limits, for the 0.6 mm hotend. They lean cautious. **Bambu Studio's own slice is the real number:** note its hours and grams for each plate and send them back.
 
@@ -52,7 +53,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 |---|---|---|---|
 | **Red PETG** (decided: nearest to Talk Of The Town, `#CF3E43`) | 1 | Hole 3's ring | ≈ 745 |
 | **Red PLA** | 1 | Hole 3's base | ≈ 590 |
-| **Pale copper green PLA**, matt | 2 | Hole 1's statue and base | ≈ 1,050 |
+| **Pale copper green PLA**, matt | 2 | Hole 1's statue and base | ≈ 1,220 |
 | **Warm yellow PLA** | 1 | The statue's flame; hole 4's two seated passengers, the walker and the one in the doorway | ≈ 620 |
 | **Blue PLA** | 1 | Hole 4's three riders at the poles | 284 |
 | **Grey PLA** | 1 | Hole 4's pole caps and flanges, hole 6's stands and wedges (paint the wedges brown), hole 2's fillers | ≈ 440 |
@@ -68,7 +69,7 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 | | Loop | Statue | Passengers | Cylinders | Seat covers | Caps and flanges |
 |---|---|---|---|---|---|---|
 | Plastic | base PLA, ring PETG | PLA | PLA | PLA | PLA | PLA |
-| Wall loops | 2 | base **4**, the rest 3 | 2 | 3 | 2 | 3 |
+| Wall loops | 2 | base **5**, the rest 3 | 2 | 3 | 2 | 3 |
 | Sparse infill | 10%, **lightning** | 10–12% **lightning**; upper piece gyroid | 10%, **lightning** | 8%, **lightning** | 12%, gyroid | 20% |
 | Brim | 4 mm on the quarters | 6 mm on the upper piece | 4 mm | none | none | none |
 | Supports | **off** | **tree, on the upper piece only,** not "on build plate only" | **off** | **off** | **off** | **off** |
@@ -93,10 +94,10 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 **Hole 3, the loop** ([picture](hole-03-loop/preview.png)). No tools.
 1. Clean strings and blobs out of every socket.
 2. Push quarter 1 down into one base half until it **clicks,** then quarter 2 onto it. Do the same with quarter 4 and quarter 3 on the other half. Check: each joint's barbs show in its windows.
-3. Lay both halves on a flat floor and push them together along the road. The base and the top click together.
+3. **Before any glue,** lay both halves on a flat floor and push them together along the road. The base and the top click together.
 4. Run a fingertip along the track. Every joint dips a hair on purpose; sand anything that sticks **up.**
 5. **Test it on the floor before gluing:** ball in on the **left** lane, out on the **right.** Soft, firm and hard, 10 each. A simulation says it takes a firm putt, about 3 m/s.
-6. Set it on the two stools, level with the road, and glue the base down. Then trim the funnel boards to its 11 cm mouth.
+6. Set it on the two stools, level with the road, and glue the base down, keeping glue off the clips. Then trim the funnel boards to its 11 cm mouth.
 - **To take a joint apart:** press the barbs in through the windows with a flat screwdriver. The two feet in the base have no windows: they don't come out again.
 
 **Hole 1, the statue** ([picture](hole-01-statue/preview.png)). No pipe, no screws.

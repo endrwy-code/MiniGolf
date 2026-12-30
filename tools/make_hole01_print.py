@@ -47,6 +47,9 @@ def sector(r, a0, a1, z0, z1, r2=None):
     return pk.cyl(0, 0, z0, z1, 2 * r, None if r2 is None else 2 * r2) ^ cake
 
 
+BORE = 7.0                              # the plugs are tubes with walls this thick, and the tube runs on far below them: real walls, whatever the infill
+
+
 def plug(neck, lug):
     """Stands on z = 0. The lugs' undersides slope at 45 degrees, so they print with no support."""
     out = lug - neck
@@ -86,7 +89,10 @@ def base():
     b = pk.cyl(0, 0, 0, 0.8, 2 * BASE_R - 1.6, 2 * BASE_R) + pk.cyl(0, 0, 0.79, BASE_H - 1.5, 2 * BASE_R) + pk.cyl(0, 0, BASE_H - 1.51, BASE_H, 2 * BASE_R, 2 * BASE_R - 3)
     r = BASE_R - SHELL
     b -= pk.cyl(0, 0, -1, 7, 2 * FOOT_R) + pk.cyl(0, 0, 6, 30, 2 * r) + pk.cyl(0, 0, 29.99, 92, 2 * r, 2 * (r - 62))
-    return b + plug(**FOOT).translate((*FOOT_AT, BASE_H))
+    n = FOOT["neck"]
+    b += pk.cyl(0, 0, 0, BASE_H, 2 * n).translate((*FOOT_AT, 0))               # a tube from the wood right up through the plug
+    b += plug(**FOOT).translate((*FOOT_AT, BASE_H))
+    return b - pk.cyl(0, 0, -1, BASE_H + 60, 2 * (n - BORE)).translate((*FOOT_AT, 0))
 
 
 def statue():
@@ -116,7 +122,7 @@ def statue():
                 e = (r, x, y)
     assert e[0] > WAIST["lug"] + 6, e
     low = low ^ (pk.cyl(0, 0, -1, 19.0, 2 * BASE_R) + pk.cyl(0, 0, 18.99, 400, 600))                 # her square foot, rounded to the base
-    low = low - socket(**FOOT).translate((*FOOT_AT, 0)) + plug(**WAIST).translate((e[1], e[2], H))
+    low = low - socket(**FOOT).translate((*FOOT_AT, 0)) + plug(**WAIST).translate((e[1], e[2], H)) - pk.cyl(0, 0, H - 60, H + 60, 2 * (WAIST["neck"] - BORE)).translate((e[1], e[2], 0))
     body = body - socket(**WAIST).translate((e[1], e[2], 0))
     keep = lambda m: max(m.decompose(), key=lambda q: q.volume())
     return keep(low), keep(body), tip.translate((*d, 0)), (e[1], e[2], H)
@@ -137,7 +143,7 @@ def room(cs, x, y):
 def check():
     """In through the gaps, round 50 degrees, and locked."""
     for d in (FOOT, WAIST):
-        p, body = plug(**d), pk.cyl(0, 0, 0, 60, 2 * d["lug"] + 16)
+        p, body = plug(**d) - pk.cyl(0, 0, -2, 60, 2 * (d["neck"] - BORE)), pk.cyl(0, 0, 0, 60, 2 * d["lug"] + 16)
         s = body - socket(**d)
         hit = lambda turn, z: (s.rotate((0, 0, turn)).translate((0, 0, z)) ^ p.trim_by_plane((0, 0, 1), 0.01)).volume()
         for z in (20, 12, 6, 2, 0.05):
@@ -160,6 +166,13 @@ def ball_hit(v=4.0):
     return round(F), round(1.2 * F / SHELL ** 2)
 
 
+def pull(neck, up, newton=30.0):
+    """A child hangs newton on the torch, `up` mm above the joint: the stress across the layers at the plug's root (MPa). Only the outer and inner two lines of its wall count."""
+    ro, ri = neck, neck - BORE
+    second = math.pi / 4 * (ro ** 4 - (ro - 1.24) ** 4 + (ri + 1.24) ** 4 - ri ** 4)
+    return round(newton * up * ro / second, 1)
+
+
 def main():
     folder = os.path.join(pk.OUT, "hole-01-statue")
     check()
@@ -170,16 +183,19 @@ def main():
         for q, o in whole[i + 1:]:
             assert (p ^ q).volume() < 60, (n, o, (p ^ q).volume())
     F, stress = ball_hit()
+    bend = dict(foot=pull(FOOT["neck"], 580), waist=pull(WAIST["neck"], 330))
+    assert max(bend.values()) < 12, bend                  # PLA across its layers: about 25 to 30 at best
+    print("30 N on the torch, MPa across the layers:", bend)
     print(f"a ball at 4 m/s: about {F} N, {stress} MPa in the base's wall (PLA breaks at about 45 or more)")
-    test = [("plug", (pk.cyl(0, 0, -4, 0, 2 * FOOT["lug"] + 6) + plug(**FOOT)).translate((0, 0, 4))),
+    test = [("plug", (pk.cyl(0, 0, -4, 0, 2 * FOOT["lug"] + 6) + plug(**FOOT) - pk.cyl(0, 0, -5, 60, 2 * (FOOT["neck"] - BORE))).translate((0, 0, 4))),
             ("socket", (pk.cyl(0, 0, 0, 21, 2 * FOOT["lug"] + 10) - socket(**FOOT)).translate((2 * FOOT["lug"] + 18, 0, 0)))]
     light = {"fill_pattern": "lightning"}
     T = dict(plastic="PLA", nozzle="0.6")
     plates = [pk.plate(folder, "hole-01-0-TEST-TWIST.3mf", test, "Hole 1 statue: TEST JOINT, print and twist this first", walls=3, infill=10, extra=light, air_ok=60, **T),
-              pk.plate(folder, "hole-01-1-base.3mf", [("base", b)], "Hole 1 statue: the base", walls=4, infill=12, extra=light, air_ok=700, **T),
+              pk.plate(folder, "hole-01-1-base.3mf", [("base", b)], "Hole 1 statue: the base", walls=5, infill=12, extra=light, air_ok=700, **T),
               pk.plate(folder, "hole-01-2-lower.3mf", [("lower", low)], "Hole 1 statue: foot to hips", walls=3, infill=10, extra=light, air_ok=120, meta=dict(designer="The Kracken", licence=LICENCE), **T),
               pk.plate(folder, "hole-01-3-upper.3mf", [("upper", up), ("tablet-corner", tip)], "Hole 1 statue: hips to torch (tree supports ON)", walls=3, infill=10, supports=True, brim=6, meta=dict(designer="The Kracken", licence=LICENCE), **T)]
-    pk.save_summary(folder, plates, ball_at_4_m_s=dict(push_N=F, wall_stress_MPa=stress), base_mm=dict(across=2 * BASE_R, high=BASE_H, wall=SHELL))
+    pk.save_summary(folder, plates, ball_at_4_m_s=dict(push_N=F, wall_stress_MPa=stress), torch_30N_MPa=bend, base_mm=dict(across=2 * BASE_R, high=BASE_H, wall=SHELL))
     green, pale, dark = (112, 168, 150), (150, 200, 184), (84, 136, 120)
     ball = mf.Manifold.sphere(21.35, 48).translate((-20, -118, 21.35))
     cut = lambda m: m.trim_by_plane((1, 0, 0), FOOT_AT[0])
