@@ -92,6 +92,8 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 
 ## Putting them together
 
+**With pictures, to print or open on a phone: [`MiniGolf-Print-Assembly.pdf`](MiniGolf-Print-Assembly.pdf)** (7 pages, cm, 31 Dec): joining each print, where it goes, gluing it down. Tool: `tools/make_print_assembly.py`.
+
 **Hole 3, the loop** ([picture](hole-03-loop/preview.png), of the unmirrored loop). No tools.
 1. **Write its number on each part as it comes off the plate** (Bambu Studio lists the names). Quarters 1 and 4 are the same part; 2 has clips at both ends; the one left is 3. A wrong quarter clicks into the base too, and doesn't come out again. Clean strings and blobs out of every socket.
 2. Push quarter 1 down into one base half until it **clicks,** then quarter 2 onto it. Do the same with quarter 4 and quarter 3 on the other half. Check: each joint's barbs show in its windows.

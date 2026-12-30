@@ -25,7 +25,7 @@ Holes 9 and 10 are dropped (team, 30 Dec).
 
 1. **Woodworker's last pieces:** [`MiniGolf-Build-Only-These.pdf`](for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf) (sent). It also says which cuts to make in the standing boxes. **It leaves out hole 4's six pole holes and blocks**: page 5 of [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). Nobody is down to do them. **Tell the woodworker: hole 3 is mirrored, so its cup hole goes 13 from the LEFT side,** not the right as their page 5 says ([where everything goes](holes/03-loop/mirrored-2-whole-hole.png)).
 2. **Printing:** the loop first (≈ 26 h with its tests on one printer, 15 on two, 8 on four). **Only one printer (team, 30 Dec, 10:30 pm), so the loop can't be ready.** Claude's advice, not confirmed: drop it, [close hole 3's road with a board](holes/03-loop/README.md#build-and-play-night), and print the statue instead (≈ 18 h; [≈ 14 h with a wooden base](holes/01-statue-of-liberty/README.md#tips-tests-and-fallbacks)). A second printer started by about 11:30 pm would still save the loop, but not the statue too. Files: [`for-the-printer/`](for-the-printer/README.md).
-3. **Superglue** holds the prints down (team). Not on grass, and sand the paint off first.
+3. **Superglue** holds the prints down (team). Not on grass, and sand the paint off first. **[Picture guide: join the prints and glue them in](for-the-printer/MiniGolf-Print-Assembly.pdf)** (7 pages).
 4. **Buy:** poles, rope, cups and the rest on the [shopping list](docs/shopping-list.md).
 5. **Test every hole:** 20 balls at each tricky part, before anything loose is fixed for good.
 
