@@ -16,7 +16,7 @@ import paint                             # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "colours")
 VIEWER = os.path.join(ROOT, "for-the-carpenter", "skeleton", "3d-viewer.html")
-NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Arcade Board", 6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
+NAMES = {1: "Statue of Liberty", 2: "Bike Wheels", 3: "Loop", 4: "Subway Car", 5: "Boardwalk Roll", 6: "Pipes", 7: "Bridge", 8: "Midnight Pinball"}
 FACING_UP = {3: ["darkgrey", "white"], 4: ["lightgrey", "blue"], 6: ["blue", "red", "yellow"], 7: ["lightgrey"], 8: ["yellow", "lightgrey"]}
 
 SHOOT = """
@@ -76,14 +76,14 @@ def guide(pics, tmp):
         "<br>".join(f"<b>{h}</b> {html.escape(w)}" for h, K_ in paint.KEY.items() for k, how, w in K_ if k == c and how == "Paint") + "</td></tr>"
         for c, (n, code, _) in paint.PAINT.items())
     primer = math.ceil(sum(A[c] for c in paint.PAINT) / 10 * 2) / 2
-    first = f"""<div class=page><h1>Colour guide</h1><p>Mini golf, 8 holes. 24 Dec 2026. Take this page to the paint shop.</p>
+    first = f"""<div class=page><h1>Colour guide</h1><p>Mini golf, 8 holes. 30 Dec 2026. Take this page to the paint shop.</p>
 <table><tr><th></th><th>Colour</th><th>Buy about</th><th>Where it goes (hole number first)</th></tr>{rows}</table>
 <div class=two><div><h2>Also buy</h2><ul><li><b>Primer for bare wood:</b> about {primer:g} litres, one coat on everything you paint.</li>
 <li><b>Clear varnish:</b> 1 litre, for hole 5's lane and ramp.</li><li><b>Masking tape,</b> rollers, brushes and sandpaper.</li>
 <li><b>Fine sand:</b> a little, mixed into the last coat on the floors of holes 3 and 8. It slows the ball. Try it on an offcut first.</li></ul></div>
 <div><h2>Tell the shop</h2><ul><li>It's for plywood, indoors.</li><li>Puritan Black is a dark grey on the chart, not black. That's the one we want.</li><li>Compare these colours with a real paint chip first. Printed and screen colours are never exact.</li>
 <li>The amounts are an estimate: 2 coats, or 3 for red and yellow, at 10 m² a litre. Check the tin.</li></ul></div></div>
-<footer>Mini golf · colour guide · 24 Dec · 1</footer></div>"""
+<footer>Mini golf · colour guide · 30 Dec · 1</footer></div>"""
 
     def card(h):
         im = Image.open(pics[h]).convert("RGB")
@@ -92,7 +92,7 @@ def guide(pics, tmp):
         im.save(f, quality=88)
         items = "".join(f"<li>{sw(c)}<span><b>{html.escape(paint.PAINT[c][0] if how == 'Paint' else how)}</b> {html.escape(w)}</span></li>" for c, how, w in paint.KEY[h])
         return f'<section><h2>{h}&ensp;{NAMES[h]}</h2><div class=r><img src="file://{f}"><div><ul>{items}</ul><p>{html.escape(TIPS[h])}</p></div></div></section>'
-    rest = "".join(f'<div class=page><h1 class=s>What goes where{", continued" if n else ""}</h1>{"".join(card(h) for h in hs)}<footer>Mini golf · colour guide · 24 Dec · {n + 2}</footer></div>'
+    rest = "".join(f'<div class=page><h1 class=s>What goes where{", continued" if n else ""}</h1>{"".join(card(h) for h in hs)}<footer>Mini golf · colour guide · 30 Dec · {n + 2}</footer></div>'
                    for n, hs in enumerate(((1, 2, 3, 4), (5, 6, 7, 8))))
     css = """@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#1c2321;font:10.5pt/1.32 "Liberation Sans",Arial,sans-serif}
 .page{width:210mm;height:296.5mm;padding:13mm 14mm 11mm;position:relative;overflow:hidden;page-break-after:always}.page:last-child{page-break-after:auto}
@@ -148,7 +148,6 @@ def readme():
 """ + "\n".join(rows) + f"""
 
 - **Grass, not paint:** holes {', '.join(map(str, paint.TURF[:-1]))} and {paint.TURF[-1]}. The models show a typical turf green: with a photo of the team's rolls Claude can match it.
-- **Changed since these pictures were made:** hole 5's lane and ramp are painted light grey (they show bare wood). Hole 1's blue mat and hole 8's sign are dropped (30 Dec). Hole 4's windows and doors are foamboard prints, not paint.
 - **Not paint, but the same colours:** {other}.
 - **Litres are an estimate:** areas come from the model, on the high side (both faces of every upright board), at an assumed 10 m² a litre a coat. Read the tin. Bare plywood drinks the first coat, so prime it first: about {sum(A.values()) / 10:.0f} litres of primer for everything. Bright red and yellow often need a third coat.
 - **The screen colours were read off the team's pictures of the colour chart.** A screen only comes close, so check a real chip in the shop before the tins are mixed.
@@ -186,7 +185,7 @@ def main():
             f'<section><img src="{uri(pics[h])}"><h2>{h}&ensp;{NAMES[h]}</h2><ul>' +
             "".join(f"<li>{sw(c)}<span><b>{html.escape(paint.PAINT[c][0] if how == 'Paint' else how)}</b> {html.escape(where)}</span></li>" for c, how, where in paint.KEY[h]) +
             "</ul></section>" for h in NAMES)
-        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}{'' if c in paint.OWN else '<br>' + hx}</small></div>' for c in (*paint.PAINT, *paint.OWN) for n, code, hx in [paint.swatch(c)])
+        chips = "".join(f'<div>{sw(c)}<b>{n}</b><small>{code}{'' if c in paint.OWN else '<br>' + hx}</small></div>' for c in (*paint.PAINT, "grass") for n, code, hx in [paint.swatch(c)])
         doc = f"""<!DOCTYPE html><meta charset="utf-8"><style>
 body{{margin:0;padding:44px 48px;width:1700px;box-sizing:border-box;background:#fff;color:#1c2321;font:17px/1.35 "Liberation Sans",Arial,sans-serif}}
 h1{{font-size:36px;margin:0 0 4px}}p{{margin:0 0 22px;color:#4c5753}}
@@ -196,7 +195,7 @@ main{{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}}section{{border
 section img{{display:block;width:100%;height:440px;object-fit:contain;background:#e9eeeb}}h2{{font-size:23px;margin:14px 20px 6px}}
 ul{{list-style:none;margin:0;padding:0 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}}li{{display:flex;gap:9px;font-size:16px}}
 li i{{flex:none;width:22px;height:22px;border-radius:4px;border:1px solid #b9c1bd}}</style>
-<h1>The eight holes in our colours</h1><p>From the 3D models, 24 Dec. Swatches are read off the Nippon Paint chart pictures; check a real chip in the shop.</p>
+<h1>The eight holes in our colours</h1><p>From the 3D models, 30 Dec. Swatches are read off the Nippon Paint chart pictures; check a real chip in the shop.</p>
 <div class="chips">{chips}</div><main>{cards}</main>"""
         page = os.path.join(tmp, "sheet.html")
         open(page, "w", encoding="utf-8").write(doc)

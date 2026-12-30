@@ -4,6 +4,8 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 
 **All eight holes stand in the hall with a second coat of paint (team, 30 Dec).** None is reported play-tested. The last wood order has gone to the woodworker.
 
+**See every hole in 3D, as it stands and exploded:** [Mini golf in 3D](https://claude.ai/artifact/Sv9dUCQZHJm6gSwRttgkzN) (private until its owner shares it), or download [`3d-viewer.html`](for-the-carpenter/skeleton/3d-viewer.html).
+
 ## The board
 
 | Hole | Done | Left |

@@ -5,8 +5,9 @@
     python3 tools/make_3d_viewer.py
 
 Writes for-the-carpenter/skeleton/3d-viewer.html: one file, no internet or installs needed, works on a phone.
-The wood comes from make_skeleton_model.py, the simple add-ons from make_skeleton_pack.py, and the printed parts from the
-tools that make the print files (the statue from its 3MF files), so nothing here is drawn by hand. The colours come from
+The frames as they stand (28 Dec photos) and the last wood come from make_new_wood.py, the simple add-ons from make_skeleton_pack.py, the
+foamboard from make_hole04_foam_print.py, and the printed parts from the tools that make the print files (the statue from its 3MF files).
+What isn't in place yet is marked in TODO and NOW below: when a part arrives, take it out of TODO, change NOW, and re-run. The colours come from
 paint.py: a painted surface facing up shows the exact colour on the chart, and upright ones are a little darker. mm, z up.
 """
 import base64, json, math, os, sys
@@ -21,7 +22,10 @@ import make_skeleton_pack as K      # noqa: E402
 import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
-import make_hole06_print as P6      # noqa: E402
+import make_hole08_print as P8      # noqa: E402
+import make_hole04_foam_print as F4  # noqa: E402
+import make_new_wood as N           # noqa: E402
+import wood_parts as W8             # noqa: E402
 import paint                        # noqa: E402
 
 OUT = os.path.join(M.OUT, "3d-viewer.html")
@@ -156,24 +160,161 @@ def passengers():
     return out
 
 
-# ------------------------------------------------------------------ the scenes
+# ------------------------------------------------------------------ the course as it is (30 Dec)
+CUP = 120                                                  # the team cut every ball hole at 12 cm (27 Dec)
+STAGE = {3: {"Box 1": -200, "Box 2": 200}, 8: {"Box 1": -420, "Box 2": 420}}       # how far the boxes slide apart, where the pack's GAPS don't fit
+# hole: (made and standing, still to come). Kept in step with STATUS.md.
+NOW = {
+    1: ("Grass on, painted twice.", "the statue (not printed)."),
+    2: ("Grass and four wheels in, painted twice.", "the tyres, cut open and stuck on. The humps are only a proposal, so they aren't shown."),
+    3: ("Road painted.", "the loop, a wider opening, the cup hole, two stools and the funnel (arriving 30 Dec), taxis, markings. The taxis may move to hole 7: not decided."),
+    4: ("Painted twice. Standing passengers printed.", "poles and their holes (none seen in the cup-end box), foamboard windows and doors, the other passengers, stripe."),
+    5: ("Painted and touched up.", "the numbers: how to put them on is still open."),
+    6: ("Grass on, lid striped, pipes cut and fixed.", "back panel, stop board, felt curtain. Tap Exploded to see the pipes cross."),
+    7: ("Platforms and bridge painted.", "towers, three supports, ropes, red paint."),
+    8: ("Two boxes, 242.4 cm long, painted. No sign.", "the middle box, eight printed cylinders, ramp, four triangles."),
+}
+# names of add-ons that aren't in place yet, and what to say about them
+TODO = {"Statue": "not printed yet", "Flame": "not printed yet", "Tyre": "to be cut open and stuck on", "Loop": "not reported printed", "Road marking": "not painted yet", "Taxi window": "comes with the taxi",
+        "Checks": "comes with the taxi", "Wheel": "comes with the taxi", "Passenger, seated": "being printed", "Passenger, standing": "printed, not placed yet", "Pole, metal": "still to buy",
+        "Pole cap": "being printed", "Pole flange": "being printed", "Foamboard": "at the print shop", "Blue stripe": "not reported painted", "Felt": "not reported done", "Foam on": "not reported done",
+        "Main rope": "still to buy", "Hanger": "still to buy", "Red paint": "not painted yet", "Cylinder": "not printed yet"}
+WOODWORKER = "from the woodworker, not in place yet"
+
+
+def wider(p):
+    """The holes as they were cut: 12 cm (the 24 Dec model says 10.8)."""
+    p.cuts = [dict(c, d=CUP) if c.get("d") == M.CUP and c["what"] != "tunnel mouth" else dict(c) for c in p.cuts]
+    return p
+
+
+def pieces(h):
+    """Every flat board of the hole: the frame as it stands, then the new boards, which carry the woodworker's numbers and .todo."""
+    old = {M.key(p): p.letter for p in M.collect()[h]}
+    P = N.built(h)
+    for p in P:
+        p.letter = old.get(M.key(p), "")
+        p.todo = WOODWORKER if h == 8 and p.box == "Middle box" else None
+        if p.todo:
+            p.letter = "22" if p.kind.startswith("Deck") else "23" if p.kind == "Side board" else "24"
+    if h == 3:                                             # the opening once it is widened; what is under it, read off the team's photo
+        for p in P:
+            p.cuts = [{**c, "a": 270, "b": 270, "u": 1585 if p.L > 1600 else 135} if c["what"] == "loop notch" else c for c in p.cuts]
+        P = [p for p in P if not (p.kind == "Cross piece" and abs(p.o[0] - 1720) < 240)]
+        for x, b in ((1697, "Box 1"), (1709, "Box 1"), (1720, "Box 2")):
+            q = M.crosspiece(3, b, x, 600)
+            q.letter, q.todo = "", None
+            P.append(q)
+    new = {3: ("Taxi half",), 6: ("Exit board", "Stop board"), 7: ("Tower leg half", "Tower bar")}.get(h, ())
+    num = {"Taxi half": "7", "Exit board": "10", "Stop board": "11", "Tower leg half": "12", "Tower bar": "13"}
+    for p in M.HOLES[h]():
+        if p.kind in new:
+            p.letter, p.todo = num[p.kind], WOODWORKER
+            p.kind = {"Exit board": "Back panel"}.get(p.kind, p.kind)
+            P.append(p)
+    if h == 7:
+        for x in N.SUPPORTS:
+            q = M.Piece(7, "Bridge", "Bridge support", 200, M.LEG, (x - M.T / 2, -100, 0), M.Y, M.Z, push=(0, 0, -260))
+            q.letter, q.todo = "14", WOODWORKER
+            P.append(q)
+    return [wider(p) for p in P]
+
+
 def wood(h, P):
     shift = {6: {"Tee box": (-620, 0, 0), "Tunnel box": (0, 0, 0), "Green 1": (620, 0, 0), "Green 2": (620, -620, 0)}}.get(h)
+    gaps = STAGE.get(h) or K.GAPS.get(h)
     out = []
     for p in P:
-        off = shift[p.box] if shift else (K.GAPS[h].get(p.box, 0), 0, 0) if h in K.GAPS else ((int(p.box[-1]) - 1) * 620, 0, 0)
-        out.append(part(p.kind, of_solid(K.of_piece(p)), PLY, "w", push=[a + b for a, b in zip(p.push, off)], letter=p.letter,
-                        size=f"{max(p.L, p.W)} × {min(p.L, p.W)} mm"))
+        off = shift[p.box] if shift else (gaps.get(p.box, 0), 0, 0) if gaps else ((int(p.box[-1]) - 1) * 620, 0, 0)
+        q = part(p.kind, of_solid(K.of_piece(p)), PLY, "w", push=[a + b for a, b in zip(p.push, off)], letter=p.letter,
+                 size=f"{max(p.L, p.W) / 10:g} × {min(p.L, p.W) / 10:g} cm")
+        if p.todo:
+            q["q"] = p.todo
+        out.append(q)
+    return out
+
+
+def last_wood(h):
+    """The woodworker's shaped pieces that aren't plain boards: the funnel, end strips and stools (hole 3), the ramp and triangles (hole 8)."""
+    if h not in (3, 8):
+        return [], []
+    S = [s for s in N.new_pieces(h) if s.n != 7]
+    out = []
+    for s in S:
+        n, what, a, b, *_ = N.BY[s.n]
+        q = part(N.BY[s.n][2].split(",")[0], of_solid(s), PLY, "w", letter=str(n), size=f"{N.BY[n][3] / 10:g} × {N.BY[n][4] / 10:g} cm")
+        q["q"] = WOODWORKER
+        q["p"] = [0, -760, 0] if n in (8, 25, 26) else [0, 0, 560]
+        if n in (5, 6):
+            q["p"] = [-200, 0, 560]
+        if h == 8 and n in (19, 20, 21):
+            q["p"][0] = -420 if s.o[0] + s.outline[0][0] < 1200 else 420
+        out.append(q)
+    return out, [N.BY[s.n][7] for s in S]
+
+
+def foamboard(P):
+    """Hole 4's printed windows and doors, 5 mm boards, each on its own wall. The night skyline printed on them is shown as plain navy."""
+    WHITE, FRAME, GLASS, LAMP = (0.96, 0.97, 0.98), (0.09, 0.10, 0.14), (0.10, 0.15, 0.30), (0.96, 0.76, 0.25)
+    out, walls = [], [p for p in P if p.kind == "Side wall"]
+    front = max((p for p in P if p.kind == "End wall"), key=lambda p: p.o[0])
+
+    def put(k, a, place, skin):
+        """place(u0, u1, z0, z1, off, thick) makes the block; off is the distance from the wall."""
+        _, w, h, _, z = F4.P[k]
+        door = k in "ABC"
+        out.append(K.named(place(a, a + w, z, z + h, 0, 5, WHITE if door else FRAME), "Foamboard " + F4.P[k][0], skin=skin))
+        if k == "L":
+            out.append(K.named(place(a + 1.2, a + w - 1.2, z + 1.2, z + h - 1.2, 5, 1, LAMP), "Foamboard headlight", skin=skin))
+        elif door:
+            gh = 8.5 if k == "B" else 11.5
+            top = z + h - (2.4 if k == "B" else 2.0)
+            out.append(K.named(place(a + w / 2 - 3.5, a + w / 2 + 3.5, top - gh, top, 5, 1, GLASS), "Foamboard " + F4.P[k][0], skin=skin))
+        else:
+            out.append(K.named(place(a + 1, a + w - 1, z + 1, z + h - 1, 5, 1, GLASS), "Foamboard " + F4.P[k][0], skin=skin))
+    for s in (1, -1):
+        for inside in (False, True):
+            def side_(a, b, z0, z1, off, t, c):
+                y = sorted((s * (300 - off - t), s * (300 - off))) if inside else sorted((s * (312 + off), s * (312 + off + t)))
+                return K.block(a * 10, b * 10, *y, z0 * 10, z1 * 10, c)
+            for k, x in F4.placed(inside):
+                mid = min(3599, max(1, (x + F4.P[k][1] / 2) * 10))
+                put(k, x, side_, next(p for p in walls if p.o[1] * s > 0 and p.box == f"Box {int(mid // 1200) + 1}"))
+    x0 = front.o[0] + 12
+    for k, y in F4.FRONT:
+        put(k, y, lambda a, b, z0, z1, off, t, c: K.block(x0 + off, x0 + off + t, 312 - b * 10, 312 - a * 10, z0 * 10, z1 * 10, c), front)
+    return out
+
+
+def wheels():
+    """Hole 2: bare rims standing now (about 31 across, read from a photo), and the tyres that go round them."""
+    out = []
+    for x, y in ((1132, 389), (1944, 0), (2725, -389), (3525, 389)):
+        ring = lambda r0, r1, t, c, n: out.append(K.named(K.Solid(K.ngon(r1, 48), (x - t / 2, y, 205), M.Y, M.Z, M.X, t, [K.ngon(r0, 48)], c), n))
+        ring(146, 158, 26, K.STEEL, "Bike wheel, bare rim")
+        ring(158, 205, 46, (0.16, 0.16, 0.18), "Tyre")
+        out.append(K.named(K.Solid(K.ngon(24, 16), (x - 40, y, 205), M.Y, M.Z, M.X, 80, rgb=K.STEEL), "Bike wheel, bare rim"))
+        for k in range(8):
+            a = math.pi * k / 4
+            c, s = math.cos(a), math.sin(a)
+            out.append(K.named(K.Solid([(20, -2.5), (148, -2.5), (148, 2.5), (20, 2.5)], (x - 3, y, 205), (0, c, s), (0, -s, c), M.X, 6, rgb=K.STEEL), "Bike wheel, bare rim"))
     return out
 
 
 def add_ons(h, P, W, R):
     """The team's parts: simple shapes from the team copy, with every printed part swapped for its real model."""
-    S = K.dressed(h, P)
-    coats = [paint.on_wood(h, p) for p in P]
-    rest = [s for s in S[len(P):] if not s.stand_in]         # the plain stand-ins go: the real print models take their place
-    out = [part(s.name, of_solid(s), s.rgb, "a", turf=s.name == "Grass", lines=s.skin is None and not s.thin and "Pole" not in s.name) for s in rest]
-    on = [s.skin or getattr(s, "on", None) for s in rest]    # the board that a sheet of grass or a coat of paint lies on
+    gone = ("Blue mat", "Skyline sign", "Cylinder", "Centre ramp", "Wedge", "Funnel board", "Bike wheel", "Window", "Door", "Cab ", "Headlight")      # dropped, or drawn from newer sizes here
+    dress = [s for s in K.dressed(h, P)[len(P):] if not s.stand_in and not s.name.startswith(gone)]
+    if h == 2:
+        dress += wheels()
+    if h == 4:
+        dress += foamboard(P)
+    if h == 7:                                             # the bridge's two long edges are to be red; its top stays grey
+        br = next(p for p in P if p.kind == "Bridge")
+        dress += [K.named(K.block(700, 2500, *sorted((s * 100, s * 101)), M.LEG, M.DECK, RED), "Red paint on the bridge's edge", skin=br) for s in (1, -1)]
+    coats = ["brown" if p.kind == "Stop board" else paint.on_wood(h, p) for p in P]
+    out = [part(s.name, of_solid(s), s.rgb, "a", turf=s.name == "Grass", lines=s.skin is None and not s.thin and "Pole" not in s.name) for s in dress]
+    on = [s.skin or getattr(s, "on", None) for s in dress]    # the board that a sheet of grass or a coat of paint lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
         man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
@@ -182,30 +323,20 @@ def add_ons(h, P, W, R):
         man("Loop, printed", R["loop"].translate((1720, 0, M.DECK)), RED, 0.05)
     if h == 4:
         for fid, (m, _) in R["people"].items():
-            man("Passenger, printed", m.translate((0, 0, M.DECK)), CLOTH[fid], 0.35, True)
+            man("Passenger, " + ("seated" if fid[0] == "S" else "standing"), m.translate((0, 0, M.DECK)), CLOTH[fid], 0.35, True)
         for x, y in P4.B["poles"]:
             man("Pole cap, printed", P4.pole_cap().rotate((180, 0, 0)).translate((x * 10, y * 10, 355 + K.DZ)), (0.45, 0.47, 0.5), 0.1)
             man("Pole flange, printed", P4.flange().translate((x * 10, y * 10, 101 + K.DZ)), (0.45, 0.47, 0.5), 0.1)
-        for x0, x1 in P4.seat_runs():
-            n = int((x1 - x0) * 10 // 306)
-            seats, L = (4, 306) if n else (2, 153)
-            n = max(n, 1)
-            for i in range(n):
-                x = (x0 + x1) * 5 - n * L / 2 + i * L
-                c = P4.seat_cover(seats)
-                b = c.bounding_box()
-                c = c.translate((-b[0], -b[1], -b[2]))
-                for s in (1, -1):
-                    q = c.translate((x, 212, 200 + K.DZ)) if s > 0 else c.rotate((0, 0, 180)).translate((x + L, -212, 200 + K.DZ))
-                    man("Seat cover, printed", q, BLUE, 0.15)
-    if h == 6:
-        for i, n in enumerate(P6.ORDER):
-            m, (x, y) = P6.stand(n, i + 1)
-            man("Pipe stand, printed", m.rotate((0, math.degrees(P6.FALL), 0)).translate((x, y, M.FLOOR_TOP(x))), (0.45, 0.47, 0.5), 0.05)
-        for i in range(4):
-            man("Funnel wedge, printed", P6.wedge(i)[0].translate((1200, 0, M.DECK + 150)), paint.rgb("brown"), 0.05)
-    lift(P, W, out, on, [s.skin is not None for s in rest])
-    return out, [[round(x, 4) for x in (paint.rgb(c) if c else PLY)] for c in coats], coats
+    if h == 8:
+        for i, (x, y) in enumerate(W8.P8L["bump"]):
+            c = P8.COLOURS[i % 4]
+            man(f"Cylinder {i + 1}, printed", P8.cylinder().translate((x, 400 - y, M.DECK)), tuple(v / 255 for v in c[1]), 0.05)
+    lift(P, W, out, on, [s.skin is not None for s in dress])
+    for a in out:
+        why = next((v for k, v in TODO.items() if a["n"].startswith(k)), None)
+        if why:
+            a["q"] = why
+    return out, coats
 
 
 def lift(P, W, out, on, skin):
@@ -242,24 +373,33 @@ def lift(P, W, out, on, skin):
 
 
 def main():
-    H = M.collect()
+    H = {h: pieces(h) for h in M.HOLES}
     R = dict(statue=[m.simplify(0.25) for m in statue()], loop=loop(), people=passengers())
     scenes = []
     for h, P in H.items():
         W = wood(h, P)
-        add, coat, names = add_ons(h, P, W, R)
-        scenes.append(dict(t=f"{h}  {M.NAMES[h]}", g="hole", d=f"{len(P)} pieces of plywood. Finished {K.SIZE[h]} mm.", paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
+        extra, colours = last_wood(h)
+        add, names = add_ons(h, P, W, R)
+        W, names = W + extra, names + colours
+        if h == 8:                                        # today the two old boxes stand end to end: the cup end is 120 cm nearer
+            for w, p in zip(W, P):
+                if p.box == "Box 2":
+                    w["t"] = -1200
+        coat = [[round(x, 4) for x in (paint.rgb(c) if c else PLY)] for c in names]
+        size = "362.4 × 82.4 × 26.5" if h == 8 else " × ".join(f"{float(v) / 10:g}" for v in K.SIZE[h].replace("L-shape, ", "").split(" × "))
+        done, left = NOW[h]
+        scenes.append(dict(t=f"{h}  {'Boardwalk Roll' if h == 5 else M.NAMES[h]}", g="hole", d=f"{size} cm, planned.", done=done, left=left, paint=coat, coat=names, key=paint.KEY[h], cam=CAM.get(h), parts=W + add))
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
     show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
-    show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters.", [one("Loop", R["loop"], RED)])
+    show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters. The team wants no screws, so this model may change.", [one("Loop", R["loop"], RED)])
     row, x = [], 0
     for fid, (_, m) in R["people"].items():
         b = m.bounding_box()
         row.append(one("Passenger " + fid, m.rotate((0, 0, 90)).translate((x, 0, 0)), CLOTH[fid], 0.35, True))
         x += 190
     show("Passengers", "Hole 4. Seven figures, about 28 cm standing. The two seated ones are shown without their bench.", row)
-    show("Small parts", "Hole 4: a seat cover, a pole cap and a flange. Hole 2: a wheel filler (made again once the real wheels are measured).",
+    show("Small parts", "Hole 4: a pole cap, a flange, and a seat cover (the first to drop if time runs out). Hole 2: a wheel filler (made again once the wheels are measured).",
          [one("Seat cover", P4.seat_cover(4), BLUE), one("Pole cap", P4.pole_cap().translate((60, -70, 0)), (0.45, 0.47, 0.5)),
           one("Flange", P4.flange().translate((140, -70, 0)), (0.45, 0.47, 0.5)), one("Wheel filler", FILL().translate((230, -90, 0)), (0.35, 0.36, 0.4))])
     html = open(PAGE, encoding="utf-8").read().replace("/*DATA*/null", json.dumps(scenes, separators=(",", ":")))

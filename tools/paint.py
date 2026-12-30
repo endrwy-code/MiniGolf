@@ -18,19 +18,18 @@ GRASS = ("Grass", "artificial turf, not paint", "#4F8737")      # a typical turf
 WOOD = ("Bare wood", "plywood with clear varnish, not paint", "#DEBD8C")      # typical plywood: the real colour depends on the sheets bought
 OWN = dict(wood=WOOD, grass=GRASS)                          # materials that aren't paint
 BORDER = {1: "brown", 2: "brown", 3: "lightgrey", 4: "lightgrey", 5: "red", 6: "brown", 7: "blue", 8: "blue"}
-FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "wood", 7: "lightgrey", 8: "lightgrey"}          # floors; the other holes have grass
+FLOOR = {3: "darkgrey", 4: "lightgrey", 5: "lightgrey", 7: "lightgrey", 8: "lightgrey"}          # floors; the other holes have grass
 TURF = (1, 2, 6)
 
 # What to show beside each hole: (colour, painted or not, where)
 KEY = {
-    1: [("brown", "Paint", "side boards, ramp sides, island edge and frame"), ("grass", "Grass", "lane, ramp and island"),
-        ("blue", "Bought mat", "on the floor round the island")],
+    1: [("brown", "Paint", "side boards, ramp sides, island edge and frame"), ("grass", "Grass", "lane, ramp and island")],
     2: [("brown", "Paint", "side and end boards"), ("grass", "Grass", "the whole lane")],
     3: [("lightgrey", "Paint", "side and end boards, funnel boards"), ("darkgrey", "Paint", "the road"), ("white", "Paint", "road markings"),
         ("yellow", "Paint", "both taxis"), ("red", "3D print", "the loop, in the nearest red filament")],
-    4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats and the stripe"), ("darkgrey", "Paint", "windows"),
-        ("white", "Paint", "doors"), ("yellow", "Paint", "two headlights")],
-    5: [("red", "Paint", "side boards and back board"), ("wood", "Bare wood", "lane and ramp, with clear varnish")],
+    4: [("lightgrey", "Paint", "floor, walls and bench fronts"), ("blue", "Paint", "seats and the stripe"),
+        ("white", "Foamboard", "printed doors, windows and front")],
+    5: [("red", "Paint", "side boards and back board"), ("lightgrey", "Paint", "lane and ramp")],
     6: [("brown", "Paint", "side and end boards, angled board, wall, kicker, bank, wedges"), ("grass", "Grass", "tee and green"), ("blue", "Paint", "left tunnel"),
         ("red", "Paint", "middle tunnel"), ("yellow", "Paint", "right tunnel")],
     7: [("red", "Paint", "both towers, the bridge's edges and its supports"), ("blue", "Paint", "both platforms' sides and ends, the open end too"), ("lightgrey", "Paint", "both decks and the top of the bridge"),
