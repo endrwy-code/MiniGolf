@@ -12,7 +12,7 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 |---|---|---|
 | [1 Statue of Liberty](holes/01-statue-of-liberty/README.md) | Lane, ramp, island, grass, paint. No skirt, no blue mat | **Statue: not printed.** Without her the putt is straight. **Her base: now 3D printed too, not a PVC pipe** and built to be hit |
 | [2 Bike Wheels](holes/02-bike-wheels/README.md) | Boxes, grass, 4 wheels in, paint | Tyres are a little too small: cut them open and stick them on. Check the wheels are held firmly. Humps: only a proposal |
-| [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. Funnel boards nailed on, mirrored (photo, 30 Dec). Stools were due 30 Dec | **Which loop: [mirrored or original?](holes/03-loop/README.md)** Its print, its opening cut wider ([build sheet for both](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf)), cup hole, road markings. Taxis: here or on hole 7? |
+| [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. Funnel boards nailed on, mirrored (photo, 30 Dec). Stools were due 30 Dec | **[The mirrored loop](for-the-printer/hole-03-loop-MIRRORED/)** (settled 30 Dec; not printed yet), its opening cut wider ([build sheet](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf): swap left and right), cup hole (not cut), road markings. Taxis: here or on hole 7? |
 | [4 Subway Car](holes/04-subway-car/README.md) | Train, seats, paint. Standing passengers printed | 6 poles to buy (no 20 mm aluminium found: [alternatives](docs/shopping-list.md)), their holes and blocks. Foamboard windows and doors: at the printer. Other passengers and caps: printing |
 | [5 Boardwalk Roll](holes/05-arcade-board/README.md) | Lane, ramp, six holes, paint touched up | **How to number the holes: open.** No sign planned |
 | [6 Pipes](holes/06-pipes/README.md) | The L, grass, striped lid. **Pipes cut and fixed** | Back panel, stop board. Then 20 balls down each mouth |
@@ -23,7 +23,7 @@ Holes 9 and 10 are dropped (team, 30 Dec).
 
 ## To do now
 
-1. **Woodworker's last pieces:** [`MiniGolf-Build-Only-These.pdf`](for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf) (sent). It also says which cuts to make in the standing boxes. **It leaves out hole 4's six pole holes and blocks**: page 5 of [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). Nobody is down to do them.
+1. **Woodworker's last pieces:** [`MiniGolf-Build-Only-These.pdf`](for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf) (sent). It also says which cuts to make in the standing boxes. **It leaves out hole 4's six pole holes and blocks**: page 5 of [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). Nobody is down to do them. **Tell the woodworker: hole 3 is mirrored, so its cup hole goes 13 from the LEFT side,** not the right as their page 5 says ([where everything goes](holes/03-loop/mirrored-2-whole-hole.png)).
 2. **Printing:** the loop first (≈ 26 h with its tests on one printer, 15 on two, 8 on four). **Not running yet? One printer is too late, and two must start by about 11:30 pm Wednesday.** So cut hole 3's stand-in board (26.8 × 45.8, [page 3](holes/03-loop/MiniGolf-Loop-and-Funnel.pdf)) too. Then the statue (≈ 18 h). **Both were redesigned on 30 Dec with no screws: print the three small test plates first.** Files: [`for-the-printer/`](for-the-printer/README.md).
 3. **Superglue** holds the prints down (team). Not on grass, and sand the paint off first.
 4. **Buy:** poles, rope, cups and the rest on the [shopping list](docs/shopping-list.md).
@@ -31,7 +31,6 @@ Holes 9 and 10 are dropped (team, 30 Dec).
 
 ## Open questions
 
-- **Hole 3, urgent: has any loop piece been printed, or its cup hole cut?** If neither, print the [mirrored loop](for-the-printer/hole-03-loop-MIRRORED/) and tell the woodworker the cup hole goes 13 from the LEFT side, not the right as their page 5 says. If either, the funnel boards swap sides.
 - **Prints:** besides the standing passengers, which are finished, and how many printers are running?
 - **Hole 3 or 7:** do the taxis move to the bridge? An idea, not decided. A taxi is 30 long and the bridge 20 wide, so only the cup platform has room, and hole 3 would lose the brake that stops the ball after the loop.
 - **Hole 5:** how to put the numbers 1 to 6 on.

@@ -8,7 +8,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 
 ## Update, 30 Dec (team): read first
 
-- **STOP, two versions of the loop (30 Dec evening).** The funnel boards were nailed on mirrored. **No loop piece printed yet, and no cup hole cut in hole 3? Print the three files in [`hole-03-loop-MIRRORED/`](hole-03-loop-MIRRORED/)** instead of rows 1 to 3 below: plate 1 twice, the same plastics, settings and hours. Something already printed? Carry on with the original. **Never mix the two.** Test plates 0a and 0b serve both. Mirrored, the ball goes in on the right and out on the left. A test slice warns of a sagging overhang on mirrored plate 3; the original, the same shape, gave none: watch that plate. **As STL too** (team asked, 30 Dec; in mm, one file a piece): `base-half` **twice** in PLA, quarters 1 to 4 once each in PETG. The 3MF plates are the same pieces, already laid out: print one or the other, not both.
+- **The loop is the MIRRORED one** (settled 30 Dec: the funnel boards were nailed on mirrored, and nothing was printed yet). The original's plates are deleted: if you downloaded any, delete them, because the pieces don't fit together. The test plates 0a and 0b are the same for both. The ball goes in on the right and out on the left. A test slice warns of a sagging overhang on plate 3; the unmirrored loop, the same shape, gave none: watch that plate. **As STL too** (team asked, 30 Dec; in mm, one file a piece): `base-half` **twice** in PLA, quarters 1 to 4 once each in PETG. The 3MF plates are the same pieces, already laid out: print one or the other, not both.
 - **The loop and the statue are new (30 Dec).** Delete every older loop or statue file, except the flame and its pins.
 - **No screws.** The loop now clicks together and the statue twists together. The other parts are superglued down, so ignore the screw holes still in the passengers and cylinders.
 - **Print the three test plates first** (0a, 0b, 0c), about 2.5 hours in all, or start them on different printers. If one doesn't fit, say how (too tight, too loose, by how much) and Claude re-makes the files.
@@ -23,9 +23,9 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 0a | [`hole-03-loop/hole-03-loop-0-TEST-PETG.3mf`](hole-03-loop/) | 1× | PETG | 0.8 | 33 | **First.** Two bits of a ring joint, and a foot. The ring bits must click and not pull apart |
 | 0b | `hole-03-loop/hole-03-loop-0-TEST-PLA.3mf` | 1× | PLA | 0.8 | 36 | **First.** The PETG foot must click into this socket; the flat clip into its pocket |
 | 0c | [`hole-01-statue/hole-01-0-TEST-TWIST.3mf`](hole-01-statue/) | 1× | PLA | 0.8 | 49 | **First.** Drop the ring over the plug, turn it anticlockwise: it must stop firm |
-| 1 | `hole-03-loop/hole-03-loop-1-base.3mf` | **2×** | **PLA**, red | 2 × 5.3 | 2 × 293 | The loop is the longest job |
-| 2 | `hole-03-loop/hole-03-loop-2-quarters-1-and-2.3mf` | 1× | PETG, red | 7.1 | 357 | Can go on a second printer |
-| 3 | `hole-03-loop/hole-03-loop-3-quarters-3-and-4.3mf` | 1× | PETG, red | 7.1 | 363 | Not the same as plate 2: print both |
+| 1 | [`hole-03-loop-MIRRORED/hole-03-loop-MIRRORED-1-base.3mf`](hole-03-loop-MIRRORED/) | **2×** | **PLA**, red | 2 × 5.3 | 2 × 293 | The loop is the longest job |
+| 2 | `hole-03-loop-MIRRORED/hole-03-loop-MIRRORED-2-quarters-1-and-2.3mf` | 1× | PETG, red | 7.1 | 357 | Can go on a second printer |
+| 3 | `hole-03-loop-MIRRORED/hole-03-loop-MIRRORED-3-quarters-3-and-4.3mf` | 1× | PETG, red | 7.1 | 363 | Not the same as plate 2: print both |
 | 4a | `hole-01-statue/hole-01-1-base.3mf` | 1× | PLA, pale green | 4.2 | 305 | **New, 30 Dec: lower and quicker** (was 6.5 h). The part balls hit: **7 wall loops** (10 with a 0.4 hotend) |
 | 4b | `hole-01-statue/hole-01-2-lower.3mf` | 1× | PLA, pale green | 4.7 | 308 | |
 | 4c | `hole-01-statue/hole-01-3-upper.3mf` | 1× | PLA, pale green | 8.1 | 425 | **Tree supports ON,** brim 6 |
@@ -92,13 +92,13 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 
 ## Putting them together
 
-**Hole 3, the loop** ([picture](hole-03-loop/preview.png)). No tools.
+**Hole 3, the loop** ([picture](hole-03-loop/preview.png), of the unmirrored loop). No tools.
 1. **Write its number on each part as it comes off the plate** (Bambu Studio lists the names). Quarters 1 and 4 are the same part; 2 has clips at both ends; the one left is 3. A wrong quarter clicks into the base too, and doesn't come out again. Clean strings and blobs out of every socket.
 2. Push quarter 1 down into one base half until it **clicks,** then quarter 2 onto it. Do the same with quarter 4 and quarter 3 on the other half. Check: each joint's barbs show in its windows.
 3. **Before any glue,** lay both halves on a flat floor and push them together along the road. The base and the top click together.
 4. Run a fingertip along the track. Every joint dips a hair on purpose; sand anything that sticks **up.**
-5. **Test it on the floor before gluing:** ball in on the **left** lane, out on the **right.** Soft, firm and hard, 10 each. A simulation says it takes a firm putt, about 3 m/s.
-6. Set it on the two stools, level with the road, and put the funnel to it. Glue the base down last, after 20 balls, keeping glue off the clips. **[Build sheet: loop, stools and funnel](../holes/03-loop/MiniGolf-Loop-and-Funnel.pdf).**
+5. **Test it on the floor before gluing:** ball in on the **right** lane, out on the **left.** Soft, firm and hard, 10 each. A simulation says it takes a firm putt, about 3 m/s.
+6. Set it on the two stools, level with the road, and put the funnel to it. Glue the base down last, after 20 balls, keeping glue off the clips. **[Build sheet: loop, stools and funnel](../holes/03-loop/MiniGolf-Loop-and-Funnel.pdf)** (swap its left and right).
 - **To take a joint apart:** press the barbs in through the windows with a flat screwdriver. The two feet in the base have no windows: they don't come out again.
 
 **Hole 1, the statue** ([picture](hole-01-statue/preview.png)). No pipe, no screws.
@@ -131,7 +131,7 @@ Sizes come from the same numbers as the drawings, so a changed hole means re-run
 ```
 pip install -r tools/requirements-3d.txt
 python3 tools/make_hole03_print.py --mirror        # the mirrored loop, 3MF and STL
-python3 tools/make_hole03_print.py                 # also make_hole04_print.py, make_hole08_print.py
+python3 tools/make_hole03_print.py                 # its test plates (and the original loop: delete its plates 1 to 3 again); also make_hole04_print.py, make_hole08_print.py
 python3 tools/make_hole02_print.py 40.5 5.1 0.8    # the real wheel: across, tyre width, gap to the rail at hub height (cm)
 python3 tools/make_statue.py kracken 60            # how smooth she is: SMOOTH at its top
 ```

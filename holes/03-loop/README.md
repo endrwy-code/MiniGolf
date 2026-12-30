@@ -1,15 +1,12 @@
 # Hole 3: Loop
 
-A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. This is the course's one "hit it hard" hole. No hole-in-one; a 2 needs a lucky bounce off the left side between the taxis. [Colours](../../docs/colours/hole-03.png).
+A New York street: a dark grey painted road with a red 3D-printed loop-the-loop. Putt hard through a funnel and round the loop; the ball stops against a yellow taxi. Then putt past both taxis to the cup at the very end. Par 3, medium. Too soft: the ball rolls back; play it from where it stops. This is the course's one "hit it hard" hole. No hole-in-one; a 2 needs a lucky bounce off the right side between the taxis. [Colours](../../docs/colours/hole-03.png).
 
-## Two versions: check first (30 Dec evening)
+## The mirrored version it is (30 Dec)
 
-The funnel boards were nailed on mirrored: their gap is on the player's right. **Has any piece of the original loop been printed, or the cup hole cut?** Not reported.
+The funnel boards were nailed on mirrored: their gap is on the player's right. No loop piece was printed and no cup hole cut (team, 30 Dec), so the loop is mirrored to match and the boards stay. **[Where everything goes](mirrored-2-whole-hole.png); [where to saw the opening](mirrored-1-opening.png).** This page is mirrored; **the build sheet and the carpenter's page 5 are not: swap left and right in them.**
 
-- **Neither: the MIRRORED version** (team asked for it, 30 Dec). The boards stay. Print [`hole-03-loop-MIRRORED/`](../../for-the-printer/hole-03-loop-MIRRORED/); [saw the opening](mirrored-1-opening.png) to line up with the gap; [everything else changes sides](mirrored-2-whole-hole.png). Swap left and right in the rest of this page and in the build sheet.
-- **Either one: the original.** [Swap the two boards](funnel-1-swap.png) ([every measurement](funnel-2-measure.png)); the rest of this page holds.
-
-Turning the loop round doesn't help: half a turn gives the same shape. Pieces of the two versions don't fit together. When the team says which, delete the other.
+**Rejected:** swapping the two boards for the original loop (nothing was made yet, so mirroring costs nothing); turning the original round (half a turn gives the same shape). The original's plates are in commit `6724689`; its pieces don't fit these.
 
 ## Where it is (30 Dec)
 
@@ -18,9 +15,9 @@ Turning the loop round doesn't help: half a turn gives the same shape. Pieces of
 **Funnel boards: nailed on, mirrored** (team's photo, 30 Dec); gap ≈ 10, read off the photo. **Stools:** due 30 Dec, not reported.
 
 **Left:**
-1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.
+1. Loop: **not printed** (team, 30 Dec; ≈ 26 h, the biggest risk). Then floor-test it.
 2. Build it: opening, stools, end strips, loop, funnel. **[The build sheet: loop and funnel](MiniGolf-Loop-and-Funnel.pdf)**, 3 pages, cm (30 Dec). The opening's photo, marked, in mm: [here](how-the-loop-is-held.png).
-3. Cup hole: none showed in the 28 Dec photo.
+3. Cup hole: not cut (team, 30 Dec). **13 from the LEFT side.**
 4. White road markings (the team's sketch has two dashes down the middle before the loop; a crosswalk at the tee is Claude's idea), felt, half a pool noodle on the end wall, cup.
 5. Taxis: with the woodworker, not reported finished ([shape](taxis.png)).
 
@@ -33,21 +30,21 @@ Turning the loop round doesn't help: half a turn gives the same shape. Pieces of
 | Part | Size or place |
 |---|---|
 | Whole hole | 332.4 × 62.4 outside, 330 × 60 inside; deck 16.5 high, sides 10 above it |
-| Tee | 30 along, **6 left of the middle,** in line with the loop's way in (Claude's fix: a straight putt from the middle hits the funnel) |
-| Funnel boards | 46.6 (left) and 53 (right), 10 high; from 67 before the joint (105 along) to 24 before it. **Mouth 10.6 wide,** 1.2 to 11.8 left of the middle |
-| Loop | ≈ 42 across inside, track 11 wide; 150–194 along; comes out 13 to the right of its way in |
+| Tee | 30 along, **6 right of the middle,** in line with the loop's way in (Claude's fix: a straight putt from the middle hits the funnel) |
+| Funnel boards | 53 (left) and 46.6 (right), 10 high; from 67 before the joint (105 along) to 24 before it. **Mouth 10.6 wide,** 1.2 to 11.8 right of the middle |
+| Loop | ≈ 42 across inside, track 11 wide; 150–194 along; comes out 13 to the left of its way in |
 | Loop base | two halves, 22.9 × 26.8 × 1.14 each |
 | Opening | 27 across × 46 along |
 | Stools | 33 × 27, 15.3 high: measure floor to road underside |
-| Taxis | 30 × 10 × 2.4. First at 245, touching the right side; second at 295, touching the left |
-| Cup hole | 12 across; centre 18 from the end wall, 13 from the right wall |
+| Taxis | 30 × 10 × 2.4. First at 245, touching the left side; second at 295, touching the right |
+| Cup hole | 12 across; centre 18 from the end wall, 13 from the left wall |
 
 **Read from photos (± 0.5):** opening 22.9 across, ≈ 53.4 along; still ≈ 22.5 across on 30 Dec, so not widened yet.
 **Measured with a tape:** nothing reported.
 
 ## Printing
 
-[Files](../../for-the-printer/hole-03-loop/preview.png), [settings and assembly](../../for-the-printer/README.md). About 25 hours in four plates (test slice, 0.6 hotend), so two printers can share it. Base in red PLA, ring in red PETG.
+[Files, 3MF or STL](../../for-the-printer/hole-03-loop-MIRRORED/) ([picture](../../for-the-printer/hole-03-loop/preview.png), of the unmirrored loop), [settings and assembly](../../for-the-printer/README.md). About 25 hours in four plates (test slice, 0.6 hotend), so two printers can share it. Base in red PLA, ring in red PETG.
 
 **No screws (team, 30 Dec).** Every ring joint is a 0.5 tongue in a closed socket, with a full-width spring clip that clicks. The base halves click together flat. Estimates by formula, not tested: about 3 kg of push to click a joint, over 30 kg to pull it open.
 
@@ -72,7 +69,7 @@ Turning the loop round doesn't help: half a turn gives the same shape. Pieces of
 
 ## Build and play night
 
-- **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s: straight putts got round from ≈ 2.8, and at ≈ 3.2 also when 6° or 3 off line. No real ball tried.
+- **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the right. A simulation says it takes a firm putt, ≈ 3 m/s: straight putts got round from ≈ 2.8, and at ≈ 3.2 also when 6° or 3 off line. No real ball tried.
 - **Steps: the [build sheet](MiniGolf-Loop-and-Funnel.pdf).** Base, its middle joint and the road must be dead level; shim if low. Set the funnel to the real loop, not to the drawing.
 - Leave loop, taxis and funnel loose until 20 balls run well; tape the funnel from behind meanwhile. Then two small angle brackets behind each funnel board (Claude's suggestion; places on the sheet). Glue the loop only where it will be played: it ties the boxes together. Felt goes on the first taxi's tee side: it's the brake, and the ball should stop ≈ 30 short (estimate). Without felt it bounces back towards the loop: a nuisance, but too slow to go round again. Then screw the taxis from below, before the loop is glued, with a small bracket behind. If balls still bounce far off the end, hang a felt flap.
 - **If the loop fails (Claude's idea):** a 1.2 board, 26.8 × 45.8, screwed to the stools, closes the road; keep the funnel and play it as a straight putt past the taxis. Not on any cut list: cut it on Wednesday.
@@ -80,5 +77,5 @@ Turning the loop round doesn't help: half a turn gives the same shape. Pieces of
 ## Open questions
 
 1. **Taxis to hole 7?** The team is thinking about it; not decided. Claude's check: this hole then loses its brake and the cup's guard. A taxi is 30 long and the bridge 20 wide, so it can't stand across it.
-2. Is the loop printed, and is the opening widened?
+2. Is the loop printing, and is the opening widened?
 3. Funnel boards: light grey (plan), or dark grey like the sides as painted?

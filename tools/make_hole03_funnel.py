@@ -3,8 +3,7 @@
 
 Usage:  python3 tools/make_hole03_funnel.py       needs what make_hole03_build.py needs, and scipy
 Reads:  holes/03-loop/funnel-photo-30dec.jpg      (the photo from 480 down, so y here = the photo's y - 480)
-Writes: holes/03-loop/funnel-1-swap.png, holes/03-loop/funnel-2-measure.png           if the loop is the original one: the boards swap sides
-        holes/03-loop/mirrored-1-opening.png, holes/03-loop/mirrored-2-whole-hole.png    if the loop is printed mirrored: the boards stay
+Writes: holes/03-loop/mirrored-1-opening.png, holes/03-loop/mirrored-2-whole-hole.png     (the loop is printed mirrored, so the boards stay)
 
 The box stands on its joint edge with the tee end up, so the player's LEFT is on the RIGHT of the picture. Sizes come from make_hole03_build.py.
 """
@@ -295,7 +294,7 @@ def main():
        "<b>Check with the real loop in:</b> a ruler along each wall of its way in must not touch a board's end. Each board stays a little inside.")}
 <p class="note">Sizes read off your photo can be half a cm out: trust your tape measure.</p>"""
     four = f"""<h1>Mirrored: where everything goes</h1><p style="margin-bottom:6px">Seen from the tee, looking down the hole. All in cm.</p><div class="draw">{whole_hole()}</div>"""
-    shoot([(three, os.path.join(HOLE, "mirrored-1-opening.png")), (four, os.path.join(HOLE, "mirrored-2-whole-hole.png")), (one, os.path.join(HOLE, "funnel-1-swap.png")), (two, os.path.join(HOLE, "funnel-2-measure.png"))])
+    shoot([(three, os.path.join(HOLE, "mirrored-1-opening.png")), (four, os.path.join(HOLE, "mirrored-2-whole-hole.png"))])   # one and two, swapping the boards for the original loop, were dropped 30 Dec
 
 
 if __name__ == "__main__":
