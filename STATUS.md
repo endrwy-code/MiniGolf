@@ -10,7 +10,7 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 
 | Hole | Done | Left |
 |---|---|---|
-| [1 Statue of Liberty](holes/01-statue-of-liberty/README.md) | Lane, ramp, island, grass, paint. No skirt, no blue mat | **Statue: not printed.** Without her the putt is straight. **Her base: now 3D printed too, not a PVC pipe** (file ready, ≈ 3 h) |
+| [1 Statue of Liberty](holes/01-statue-of-liberty/README.md) | Lane, ramp, island, grass, paint. No skirt, no blue mat | **Statue: not printed.** Without her the putt is straight. **Her base: now 3D printed too, not a PVC pipe** and built to be hit |
 | [2 Bike Wheels](holes/02-bike-wheels/README.md) | Boxes, grass, 4 wheels in, paint | Tyres are a little too small: cut them open and stick them on. Check the wheels are held firmly. Humps: only a proposal |
 | [3 Loop](holes/03-loop/README.md) | Boxes, road, paint. **Two stools and the funnel arrive today** | Loop print, its opening cut wider, cup hole, road markings. Taxis: here or on hole 7? |
 | [4 Subway Car](holes/04-subway-car/README.md) | Train, seats, paint. Standing passengers printed | 6 poles to buy (no 20 mm aluminium found: [alternatives](docs/shopping-list.md)), their holes and blocks. Foamboard windows and doors: at the printer. Other passengers and caps: printing |
@@ -24,8 +24,8 @@ Holes 9 and 10 are dropped (team, 30 Dec).
 ## To do now
 
 1. **Woodworker's last pieces:** [`MiniGolf-Build-Only-These.pdf`](for-the-carpenter/new-wood/MiniGolf-Build-Only-These.pdf) (sent). It also says which cuts to make in the standing boxes. **It leaves out hole 4's six pole holes and blocks**: page 5 of [`MiniGolf-New-Wood.pdf`](for-the-carpenter/new-wood/MiniGolf-New-Wood.pdf). Nobody is down to do them.
-2. **Printing:** the loop first (≈ 26 h by test slice), so if it isn't running yet it finishes on the day at best. Then the statue (≈ 17 h). Files: [`for-the-printer/`](for-the-printer/README.md).
-3. **Later, asked for by the team:** rework the printed parts so they need **no screws**. Check this before printing anything more: a part printed now has the old screw holes.
+2. **Printing:** the loop first (≈ 25 h by test slice, four plates), so if it isn't running yet it finishes on the day at best. Then the statue (≈ 18 h). **Both were redesigned on 30 Dec with no screws: print the two small test pieces first.** Files: [`for-the-printer/`](for-the-printer/README.md).
+3. **Superglue** holds the prints down (team). Not on grass, and sand the paint off first.
 4. **Buy:** poles, rope, cups and the rest on the [shopping list](docs/shopping-list.md).
 5. **Test every hole:** 20 balls at each tricky part, before anything loose is fixed for good.
 

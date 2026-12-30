@@ -25,8 +25,8 @@ TOOLS = os.path.join(ROOT, "tools")
 ORDER = ["make_yard_sheets", "make_hole02_fit", "make_hole02_humps", "make_hole04_foam_print",
          "make_floorplan", "make_skeleton_model", "make_bridge_taxi_plans", "make_inside_walls", "make_red_lines"]
 NOT_RERUN = {"check", "paint", "nesting", "print_kit", "wood_parts", "wood_pages", "make_hole02_sheets", "make_hole03_sheet",
-             "make_hole04_build", "make_hole04_people", "make_hole04_foam", "make_statue", "make_hole01_base_print", "make_hole02_print",
-             "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole08_print", "make_print_zip",
+             "make_hole04_build", "make_hole04_people", "make_hole04_foam", "make_statue", "make_hole01_print", "make_hole02_print",
+             "make_hole03_print", "make_hole04_print", "make_hole06_print", "make_hole08_print",
              "make_3d_viewer", "make_colour_sheet", "make_poster", "make_new_wood", "make_wood_to_build", "make_skeleton_pack",
              "video_sheets", "make_floorplan"}
 # Tools that read other tools' output files rather than importing them: re-run them after those.

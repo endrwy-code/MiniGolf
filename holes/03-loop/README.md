@@ -38,11 +38,13 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 
 ## Printing
 
-[Files](../../for-the-printer/hole-03-loop/preview.png), [settings and assembly](../../for-the-printer/README.md). Red PETG, ≈ 1.4 kg (two spools): base file twice, quarters once, pins once.
+[Files](../../for-the-printer/hole-03-loop/preview.png), [settings and assembly](../../for-the-printer/README.md). About 25 hours in four plates (test slice, 0.6 hotend), so two printers can share it. Base in red PLA, ring in red PETG.
 
-**Screws in the printed parts now (for the later no-screws rework):** base to wood, 12 screws 4 × 20; quarters to base, 6 screws 4 × 30; the three upper joints, 9 M4 × 20 bolts.
+**No screws (team, 30 Dec).** Every ring joint is a 0.5 tongue in a closed socket, with a full-width spring clip that clicks. The base halves click together flat. Estimates by formula, not tested: about 3 kg of push to click a joint, over 30 kg to pull it open.
 
-**Keep in the rework:** the base thinner than the road (shim it up; it must never stick up); track sides sloping out 40° (no supports, and the ball drifts back to the middle); pegs that line up each joint; joints that dip a hair, never step up.
+**Glue only the base to the wood** (superglue holds PLA, hardly PETG). The stools carry the weight.
+
+**Keep if it is changed again:** the base thinner than the road (shim it up; it must never stick up); track sides sloping out 40° (no supports, and the ball drifts back to the middle); joints that dip a hair, never step up.
 
 ## Why it's like this
 
@@ -62,7 +64,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 
 - **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s: straight putts got round from ≈ 2.8, and at ≈ 3.2 also when 6° or 3 off line. No real ball tried.
 - Stools first, boxes lowered over them. Boards at the joint must sit 1.2 below the road's top; plane them if higher.
-- Fit the base before the quarters: afterwards you can't reach it. Base, its middle joint and the road must be dead level; shim if low.
+- Click the whole loop together first, then set it in. Base, its middle joint and the road must be dead level; shim if low.
 - Sand anything sticking up in the track. Trim the funnel so no edge catches the ball.
 - Leave taxis and funnel loose until 20 balls run well. Felt goes on the first taxi's tee side: it's the brake, and the ball should stop ≈ 30 short (estimate). Without felt it bounces back towards the loop: a nuisance, but too slow to go round again. Then screw the taxis from below, with a small bracket behind. If balls still bounce far off the end, hang a felt flap.
 - **If the loop fails (Claude's idea):** a 12 mm board, 27 × 46, on the stools closes the road; play it as a straight putt past the taxis.

@@ -1,0 +1,181 @@
+{
+ "note": "Hours and grams: a PrusaSlicer test slice with H2C-like limits (tools/print_kit.py). Bambu Studio's slice is the real number.",
+ "ball_at_4_m_s": {
+  "push_N": 683,
+  "wall_stress_MPa": 23
+ },
+ "base_mm": {
+  "across": 160.0,
+  "high": 100.0,
+  "wall": 6.0
+ },
+ "plates": [
+  {
+   "file": "for-the-printer/hole-01-statue/hole-01-0-TEST-TWIST.3mf",
+   "title": "Hole 1 statue: TEST JOINT, print and twist this first",
+   "copies": 1,
+   "plate_mm": [
+    162,
+    78,
+    24
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 10,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 0.8,
+    "grams": 49,
+    "support_moves": 0,
+    "warnings": []
+   },
+   "parts": {
+    "plug": {
+     "size_mm": [
+      74.0,
+      74.0,
+      23.5
+     ],
+     "contact_cm2": 43.0,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 69.5,
+     "triangles": 1594
+    },
+    "socket": {
+     "size_mm": [
+      78.0,
+      78.0,
+      21.0
+     ],
+     "contact_cm2": 17.5,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 30.5,
+     "triangles": 2868
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-01-statue/hole-01-1-base.3mf",
+   "title": "Hole 1 statue: the base",
+   "copies": 1,
+   "plate_mm": [
+    160,
+    160,
+    120
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 4,
+   "infill": 12,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 4.8,
+    "grams": 337,
+    "support_moves": 0,
+    "warnings": [
+     "print warning: Detected print stability issues:"
+    ]
+   },
+   "parts": {
+    "base": {
+     "size_mm": [
+      160.0,
+      160.0,
+      119.5
+     ],
+     "contact_cm2": 133.8,
+     "overhang_cm2": 4.6,
+     "volume_cm3": 1187.9,
+     "triangles": 3504
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-01-statue/hole-01-2-lower.3mf",
+   "title": "Hole 1 statue: foot to hips",
+   "copies": 1,
+   "plate_mm": [
+    153,
+    153,
+    274
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 10,
+   "supports": false,
+   "brim": 0,
+   "slice": {
+    "hours": 4.5,
+    "grams": 290,
+    "support_moves": 0,
+    "warnings": [
+     "print warning: Detected print stability issues:",
+     "Floating bridge anchors"
+    ]
+   },
+   "parts": {
+    "lower": {
+     "size_mm": [
+      153.2,
+      152.6,
+      273.7
+     ],
+     "contact_cm2": 165.4,
+     "overhang_cm2": 5.4,
+     "volume_cm3": 2270.8,
+     "triangles": 79064
+    }
+   }
+  },
+  {
+   "file": "for-the-printer/hole-01-statue/hole-01-3-upper.3mf",
+   "title": "Hole 1 statue: hips to torch (tree supports ON)",
+   "copies": 1,
+   "plate_mm": [
+    186,
+    176,
+    303
+   ],
+   "plastic": "PLA",
+   "nozzle": "0.6",
+   "walls": 3,
+   "infill": 10,
+   "supports": true,
+   "brim": 6,
+   "slice": {
+    "hours": 8.1,
+    "grams": 425,
+    "support_moves": 1378,
+    "warnings": []
+   },
+   "parts": {
+    "upper": {
+     "size_mm": [
+      185.8,
+      129.7,
+      303.0
+     ],
+     "contact_cm2": 68.2,
+     "overhang_cm2": 29.8,
+     "volume_cm3": 1117.7,
+     "triangles": 119522
+    },
+    "tablet-corner": {
+     "size_mm": [
+      38.8,
+      34.5,
+      12.3
+     ],
+     "contact_cm2": 4.3,
+     "overhang_cm2": 0.0,
+     "volume_cm3": 2.3,
+     "triangles": 2468
+    }
+   }
+  }
+ ]
+}

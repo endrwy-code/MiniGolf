@@ -29,7 +29,7 @@ Putt along a grass lane, up a ramp and onto a raised eight-sided island. The sta
 | Lane | 60 wide between the side boards, 150 long, flat on the floor; tee 30 from the back board; side boards 10 high |
 | Ramp | 75 long, about 11.5° |
 | Island | 120 × 120 with the corners cut off (30 along each edge); no rail |
-| Base under her | 16 across, 10 high, 3D printed |
+| Base under her | 16 across, 10 high, wall 0.6, 3D printed |
 | Statue | 60 tall; torch about 86 above the floor (worked out) |
 | Cup | centre 35 straight behind her centre; 6 to 6.5 deep, soft bottom |
 
@@ -37,13 +37,11 @@ Putt along a grass lane, up a ramp and onto a raised eight-sided island. The sta
 
 ## The statue print
 
-- **Settings and assembly:** [printing handoff](statue/HANDOFF-printing-kracken-60cm.md). **Files:** [`statue/kracken-60cm/`](statue/kracken-60cm/). More: [`statue/README.md`](statue/README.md).
-- **Use only the 22 Dec smoothed files.** Don't mix in old pieces or rescale: the joints stop fitting. Don't use the "reworked with base" file either: no designer or licence is named.
-- About 18 hours and 1 kg on a 0.6 mm hotend (test slice); about 1.5 times as long on 0.4. Supports on the top piece only.
-- Epoxy the main joint, superglue the flame and tablet corner, and leave her overnight.
-- **Ignore the handoff's screws, pipe and plywood disc:** she is glued to the printed base now. The holes under her can stay empty.
-- **The base under her:** [`hole-01-statue-base.3mf`](../../for-the-printer/hole-01-base/hole-01-statue-base.3mf) ([picture](../../for-the-printer/hole-01-base/preview.png)), about 3.1 hours and 240 g (test slice, 0.6 hotend), no supports. It prints upside down, as it lies.
-- **Fixing it, no screws in the prints (Claude's way, not tested):** screw a wooden block about 10 × 10 and at least 3.6 high (three layers of 12 mm offcut) to the middle of the island, through the grass. Drop the base over it and hold it with hot glue. Epoxy her square foot onto the top, inside the four short marks, and leave it overnight. Her corners stick out past it a little; that's fine.
+- **Files:** [`hole-01-statue/`](../../for-the-printer/hole-01-statue/preview.png): a test joint, the base, the lower and upper halves; the flame and its pin are in [`statue/kracken-60cm/`](statue/kracken-60cm/). [Settings and assembly](../../for-the-printer/README.md). About 18 hours in all (test slice, 0.6 hotend).
+- **Don't print `1-bottom` or `2-top` from `kracken-60cm/`:** they have the old screw and dowel joints. The new files are made from them.
+- **Made to be hit (team, 30 Dec):** the base is 16 across and 10 high with a 0.6 wall, and the ball meets it low down, well under her robe. Worked out, not tested: a ball at 4 m/s pushes about 680 N and leaves about half the stress that breaks PLA.
+- **Joints:** three thick lugs, twist 50° anticlockwise. A drop of superglue makes them permanent.
+- **Fix her to wood, not grass:** cut out a 16.2 circle of grass and use gel superglue all round the base's ring.
 - **Credit sign:** "Statue model: 'The Statue of Liberty' by The Kracken (Printables), CC BY 4.0, adapted for printing."
 
 ## Why it's like this
@@ -51,7 +49,7 @@ Putt along a grass lane, up a ramp and onto a raised eight-sided island. The sta
 - **Statue in the middle, cup behind, no hole-in-one** (team, 15 Dec). Rejected: statue at the back or side; cup offset for an ace.
 - **"Life-sized"** (team, 15 Dec) means "playable, small enough to print, big enough for people to see and make its presence known". Person-sized takes too long to print.
 - **60 tall, The Kracken's model, "the cleaner one"** (team, 15 Dec). Rejected: the bronze scan (better sculpted, but heavier and slower), 45 tall, models with non-commercial or unknown licences.
-- **A printed base, not the PVC pipe** (team, 30 Dec). Same size as the pipe. She needs something under her: it's taller than a ball, so nothing hits her printed hem, and round, so balls glance off at an angle. The team didn't want a tall pedestal (15 Dec).
+- **A printed base that locks to her, not the PVC pipe** (team, 30 Dec): balls come straight up the ramp at it. Same size as the pipe. Rejected: printed snap clips (they'd bend across the layers and break); a dowel and epoxy. She needs something under her: it's taller than a ball, so nothing hits her printed hem, and round, so balls glance off at an angle. The team didn't want a tall pedestal (15 Dec).
 - **Smoothed files** (team, 22 Dec): the first were too detailed and bumpy.
 - **Plywood ramp standing on the floor** (team, 15 Dec): no step at the lane. A 1.2 step stops a ball. Rejected: skateboard ramp (launches the ball).
 - **Octagon** (team, 18 Dec): no curves anywhere.

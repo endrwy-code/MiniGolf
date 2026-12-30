@@ -1,6 +1,6 @@
 # Hole 1: the statue's print files (15 Dec; smoothed 22 Dec)
 
-> **30 Dec: no pipe, plywood disc or screws any more.** She is glued to a printed base: see [hole 1](../README.md). Skip the drilling and screw steps below.
+> **30 Dec: print her from [`for-the-printer/hole-01-statue/`](../../../for-the-printer/hole-01-statue/preview.png), not from here.** Those files have a base and twist-lock joints. The 60 cm files here are what they're made from; only the flame and pins are still printed from here. Skip the dowel, drilling and screw steps below.
 
 **22 Dec: The Kracken's files are now smooth.** The team member printing it said the model was too detailed, with too many bumps. They were right:
 - **Part of it was the download:** a faceted surface and deep, narrow robe folds.
@@ -19,7 +19,7 @@ These are ready-to-print files for the Statue of Liberty on hole 1:
 
 `tools/make_statue.py` made them from the downloads in `reference/statue-models/`.
 
-**Decided 15 Dec: The Kracken's model at 60 cm** (`kracken-60cm/`). Whoever prints it gets `HANDOFF-printing-kracken-60cm.md`, written so their Claude can pick it up too. The other three folders are kept as alternatives. Grams and hours are Claude's estimates; slicing in Bambu Studio gives the real numbers.
+**Decided 15 Dec: The Kracken's model at 60 cm** (`kracken-60cm/`). Printing: `for-the-printer/README.md`, written so their Claude can pick it up too. The other three folders are kept as alternatives. Grams and hours are Claude's estimates; slicing in Bambu Studio gives the real numbers.
 
 ## Which one
 

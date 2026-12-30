@@ -19,7 +19,7 @@ import trimesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_skeleton_model as M     # noqa: E402
 import make_skeleton_pack as K      # noqa: E402
-import make_hole01_base_print as P1  # noqa: E402
+import make_hole01_print as P1  # noqa: E402
 import make_hole02_print as P2      # noqa: E402
 import make_hole03_print as P3      # noqa: E402
 import make_hole04_print as P4      # noqa: E402
@@ -137,8 +137,9 @@ def statue():
 
 def loop():
     e, mid = P3.P["phi"], (P3.P["phi"] + 180) / 2
-    B, Q1, Q2 = P3.base_half(), P3.arc(e, mid, ((1, 1), (1, 1))), P3.arc(mid, 180, ((-1, -1), (-1, 1)))
-    return P3.pk.union([B, Q1, Q2, P3.turned(Q2), P3.turned(Q1), P3.turned(B)])
+    B, Q1 = P3.base_half(), P3.arc(e, mid, ("plug", "socket"))
+    Q2, Q3 = P3.arc(mid, 180, ("plug", "plug")), P3.arc(mid, 180, ("plug", "socket"))
+    return P3.pk.union([B, Q1, Q2, P3.turned(Q3), P3.turned(Q1), P3.turned(B)])
 
 
 def passengers():
@@ -318,7 +319,7 @@ def add_ons(h, P, W, R):
     on = [s.skin or getattr(s, "on", None) for s in dress]    # the board that a sheet of grass or a coat of paint lies on
     man = lambda n, m, rgb, tol, smooth=False: out.append(part(n, of_man(m, tol), rgb, "a", smooth, lines=False))
     if h == 1:
-        man("Base under the statue, printed", P1.base().rotate((180, 0, 0)).translate((2850, 0, M.DECK + P1.H)), TEAL, 0.05)
+        man("Base under the statue, printed", P1.base().rotate((0, 0, -90)).translate((2850, 0, M.DECK)), TEAL, 0.05)
         man("Statue of Liberty, printed", R["statue"][0].translate((2850, 0, 200 + K.DZ)), TEAL, 0, True)
         man("Flame, printed", R["statue"][1].translate((2850, 0, 200 + K.DZ)), GOLD, 0, True)
     if h == 3:
@@ -394,7 +395,7 @@ def main():
     one = lambda n, m, rgb, tol=0.05, smooth=False: part(n, of_man(m, tol), rgb, "a", smooth, lines=False)
     show = lambda t, d, parts: scenes.append(dict(t=t, g="print", d=d, parts=parts))
     show("Statue", "Hole 1. 60 cm tall, printed in three pieces. Model by The Kracken (CC BY 4.0).", [one("Statue", R["statue"][0], TEAL, 0, True), one("Flame", R["statue"][1], GOLD, 0, True)])
-    show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters. The team wants no screws, so this model may change.", [one("Loop", R["loop"], RED)])
+    show("Loop", "Hole 3. About 42 cm across: two base halves and four quarters that click together, no screws.", [one("Loop", R["loop"], RED)])
     row, x = [], 0
     for fid, (_, m) in R["people"].items():
         b = m.bounding_box()

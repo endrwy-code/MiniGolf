@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Hole 3's loop, ready to print: two identical base halves and four quarters, in PETG, with no supports.
+"""Hole 3's loop, ready to print: it clicks together, with no screws, bolts or pins (team, 30 Dec). Two identical base halves in PLA (superglue
+holds it to wood; it hardly holds PETG) and four quarters in PETG (tougher, and it bends where the clips are). No supports.
 
     pip install -r tools/requirements-3d.txt
     python3 tools/make_hole03_print.py
@@ -10,7 +11,11 @@ sideways shift come from H3 in make_hole03_sheet.py, so the print and the wood c
 Axes: x along the lane from the module joint (a = 172), y to the LEFT as seen from the tee (the plan's c is to the
 right, so y = -c), z up from the road. The ball comes in on the left lane (y = +65), climbs at +x, goes over the top
 and comes out on the right lane (y = -65). Half a turn about the z axis maps the loop onto itself, so the two base
-halves are the same part, and the four quarters are two shapes, two of each.
+halves are the same part. Quarters 1 and 4 are the same part too; at the top, quarter 2 plugs into quarter 3.
+
+Every joint of the ring is a 5 mm tongue in a closed socket (it carries the load) and, beside it, a thin spring leaf the full width of the track
+whose barbs drop into windows (it only stops the joint pulling out). The quarters print on their sides, so tongue and leaf bend along their
+layers, the strong way. check_joint() proves on the solids that each joint fits, locks, and that the clip isn't strained too far.
 """
 import math, os, sys
 
@@ -35,10 +40,6 @@ P = {
     "shift_from": 45.0,              # no sideways movement within 45 deg of the bottom, where the two lanes lie side by side
     "base": (229.0, 134.0, 11.4),    # each base half: length, half-width, thickness (the notch is 230 x 270 in 12 mm ply)
     "relief": 0.3,                   # each piece's track dips this much over the last 10 mm, so no joint ever sticks up
-    "flange": 6.0, "flange_n": 25.0, # the quarters' bolting flanges: thickness, and how far out they reach
-    "bolt_n": 16.0, "bolts": (-38.0, 0.0, 38.0),
-    "peg_n": 16.0, "pegs": (-19.0, 19.0),       # cone-shaped pegs that line the joints up
-    "foot_pegs": (-27.0, 19.0),      # off-centre at the base, so a quarter can't be bolted on the wrong way round
     "ease": 0.25,                    # the sideways shift speeds up and slows down over this share of its length
 }
 HALF = MOUTH + P["edge"]             # 60: half the track's outside width
@@ -123,27 +124,116 @@ def base_half():
         c = channel(hf)
         rings.append(np.stack([np.full(len(c), x), c[:, 0] - Y0, c[:, 1]], axis=-1))
     body -= sweep(rings, channel(P["floor"]))
-    # screws down into the cleats (outside) and the middle rib: 4 x 30 wood screws, heads sunk
-    for x, y in ((30, 127), (200, 127), (30, -127), (200, -127), (30, 0), (200, -2)):
-        body -= pk.cyl(x, y, -T - 1, 60, pk.SCREW_CLEAR) + pk.cyl(x, y, -3.4, 120, 9.0) + pk.cyl(x, y, -6.0, -3.39, pk.SCREW_CLEAR, 9.0)
-    # the arc's flange screws onto the sloping end face
-    tx, tz = math.cos(D(e)), math.sin(D(e))
-    for q in P["bolts"]:
-        p = at(e, q, -P["bolt_n"])
-        body -= along(p, (-tx, 0, -tz), pk.SCREW_D, 24) + along(p, (tx, 0, tz), pk.SCREW_D, 1)
-    for q in P["foot_pegs"]:
-        p = at(e, q, -P["peg_n"])
-        body -= along(p - 0.01 * np.array([-tx, 0, -tz]), (-tx, 0, -tz), 8.6, 3.4, 4.6)
-    # two pins across the module joint keep the halves level with each other
-    for y in (-95, 95):
-        body -= mf.Manifold.cylinder(21, 3.2, 3.2).rotate((0, 90, 0)).translate((-1, y, -T / 2))
+    body -= socket(Joint(e, -1), extra=0.1, windows=False)               # the quarter's tongue and leaf plug in here, down the slope
+    return body - base_socket() + base_plug()
+
+
+# ------------------------------------------------------------------ the click joints of the ring, drawn in (s, n): s into the socket, n from the track's floor
+J = dict(tongue=(-6.7, -11.7), tongue_l=20.0,     # the load-bearing tongue
+         leaf=(-17.0, -18.86), leaf_l=21.0, root=6.0,      # the spring leaf: 3 lines of a 0.6 hotend thick; it starts 6 back, inside its own piece
+         barb=1.6, face=13.25, gap=0.25,          # how far a barb sticks out, where its holding face is, play along the joint
+         slot_t=(-6.5, -11.9), slot_l=(-14.9, -19.1), deep=22.0,   # the two sockets
+         out=-24.0, half=52.0, block=28.0, back=14.0,              # the thick collar: how far out, half the tongue's width, its length on the socket and the tongue side
+         barbs=((-22.0, -4.0), (4.0, 50.0)))      # across the track, from its middle
+
+
+class Joint:
+    """A joint face at angle a; way = +1 if the socket lies on the far side of it (bigger angle), -1 if on the near side."""
+    def __init__(self, a, way):
+        t = np.array([math.cos(D(a)), 0, math.sin(D(a))]) * way
+        n = np.array([-math.sin(D(a)), 0, math.cos(D(a))])
+        self.o, self.s, self.n, self.yc = np.array([R * math.sin(D(a)), 0, R - R * math.cos(D(a))]), t, n, float(shift(a))
+
+    def solid(self, poly, y0, y1):
+        """A (s, n) outline pulled across the track from y0 to y1 (from the track's middle)."""
+        m = mf.CrossSection([ccw(poly)], mf.FillRule.NonZero).extrude(y1 - y0)
+        A = np.stack([self.s, self.n, [0, 1.0, 0], self.o + [0, self.yc + y0, 0]], 1)
+        return m.transform(A)
+
+    def rise(self, m, s0, y0):
+        """Keep only what a print can hold: the lower edge of something that sticks out climbs at 45 degrees."""
+        poly = [(s0, y0), (s0 + 60, y0 + 60), (s0 + 60, 200), (s0, 200)]
+        c = mf.CrossSection([ccw(poly)], mf.FillRule.NonZero).extrude(80)
+        return m ^ c.transform(np.stack([self.s, [0, 1.0, 0], self.n, self.o + [0, self.yc, 0] - 60 * self.n], 1))
+
+
+def under_track(s0, s1):
+    """The middle of the track's skin, seen from the joint: the collar grows out of it."""
+    r = R + 1.3
+    return [(s, R - math.sqrt(r * r - s * s)) for s in np.linspace(s0, s1, 9)]
+
+
+def rect(s0, s1, n0, n1):
+    return [(s0, n0), (s1, n0), (s1, n1), (s0, n1)]
+
+
+def socket(j, extra=0.0, windows=True, flip=False):
+    """What to take away for the socket. extra: more room where the socket's roof prints on a slope.
+    flip: this piece gets turned round before it is plugged in (the top joint), so its windows are drawn mirrored."""
+    h, e = J["half"] + 0.6, extra
+    a, b = J["slot_t"]
+    c, d = J["slot_l"]
+    m = j.solid([(-1, a + e), (J["deep"] + e, a + e), (J["deep"] + e, b - e), (-1, b - e)], -h, h)
+    m += j.solid([(-1, c + e), (J["deep"] + e, c + e), (J["deep"] + e, d - e), (-1, d - e)], -h, h)
+    m += j.solid([(-1, a + 1), (0, a + 1), (1.2, a), (1.2, b), (0, b - 1), (-1, b - 1)], -h, h)       # a lead-in for the tongue
+    f = J["face"] - J["gap"]
+    for y0, y1 in ([(-q, -p) if flip else (p, q) for p, q in J["barbs"]] if windows else ((-h, h),)):
+        depth = J["out"] - 1 if windows else d - J["barb"] - 0.9 - e
+        m += j.solid([(f, d + 0.5), (f - 0.25, depth), (21.0, depth), (21.0, d + 0.5)], y0 - (0.6 if windows else 0), y1 + (0.6 if windows else 0))
+    return m
+
+
+def leaf(j, barbs=True):
+    a, b = J["leaf"]
+    f, L, k = J["face"], J["leaf_l"], J["barb"]
+    m = j.solid([(-J["root"] - 0.5, a), (L, a), (L, b + 0.6), (L - 0.6, b), (-J["root"] - 0.5, b)], -J["half"], J["half"])
+    if barbs:
+        for y0, y1 in J["barbs"]:
+            m += j.solid([(f, b + 0.3), (f - 0.2, b - k), (f + 0.9, b - k), (L - 0.8, b), (L - 0.8, b + 0.3)], y0, y1)
+    return j.rise(m, -J["root"] - 1, -J["half"] - 0.4)
+
+
+def tongue(j):
+    a, b = J["tongue"]
+    L = J["tongue_l"]
+    m = j.solid([(-2, a), (L - 1.5, a), (L, a - 1.2), (L, b + 1.2), (L - 1.5, b), (-2, b)], -J["half"], J["half"])
+    return j.rise(m, -2.5, -J["half"] - 0.4)
+
+
+# ------------------------------------------------------------------ the click joint between the two base halves: flat clips, under the ball's lanes
+BJ = dict(y=100.0, wide=16.0, long=22.0, arm=2.5, gap=2.8, barb=1.6, reach=25.0, face=17.0, root=5.0, top=-3.9, roof=-3.4, clear=0.25)
+
+
+def flat(poly, z0, z1):
+    return mf.CrossSection([ccw(poly)], mf.FillRule.NonZero).extrude(z1 - z0).translate((0, 0, z0))
+
+
+def base_plug():
+    """At y = +100, pointing to -x: a tongue with a spring arm on each side. It lies on the bed, so it bends along its layers."""
+    q, T = BJ, P["base"][2]
+    w, y = q["wide"] / 2, q["y"]
+    m = flat([(1, y - w), (1, y + w), (-q["long"] + 2, y + w), (-q["long"], y + w - 2), (-q["long"], y - w + 2), (-q["long"] + 2, y - w)], -T, q["top"])
+    for s in (1, -1):
+        a, b = w + q["gap"], w + q["gap"] + q["arm"]
+        m += flat([(q["root"] + 1, y + s * a), (q["root"] + 1, y + s * b), (-q["face"], y + s * b), (-q["face"] + 0.2, y + s * (b + q["barb"])), (-q["face"] - 1, y + s * (b + q["barb"])),
+                   (-q["reach"], y + s * (b - 0.3)), (-q["reach"], y + s * a)], -T, q["top"])
+    return m
+
+
+def base_socket():
+    """At y = -100 (the same place once the half is turned round): the pocket, open underneath, its roof under the lane. And the slits beside the plug's own arms."""
+    q, T = BJ, P["base"][2]
+    c, y = q["clear"], -q["y"]
+    w, b = q["wide"] / 2, q["wide"] / 2 + q["gap"] + q["arm"]
+    m = flat([(-1, y - b - c), (-1, y + b + c), (q["reach"] + 1, y + b + c), (q["reach"] + 1, y - b - c)], -T - 1, q["roof"])
+    for s in (1, -1):
+        m += flat([(q["face"] - 0.25, y + s * (b - 1)), (q["face"] - 0.45, y + s * (b + q["barb"] + 0.7)), (q["reach"] + 1, y + s * (b + q["barb"] + 0.7)), (q["reach"] + 1, y + s * (b - 1))], -T - 1, q["roof"])
+        y2, a = q["y"], w + q["gap"]
+        m += flat([(-1, y2 + s * w), (-1, y2 + s * (b + q["gap"])), (q["root"], y2 + s * (b + q["gap"])), (q["root"], y2 + s * w)], -T - 1, q["roof"])
+    return m
+
+
     return body
-
-
-def along(p, d, dia, length, dia2=None):
-    """A cylinder (or cone) from point p in direction d (d lies in the x-z plane)."""
-    ang = math.degrees(math.atan2(d[0], d[2]))
-    return mf.Manifold.cylinder(length, dia / 2, (dia if dia2 is None else dia2) / 2, 48).rotate((0, ang, 0)).translate(tuple(float(v) for v in p))
 
 
 # ------------------------------------------------------------------ the arcs
@@ -157,10 +247,8 @@ def bed_plane(a0, a1):
     return k
 
 
-def arc(a0, a1, peg_ends):
-    """One arc of track from a0 to a1 deg, with a flange at each end. peg_ends, start and end: which pegs stick
-    out (+1) and which are sockets (-1). At the very top the two halves of the loop are the same part turned round, so
-    each has one of each."""
+def arc(a0, a1, ends):
+    """One arc of track from a0 to a1 deg, with a thick collar at each end. ends, start and end: "plug" or "socket"."""
     kx, kz, kc = bed_plane(a0, a1)
     f, L, s = P["floor"], P["lip"], P["skin"]
 
@@ -177,32 +265,22 @@ def arc(a0, a1, peg_ends):
         gap = min(a - a0, a1 - a) * D(1) * R
         rings.append(ring(a, section(P["relief"] * max(0.0, 1 - gap / 10))))
     body = sweep(rings, section(0))
-    # flanges, with a 45 deg fillet at the root
-    dphi = math.degrees(P["flange"] / (R + 15))
-    for end, sgn in ((a0, 1), (a1, -1)):
-        fr = []
-        for u in np.linspace(0, 1, 5):
-            sec = [(-HALF, -P["flange_n"]), (HALF, -P["flange_n"]), (HALF, -s + 1), (-HALF, -s + 1)]
-            fr.append(ring(end + sgn * u * dphi, sec))
-        body += sweep(fr, [(-HALF, -P["flange_n"]), (HALF, -P["flange_n"]), (HALF, -s + 1), (-HALF, -s + 1)])
-        fr = []
-        for u in np.linspace(0, 1, 5):
-            reach = -s - 5 * (1 - u) - 0.01
-            sec = [(-HALF, reach), (HALF, reach), (HALF, -s + 1), (-HALF, -s + 1)]
-            fr.append(ring(end + sgn * (dphi * 0.98 + math.degrees(5 * u / R)), sec))
-        body += sweep(fr, [(-HALF, -9), (HALF, -9), (HALF, -s + 1), (-HALF, -s + 1)])
-    for (end, sgn), peg in zip(((a0, 1), (a1, -1)), peg_ends):
-        t = np.array([math.cos(D(end)), 0, math.sin(D(end))]) * sgn        # into the piece
-        for q in P["bolts"]:
-            p = at(end, q, -P["bolt_n"])
-            body -= along(p - 2 * t, t, pk.SCREW_CLEAR, P["flange"] + 6)
-        for q, kind in zip(P["foot_pegs"] if end == P["phi"] else P["pegs"], peg):
-            p = at(end, q, -P["peg_n"])
-            if kind > 0:
-                body += along(p + 0.5 * t, -t, 8.0, 0.5) + along(p, -t, 8.0, 3.0, 4.0)
-            else:
-                body -= along(p - 0.01 * t, t, 8.6, 3.4, 4.6)
-    return body
+    collars, holes, clips = mf.Manifold(), mf.Manifold(), mf.Manifold()
+    N, up = J["out"], HALF
+    for end, sgn, kind in ((a0, -1, ends[0]), (a1, 1, ends[1])):       # sgn: which way is out of this piece
+        if kind == "socket":
+            j = Joint(end, -sgn)
+            collars += j.solid(under_track(0, J["block"] + 14) + [(J["block"], N), (0, N)], -90, up)
+            holes += socket(j, flip=end == 180)
+        else:
+            j = Joint(end, sgn)
+            collars += j.solid([(0, N), (-J["back"], N)] + under_track(-J["back"] - 14, 0), -90, up)
+            c, d = J["slot_l"]
+            holes += j.solid(rect(-J["root"], 1, c, d), -J["half"] - 0.6, J["half"] + 0.6)
+            clips += tongue(j) + leaf(j)
+    body = body + collars - holes + clips
+    n = np.array([-kx, 1.0, -kz])
+    return body.trim_by_plane(tuple(n / np.linalg.norm(n)), kc / np.linalg.norm(n))
 
 
 def lay_down(m, a0, a1):
@@ -242,37 +320,101 @@ def least_speed(steps=20000):
     return math.sqrt(27 / 7 * 9.81 * (R - BALL / 2) / 1000)
 
 
-def pins():
-    """Two 6 mm pins, 38 long (plus a spare), lying down with a small flat."""
+PETG = dict(E=2000.0, strain=0.025, shear=20.0)     # MPa; the strain a PETG clip takes a few times without marking; shear strength of a print. Handbook values, not tested
+
+
+def clip_numbers():
+    """Hand push to click one ring joint, how far its leaf is strained, and the pull it takes to open it again (N). Beam formulas."""
+    w, t, L, y = sum(b - a for a, b in J["barbs"]) + 20, abs(J["leaf"][1] - J["leaf"][0]), J["face"] + J["root"] + 2, J["barb"]
+    strain = 1.5 * t * y / L ** 2
+    bend = w * t * t * PETG["E"] * strain / (6 * L)
+    ramp, mu = math.atan2(y, J["leaf_l"] - 0.8 - J["face"] - 0.9), 0.3
+    push = bend * (mu + math.tan(ramp)) / (1 - mu * math.tan(ramp))
+    arm = t / 2 + y / 2                                                    # a pull on the barbs tips the leaf inward: when does it slip out?
+    slip = 2 * PETG["E"] * (w * t ** 3 / 12) * y / (arm * L ** 2)
+    shear = sum(b - a for a, b in J["barbs"]) * 5 * PETG["shear"]
+    b = BJ
+    base = 1.5 * b["arm"] * b["barb"] / (b["face"] + b["root"]) ** 2
+    assert max(strain, base) < PETG["strain"], (strain, base)
+    return dict(push_N=round(push), leaf_strain_pct=round(100 * strain, 1), base_clip_strain_pct=round(100 * base, 1), pull_to_open_N=round(min(slip, shear)))
+
+
+def check_joint(name, plugged, holder, way, leafless):
+    """On the solids: seated, nothing touches; 1 mm out, the barbs hold it; and without its leaf the plug slides in freely all the way."""
+    seated = (plugged ^ holder).volume()
+    held = (plugged.translate(tuple(-1.0 * way)) ^ holder).volume()
+    assert seated < 25, f"{name}: seated, it overlaps by {seated:.0f} mm3"
+    assert held > 15, f"{name}: it isn't held ({held:.0f} mm3)"
+    for d in (24, 18, 12, 6, 3, 1):
+        v = (leafless.translate(tuple(-float(d) * way)) ^ holder).volume()
+        assert v < 25, f"{name}: the tongue jams {d} mm out ({v:.0f} mm3)"
+    return round(held)
+
+
+def test_clip(q1, q2, mid):
+    """A slice of the joint at the side of the loop, to print and click before anything else: 2.4 cm of its width, both halves."""
+    j = Joint(mid, -1)
+    keep = lambda s0, s1: j.solid(rect(s0, s1, -40, 60), 29, 70)
     out = []
-    for i in range(3):
-        m = mf.Manifold.cylinder(36.8, 3, 3, 48).translate((0, 0, 0.6)) + mf.Manifold.cylinder(0.6, 2.4, 3, 48) + \
-            mf.Manifold.cylinder(0.6, 3, 2.4, 48).translate((0, 0, 37.4))
-        m = m.rotate((0, 90, 0)).trim_by_plane((0, 0, 1), -2.3)
-        out.append((f"pin-{i+1}", pk.on_bed(m).translate((0, 12 * i, 0))))
-    return out
+    for n, m in (("socket", q1 ^ keep(0, 30)), ("plug", q2 ^ keep(-16, 30))):
+        m = m.transform(np.c_[np.stack([j.s, -j.n, [0, 1.0, 0]]) if np.linalg.det(np.stack([j.s, -j.n, [0, 1.0, 0]])) > 0 else np.stack([j.s, j.n, [0, 1.0, 0]]), np.zeros(3)])
+        out.append((n, pk.on_bed(max(m.decompose(), key=lambda q: q.volume()))))
+    b = out[0][1].bounding_box()
+    c = out[1][1].bounding_box()
+    return [out[0], (out[1][0], out[1][1].translate((b[3] + 12 - c[0], 0, 0)))]
 
 
 def main():
     folder = os.path.join(pk.OUT, "hole-03-loop")
     e, mid = P["phi"], (P["phi"] + 180) / 2                                # 30, 105, 180
-    B, Q1, Q2 = base_half(), arc(e, mid, ((1, 1), (1, 1))), arc(mid, 180, ((-1, -1), (-1, 1)))
-    whole = [("base 2", B), ("quarter 1", Q1), ("quarter 2", Q2), ("quarter 3", turned(Q2)), ("quarter 4", turned(Q1)), ("base 1", turned(B))]
+    B = base_half()
+    Q1, Q2, Q3 = arc(e, mid, ("plug", "socket")), arc(mid, 180, ("plug", "plug")), arc(mid, 180, ("plug", "socket"))
+    whole = [("base 2", B), ("quarter 1", Q1), ("quarter 2", Q2), ("quarter 3", turned(Q3)), ("quarter 4", turned(Q1)), ("base 1", turned(B))]
     for i, (na, a) in enumerate(whole):                                    # neighbours touch, but nothing overlaps
         for nb, b in whole[i + 1:]:
             v = (a ^ b).volume()
-            assert v < 60, f"{na} and {nb} overlap by {v:.0f} mm3"
+            assert v < 25, f"{na} and {nb} overlap by {v:.0f} mm3"
     ball_path_check(pk.union([m for _, m in whole]))
-    q1, q2 = lay_down(Q1, e, mid), lay_down(Q2, mid, 180)
-    laid = nest(q1, q2)
-    opts = dict(plastic="PETG", nozzle="0.6")
-    plates = [pk.plate(folder, "hole-03-loop-1-base.3mf", [("base-half", pk.on_bed(B))], "Hole 3 loop: base half (print this plate TWICE)",
-                       copies=2, walls=2, infill=8, air_ok=30, **opts),
-              pk.plate(folder, "hole-03-loop-2-quarters.3mf", laid, "Hole 3 loop: the four quarters", walls=2, infill=8, brim=4, **opts),
-              pk.plate(folder, "hole-03-loop-3-pins.3mf", pins(), "Hole 3 loop: joint pins", walls=3, infill=30, **opts)]
-    pk.save_summary(folder, plates, least_speed_m_s=round(least_speed(), 2),
+    bare = lambda q, *js: q - pk.union([leaf(j) for j in js])              # the same piece without its spring leaf
+    foot, side_, top = Joint(e, -1), Joint(mid, -1), Joint(180, 1)
+    held = {"foot": check_joint("foot", Q1, B, foot.s, bare(Q1, foot)), "side": check_joint("side", Q2, Q1, side_.s, bare(Q2, side_)),
+            "top": check_joint("top", Q2, turned(Q3), top.s, bare(Q2, top))}
+    pulled = (B.translate((1, 0, 0)) ^ turned(B)).volume()
+    assert pulled > 15, f"the base halves aren't held ({pulled:.0f})"
+    print("clips hold (mm3 of overlap 1 mm out):", held, "base", round(pulled), clip_numbers())
+    q1, q2, q3 = lay_down(Q1, e, mid), lay_down(Q2, mid, 180), lay_down(Q3, mid, 180)
+    pair = lambda b, n1, n2: beside(q1, b, n1, n2)
+    a, b = pair(q2, "quarter-1", "quarter-2"), pair(q3, "quarter-4", "quarter-3")
+    opts, L = dict(plastic="PETG", nozzle="0.6"), {"fill_pattern": "lightning"}
+    plates = [pk.plate(folder, "hole-03-loop-0-TEST-CLIP.3mf", test_clip(Q1, Q2, mid), "Hole 3 loop: TEST CLIP, print and click this first", walls=2, infill=10, extra=L, air_ok=250, **opts),
+              pk.plate(folder, "hole-03-loop-1-base.3mf", [("base-half", pk.on_bed(B))], "Hole 3 loop: base half (print this plate TWICE)", copies=2, walls=2, infill=10, extra=L, air_ok=1600, plastic="PLA", nozzle="0.6"),
+              pk.plate(folder, "hole-03-loop-2-quarters-1-and-2.3mf", a, "Hole 3 loop: quarters 1 and 2", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts),
+              pk.plate(folder, "hole-03-loop-3-quarters-3-and-4.3mf", b, "Hole 3 loop: quarters 3 and 4", walls=2, infill=10, extra=L, brim=4, air_ok=700, **opts)]
+    pk.save_summary(folder, plates, least_speed_m_s=round(least_speed(), 2), clips=clip_numbers(),
                     foot_extra_mm=round(max(foot_extra(e, mid), foot_extra(mid, 180)), 1))
-    preview(folder, whole, B, laid, plates)
+    preview(folder, whole, B, a, b, plates)
+
+
+def beside(m1, m2, n1, n2):
+    """Two quarters on one plate, like stacked brackets."""
+    best = None
+    for t1 in range(0, 360, 10):
+        a = m1.rotate((0, 0, t1))
+        ba = a.bounding_box()
+        fa = pk.prism(a.project().simplify(0.5), 0, 1)
+        for t2 in (range(0, 360, 10) if t1 < 180 else ()):
+            b = pk.prism(m2.rotate((0, 0, t2)).project().simplify(0.5), 0, 1)
+            bb = b.bounding_box()
+            dy = (ba[1] + ba[4] - bb[1] - bb[4]) / 2
+            x = ba[3] - bb[0] + 9                                          # clear, then slide it in
+            while x > ba[0] - bb[0] and fa.min_gap(b.translate((x - 6, dy, 0)), 14.0) > 9:
+                x -= 6
+            box_ = (max(ba[3], bb[3] + x) - min(ba[0], bb[0] + x), max(ba[4], bb[4] + dy) - min(ba[1], bb[1] + dy))
+            spare = min(pk.ROOM[0] - box_[0], pk.ROOM[1] - box_[1])
+            if best is None or spare > best[0]:
+                best = (spare, t1, t2, x, dy)
+    _, t1, t2, x, dy = best
+    return [(n1, m1.rotate((0, 0, t1))), (n2, m2.rotate((0, 0, t2)).translate((x, dy, 0)))]
 
 
 def foot_extra(a0, a1):
@@ -281,40 +423,7 @@ def foot_extra(a0, a1):
     return float(np.max(pts[:, 1] - (np.c_[pts[:, 0], pts[:, 2], np.ones(len(pts))] @ k)))
 
 
-def nest(q1, q2):
-    """The four quarters like stacked brackets, turned a little so they stay well inside the bed."""
-    def bulge_right(m):
-        t = min(np.arange(0, 180, 1.0), key=lambda t: (lambda b: b[3] - b[0])(m.rotate((0, 0, t)).bounding_box()))
-        m = m.rotate((0, 0, t))
-        b = m.bounding_box()
-        m = m.translate((-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, 0))
-        x_at = lambda y: (lambda c: (c[0] + c[3]) / 2)(m.trim_by_plane((0, 1, 0), y - 5).trim_by_plane((0, -1, 0), -y - 5).bounding_box())
-        return m if x_at(0) > (x_at(90) + x_at(-90)) / 2 else m.rotate((0, 0, 180))
-    flat = {k: pk.prism(m.project().simplify(0.3), 0, 1) for k, m in (("a", bulge_right(q1)), ("b", bulge_right(q2)))}
-    solid = {"a": bulge_right(q1), "b": bulge_right(q2)}
-    best = None
-    for order in ("abba", "abab", "baab"):
-        for ta in range(-24, 25, 4):
-            for tb in range(ta - 8, ta + 9, 4):
-                x, spots, prev = 0.0, [], None
-                for k in order:
-                    m = flat[k].rotate((0, 0, tb if k == "b" else ta))
-                    b = m.bounding_box()
-                    m = m.translate((0, -(b[1] + b[4]) / 2, 0))
-                    if prev is not None:
-                        while prev.min_gap(m.translate((x, 0, 0)), 12.0) < 8.5:
-                            x += 3.0
-                    prev = m.translate((x, 0, 0))
-                    spots.append((k, x, tb if k == "b" else ta, -(b[1] + b[4]) / 2))
-                    box_ = prev.bounding_box() if len(spots) == 1 else [min(box_[i], prev.bounding_box()[i]) for i in range(3)] + [max(box_[i], prev.bounding_box()[i]) for i in range(3, 6)]
-                spare = min(pk.ROOM[0] - (box_[3] - box_[0]), pk.ROOM[1] - (box_[4] - box_[1]))
-                if best is None or spare > best[0]:
-                    best = (spare, spots)
-    names = {"a": iter(("quarter-1", "quarter-4")), "b": iter(("quarter-2", "quarter-3"))}
-    return [(next(names[k]), solid[k].rotate((0, 0, t)).translate((x, dy, 0))) for k, x, t, dy in best[1]]
-
-
-def preview(folder, whole, B, laid, plates):
+def preview(folder, whole, B, laid, laid2, plates):
     red, dark = (214, 69, 65), (176, 52, 50)
     ball = mf.Manifold.sphere(BALL / 2, 64)
     balls = [(ball.translate(tuple(float(v) for v in at(a, 0, BALL / 2 + 0.3))), (250, 250, 250)) for a in (90, 180, 270)]
@@ -324,12 +433,14 @@ def preview(folder, whole, B, laid, plates):
     apart = [(m.translate(t), c) for (_, m), c, t in zip(whole, cols, ((60, 0, -60), (120, 0, 0), (60, 0, 90), (-60, 0, 90), (-120, 0, 0), (-60, 0, -60)))]
     tiles = [(pk.render(allp + balls, 55, 22, H=560), "Put together, seen from behind the tee: in on the left lane,\nout on the right. White: the ball."),
              (pk.render(allp + balls, 0, 6, H=560), "From the side (the ball comes in from the left)"),
-             (pk.render(apart, 40, 14, H=560), "The six pieces: two base halves (the same part)\nand four quarters (two shapes, two of each)"),
+             (pk.render(apart, 40, 14, H=560), "The six pieces: two base halves (the same part)\nand four quarters. Everything clicks"),
              (pk.render([(pk.on_bed(B), red)], 30, 35, H=360), "Plate 1: a base half, flat. Print it twice"),
-             (pk.render([(m, dark if n in ("quarter-1", "quarter-4") else red) for n, m in laid], 20, 45, H=420), "Plate 2: all four quarters on their sides. No supports")]
+             (pk.render([(m, dark if n in ("quarter-1", "quarter-4") else red) for n, m in laid], 20, 45, H=420), "Plate 2: quarters 1 and 2, on their sides. No supports"),
+             (pk.render([(m, dark if n in ("quarter-1", "quarter-4") else red) for n, m in laid2], 20, 45, H=420), "Plate 3: quarters 3 and 4"),
+             (pk.render([(m, c) for (_, m), c in zip(test_clip(*[dict(whole)[k] for k in ("quarter 1", "quarter 2")], (P["phi"] + 180) / 2), (dark, red))], 25, 40, H=420), "Plate 0: the test clip. Print this first")]
     s = [p["slice"] for p in plates]
     tot = "" if not all(s) else (f"Test slice: {sum(p['slice']['hours'] * p['copies'] for p in plates):.0f} h and "
-                                 f"{sum(p['slice']['grams'] * p['copies'] for p in plates)/1000:.1f} kg of PETG in all (0.6 mm hotend). ")
+                                 f"{sum(p['slice']['grams'] * p['copies'] for p in plates)/1000:.1f} kg in all: the base in PLA, the ring in PETG (0.6 mm hotend). ")
     pk.sheet(os.path.join(folder, "preview.png"), "Hole 3, the loop: print files",
              [f"{R*2/10:.1f} cm across inside, track {MOUTH*2/10:.0f} cm wide, {P['lip']/10:g} cm lips sloping out at 40°, coming out {Y0*2/10:.0f} cm to the right.",
               tot + "Bambu Studio's own slice is the real number."], tiles, cols=3)
