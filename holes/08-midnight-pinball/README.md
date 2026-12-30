@@ -1,6 +1,6 @@
 # Hole 8: Midnight Pinball
 
-A giant pinball lane. Putt between four round bumpers, go over the ramp or down either flat side (28 wide), then past four more bumpers to the cup. Four yellow triangles on the side boards knock the ball back into play. Every stroke counts and all bumpers are alike: no bonus points. [Picture](../../docs/colours/hole-08.png): right colours, old length.
+A giant pinball lane. Putt between four round bumpers, go over the ramp or down either flat side (28 wide), then past four more bumpers to the cup. Four yellow triangles on the side boards knock the ball back into play. Every stroke counts and all bumpers are alike: no bonus points, pendulum or drop grid (team, 18 Dec). [Picture](../../docs/colours/hole-08.png): right colours, old length.
 
 ## Where it is (30 Dec)
 
@@ -25,8 +25,8 @@ A giant pinball lane. Putt between four round bumpers, go over the ramp or down 
 | Deck | 16.5 high, sides 10 above that |
 | Cup | 12 across |
 | Cylinders | 11 across, 15.8 tall |
-| Ramp | 60 long × 24 wide × 5 high, loose |
-| Triangles | 20 along the side, 10 out, 8 high |
+| Ramp | 60 long × 24 wide × 5 high, loose, painted blue |
+| Triangles | 20 along the side, 10 out, 8 high, tips rounded |
 
 **Read from a photo:** the two boxes together are about 245 × 82 and 26 high, close to plan. **Tape an old box before cutting the new one:** 80 inside, 26.5 high, floor 16.5 up.
 
@@ -50,6 +50,8 @@ Along = from the inside of the tee end. Across = from the player's left side boa
 | Triangles, left side | 30 and 275 | 0 |
 | Triangles, right side | 85 and 330 | 80 |
 
+**If you move a piece,** keep every gap well over a ball (4.3): on paper the tightest now is 10, cylinder to side board.
+
 [`layout.png`](layout.png) shows the numbering, but at the old length and in mm: use this table's numbers.
 
 ## Printing
@@ -61,7 +63,7 @@ Along = from the inside of the tee end. Across = from the player's left side boa
 
 ## Why it's like this
 
-- **Midnight Pinball (team, 18 Dec)** beat the Sand, Ball Drop and pool table ideas. Loose sand spreads and stops balls.
+- **Midnight Pinball (team, 18 Dec)** beat the Sand, Ball Drop and pool table ideas. Loose sand spreads and stops balls. Ball Drop was a glitter ball swinging across the lane.
 - **Painted, not grass (team, 23 Dec).** Bumpers want a lively ball.
 - **Longer (team, 28 Dec):** at 240 it was too short. Moving the ramp to the new box, clear of both joints, was Claude's choice.
 - **Cylinders printed, ramp and triangles wood (team, 28 Dec).** Timber bumpers were dropped.
@@ -75,13 +77,14 @@ Along = from the inside of the tee end. Across = from the player's left side boa
 4. Lay everything out loose. Try slow and firm putts over the ramp and down both sides. Look for stuck or flying balls, a click at the ramp's ends, and room for the putter. Fix things only after that.
 5. The ramp's two holding strips go on the deck just inside its sides, a screw through the rib into each.
 
-**Expect (estimates):** balls hardly slow down on paint, so most reach the end and bounce back; angle matters more than pace. Firm putts hop off the ramp.
+**Expect (estimates):** balls hardly slow down on paint (a gentle 1 m/s putt rolls about 3.3 m; on grass 0.5), so many reach the end and bounce back; angle matters more than pace. The ramp needs about 0.8 m/s at its foot; above about 1.9 m/s at the top the ball hops.
 
+- **Hops too much:** a longer, gentler ramp, 80 at the same height (Claude's idea).
 - **Too fast:** fine sand in one last coat; try an offcut first.
 - **Cylinders late:** loose cans or pipe. Without obstacles it's just a straight putt.
 
 ## Open
 
-- **A straight putt over the ramp misses every cylinder.** Fine, or move one onto the centre line, say just after the ramp?
+- **A straight putt over the ramp misses every cylinder,** so a putt aimed at the cup can be a hole in one, and the cylinders only catch misses (on paper). Fine as a line-and-pace test, or move one onto the centre line, say just after the ramp?
 - Where it stands: 362 didn't fit its old place, so Claude moved it below the Bridge ([floor plan](../../venue/floor-plan.png)). Not confirmed.
 - How to fix the cylinders without screws.

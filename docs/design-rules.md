@@ -22,12 +22,14 @@ Read this before designing or changing a hole. These were checked in earlier wor
 - **Rails:** a rolling ball rebounds off a rail at a steeper angle than a mirror would.
 - **Gaps:** a gap of about 24 mm between parts traps balls. Make gaps either closed or comfortably wider than a ball.
   Also no slots between 3 and 9 where a ball can jam.
-- **Tubes:** gentle bends only, a fall of 2–5°, a lid that lifts off, and straight runs short enough to push a ball through with a putter.
-- **Joints and steps:** a step of 12 mm stops a ball like a kerb. Joints the ball rolls over must be flush, or covered by one piece of grass or skin.
+- **Tubes:** smooth, never ribbed (a ribbed duct sags and holds a ball); gentle bends only; a fall of at least 5°, or fully supported if less; a lid that lifts off, and straight runs short enough to push a ball through with a putter.
+- **Joints and steps:** a lip over 0.2–0.3 stops a slow ball; a step of 12 mm stops a ball like a kerb. Joints the ball rolls over must be flush, or covered by one piece of grass or skin.
+- **Painted floors must stand level:** a ball barely slows on paint, and may roll by itself at about 1.2° (estimate).
 - **Loops** only run on a hard, smooth surface.
 
 ## What makes a hole good (from Kulnari, 24 Nov)
 
+- Medium difficulty is what the team asks for, hole after hole.
 - One clear trick a hole, a change of direction inside a short footprint, and a miss that comes back by itself.
 - Luck is seasoning: it evens out children and adults, but most holes should reward skill.
 - One bold painted shape beats many small props. Painting, lights and testing take as many hours as the wood.

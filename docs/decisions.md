@@ -18,6 +18,7 @@ Dated and short. Only the team decides; Claude's ideas are marked as proposals. 
 | 22 Dec | Carpenters get only a simple wooden shape; the team adds the rest. Prints are plain and smooth | Last-minute carpenters couldn't take on 360 pieces; the first statue file was too detailed and bumpy |
 | 23 Dec | Decks 16.5 high (were 10), hole 5 keeps its own heights | More exciting; changed with the carpenter |
 | 23 Dec | Six Nippon colours and white (`docs/colours/`). Grass only on holes 1, 2 and 6 | Green paint dropped: those floors are grass |
+| 24 Dec | Hole 7 is a red San Francisco bridge in plywood, with ropes | The plain bridge looked basic. It replaced the Brooklyn Bridge (17 Dec), so it's the one hole that isn't New York |
 | 27 Dec | Ball holes 12 across (were 10.8). Cups go under the deck, not hung by the rim. No glass | A rim leaves a hump round the hole. Older drawings still say 10.8 |
 | 28 Dec | Ball off the course: +1, restart, on every hole. Hole 5 scores strokes + the hole's number. Teams of 5, 25 + 5 minutes, 5:30–11:30 pm | |
 | 28 Dec | The loop and hole 8's cylinders are 3D printed | A trial of making them in wood (25 Dec) was dropped |

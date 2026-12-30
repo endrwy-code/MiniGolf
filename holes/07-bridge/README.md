@@ -40,8 +40,8 @@ Putt from a platform across a narrow, level, red San Francisco bridge to the cup
 
 For looks only; they carry nothing.
 - **Buy:** 8 m of soft braided 8 mm rope, 20 m of 3–4 mm paracord (not elastic), 4 screw eyes at least 1.2 inside, 10 mm staples. All red, or white cotton painted red. Not stiff polypropylene: it kinks.
-- **Main ropes (2):** a screw eye on top of each leg, not in the glue line. Go up through one end hole, over both towers, down the other, and knot underneath. The lowest point hangs 10 above the bridge. Too tight bends the towers in.
-- **Hangers (30):** every 10, from the middle outwards, round the bridge's edge and stapled underneath. Just straight, not tight.
+- **Main ropes (2):** a screw eye on top of each leg, not in the glue line. Go up through one end hole, over both towers, down the other, and knot underneath. The lowest point hangs 10 above the bridge. Too tight bends the towers in. Don't run ropes past the bridge's ends: they'd cross the tee where the putter swings.
+- **Hangers (30):** every 10, from the middle outwards, round the bridge's edge and stapled underneath. Just straight, not tight. Check they don't nudge a ball rolling near the edge.
 - **Optional:** a 3 m battery LED string along each main rope.
 
 ## Printing
@@ -50,11 +50,12 @@ Nothing. If anyone still has a `hole-07-towers` file, don't print it: it's the o
 
 ## Why it's like this
 
-- **20 wide (team, 17 and 18 Dec).** Claude suggested 25: 20 plays hard, about 4 to 5 strokes on average (an estimate from guessed aim).
-- **No river, one width (team, 18 Dec).** At 130 wide you couldn't reach the ball without stepping in. Now it's about 41 from the side.
-- **San Francisco, in plywood, with ropes (team, 23 Dec).** Replaced printed Brooklyn towers (about 32 h of printing).
-- **Painted, no grass (team, 23 Dec).** No metal sheet (17 Dec).
+- **20 wide (team, 17 and 18 Dec).** The team wanted a medium hole and said 20 is fine for a 3.7 ball. A ball is 4.27, but size doesn't matter: it stays on while its middle is over the board. Claude suggested 25: at 20 about 5 or 6 in 10 putts stay on, 4 to 5 strokes on average (estimates from guessed aim).
+- **No river, one width (team, 18 Dec):** the bridge is the point, not the water. At 130 wide you couldn't reach the ball without stepping in. Now it's about 41 from the side.
+- **San Francisco, in plywood, with ropes (team, 24 Dec):** the plain bridge looked basic to the team. It replaced printed Brooklyn towers (17 Dec, picked to suit New York; about 32 h of printing).
+- **Painted, no grass (team, 23 Dec).** No metal sheet (17 Dec): patterned metal makes a ball hop, and sheet has sharp edges and rattles.
 - **Side boards stay (Claude, 28 Dec).** The team dropped them on 24 Dec, but they were built. They catch the ball and steady the bridge.
+- **A support every 30** (new ones and cross pieces together) stops the thin bridge sagging: under 0.1 with 20 kg on it (on paper).
 - **Also rejected:** ribs, supports sticking out past the bridge (team, 24 Dec); T-shaped platforms (17 Dec).
 
 ## Set-up and test
@@ -62,8 +63,10 @@ Nothing. If anyone still has a `hole-07-towers` file, don't print it: it's the o
 1. **Level the bridge across its width,** at three points, with card under the low side. A 0.5° tilt can drift a ball about 10 sideways, nearly off (estimate).
 2. Joins at both ends flush, with no gap. Sink, fill and paint the screw heads: the ball rolls there.
 3. Roll balls down the middle, then have 5–10 non-golfers putt. Aim for about 7 in 10 staying on.
-4. **Too hard?** Move the tee to 10 before the bridge. No cutting.
-5. Nobody stands on the bridge. Push the towers gently: people will lean on them. If the side boards ever come off, screw the bridge to both platforms (4 screws an end), or it tips.
+4. **Too hard?** Move the tee to 10 before the bridge: no cutting, about 7 more putts in 100 stay on (estimate). Still too hard: a thin lip along each edge, which costs some of the drama (Claude's ideas).
+5. Nobody stands on the bridge. Push the towers gently: people will lean on them. If the side boards ever come off, screw the bridge to both platforms (4 screws an end) and tape the tower feet down, or it tips.
+6. **Pace:** paint hardly slows a ball. A gentle putt crosses; a hard one can come back off the end board on to the bridge (estimate).
+7. Optional: dark felt, 180 long, on the floor under the bridge, so it reads as a drop.
 
 ## Open
 
