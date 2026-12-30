@@ -67,6 +67,7 @@ Putt along a grass lane, up a ramp and onto a raised eight-sided island. The sta
 - A ball off the island drops 16.5 onto the floor with nothing to stop it. Watch for rolling balls.
 - The team doesn't expect it to hold a person, but children will step on it: check nothing wobbles or snaps. A ball beside her is about 70 in, a stretch for a small child: let a parent tap it.
 - **If her raised arm snaps:** superglue it.
+- **One printer (30 Dec; Claude's idea, not tried or confirmed):** print the test, upper, lower, flame and pins (≈ 14 h) and leave out the base (4.2 h). Make it from wood: circles 16 across, glued and screwed into a stack about 7 high, painted. Superglue her hem on top; her socket stays empty.
 - **If there's no time for 60:** [`statue/kracken-45cm/`](statue/kracken-45cm/) is ready, about 7 to 11 hours (estimate). It has its own drilling template. Not the team's choice, only a way out.
 - **If she isn't ready:** put the bare base, a full 1 L paint tin, or something solid as wide, in her place, or the putt is straight at the cup (Claude's suggestion).
 
