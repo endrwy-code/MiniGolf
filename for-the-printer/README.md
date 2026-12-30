@@ -39,7 +39,7 @@ Made 22 Dec by Claude, checked again 24 Dec, for whoever runs the team's Bambu L
 | 11 | [`hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf`](hole-08-cylinders/) | **4×** | PLA, one colour a plate | 4 × 4.3 | 4 × 295 | Hole 8's eight pinball cylinders, two of each colour (two on a plate since 27 Dec: four colours on one plate would swap filament on every layer). All in one colour? Print `hole-08-cylinders.3mf` twice instead. The same parts are there as STL too, in mm. **These are the ones that go in** (team, 28 Dec), not wood |
 | – | [`hole-02-wheels/hole-02-wheel-fillers-WAIT-measure-the-wheels.3mf`](hole-02-wheels/) | wait | PLA | 1.9 | 120 | Not until the real wheels are measured: then Claude re-makes the file |
 
-**The loop is about 25 h, the statue about 18.** With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
+**The loop is about 25 h, the statue about 18.** Loop with its tests: one printer 26 h, two 15 h, four 8 h. With what's left of the passengers, and the cylinders (17 h), that is more than one printer can do before Thursday 5:30 pm. A 0.4 mm hotend takes about 1.6 times as long. If it falls behind, drop the seat covers first.
 
 **Checked by computer, 30 Dec:** every part is one closed solid, fits the bed and slices for the 0.6 mm hotend. The loop's joints fit, hold when pulled 1 mm, and slide together freely; the statue's go in, turn and lock. A fresh reviewer tried to break both; its four blockers are fixed. **Not checked: a real print, or Bambu Studio itself.**
 
@@ -92,12 +92,12 @@ Start from Bambu's standard 0.30 mm profile for the **0.6 mm hotend**, then:
 ## Putting them together
 
 **Hole 3, the loop** ([picture](hole-03-loop/preview.png)). No tools.
-1. Clean strings and blobs out of every socket.
+1. **Write its number on each part as it comes off the plate** (Bambu Studio lists the names). Quarters 1 and 4 are the same part; 2 has clips at both ends; the one left is 3. A wrong quarter clicks into the base too, and doesn't come out again. Clean strings and blobs out of every socket.
 2. Push quarter 1 down into one base half until it **clicks,** then quarter 2 onto it. Do the same with quarter 4 and quarter 3 on the other half. Check: each joint's barbs show in its windows.
 3. **Before any glue,** lay both halves on a flat floor and push them together along the road. The base and the top click together.
 4. Run a fingertip along the track. Every joint dips a hair on purpose; sand anything that sticks **up.**
 5. **Test it on the floor before gluing:** ball in on the **left** lane, out on the **right.** Soft, firm and hard, 10 each. A simulation says it takes a firm putt, about 3 m/s.
-6. Set it on the two stools, level with the road, and glue the base down, keeping glue off the clips. Then trim the funnel boards to its 11 cm mouth.
+6. Set it on the two stools, level with the road, and put the funnel to it. Glue the base down last, after 20 balls, keeping glue off the clips. **[Build sheet: loop, stools and funnel](../holes/03-loop/MiniGolf-Loop-and-Funnel.pdf).**
 - **To take a joint apart:** press the barbs in through the windows with a flat screwdriver. The two feet in the base have no windows: they don't come out again.
 
 **Hole 1, the statue** ([picture](hole-01-statue/preview.png)). No pipe, no screws.

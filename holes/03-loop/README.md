@@ -10,12 +10,12 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 
 **Left:**
 1. Loop: **not reported printed** (≈ 26 h, the biggest risk). Then floor-test it.
-2. Widen the opening (below); fit stools, end strips, loop and funnel ([one page](how-the-loop-is-held.png)).
+2. Build it: opening, stools, end strips, loop, funnel. **[The build sheet: loop and funnel](MiniGolf-Loop-and-Funnel.pdf)**, 3 pages, cm (30 Dec). The opening's photo, marked, in mm: [here](how-the-loop-is-held.png).
 3. Cup hole: none showed in the 28 Dec photo.
 4. White road markings (the team's sketch has two dashes down the middle before the loop; a crosswalk at the tee is Claude's idea), felt, half a pool noodle on the end wall, cup.
 5. Taxis: with the woodworker, not reported finished ([shape](taxis.png)).
 
-**"Widen the opening":** the rectangular hole in the road that the loop's base drops into is about 23 across (read from a photo), but the base is 26.8 wide, so saw about 2 off each long side to make it 27. It is also about 53.4 long (same photo) where the loop needs 46, so a strip about 3.7 wide fills each end. No strips? Fill both gaps with anything stiff, level with the road: a gap in front costs the ball the speed it needs for the loop. It looks as if it was cut turned round (Claude's reading). In that photo the boxes also stood ≈ 0.9 apart: push them tight.
+**"Widen the opening":** the hole in the road for the loop's base is about 23 across and 53.4 long (read from a photo; it looks cut turned round, Claude's reading). The base needs 27 × 46: saw about 2 off each long side, and a strip about 3.7 wide fills each end. No strips? Fill both gaps with anything stiff, level with the road: a gap in front costs the ball the speed it needs. In that photo the boxes also stood ≈ 0.9 apart: push them tight.
 
 ## Sizes (cm)
 
@@ -25,7 +25,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 |---|---|
 | Whole hole | 332.4 × 62.4 outside, 330 × 60 inside; deck 16.5 high, sides 10 above it |
 | Tee | 30 along, **6 left of the middle,** in line with the loop's way in (Claude's fix: a straight putt from the middle hits the funnel) |
-| Funnel boards | 46.6 (left) and 53 (right), 10 high; from 105 along to 24 before the joint; mouth 1 to 12 left of the middle |
+| Funnel boards | 46.6 (left) and 53 (right), 10 high; from 67 before the joint (105 along) to 24 before it. **Mouth 10.6 wide,** 1.2 to 11.8 left of the middle |
 | Loop | ≈ 42 across inside, track 11 wide; 150–194 along; comes out 13 to the right of its way in |
 | Loop base | two halves, 22.9 × 26.8 × 1.14 each |
 | Opening | 27 across × 46 along |
@@ -56,6 +56,7 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 - **Printed, not wood** (team, 28 Dec); the wooden trial is dropped (a plain drum lands the ball back on its way in, and 3 mm plywood barely bends that tight).
 - **One solid colour, PETG** (team, 17 Dec): tougher than PLA for hard hits. A clear, glowing loop was offered.
 - **Taxis are the New York touch** (team): yellow, chequer stripe, windows, roof light, no real logos.
+- **Funnel mouth 10.6, not the track's 11** (Claude's suggestion, 30 Dec): each board ends 0.2 inside the loop's wall. Set 0.2 too wide, the ball hits the end of the loop's lip (checked on the 3D model). The boards fit as cut.
 - **Stools** (support: team, 28 Dec; design: Claude): the loop wasn't stable; now its weight goes to the floor.
 
 **Rejected:** loop on top of the road (a 1.14 step stops or bounces the ball); boards hung under the road (screws barely bite); printed taxis (print time); foam or block taxis ("too low effort", team); taxis at the kerbs (no obstacle).
@@ -63,11 +64,9 @@ A New York street: a dark grey painted road with a red 3D-printed loop-the-loop.
 ## Build and play night
 
 - **Floor-test the loop first:** soft, firm and hard, 10 each, going in on the left. A simulation says it takes a firm putt, ≈ 3 m/s: straight putts got round from ≈ 2.8, and at ≈ 3.2 also when 6° or 3 off line. No real ball tried.
-- Stools first, boxes lowered over them. Boards at the joint must sit 1.2 below the road's top; plane them if higher.
-- Click the whole loop together first, then set it in. Base, its middle joint and the road must be dead level; shim if low.
-- Sand anything sticking up in the track. Trim the funnel so no edge catches the ball.
-- Leave taxis and funnel loose until 20 balls run well. Felt goes on the first taxi's tee side: it's the brake, and the ball should stop ≈ 30 short (estimate). Without felt it bounces back towards the loop: a nuisance, but too slow to go round again. Then screw the taxis from below, with a small bracket behind. If balls still bounce far off the end, hang a felt flap.
-- **If the loop fails (Claude's idea):** a 12 mm board, 27 × 46, on the stools closes the road; play it as a straight putt past the taxis.
+- **Steps: the [build sheet](MiniGolf-Loop-and-Funnel.pdf).** Base, its middle joint and the road must be dead level; shim if low. Set the funnel to the real loop, not to the drawing.
+- Leave loop, taxis and funnel loose until 20 balls run well; tape the funnel from behind meanwhile. Then two small angle brackets behind each funnel board (Claude's suggestion; places on the sheet). Glue the loop only where it will be played: it ties the boxes together. Felt goes on the first taxi's tee side: it's the brake, and the ball should stop ≈ 30 short (estimate). Without felt it bounces back towards the loop: a nuisance, but too slow to go round again. Then screw the taxis from below, before the loop is glued, with a small bracket behind. If balls still bounce far off the end, hang a felt flap.
+- **If the loop fails (Claude's idea):** a 1.2 board, 26.8 × 45.8, screwed to the stools, closes the road; keep the funnel and play it as a straight putt past the taxis. Not on any cut list: cut it on Wednesday.
 
 ## Open questions
 
