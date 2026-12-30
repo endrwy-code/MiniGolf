@@ -1,6 +1,8 @@
 # Hole 8: Midnight Pinball
 
-A giant pinball lane. Putt between four round bumpers, go over the ramp or down either flat side (28 wide), then past four more bumpers to the cup. Four yellow triangles on the side boards knock the ball back into play. Every stroke counts and all bumpers are alike: no bonus points, pendulum or drop grid (team, 18 Dec). [Picture](../../docs/colours/hole-08.png): right colours, old length.
+A giant pinball lane. Putt between four round bumpers, go over the ramp or down either flat side (28 wide), then past four more bumpers to the cup. Four yellow triangles on the side boards knock the ball back into play. Every stroke counts and all bumpers are alike: no bonus points, pendulum or drop grid (team, 18 Dec). [Picture](../../docs/colours/hole-08.png).
+
+**The sheet to build from: [`MiniGolf-Pinball-360.pdf`](MiniGolf-Pinball-360.pdf)** (2 pages, cm): where every piece goes at the new length, then joining, testing and fixing. Made 30 Dec because the old layout still showed 240, in mm. Tool: `tools/make_hole08_build.py`.
 
 ## Where it is (30 Dec)
 
@@ -52,12 +54,12 @@ Along = from the inside of the tee end. Across = from the player's left side boa
 
 **If you move a piece,** keep every gap well over a ball (4.3): on paper the tightest now is 10, cylinder to side board.
 
-[`layout.png`](layout.png) shows the numbering, but at the old length and in mm: use this table's numbers.
+[`layout.png`](layout.png) is the sheet's first page: the same numbers, drawn.
 
 ## Printing
 
 - **File:** [`hole-08-cylinders-2-per-plate.3mf`](../../for-the-printer/hole-08-cylinders/hole-08-cylinders-2-per-plate.3mf), printed 4 times, one colour each: red, orange, light blue, purple. PLA, 0.6 nozzle, 3 walls, 8% lightning infill, no supports. About 17 h and 1.2 kg in all (test slice).
-- **The cylinders rely on screws, so they need another fixing (team, 30 Dec: no screws in printed parts; rework later).** Each has 4 pilot holes underneath, one in the middle and three around it, for 4 × 30 screws up through the deck. Claude's idea, untested: strong double-sided tape under the flat foot; the holes can stay.
+- **Superglued down, no screws (team, 30 Dec).** Gel superglue under the foot, on wood sanded clear of paint, after the test. Not tried yet: push one before doing the rest. Ignore the 4 screw holes underneath. If glue doesn't hold: strong double-sided tape (Claude's idea, untested).
 - **Not printed:** the ramp. It's wood; ignore any old `hole-08-ramp` file.
 - **Fallback:** 15.8 lengths of 110 mm drainage pipe, about 1.3 m in all.
 
@@ -87,4 +89,3 @@ Along = from the inside of the tee end. Across = from the player's left side boa
 
 - **A straight putt over the ramp misses every cylinder,** so a putt aimed at the cup can be a hole in one, and the cylinders only catch misses (on paper). Fine as a line-and-pace test, or move one onto the centre line, say just after the ramp?
 - Where it stands: 362 didn't fit its old place, so Claude moved it below the Bridge ([floor plan](../../venue/floor-plan.png)). Not confirmed.
-- How to fix the cylinders without screws.

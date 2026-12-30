@@ -17,7 +17,7 @@ Countdown party mini golf, **Thu 31 Dec 2026, 5:30–11:30 pm**, The Yard (TLR 1
 | [5 Boardwalk Roll](holes/05-arcade-board/README.md) | Lane, ramp, six holes, paint touched up | **How to number the holes: open.** No sign planned |
 | [6 Pipes](holes/06-pipes/README.md) | The L, grass, striped lid. **Pipes cut and fixed** | Back panel, stop board. Then 20 balls down each mouth |
 | [7 Bridge](holes/07-bridge/README.md) | Platforms and bridge, painted | Towers, 3 supports, ropes, red paint |
-| [8 Midnight Pinball](holes/08-midnight-pinball/README.md) | Two boxes, painted. No sign | Middle box, 8 printed cylinders, ramp, 4 wedges |
+| [8 Midnight Pinball](holes/08-midnight-pinball/README.md) | Two boxes, painted. No sign | Middle box, 8 printed cylinders, ramp, 4 wedges: [build sheet at the new length, 360](holes/08-midnight-pinball/MiniGolf-Pinball-360.pdf) |
 
 Holes 9 and 10 are dropped (team, 30 Dec).
 
