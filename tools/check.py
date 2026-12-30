@@ -286,6 +286,7 @@ def hook(event):
         problems = redraw_check(base, log=log)
         changed = set(git("diff", "--name-only", base).stdout.split()) | set(
             git("ls-files", "--others", "--exclude-standard").stdout.split())
+        changed = {p for p in changed if os.path.exists(os.path.join(ROOT, p))}      # deleted files need no check
         problems += check_links([p for p in changed if p.endswith(".md") and not p.startswith(LINK_SKIP)])
         problems += check_compile([p for p in changed if p.startswith("tools/") and p.endswith(".py")])
         problems += check_secrets([p for p in changed if os.path.exists(os.path.join(ROOT, p))])
